@@ -31,15 +31,11 @@ function getNodeUniqueId() {
   return XEUtils.uniqueId('node_')
 }
 
-function handleSetExpand(nodeid: string, expanded: boolean, expandedMaps: Record<string, boolean>) {
+function handleSetExpand(nodeid: string, expanded: boolean, expandedMaps: Set<string | number>) {
   if (expanded) {
-    if (!expandedMaps[nodeid]) {
-      expandedMaps[nodeid] = true
-    }
+    expandedMaps.add(nodeid)
   } else {
-    if (expandedMaps[nodeid]) {
-      delete expandedMaps[nodeid]
-    }
+    expandedMaps.delete(nodeid)
   }
 }
 
@@ -238,7 +234,7 @@ function handleNodeDragSwapEvent($xeTree: VxeTreeConstructor & VxeTreePrivateMet
     }
 
     const dragNodeid = $xeTree.getNodeId(dragNode)
-    const dragNodeRest = nodeMaps[dragNodeid] || {}
+    const dragNodeRest = nodeMaps.get(dragNodeid) || ({} as VxeTreeDefines.NodeCacheItem)
     const _dragNodeIndex = dragNodeRest._index
     const newNodeid = $xeTree.getNodeId(prevDragNode)
     let dragNodeHeight = 0
@@ -261,7 +257,7 @@ function handleNodeDragSwapEvent($xeTree: VxeTreeConstructor & VxeTreePrivateMet
     let isSelfToChildStatus = false
 
     const oldRest = dragNodeRest
-    const newRest = nodeMaps[newNodeid]
+    const newRest = nodeMaps.get(newNodeid)
     if (transform) {
       if (oldRest && newRest) {
         const { level: oldLevel } = oldRest
@@ -426,10 +422,11 @@ function handleNodeDragSwapEvent($xeTree: VxeTreeConstructor & VxeTreePrivateMet
             if (animation) {
               const { treeList } = reactData
               const { nodeMaps } = internalData
-              const dragNodeRest = nodeMaps[dragNodeid]
+              const dragNodeRest = nodeMaps.get(dragNodeid) || ({} as VxeTreeDefines.NodeCacheItem)
               const _newNodeIndex = dragNodeRest._index
               const firstNode = treeList[0]
-              const firstNodeRest = nodeMaps[$xeTree.getNodeId(firstNode)]
+              const firstNodeid = $xeTree.getNodeId(firstNode)
+              const firstNodeRest = nodeMaps.get(firstNodeid)
               const wrapperEl = el
               if (firstNodeRest) {
                 const _firstNodeIndex = firstNodeRest._index
@@ -529,7 +526,8 @@ function insertTreeNode($xeTree: VxeTreeConstructor, newRecords: any[], isAppend
     const itemRest = getItemCacheObj(item)
     if (matchObj) {
       const { item: parentItem } = matchObj
-      const parentRest = nodeMaps[$xeTree.getNodeId(parentItem)]
+      const parentNodeid = $xeTree.getNodeId(parentItem)
+      const parentRest = nodeMaps.get(parentNodeid)
       const parentLevel = parentRest ? parentRest.level : 0
       let pChilds = parentItem[childrenField]
       let pMapChilds = parentItem[mapChildrenField]
@@ -550,7 +548,7 @@ function insertTreeNode($xeTree: VxeTreeConstructor, newRecords: any[], isAppend
       }
       treeFullData[funcName](item)
     }
-    nodeMaps[nodeid] = itemRest
+    nodeMaps.set(nodeid, itemRest)
   })
 }
 
@@ -592,11 +590,11 @@ function createInternalData(): TreeInternalData {
     treeFullData: [],
     afterTreeList: [],
     afterVisibleList: [],
-    nodeMaps: {},
-    selectCheckboxMaps: {},
-    indeterminateNodeMaps: {},
-    treeExpandedMaps: {},
-    treeExpandLazyLoadedMaps: {},
+    nodeMaps: new Map(),
+    selectCheckboxMaps: new Map(),
+    indeterminateNodeMaps: new Map(),
+    treeExpandedMaps: new Set(),
+    treeExpandLazyLoadedMaps: new Set(),
 
     // resizeObserver: undefined,
 
@@ -617,8 +615,8 @@ function createInternalData(): TreeInternalData {
       rowHeight: 0
     },
 
-    removeNodeMaps: {},
-    insertNodeMaps: {},
+    removeNodeMaps: new Map(),
+    insertNodeMaps: new Map(),
 
     // prevDragNode: null,
     // prevDragToChild: false,
@@ -1125,7 +1123,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { nodeMaps } = internalData
       if (nodeid) {
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           return nodeItem.item
         }
@@ -1140,7 +1138,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { updateExpandedFlag } = reactData
       const { treeExpandedMaps } = internalData
       const nodeid = $xeTree.getNodeId(node)
-      return !!(updateExpandedFlag && treeExpandedMaps[nodeid])
+      return !!(updateExpandedFlag && treeExpandedMaps.has(nodeid))
     },
     isCheckedByRadioNodeId(nodeid: any) {
       const $xeTree = this
@@ -1161,7 +1159,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { updateCheckboxFlag } = reactData
       const { selectCheckboxMaps } = internalData
-      return !!(updateCheckboxFlag && selectCheckboxMaps[nodeid])
+      return !!(updateCheckboxFlag && selectCheckboxMaps.has(nodeid))
     },
     isCheckedByCheckboxNode(node: any) {
       const $xeTree = this
@@ -1175,7 +1173,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { updateCheckboxFlag } = reactData
       const { indeterminateNodeMaps } = internalData
-      return !!(updateCheckboxFlag && indeterminateNodeMaps[nodeid])
+      return !!(updateCheckboxFlag && indeterminateNodeMaps.has(nodeid))
     },
     isIndeterminateByCheckboxNode(node: any) {
       const $xeTree = this
@@ -1236,7 +1234,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const nodeList: any[] = []
         nodeKeys.forEach((nodeKey: string) => {
           const nodeid = enModelValue(nodeKey)
-          const nodeItem = nodeMaps[nodeid]
+          const nodeItem = nodeMaps.get(nodeid)
           if (nodeItem) {
             nodeList.push(nodeItem.item)
           }
@@ -1260,13 +1258,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const handleSelect = (node: any) => {
         const nodeid = $xeTree.getNodeId(node)
         if (checked) {
-          if (!selectCheckboxMaps[nodeid]) {
-            selectCheckboxMaps[nodeid] = node
-          }
+          selectCheckboxMaps.set(nodeid, node)
         } else {
-          if (selectCheckboxMaps[nodeid]) {
-            delete selectCheckboxMaps[nodeid]
-          }
+          selectCheckboxMaps.delete(nodeid)
         }
       }
       if (checkStrictly) {
@@ -1281,7 +1275,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeTree = this
       const internalData = $xeTree.internalData
 
-      internalData.selectCheckboxMaps = {}
+      const { selectCheckboxMaps } = internalData
+      selectCheckboxMaps.clear()
       $xeTree.handleSetCheckboxByNodeId(nodeKeys, true)
     },
     handleSetExpand(nodeid: string, expanded: boolean, expandedMaps: Record<string, boolean>) {
@@ -1356,10 +1351,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeTree = this
       const internalData = $xeTree.internalData
 
-      const { treeFullData } = internalData
+      const { nodeMaps, treeFullData } = internalData
       const valueField = $xeTree.computeValueField
       const childrenField = $xeTree.computeChildrenField
-      const keyMaps: Record<string, VxeTreeDefines.NodeCacheItem> = {}
+      nodeMaps.clear()
       XEUtils.eachTree(
         treeFullData,
         (item, index, items, path, parenItem, nodes) => {
@@ -1368,7 +1363,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             nodeid = getNodeUniqueId()
             XEUtils.set(item, valueField, nodeid)
           }
-          keyMaps[nodeid] = {
+          nodeMaps.set(nodeid, {
             item,
             index,
             $index: -1,
@@ -1381,11 +1376,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
             lineCount: 0,
             treeLoaded: false,
             linesMask: 0
-          }
+          })
         },
         { children: childrenField }
       )
-      internalData.nodeMaps = keyMaps
     },
     updateAfterDataIndex() {
       const $xeTree = this
@@ -1403,7 +1397,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       function handleTreeDFS(item: any, index: number, items: any[], parenItem: any, depth: number, isFirstRow: boolean, isLastRow: boolean, isLastChild: boolean, stackMask: number, seq: string) {
         const nodeid = $xeTree.getNodeId(item)
-        let nodeItem = nodeMaps[nodeid]
+        let nodeItem = nodeMaps.get(nodeid)
         const nodeChilds = item[transform ? mapChildrenField : childrenField]
         const childList: any[] = XEUtils.get(item, childrenField)
         const isExistChild = childList && childList.length > 0
@@ -1427,7 +1421,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             treeLoaded: false,
             linesMask: 0
           }
-          nodeMaps[nodeid] = nodeItem
+          nodeMaps.set(nodeid, nodeItem)
         }
 
         // 计算当前节点的线条标记
@@ -1585,7 +1579,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           (item, index, items, path, parentNode) => {
             const nodeid = $xeTree.getNodeId(item)
             const parentNodeid = $xeTree.getNodeId(parentNode)
-            if (!parentNode || (expandMaps[parentNodeid] && treeExpandedMaps[parentNodeid])) {
+            if (!parentNode || (expandMaps[parentNodeid] && treeExpandedMaps.has(parentNodeid))) {
               expandMaps[nodeid] = 1
               fullData.push(item)
             }
@@ -1615,7 +1609,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const treeList = scrollYLoad ? fullList.slice(scrollYStore.startIndex, scrollYStore.endIndex) : fullList.slice(0)
       treeList.forEach((item, $index) => {
         const nodeid = $xeTree.getNodeId(item)
-        const itemRest = nodeMaps[nodeid]
+        const itemRest = nodeMaps.get(nodeid)
         if (itemRest) {
           itemRest.$index = $index
         }
@@ -1638,7 +1632,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeTree.internalData
 
       const { expandAll, expandNodeKeys, transform, rootParentValue, rootValues, sortConfig } = props
-      const { initialized, scrollYStore } = internalData
+      const { initialized, scrollYStore, insertNodeMaps, removeNodeMaps } = internalData
       const keyField = $xeTree.computeKeyField
       const parentField = $xeTree.computeParentField
       const childrenField = $xeTree.computeChildrenField
@@ -1661,10 +1655,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
           rootValues
         })
       }
+      insertNodeMaps.clear()
+      removeNodeMaps.clear()
       internalData.treeFullData = fullData
-      internalData.insertNodeMaps = {}
       reactData.insertNodeFlag++
-      internalData.removeNodeMaps = {}
+      reactData.removeNodeFlag++
       reactData.removeNodeFlag++
       Object.assign(scrollYStore, {
         startIndex: 0,
@@ -1952,7 +1947,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       let targetNode = targetNodeOrNodeid
       if (XEUtils.isString(targetNodeOrNodeid) || XEUtils.isNumber(targetNodeOrNodeid)) {
-        const nodeRest = nodeMaps[targetNodeOrNodeid]
+        const nodeRest = nodeMaps.get(targetNodeOrNodeid)
         if (nodeRest) {
           targetNode = nodeRest.item
         }
@@ -1973,7 +1968,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
           if (matchMapObj) {
             const { parent: parentNode } = matchMapObj
             const parentMapChilds = parentNode ? parentNode[mapChildrenField] : treeFullData
-            const parentRest = nodeMaps[$xeTree.getNodeId(parentNode)]
+            const parentNodeid = $xeTree.getNodeId(parentNode)
+            const parentRest = nodeMaps.get(parentNodeid)
             const parentLevel = parentRest ? parentRest.level : 0
             treeRecords.forEach((item, i) => {
               if (parentNode) {
@@ -2004,7 +2000,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 if (item[childrenField]) {
                   item[mapChildrenField] = item[childrenField]
                 }
-                nodeMaps[nodeid] = nodeRest
+                nodeMaps.set(nodeid, nodeRest)
               },
               { children: childrenField }
             )
@@ -2029,14 +2025,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const handleStatus = (newItem: any) => {
         const nodeid = $xeTree.getNodeId(newItem)
-        // 如果是被删除的数据，则还原状态
-        if (removeNodeMaps[nodeid]) {
-          delete removeNodeMaps[nodeid]
-          if (insertNodeMaps[nodeid]) {
-            delete insertNodeMaps[nodeid]
-          }
+
+        // 如果是被删除的数据，则还原状态：移出删除标记，并确保不在新增集合中
+        if (removeNodeMaps.delete(nodeid)) {
+          insertNodeMaps.delete(nodeid)
         } else {
-          insertNodeMaps[nodeid] = newItem
+          insertNodeMaps.set(nodeid, newItem)
         }
       }
       XEUtils.eachTree(treeRecords, handleStatus, { children: mapChildrenField })
@@ -2090,7 +2084,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       let parentNode = parentNodeOrParentId
       if (XEUtils.isString(parentNodeOrParentId) || XEUtils.isNumber(parentNodeOrParentId)) {
-        const nodeRest = nodeMaps[parentNodeOrParentId]
+        const nodeRest = nodeMaps.get(parentNodeOrParentId)
         if (nodeRest) {
           parentNode = nodeRest.item
         }
@@ -2132,8 +2126,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeTree.reactData
       const internalData = $xeTree.internalData
 
+      const { insertNodeMaps } = internalData
       const nodeid = $xeTree.getNodeId(node)
-      return !!reactData.insertNodeFlag && !!internalData.insertNodeMaps[nodeid]
+      return !!reactData.insertNodeFlag && !!insertNodeMaps.has(nodeid)
     },
     remove(nodes?: any) {
       const $xeTree = this
@@ -2163,7 +2158,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       nodes.forEach((item: any) => {
         if (!$xeTree.isInsertByNode(item)) {
           const nodeid = $xeTree.getNodeId(item)
-          removeNodeMaps[nodeid] = item
+          removeNodeMaps.set(nodeid, item)
         }
       })
 
@@ -2190,9 +2185,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       // 从新增中移除已删除的数据
       nodes.forEach((item: any) => {
         const nodeid = $xeTree.getNodeId(item)
-        if (insertNodeMaps[nodeid]) {
-          delete insertNodeMaps[nodeid]
-        }
+        insertNodeMaps.delete(nodeid)
       })
 
       reactData.removeNodeFlag++
@@ -2229,8 +2222,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeTree.reactData
       const internalData = $xeTree.internalData
 
+      const { removeNodeMaps } = internalData
       const nodeid = $xeTree.getNodeId(node)
-      return !!reactData.removeNodeFlag && !!internalData.removeNodeMaps[nodeid]
+      return !!reactData.removeNodeFlag && !!removeNodeMaps.has(nodeid)
     },
     handleNodeMousedownEvent(evnt: MouseEvent, node: any) {
       const $xeTree = this
@@ -2250,7 +2244,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       if (!triggerTreeNode) {
         const params = { node, $tree: $xeTree }
-        const itemRest = nodeMaps[nodeid]
+        const itemRest = nodeMaps.get(nodeid)
         if (isNodeDrag && (isCrossDrag || isPeerDrag || (itemRest && !itemRest.level)) && !(disabledMethod && disabledMethod(params))) {
           $xeTree.handleNodeDragMousedownEvent(evnt, { node })
         }
@@ -2459,28 +2453,25 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { loadMethod } = props
       const { checkStrictly } = checkboxOpts
       return new Promise<void>((resolve) => {
-        const { nodeMaps } = internalData
+        const { nodeMaps, treeExpandLazyLoadedMaps } = internalData
         const nodeid = $xeTree.getNodeId(node)
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (loadMethod) {
-          internalData.treeExpandLazyLoadedMaps[nodeid] = true
+          treeExpandLazyLoadedMaps.add(nodeid)
           Promise.resolve(loadMethod({ $tree: $xeTree, node }))
             .then((childRecords: any) => {
-              const { treeExpandLazyLoadedMaps } = internalData
               if (nodeItem) {
                 nodeItem.treeLoaded = true
               }
-              if (treeExpandLazyLoadedMaps[nodeid]) {
-                treeExpandLazyLoadedMaps[nodeid] = false
-              }
+              treeExpandLazyLoadedMaps.delete(nodeid)
               if (!XEUtils.isArray(childRecords)) {
                 childRecords = []
               }
               if (childRecords) {
                 return $xeTree.loadChildrenNode(node, childRecords).then((childNodes) => {
                   const { treeExpandedMaps } = internalData
-                  if (childNodes.length && !treeExpandedMaps[nodeid]) {
-                    treeExpandedMaps[nodeid] = true
+                  if (childNodes.length) {
+                    treeExpandedMaps.add(nodeid)
                   }
                   reactData.updateExpandedFlag++
                   // 如果当前节点已选中，则展开后子节点也被选中
@@ -2495,13 +2486,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
               }
             })
             .catch((e) => {
-              const { treeExpandLazyLoadedMaps } = internalData
               if (nodeItem) {
                 nodeItem.treeLoaded = false
               }
-              if (treeExpandLazyLoadedMaps[nodeid]) {
-                treeExpandLazyLoadedMaps[nodeid] = false
-              }
+              treeExpandLazyLoadedMaps.delete(nodeid)
               $xeTree.dispatchEvent('load-error', { node, data: e }, new Event('load-error'))
             })
             .finally(() => {
@@ -2540,13 +2528,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
         validNodes = validNodes.length ? [validNodes[validNodes.length - 1]] : []
         // 同一级只能展开一个
         const nodeid = $xeTree.getNodeId(validNodes[0])
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           nodeItem.items.forEach((item) => {
             const itemNodeId = $xeTree.getNodeId(item)
-            if (treeExpandedMaps[itemNodeId]) {
-              delete treeExpandedMaps[itemNodeId]
-            }
+            treeExpandedMaps.delete(itemNodeId)
           })
         }
       }
@@ -2554,15 +2540,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (expanded) {
         validNodes.forEach((item) => {
           const itemNodeId = $xeTree.getNodeId(item)
-          if (!treeExpandedMaps[itemNodeId]) {
-            const nodeItem = nodeMaps[itemNodeId]
-            const isLoad = lazy && item[hasChildField] && !nodeItem.treeLoaded && !treeExpandLazyLoadedMaps[itemNodeId]
+          if (!treeExpandedMaps.has(itemNodeId)) {
+            const nodeItem = nodeMaps.get(itemNodeId)
+            const isLoad = lazy && nodeItem && item[hasChildField] && !nodeItem.treeLoaded && !treeExpandLazyLoadedMaps.has(itemNodeId)
             // 是否使用懒加载
             if (isLoad) {
               result.push($xeTree.handleAsyncTreeExpandChilds(item))
             } else {
               if (item[childrenField] && item[childrenField].length) {
-                treeExpandedMaps[itemNodeId] = true
+                treeExpandedMaps.add(itemNodeId)
                 expandNodes.push(item)
               }
             }
@@ -2571,8 +2557,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       } else {
         validNodes.forEach((item) => {
           const itemNodeId = $xeTree.getNodeId(item)
-          if (treeExpandedMaps[itemNodeId]) {
-            delete treeExpandedMaps[itemNodeId]
+          if (treeExpandedMaps.delete(itemNodeId)) {
             expandNodes.push(item)
           }
         })
@@ -2590,9 +2575,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { lazy } = props
       const { treeExpandedMaps, treeExpandLazyLoadedMaps } = internalData
       const nodeid = $xeTree.getNodeId(node)
-      const expanded = !treeExpandedMaps[nodeid]
+      const expanded = !treeExpandedMaps.has(nodeid)
       evnt.stopPropagation()
-      if (!lazy || !treeExpandLazyLoadedMaps[nodeid]) {
+      if (!lazy || !treeExpandLazyLoadedMaps.has(nodeid)) {
         $xeTree.handleBaseTreeExpand([node], expanded)
       }
       $xeTree.dispatchEvent('node-expand', { node, expanded }, evnt)
@@ -2637,28 +2622,28 @@ export default /* define-vxe-component start */ defineVxeComponent({
             checkMethod
               ? (item) => {
                   const childNodeid = $xeTree.getNodeId(item)
-                  const isSelect = selectCheckboxMaps[childNodeid]
+                  const isSelect = selectCheckboxMaps.has(childNodeid)
                   if (checkMethod({ $tree: $xeTree, node: item })) {
                     if (isSelect) {
                       sLen++
-                    } else if (indeterminateNodeMaps[childNodeid]) {
+                    } else if (indeterminateNodeMaps.has(childNodeid)) {
                       hLen++
                     }
                     vLen++
                   } else {
                     if (isSelect) {
                       sLen++
-                    } else if (indeterminateNodeMaps[childNodeid]) {
+                    } else if (indeterminateNodeMaps.has(childNodeid)) {
                       hLen++
                     }
                   }
                 }
               : (item) => {
                   const childNodeid = $xeTree.getNodeId(item)
-                  const isSelect = selectCheckboxMaps[childNodeid]
+                  const isSelect = selectCheckboxMaps.get(childNodeid)
                   if (isSelect) {
                     sLen++
-                  } else if (indeterminateNodeMaps[childNodeid]) {
+                  } else if (indeterminateNodeMaps.has(childNodeid)) {
                     hLen++
                   }
                   vLen++
@@ -2673,7 +2658,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               // 如果存在子项禁用
               if (sLen > 0 && sLen >= vLen) {
                 isSelected = true
-              } else if (selectCheckboxMaps[nodeid]) {
+              } else if (selectCheckboxMaps.has(nodeid)) {
                 isSelected = true
               } else {
                 isSelected = false
@@ -2681,25 +2666,19 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
           } else {
             // 如果无子项
-            isSelected = selectCheckboxMaps[nodeid]
+            isSelected = selectCheckboxMaps.has(nodeid)
           }
           const halfSelect = !isSelected && (sLen > 0 || hLen > 0)
 
           if (isSelected) {
-            selectCheckboxMaps[nodeid] = node
-            if (indeterminateNodeMaps[nodeid]) {
-              delete indeterminateNodeMaps[nodeid]
-            }
+            selectCheckboxMaps.set(nodeid, node)
+            indeterminateNodeMaps.delete(nodeid)
           } else {
-            if (selectCheckboxMaps[nodeid]) {
-              delete selectCheckboxMaps[nodeid]
-            }
+            selectCheckboxMaps.delete(nodeid)
             if (halfSelect) {
-              indeterminateNodeMaps[nodeid] = node
+              indeterminateNodeMaps.set(nodeid, node)
             } else {
-              if (indeterminateNodeMaps[nodeid]) {
-                delete indeterminateNodeMaps[nodeid]
-              }
+              indeterminateNodeMaps.delete(nodeid)
             }
           }
         })
@@ -2723,18 +2702,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const nodeid = $xeTree.getNodeId(node)
       const childList: any[] = XEUtils.get(node, childrenField)
       const isExistChild = childList && childList.length > 0
-      const nodeItem = nodeMaps[nodeid] || {}
+      const nodeItem = nodeMaps.get(nodeid) || ({} as VxeTreeDefines.NodeCacheItem)
       const nLevel = nodeItem.level
       const isDisabled = checkMethod ? !checkMethod({ $tree: $xeTree, node }) : !handleVisibleOrCheckMode(checkMode, isExistChild, nLevel)
       if (isDisabled) {
         return
       }
-      let isChecked = false
-      if (selectCheckboxMaps[nodeid]) {
-        delete selectCheckboxMaps[nodeid]
-      } else {
-        isChecked = true
-        selectCheckboxMaps[nodeid] = node
+      const isChecked = !selectCheckboxMaps.delete(nodeid)
+      if (isChecked) {
+        selectCheckboxMaps.set(nodeid, node)
       }
       if (!checkStrictly) {
         XEUtils.eachTree(
@@ -2742,13 +2718,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
           (childNode) => {
             const childNodeid = $xeTree.getNodeId(childNode)
             if (isChecked) {
-              if (!selectCheckboxMaps[childNodeid]) {
-                selectCheckboxMaps[childNodeid] = true
-              }
+              selectCheckboxMaps.set(childNodeid, childNode)
             } else {
-              if (selectCheckboxMaps[childNodeid]) {
-                delete selectCheckboxMaps[childNodeid]
-              }
+              selectCheckboxMaps.delete(childNodeid)
             }
           },
           { children: transform ? mapChildrenField : childrenField }
@@ -2756,8 +2728,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       reactData.updateCheckboxFlag++
       $xeTree.updateCheckboxStatus()
-      const nodeids = XEUtils.keys(selectCheckboxMaps)
-      const value = nodeids.map(deModelValue)
+      const vals: (string | number)[] = []
+      selectCheckboxMaps.forEach((val, key) => {
+        vals.push(deModelValue(key) as string)
+      })
+      const value = vals
       $xeTree.emitCheckboxMode(value)
       $xeTree.dispatchEvent('checkbox-change', { node, value, checked: isChecked }, evnt)
     },
@@ -2805,7 +2780,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const nodeid = $xeTree.getNodeId(node)
       const childList: any[] = XEUtils.get(node, childrenField)
       const isExistChild = childList && childList.length > 0
-      const nodeItem = nodeMaps[nodeid] || {}
+      const nodeItem = nodeMaps.get(nodeid) || ({} as VxeTreeDefines.NodeCacheItem)
       const nLevel = nodeItem.level
       const isDisabled = checkMethod ? !checkMethod({ $tree: $xeTree, node }) : !handleVisibleOrCheckMode(checkMode, isExistChild, nLevel)
       if (isDisabled) {
@@ -2847,7 +2822,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { currentNode } = reactData
       const { nodeMaps } = internalData
       if (currentNode) {
-        const nodeItem = nodeMaps[$xeTree.getNodeId(currentNode)]
+        const nodeid = $xeTree.getNodeId(currentNode)
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           return nodeItem.item
         }
@@ -2860,7 +2836,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeTree.internalData
 
       const { nodeMaps } = internalData
-      const nodeItem = nodeMaps[enModelValue(nodeKey)]
+      const nodeid = enModelValue(nodeKey)
+      const nodeItem = nodeMaps.get(nodeid)
       reactData.currentNode = nodeItem ? nodeItem.item : null
       return $xeTree.$nextTick()
     },
@@ -2893,7 +2870,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { selectRadioKey } = reactData
       const { nodeMaps } = internalData
       if (selectRadioKey) {
-        const nodeItem = nodeMaps[selectRadioKey]
+        const nodeItem = nodeMaps.get(selectRadioKey)
         if (nodeItem) {
           return nodeItem.item
         }
@@ -2931,7 +2908,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { nodeMaps, selectCheckboxMaps } = internalData
       const list: any[] = []
       XEUtils.each(selectCheckboxMaps, (item, nodeid) => {
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           list.push(nodeItem.item)
         }
@@ -2943,8 +2920,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeTree.reactData
       const internalData = $xeTree.internalData
 
-      internalData.indeterminateNodeMaps = {}
-      internalData.selectCheckboxMaps = {}
+      const { indeterminateNodeMaps, selectCheckboxMaps } = internalData
+      indeterminateNodeMaps.clear()
+      selectCheckboxMaps.clear()
       reactData.updateCheckboxFlag++
       $xeTree.updateCheckboxStatus()
       $xeTree.emitCheckboxMode([])
@@ -2959,12 +2937,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeTree.internalData
 
       const { transform } = props
-      const { afterTreeList, afterVisibleList } = internalData
-      const selectMaps: Record<string, boolean> = {}
+      const { afterTreeList, afterVisibleList, indeterminateNodeMaps, selectCheckboxMaps } = internalData
       const childrenField = $xeTree.computeChildrenField
       const mapChildrenField = $xeTree.computeMapChildrenField
       const checkKeys: string[] = []
       const checkNodes: any[] = []
+      indeterminateNodeMaps.clear()
+      selectCheckboxMaps.clear()
       if (checked) {
         XEUtils.eachTree(
           transform ? afterTreeList : afterVisibleList,
@@ -2972,13 +2951,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
             const nodeid = $xeTree.getNodeId(node)
             checkKeys.push(nodeid)
             checkNodes.push(node)
-            selectMaps[nodeid] = true
+            selectCheckboxMaps.set(nodeid, true)
           },
           { children: transform ? mapChildrenField : childrenField }
         )
       }
-      internalData.indeterminateNodeMaps = {}
-      internalData.selectCheckboxMaps = selectMaps
       reactData.updateCheckboxFlag++
       $xeTree.updateCheckboxStatus()
       return $xeTree.$nextTick().then(() => {
@@ -2996,11 +2973,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeTree.internalData
 
       const { scrollYLoad } = reactData
-      const { nodeMaps, scrollYStore } = internalData
+      const { nodeMaps, scrollYStore, treeExpandedMaps } = internalData
       XEUtils.each(nodeMaps, (nodeItem: VxeTreeDefines.NodeCacheItem) => {
         nodeItem.treeLoaded = false
       })
-      internalData.treeExpandedMaps = {}
+      treeExpandedMaps.clear()
       reactData.updateExpandedFlag++
       reactData.topSpaceHeight = 0
       scrollYStore.startIndex = 0
@@ -3052,7 +3029,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { nodeMaps, treeExpandedMaps } = internalData
       const list: any[] = []
       XEUtils.each(treeExpandedMaps, (item, nodeid) => {
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           list.push(nodeItem.item)
         }
@@ -3091,7 +3068,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
         nodeKeys.forEach((nodeKey) => {
           const nodeid = enModelValue(nodeKey)
-          handleSetExpand(nodeid, !treeExpandedMaps[`${nodeid}`], treeExpandedMaps)
+          handleSetExpand(nodeid, !treeExpandedMaps.has(nodeid), treeExpandedMaps)
         })
         reactData.updateExpandedFlag++
       }
@@ -3111,7 +3088,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
         nodes.forEach((node: any) => {
           const nodeid = $xeTree.getNodeId(node)
-          handleSetExpand(nodeid, !treeExpandedMaps[nodeid], treeExpandedMaps)
+          handleSetExpand(nodeid, !treeExpandedMaps.has(nodeid), treeExpandedMaps)
         })
         reactData.updateExpandedFlag++
       }
@@ -3138,13 +3115,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
             const hasChild = childList && childList.length
             if (hasChild) {
               const nodeid = $xeTree.getNodeId(node)
-              treeExpandedMaps[nodeid] = true
+              treeExpandedMaps.add(nodeid)
             }
           },
           { children: transform ? mapChildrenField : childrenField }
         )
       } else {
-        internalData.treeExpandedMaps = {}
+        treeExpandedMaps.clear()
       }
       reactData.updateExpandedFlag++
       reactData.topSpaceHeight = 0
@@ -3178,7 +3155,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { lazy } = props
       const { nodeMaps } = internalData
       if (lazy) {
-        const nodeItem = nodeMaps[$xeTree.getNodeId(node)]
+        const nodeid = $xeTree.getNodeId(node)
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           nodeItem.treeLoaded = false
         }
@@ -3200,28 +3178,29 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       const childrenField = $xeTree.computeChildrenField
       const mapChildrenField = $xeTree.computeMapChildrenField
-      const parentNodeItem = nodeMaps[$xeTree.getNodeId(node)]
+      const nodeid = $xeTree.getNodeId(node)
+      const parentNodeItem = nodeMaps.get(nodeid)
       const parentLevel = parentNodeItem ? parentNodeItem.level : 0
       const parentNodes = parentNodeItem ? parentNodeItem.nodes : []
       return $xeTree.createNode(childRecords).then((nodeList) => {
         XEUtils.eachTree(
           nodeList,
-          (childNode, index, items, path, parent, nodes) => {
+          (childNode, index, items, path, parentItem, nodes) => {
             const itemNodeId = $xeTree.getNodeId(childNode)
-            nodeMaps[itemNodeId] = {
+            nodeMaps.set(itemNodeId, {
               item: childNode,
               index: -1,
               $index: -1,
               _index: -1,
               items,
-              parent: parent || parentNodeItem.item,
+              parent: parentItem || (parentNodeItem ? parentNodeItem.item : null),
               nodes: parentNodes.concat(nodes),
               level: parentLevel + nodes.length,
               treeIndex: -1,
               lineCount: 0,
               treeLoaded: false,
               linesMask: 0
-            }
+            })
           },
           { children: childrenField }
         )
@@ -3277,7 +3256,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const { node: dragNode } = crossTreeDragNodeInfo
         if (dragNode) {
           const dragNodeid = $xeTree.getNodeId(dragNode)
-          const dragNodeRest = nodeMaps[dragNodeid]
+          const dragNodeRest = nodeMaps.get(dragNodeid)
           let dragNodeHeight = 0
           let rsIndex = -1
           if (dragNodeRest) {
@@ -3440,7 +3419,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               const { treeList } = reactData
               const { nodeMaps } = internalData
               const oldNodeid = $xeTree.getNodeId(dragNode)
-              const oldNodeRest = nodeMaps[oldNodeid]
+              const oldNodeRest = nodeMaps.get(oldNodeid)
               let dragNodeHeight = 0
               let rsIndex = -1
               if (oldNodeRest) {
@@ -3481,7 +3460,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { nodeMaps, indeterminateNodeMaps } = internalData
       const list: any[] = []
       XEUtils.each(indeterminateNodeMaps, (item, nodeid) => {
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem) {
           list.push(nodeItem.item)
         }
@@ -3552,7 +3531,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (lazy && prevDragToChild) {
         // 懒加载
         const newNodeid = $xeTree.getNodeId(prevDragNode)
-        const nodeRest = nodeMaps[newNodeid]
+        const nodeRest = nodeMaps.get(newNodeid)
         if (prevDragNode[hasChildField]) {
           if (nodeRest && nodeRest.treeLoaded) {
             handleNodeDragSwapEvent($xeTree, evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
@@ -3583,7 +3562,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const isControlKey = hasControlKey(evnt)
       const itemEl = evnt.currentTarget as HTMLElement
       const nodeid = itemEl.getAttribute('nodeid') || ''
-      const nodeItem = nodeMaps[nodeid]
+      const nodeItem = nodeMaps.get(nodeid)
       if (nodeItem) {
         evnt.preventDefault()
         const node = nodeItem.item
@@ -3676,7 +3655,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { showIcon, isPeerDrag, isCrossDrag, visibleMethod } = dragOpts
       const params = { node, $tree: $xeTree }
       if (drag && showIcon && transform && (!visibleMethod || visibleMethod(params))) {
-        const nodeItem = nodeMaps[nodeid]
+        const nodeItem = nodeMaps.get(nodeid)
         if (nodeItem && (isPeerDrag || isCrossDrag || !nodeItem.level)) {
           const dragConfig = $xeTree.computeDragOpts
           const { icon, trigger, disabledMethod } = dragConfig
@@ -3829,8 +3808,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const iconSlot = slots.icon
       const titleSlot = slots.title
       const extraSlot = slots.extra
-      const isExpand = updateExpandedFlag && treeExpandedMaps[nodeid]
-      const nodeItem = nodeMaps[nodeid] || {}
+      const isExpand = updateExpandedFlag && treeExpandedMaps.has(nodeid)
+      const nodeItem = nodeMaps.get(nodeid) || ({} as VxeTreeDefines.NodeCacheItem)
       const nodeTitle = getText(XEUtils.get(node, titleField))
       const nLevel = nodeItem.level
 
@@ -3854,7 +3833,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       let isLazyLoading = false
       let isLazyLoaded = false
       if (lazy) {
-        isLazyLoading = !!treeExpandLazyLoadedMaps[nodeid]
+        isLazyLoading = !!treeExpandLazyLoadedMaps.has(nodeid)
         hasLazyChilds = node[hasChildField]
         isLazyLoaded = !!nodeItem.treeLoaded
       }
@@ -4042,7 +4021,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               nodeVNs.push($xeTree.renderNode(h, node, nodeid))
               const childList: any[] = XEUtils.get(node, childrenField)
               const hasChild = childList && childList.length
-              if (hasChild && treeExpandedMaps[nodeid]) {
+              if (hasChild && treeExpandedMaps.has(nodeid)) {
                 nodeVNs.push(...$xeTree.renderList(h, childList))
               }
             }

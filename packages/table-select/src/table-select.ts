@@ -59,7 +59,7 @@ function createInternalData(): TableSelectInternalData {
     // vpTimeout: undefined,
     fullData: [],
     afterVisibleList: [],
-    fullValMaps: {}
+    fullValMaps: new Map()
   }
 }
 
@@ -345,7 +345,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       return (XEUtils.isArray(value) ? value : [value])
         .map((val) => {
-          const cacheItem = fullValMaps[val]
+          const cacheItem = fullValMaps.get(val)
           if (cacheItem) {
             return cacheItem.item[labelField]
           }
@@ -407,7 +407,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const vals = XEUtils.eqNull(modelValue) ? [] : XEUtils.isArray(modelValue) ? modelValue : [modelValue]
       if (checkboxOpts.reserve) {
         vals.forEach((val) => {
-          const cacheItem = fullValMaps[val]
+          const cacheItem = fullValMaps.get(val)
           rows.push(
             cacheItem
               ? cacheItem.item
@@ -420,7 +420,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         })
       } else {
         vals.forEach((val) => {
-          const cacheItem = fullValMaps[val]
+          const cacheItem = fullValMaps.get(val)
           if (cacheItem) {
             rows.push(cacheItem.item)
           }
@@ -496,22 +496,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeTableSelect.internalData
 
       const { options } = props
+      const { fullValMaps } = internalData
       const rowKeyField = $xeTableSelect.computeRowKeyField
       const valueField = $xeTableSelect.computeValueField
       const gridOpts = $xeTableSelect.computeGridOpts
       const { treeConfig, pagerConfig } = gridOpts
-      const rowMaps: Record<
-        string,
-        {
-          item: any
-          index: number
-          _index: number
-          items: any[]
-          parent: any
-          nodes: any[]
-        }
-      > = {}
-      const keyMaps: Record<string, boolean> = {}
+      const keySets = new Set<string | number>()
+      const rowSets = new Set<string | number>()
+      if (!pagerConfig) {
+        fullValMaps.clear()
+      }
       if (treeConfig) {
         // 暂不支持
       } else {
@@ -520,19 +514,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
           if (!rowid) {
             rowid = getRowUniqueId()
           }
-          if (keyMaps[rowid]) {
+          if (keySets.has(rowid)) {
             errLog('vxe.error.repeatKey', [rowKeyField, rowid])
           }
-          keyMaps[rowid] = true
+          keySets.add(rowid)
           const value = item[valueField]
-          if (rowMaps[value]) {
+          if (rowSets.has(value)) {
             errLog('vxe.error.repeatKey', [valueField, value])
           }
-          rowMaps[value] = { item, index, _index: index, items, parent: null, nodes: [] }
+          const rowRest = { item, index, _index: index, items, parent: null, nodes: [] }
+          rowSets.add(value)
+          fullValMaps.set(value, rowRest)
         })
       }
       internalData.fullData = dataList || options || []
-      internalData.fullValMaps = pagerConfig ? Object.assign({}, internalData.fullValMaps, rowMaps) : rowMaps
       $xeTableSelect.handleOptList()
       $xeTableSelect.updateModel(props.value)
     },
@@ -572,7 +567,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
       avList.forEach((item, index) => {
-        const cacheItem = fullValMaps[item[valueField]]
+        const cacheItem = fullValMaps.get(item[valueField])
         if (cacheItem) {
           cacheItem._index = index
         }

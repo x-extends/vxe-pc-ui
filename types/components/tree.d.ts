@@ -495,11 +495,11 @@ export interface TreeInternalData extends VxeUseInitVScrollbarInternalData {
   afterTreeList: any[]
   treeFullData: any[]
   afterVisibleList: any[]
-  nodeMaps: Record<string, VxeTreeDefines.NodeCacheItem>
-  indeterminateNodeMaps: Record<string, any>
-  selectCheckboxMaps: Record<string, any>
-  treeExpandedMaps: Record<string, boolean>
-  treeExpandLazyLoadedMaps: Record<string, boolean>
+  nodeMaps: Map<string | number, VxeTreeDefines.NodeCacheItem>
+  indeterminateNodeMaps: Map<string | number, any>
+  selectCheckboxMaps: Map<string | number, any>
+  treeExpandedMaps: Set<string | number>
+  treeExpandLazyLoadedMaps: Set<string | number>
 
   resizeObserver?: ResizeObserver
 
@@ -514,8 +514,8 @@ export interface TreeInternalData extends VxeUseInitVScrollbarInternalData {
   hpTimeout?: undefined | number
   tipTimeout?: any
 
-  insertNodeMaps: Record<string, any>
-  removeNodeMaps: Record<string, any>
+  insertNodeMaps: Map<string | number, any>
+  removeNodeMaps: Map<string | number, any>
 
   prevDragNode?: any
   prevDragToChild?: boolean

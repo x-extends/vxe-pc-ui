@@ -261,8 +261,8 @@ export interface TreeSelectReactData {
 export interface TreeSelectInternalData {
   hpTimeout?: undefined | number
   fullOptionList: any[]
-  fullNodeMaps: Record<string, VxeTreeSelectDefines.NodeCacheObj>
-  lazyNodeMaps: Record<string, VxeTreeSelectDefines.NodeCacheObj>
+  fullNodeMaps: Map<string | number, VxeTreeSelectDefines.NodeCacheObj>
+  lazyNodeMaps: Map<string | number, VxeTreeSelectDefines.NodeCacheObj>
 }
 
 export interface TreeSelectMethods {

@@ -3906,13 +3906,13 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 单选框属性，已选中保留的行
   radioReserveRow: any
   // 复选框属性，已选中保留的行
-  checkboxReserveRowMap: any
+  checkboxReserveRowMap: Map<string, D>
   // 行数据，已展开保留的行集合
-  rowExpandedReserveRowMap: Record<string, D>
+  rowExpandedReserveRowMap: Map<string, D>
   // 树结构数据，已展开保留的行集合
-  treeExpandedReserveRowMap: Record<string, D>
+  treeExpandedReserveRowMap: Map<string, D>
   // 树结构数据，不确定状态的集合
-  treeIndeterminateRowMaps: Record<string, D>
+  treeIndeterminateRowMaps: Map<string, D>
   // 列表完整数据、条件处理后
   tableFullData: D[]
   afterFullData: D[]
@@ -3948,10 +3948,10 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   sourceDataRowIdData: Record<string, D>
   fullColumnIdData: Record<string, VxeTableDefines.ColumnCacheItem<D>>
   fullColumnFieldData: Record<string, VxeTableDefines.ColumnCacheItem<D>>
-  fullCellHeightMaps: Record<string, Record<string, number>>
+  fullCellHeightMaps: Map<string | number, Record<string, number>>
 
-  fullCellStoreMaps: Record<
-    string,
+  fullCellStoreMaps: Map<
+    string | number,
     Record<
       string,
       {
@@ -3986,13 +3986,13 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 已展开的行
   rowExpandedMaps: Record<string, D | null>
   // 懒加载中的展开行
-  rowExpandLazyLoadedMaps: Record<string, D | null>
+  rowExpandLazyLoadedMaps: Set<string>
   // 已展开的分组行
   rowGroupExpandedMaps: Record<string, D | null>
   // 已展开树节点
   treeExpandedMaps: Record<string, D | null>
   // 懒加载中的树节点的集合
-  treeExpandLazyLoadedMaps: Record<string, D | null>
+  treeExpandLazyLoadedMaps: Set<string>
   // 复选框属性，已选中的行集合
   selectCheckboxMaps: Record<string, D>
   // 已标记的对象集
@@ -4003,7 +4003,7 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   removeRowMaps: Record<string, D | null>
 
   // 单元格值缓存
-  cvCacheMaps: Record<string, any>
+  cvCacheMaps: Map<string, any>
 
   // 上一个拖动的行
   prevDragRow?: any

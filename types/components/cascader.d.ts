@@ -9,6 +9,7 @@ export type VxeCascaderComponent = DefineVxeComponentOptions<VxeCascaderProps>
 export type VxeCascaderInstance = DefineVxeComponentInstance<
   {
     reactData: CascaderReactData
+    internalData: CascaderInternalData
   },
   VxeCascaderProps,
   VxeCascaderPrivateComputed,
@@ -216,14 +217,14 @@ export interface CascaderInternalData {
   afterTreeList: any[]
   treeFullData: any[]
   afterVisibleList: any[]
-  nodeMaps: Record<string, VxeCascaderDefines.NodeCacheItem>
-  fullNodeMaps: Record<string, VxeCascaderDefines.NodeCacheItem>
-  lazyNodeMaps: Record<string, VxeCascaderDefines.NodeCacheItem>
+  nodeMaps: Map<string | number, VxeCascaderDefines.NodeCacheItem>
+  fullNodeMaps: Map<string | number, VxeCascaderDefines.NodeCacheItem>
+  lazyNodeMaps: Map<string | number, VxeCascaderDefines.NodeCacheItem>
   lastFilterValue?: string
-  indeterminateRowMaps: Record<string, any>
-  selectCheckboxMaps: Record<string, any>
-  treeExpandedMaps: Record<string, boolean>
-  treeExpandLazyLoadedMaps: Record<string, boolean>
+  indeterminateRowMaps: Map<string | number, any>
+  selectCheckboxMaps: Map<string | number, any>
+  treeExpandedMaps: Set<string | number>
+  treeExpandLazyLoadedMaps: Set<string | number>
   isUpdateMode?: boolean
 }
 
