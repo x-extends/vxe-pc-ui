@@ -3818,6 +3818,7 @@ export interface TableReactData<D = any> extends VxeUseInitVScrollbarReactData {
   rowExpandedFlag: number
   treeExpandedFlag: number
   updateCheckboxFlag: number
+  updateLazyLoadFlag: number
   pendingRowFlag: number
   insertRowFlag: number
   removeRowFlag: number
