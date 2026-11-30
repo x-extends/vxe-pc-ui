@@ -40,6 +40,7 @@ function createReactData(): TreeReactData {
     treeList: [],
     updateExpandedFlag: 1,
     updateCheckboxFlag: 1,
+    updateLazyLoadFlag: 1,
 
     // 滚动条
     yThumbHeight: 0,
@@ -723,20 +724,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
       )
     }
 
-    const cacheNodeMap = () => {
+    const cacheNodeMap = (isReset: boolean, isReLoaded: boolean) => {
       const { nodeMaps, treeFullData } = internalData
       const valueField = computeValueField.value
       const childrenField = computeChildrenField.value
-      nodeMaps.clear()
-      XEUtils.eachTree(
-        treeFullData,
-        (item, index, items, path, parenItem, nodes) => {
-          let nodeid = getNodeId(item)
-          if (!nodeid) {
-            nodeid = getNodeUniqueId()
-            XEUtils.set(item, valueField, nodeid)
-          }
-          nodeMaps.set(nodeid, {
+      const currNodeMaps = new Map<string | number, VxeTreeDefines.NodeCacheItem>()
+      XEUtils.eachTree(treeFullData, (item, index, items, path, parenItem, nodes) => {
+        let nodeid = getNodeId(item)
+        if (!nodeid) {
+          nodeid = getNodeUniqueId()
+          XEUtils.set(item, valueField, nodeid)
+        }
+        let nodeRest = nodeMaps.get(nodeid)
+        if (!nodeRest) {
+          nodeRest = {
             item,
             index,
             $index: -1,
@@ -749,10 +750,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
             lineCount: 0,
             treeLoaded: false,
             linesMask: 0
-          })
-        },
-        { children: childrenField }
-      )
+          }
+        }
+        if (isReset || isReLoaded) {
+          nodeRest.treeLoaded = false
+        }
+        nodeRest.item = item
+        nodeRest.items = items
+        nodeRest.parent = parenItem
+        nodeRest.level = nodes.length - 1
+        nodeRest.index = index
+        nodeRest.treeIndex = index
+        currNodeMaps.set(nodeid, nodeRest)
+      }, { children: childrenField })
+      internalData.nodeMaps = currNodeMaps
     }
 
     const updateAfterDataIndex = () => {
@@ -1016,7 +1027,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         visibleSize: 0
       })
       const sYLoad = updateScrollYStatus(fullData)
-      cacheNodeMap()
+      cacheNodeMap(true, true)
       handleData(true)
       if (sYLoad) {
         if (!(props.height || props.maxHeight)) {
@@ -1424,7 +1435,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       dispatchEvent('node-menu', { node }, evnt)
     }
 
-    const handleAsyncTreeExpandChilds = (node: any) => {
+    const handleAsyncTreeExpandChilds = (node: any, autoExpand: boolean) => {
       const checkboxOpts = computeCheckboxOpts.value
       const { loadMethod } = props
       const { checkStrictly } = checkboxOpts
@@ -1434,19 +1445,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const nodeItem = nodeMaps.get(nodeid)
         if (loadMethod) {
           treeExpandLazyLoadedMaps.add(nodeid)
+          reactData.updateLazyLoadFlag++
           Promise.resolve(loadMethod({ $tree: $xeTree, node }))
             .then((childRecords: any) => {
               if (nodeItem) {
                 nodeItem.treeLoaded = true
               }
               treeExpandLazyLoadedMaps.delete(nodeid)
+              reactData.updateLazyLoadFlag++
               if (!XEUtils.isArray(childRecords)) {
                 childRecords = []
               }
               if (childRecords) {
                 return $xeTree.loadChildrenNode(node, childRecords).then((childNodes) => {
                   const { treeExpandedMaps } = internalData
-                  if (childNodes.length) {
+                  if (autoExpand && childNodes.length) {
                     treeExpandedMaps.add(nodeid)
                   }
                   reactData.updateExpandedFlag++
@@ -1466,12 +1479,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 nodeItem.treeLoaded = false
               }
               treeExpandLazyLoadedMaps.delete(nodeid)
+              reactData.updateLazyLoadFlag++
               dispatchEvent('load-error', { node, data: e }, new Event('load-error'))
             })
             .finally(() => {
+              reactData.updateExpandedFlag++
               handleTreeToList()
               handleData()
-              return recalculate()
+              resolve(recalculate())
             })
         } else {
           if (nodeItem) {
@@ -1517,7 +1532,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             const isLoad = lazy && nodeItem && item[hasChildField] && !nodeItem.treeLoaded && !treeExpandLazyLoadedMaps.has(itemNodeId)
             // 是否使用懒加载
             if (isLoad) {
-              result.push(handleAsyncTreeExpandChilds(item))
+              result.push(handleAsyncTreeExpandChilds(item, true))
             } else {
               if (item[childrenField] && item[childrenField].length) {
                 treeExpandedMaps.add(itemNodeId)
@@ -1540,6 +1555,26 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return Promise.all(result).then(() => recalculate())
     }
 
+    /**
+     * 虚拟树的展开与收起
+     * @param nodes
+     * @param expanded
+     * @returns
+     */
+    function handleVirtualTreeExpand(nodes: any[], expanded: boolean) {
+      return handleBaseTreeExpand(nodes, expanded)
+        .then(() => {
+          handleTreeToList()
+          handleData()
+          reactData.updateExpandedFlag++
+          updateAfterDataIndex()
+          return nextTick()
+        })
+        .then(() => {
+          return recalculate()
+        })
+    }
+
     const toggleExpandEvent = (evnt: MouseEvent, node: any) => {
       const { lazy } = props
       const { treeExpandedMaps, treeExpandLazyLoadedMaps } = internalData
@@ -1547,7 +1582,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const expanded = !treeExpandedMaps.has(nodeid)
       evnt.stopPropagation()
       if (!lazy || !treeExpandLazyLoadedMaps.has(nodeid)) {
-        handleBaseTreeExpand([node], expanded)
+        $xeTree.setExpandNode(node, expanded)
       }
       dispatchEvent('node-expand', { node, expanded }, evnt)
     }
@@ -1895,7 +1930,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       reactData.removeNodeFlag++
       reactData.insertNodeFlag++
-      cacheNodeMap()
+      cacheNodeMap(false, false)
       handleData(true)
       updateAfterDataIndex()
       updateCheckboxStatus()
@@ -2126,20 +2161,22 @@ export default /* define-vxe-component start */ defineVxeComponent({
         })
       },
       setExpandByNodeId(nodeKeys, expanded) {
-        const { treeExpandedMaps } = internalData
+        const { nodeMaps } = internalData
+        const nodes: any[] = []
         if (nodeKeys) {
           if (!XEUtils.isArray(nodeKeys)) {
             nodeKeys = [nodeKeys]
           }
           nodeKeys.forEach((nodeKey) => {
             const nodeid = enModelValue(nodeKey)
-            handleSetExpand(nodeid, expanded, treeExpandedMaps)
+            const nodeItem = nodeMaps.get(nodeid)
+            if (nodeItem) {
+              nodes.push(nodeItem.item)
+            }
           })
           reactData.updateExpandedFlag++
         }
-        handleTreeToList()
-        handleData()
-        return recalculate()
+        return $xeTree.setExpandNode(nodes, expanded)
       },
       getExpandNodeIds() {
         const { treeExpandedMaps } = internalData
@@ -2161,19 +2198,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
         return list
       },
       setExpandNode(nodes, expanded) {
-        const { treeExpandedMaps } = internalData
+        const { transform } = props
         if (nodes) {
           if (!XEUtils.isArray(nodes)) {
             nodes = [nodes]
           }
-          nodes.forEach((node: any) => {
-            const nodeid = getNodeId(node)
-            handleSetExpand(nodeid, expanded, treeExpandedMaps)
-          })
-          reactData.updateExpandedFlag++
+          if (nodes.length) {
+            // 如果为虚拟树
+            if (transform) {
+              return handleVirtualTreeExpand(nodes, expanded)
+            } else {
+              return handleBaseTreeExpand(nodes, expanded)
+            }
+          }
         }
-        handleTreeToList()
-        handleData()
         return recalculate()
       },
       toggleExpandByNodeId(nodeKeys) {
@@ -2243,13 +2281,29 @@ export default /* define-vxe-component start */ defineVxeComponent({
           return recalculate()
         })
       },
-      reloadExpandNode(node) {
-        const { lazy } = props
-        if (lazy) {
-          treeMethods.clearExpandLoaded(node)
-          return handleAsyncTreeExpandChilds(node)
+      reloadExpandNode(node, autoExpand = true) {
+        const { lazy, transform } = props
+        const { treeExpandLazyLoadedMaps } = internalData
+        const hasChildField = computeHasChildField.value
+        const nodeid = getNodeId(node)
+        if (lazy && node[hasChildField] && !treeExpandLazyLoadedMaps.has(nodeid)) {
+          return $xeTree
+            .clearExpandLoaded(node)
+            .then(() => {
+              return handleAsyncTreeExpandChilds(node, autoExpand)
+            })
+            .then(() => {
+              if (transform) {
+                handleTreeToList()
+                $xeTree.handleData()
+              }
+              reactData.updateExpandedFlag++
+            })
+            .then(() => {
+              return $xeTree.recalculate()
+            })
         }
-        return recalculate()
+        return nextTick()
       },
       clearExpandLoaded(node) {
         const { lazy } = props
@@ -2272,6 +2326,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (!lazy) {
           return Promise.resolve([])
         }
+        const keyField = computeKeyField.value
+        const parentField = computeParentField.value
         const childrenField = computeChildrenField.value
         const mapChildrenField = computeMapChildrenField.value
         const nodeid = getNodeId(node)
@@ -2279,27 +2335,26 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const parentLevel = parentNodeItem ? parentNodeItem.level : 0
         const parentNodes = parentNodeItem ? parentNodeItem.nodes : []
         return createNode(childRecords).then((nodeList) => {
-          XEUtils.eachTree(
-            nodeList,
-            (childNode, index, items, path, parentItem, nodes) => {
-              const itemNodeId = getNodeId(childNode)
-              nodeMaps.set(itemNodeId, {
-                item: childNode,
-                index: -1,
-                $index: -1,
-                _index: -1,
-                items,
-                parent: parentItem || (parentNodeItem ? parentNodeItem.item : null),
-                nodes: parentNodes.concat(nodes),
-                level: parentLevel + nodes.length,
-                treeIndex: -1,
-                lineCount: 0,
-                treeLoaded: false,
-                linesMask: 0
-              })
-            },
-            { children: childrenField }
-          )
+          XEUtils.eachTree(nodeList, (childNode, index, items, path, parentItem, nodes) => {
+            const itemNodeId = getNodeId(childNode)
+            if (transform && !childNode[parentField]) {
+              childNode[parentField] = node[keyField]
+            }
+            nodeMaps.set(itemNodeId, {
+              item: childNode,
+              index: -1,
+              $index: -1,
+              _index: -1,
+              items,
+              parent: parentItem || (parentNodeItem ? parentNodeItem.item : null),
+              nodes: parentNodes.concat(nodes),
+              level: parentLevel + nodes.length,
+              treeIndex: -1,
+              lineCount: 0,
+              treeLoaded: false,
+              linesMask: 0
+            })
+          }, { children: childrenField })
           node[childrenField] = nodeList
           if (transform) {
             node[mapChildrenField] = nodeList
@@ -2448,7 +2503,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
         reactData.removeNodeFlag++
         reactData.insertNodeFlag++
-        cacheNodeMap()
+        cacheNodeMap(false, false)
         handleData(true)
         updateAfterDataIndex()
         updateCheckboxStatus()
@@ -2710,12 +2765,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 if (oldRest.item[parentField] !== newRest.item[parentField]) {
                   // 非同级
                   handleNodeDragEndClearStatus()
-                  return errRest
+                  return Promise.resolve(errRest)
                 }
               } else {
                 if (!isCrossDrag) {
                   handleNodeDragEndClearStatus()
-                  return errRest
+                  return Promise.resolve(errRest)
                 }
                 if (oldAllMaps[newNodeid]) {
                   isSelfToChildStatus = true
@@ -2727,7 +2782,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                       })
                     }
                     handleNodeDragEndClearStatus()
-                    return errRest
+                    return Promise.resolve(errRest)
                   }
                 }
               }
@@ -2736,14 +2791,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
               if (!isCrossDrag) {
                 handleNodeDragEndClearStatus()
-                return errRest
+                return Promise.resolve(errRest)
               }
             } else if (newLevel) {
               // 根到子
 
               if (!isCrossDrag) {
                 handleNodeDragEndClearStatus()
-                return errRest
+                return Promise.resolve(errRest)
               }
               if (oldAllMaps[newNodeid]) {
                 isSelfToChildStatus = true
@@ -2755,7 +2810,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                     })
                   }
                   handleNodeDragEndClearStatus()
-                  return errRest
+                  return Promise.resolve(errRest)
                 }
               }
             } else {
@@ -2820,7 +2875,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               treeFullData.splice(ntfIndex, 0, dragNode)
             }
 
-            cacheNodeMap()
+            cacheNodeMap(false, false)
             handleData(transform)
             if (!transform) {
               updateAfterDataIndex()
@@ -2940,9 +2995,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { lazy } = props
       const { dragNode } = reactData
       const { nodeMaps, prevDragNode, prevDragPos, prevDragToChild } = internalData
+      const childrenField = computeChildrenField.value
       const hasChildField = computeHasChildField.value
       const dragConfig = computeDragOpts.value
-      const { isCrossDrag, isCrossTreeDrag } = dragConfig
+      const { isCrossDrag, isCrossTreeDrag, isAutoExpandToChild, isAutoLazyLoadToChild } = dragConfig
       // 跨树拖拽
       if (isCrossTreeDrag && crossTreeDragNodeObj) {
         const { $newTree } = crossTreeDragNodeObj
@@ -2953,20 +3009,52 @@ export default /* define-vxe-component start */ defineVxeComponent({
           return
         }
       }
-      if (lazy && prevDragToChild) {
+      if (prevDragToChild) {
         // 懒加载
         const newNodeid = getNodeId(prevDragNode)
         const nodeRest = nodeMaps.get(newNodeid)
-        if (prevDragNode[hasChildField]) {
-          if (nodeRest && nodeRest.treeLoaded) {
-            handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
-          }
-        } else {
-          handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
+        if (!nodeRest) {
+          handleNodeDragEndClearStatus()
+          return
         }
-      } else {
-        handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
+        const hasLazyChilds = prevDragNode[hasChildField]
+        const rowChilds = prevDragNode[childrenField]
+        // 如果懒加载节点未被加载
+        if (isAutoExpandToChild) {
+          // 判断目标节点是否有树子级
+          if ((lazy && hasLazyChilds) || (rowChilds && rowChilds.length)) {
+            hideDropTip()
+            $xeTree.setExpandNode(prevDragNode, true).then(() => {
+              handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
+            })
+            return
+          }
+          handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild).then(() => {
+            if (!$xeTree.isExpandByNode(prevDragNode)) {
+              $xeTree.setExpandNode(prevDragNode, true)
+            }
+          })
+          return
+        }
+        // 如果是懒加载节点。只加载不自动展开
+        if (lazy && hasLazyChilds && isAutoLazyLoadToChild) {
+          if (rowChilds && rowChilds.length) {
+            handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
+            return
+          }
+          hideDropTip()
+          $xeTree.reloadExpandNode(prevDragNode, false).then(() => {
+            handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
+          })
+          return
+        }
+        // 懒加载的行默认需要先展开过后才允许拖拽，除非启用 isAutoExpandToChild | isAutoLazyLoadToChild
+        if (hasLazyChilds && !nodeRest.treeLoaded) {
+          handleNodeDragEndClearStatus()
+          return
+        }
       }
+      handleNodeDragSwapEvent(evnt, dragNode, prevDragNode, prevDragPos, prevDragToChild)
     }
 
     const handleNodeDragDragoverEvent = (evnt: DragEvent) => {
@@ -2976,7 +3064,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const dragConfig = computeDragOpts.value
       const parentField = computeParentField.value
       const hasChildField = computeHasChildField.value
-      const { isCrossTreeDrag, isCrossDrag, isPeerDrag, isToChildDrag } = dragConfig
+      const { isCrossTreeDrag, isCrossDrag, isPeerDrag, isToChildDrag, isAutoExpandToChild, isAutoLazyLoadToChild } = dragConfig
       if (!dragNode && !isCrossDrag) {
         evnt.preventDefault()
       }
@@ -3017,7 +3105,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
           }
         }
-        if ((dragNode && getNodeId(dragNode) === nodeid) || (isControlKey && lazy && node[hasChildField] && nodeItem && !nodeItem.treeLoaded) || (!isCrossDrag && transform && (isPeerDrag ? dragNode[parentField] !== node[parentField] : nodeItem.level))) {
+        if ((dragNode && getNodeId(dragNode) === nodeid) || (isControlKey && lazy && node[hasChildField] && nodeItem && !nodeItem.treeLoaded && !isAutoLazyLoadToChild && !isAutoExpandToChild) || (!isCrossDrag && transform && (isPeerDrag ? dragNode[parentField] !== node[parentField] : nodeItem.level))) {
           showDropTip(evnt, itemEl, false, dragPos)
           return
         }
@@ -3432,7 +3520,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const renderNode = (node: any, nodeid: string) => {
       const { lazy, drag, transform, showRadio, showCheckbox, showLine, visibleMethod, iconOpen, iconClose, iconLoaded, showIcon } = props
-      const { currentNode, selectRadioKey, updateExpandedFlag } = reactData
+      const { currentNode, selectRadioKey, updateExpandedFlag, updateLazyLoadFlag } = reactData
       const { nodeMaps, treeExpandedMaps, treeExpandLazyLoadedMaps } = internalData
       const tooltipOpts = computeTooltipOpts.value
       const { mode: tipMode } = tooltipOpts
@@ -3441,7 +3529,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const childrenField = computeChildrenField.value
       const titleField = computeTitleField.value
       const hasChildField = computeHasChildField.value
-      const childList: any[] = XEUtils.get(node, childrenField)
+      const childList: any[] = node[childrenField]
       const isExistChild = childList && childList.length > 0
       const iconSlot = slots.icon
       const titleSlot = slots.title
@@ -3471,7 +3559,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       let isLazyLoading = false
       let isLazyLoaded = false
       if (lazy) {
-        isLazyLoading = !!treeExpandLazyLoadedMaps.has(nodeid)
+        isLazyLoading = !!(updateLazyLoadFlag && treeExpandLazyLoadedMaps.has(nodeid))
         hasLazyChilds = node[hasChildField]
         isLazyLoaded = !!nodeItem.treeLoaded
       }
@@ -3551,7 +3639,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 {
                   class: 'vxe-tree--node-item-switcher'
                 },
-                showIcon && (lazy ? (isLazyLoaded ? isExistChild : hasLazyChilds) : isExistChild) && (!visibleMethod || visibleMethod(nParams))
+                showIcon && (lazy ? (isLazyLoaded ? isExistChild : isExistChild || hasLazyChilds) : isExistChild) && (!visibleMethod || visibleMethod(nParams))
                   ? [
                       h(
                         'div',
@@ -3665,66 +3753,46 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const dragOpts = computeDragOpts.value
       const dNode = dragNode
       if (drag) {
-        return h(
-          'div',
-          {
-            class: 'vxe-tree--drag-wrapper'
-          },
-          [
-            h('div', {
-              ref: refDragNodeLineElem,
-              class: [
-                'vxe-tree--drag-node-line',
-                {
-                  'is--guides': dragOpts.showGuidesStatus
-                }
-              ]
-            }),
-            dNode && dragOpts.showDragTip
-              ? h(
-                'div',
-                {
-                  ref: refDragTipElem,
-                  class: 'vxe-tree--drag-sort-tip'
-                },
-                [
-                  h(
-                    'div',
-                    {
-                      class: 'vxe-tree--drag-sort-tip-wrapper'
-                    },
-                    [
-                      h(
-                        'div',
-                        {
-                          class: 'vxe-tree--drag-sort-tip-status'
-                        },
-                        [
-                          h('span', {
-                            class: ['vxe-tree--drag-sort-tip-normal-status', getIcon().TREE_DRAG_STATUS_NODE]
-                          }),
-                          h('span', {
-                            class: ['vxe-tree--drag-sort-tip-sub-status', getIcon().TREE_DRAG_STATUS_SUB_NODE]
-                          }),
-                          h('span', {
-                            class: ['vxe-tree--drag-sort-tip-disabled-status', getIcon().TREE_DRAG_DISABLED]
-                          })
-                        ]
-                      ),
-                      h(
-                        'div',
-                        {
-                          class: 'vxe-tree--drag-sort-tip-content'
-                        },
-                        dragTipText
-                      )
-                    ]
-                  )
-                ]
-              )
-              : renderEmptyElement($xeTree)
-          ]
-        )
+        return h('div', {
+          class: 'vxe-tree--drag-wrapper'
+        }, [
+          h('div', {
+            ref: refDragNodeLineElem,
+            class: [
+              'vxe-tree--drag-node-line',
+              {
+                'is--guides': dragOpts.showGuidesStatus
+              }
+            ]
+          }),
+          dNode && dragOpts.showDragTip
+            ? h('div', {
+              ref: refDragTipElem,
+              class: 'vxe-tree--drag-sort-tip'
+            }, [
+              h('div', {
+                class: 'vxe-tree--drag-sort-tip-wrapper'
+              }, [
+                h('div', {
+                  class: 'vxe-tree--drag-sort-tip-status'
+                }, [
+                  h('span', {
+                    class: ['vxe-tree--drag-sort-tip-normal-status', getIcon().TREE_DRAG_STATUS_NODE]
+                  }),
+                  h('span', {
+                    class: ['vxe-tree--drag-sort-tip-sub-status', getIcon().TREE_DRAG_STATUS_SUB_NODE]
+                  }),
+                  h('span', {
+                    class: ['vxe-tree--drag-sort-tip-disabled-status', getIcon().TREE_DRAG_DISABLED]
+                  })
+                ]),
+                h('div', {
+                  class: 'vxe-tree--drag-sort-tip-content'
+                }, dragTipText)
+              ])
+            ])
+            : renderEmptyElement($xeTree)
+        ])
       }
       return renderEmptyElement($xeTree)
     }

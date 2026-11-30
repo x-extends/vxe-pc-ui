@@ -244,6 +244,14 @@ export namespace VxeTreePropTypes {
      */
     isSelfToChildDrag?: boolean
     /**
+     * 需要 isToChildDrag 启用有效，只对 lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略
+     */
+    isAutoLazyLoadToChild?: boolean
+    /**
+     * 需要 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点
+     */
+    isAutoExpandToChild?: boolean
+    /**
      * 是否允许在不同树之间进行拖拽
      */
     isCrossTreeDrag?: boolean
@@ -478,6 +486,7 @@ export interface TreeReactData extends VxeUseInitVScrollbarReactData {
   treeList: any[]
   updateExpandedFlag: number
   updateCheckboxFlag: number
+  updateLazyLoadFlag: number
 
   insertNodeFlag: number
   removeNodeFlag: number
@@ -661,9 +670,11 @@ export interface TreeMethods<D = any> {
    */
   getExpandNodes(): D[]
   /**
-   * 重新懒加载展开节点
+   * 重新懒加载树节点，并展开该节点
+   * @param rows 指定行
+   * @param autoExpand 默认true，自动展开
    */
-  reloadExpandNode(node: any): Promise<any>
+  reloadExpandNode(node: any, autoExpand?: boolean): Promise<any>
   /**
    * 清除指定节点的懒加载状态，恢复成未加载之前状态
    */
@@ -807,7 +818,7 @@ export interface TreePrivateMethods {
   /**
    * @private
    */
-  cacheNodeMap(): void
+  cacheNodeMap(isReset: boolean, isReLoaded: boolean): void
   /**
    * @private
    */
