@@ -61,8 +61,8 @@ function createInternalData(): ListInternalData {
   return {
     fullData: [],
     afterList: [],
-    fullKeyMaps: {},
-    rowMaps: {},
+    fullKeyMaps: new Map(),
+    rowMaps: new Map(),
 
     // resizeObserver: undefined,
 
@@ -83,9 +83,9 @@ function createInternalData(): ListInternalData {
       rowHeight: 0
     },
     currentRow: null,
-    selectCheckboxMaps: {},
-    insertRowMaps: {},
-    removeRowMaps: {}
+    selectCheckboxMaps: new Map(),
+    insertRowMaps: new Map(),
+    removeRowMaps: new Map()
     // prevDragRow: null,
     // prevDragPos: ''
   }
@@ -410,7 +410,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (keyField) {
         rowList.forEach((item, $index) => {
           const rowid = getRowIdByField(item, keyField)
-          const rowRest = rowMaps[rowid]
+          const rowRest = rowMaps.get(rowid)
           if (rowRest) {
             rowRest.$index = $index
           }
@@ -592,7 +592,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { checkRowKey } = props
       const { fullKeyMaps } = internalData
       if (checkRowKey) {
-        const row = fullKeyMaps[checkRowKey]
+        const row = fullKeyMaps.get(checkRowKey)
         reactData.selectRadioRow = row || null
       } else {
         reactData.selectRadioRow = null
@@ -601,19 +601,18 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const updateCheckboxModeValue = () => {
       const { checkRowKeys } = props
-      const { fullKeyMaps } = internalData
+      const { fullKeyMaps, selectCheckboxMaps } = internalData
       const keyField = computeKeyField.value
-      const selectMaps: Record<string, any> = {}
+      selectCheckboxMaps.clear()
       if (checkRowKeys && checkRowKeys.length) {
         for (const rowKey of checkRowKeys) {
-          const row = fullKeyMaps[rowKey as string]
+          const row = fullKeyMaps.get(`${rowKey}`)
           if (row) {
             const rowid = getRowIdByField(row, keyField)
-            selectMaps[rowid] = row
+            selectCheckboxMaps.set(rowid, row)
           }
         }
       }
-      internalData.selectCheckboxMaps = selectMaps
       updateCheckboxStatus()
     }
 
@@ -623,7 +622,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       let vtIndex = 0
       afterList.forEach((item, index) => {
         const roweid = getRowIdByField(item, keyField)
-        const rowRest = rowMaps[roweid]
+        const rowRest = rowMaps.get(roweid)
         if (rowRest) {
           rowRest._index = vtIndex
         } else {
@@ -633,32 +632,30 @@ export default /* define-vxe-component start */ defineVxeComponent({
             $index: -1,
             _index: vtIndex
           }
-          rowMaps[roweid] = rest
+          rowMaps.set(roweid, rest)
         }
         vtIndex++
       })
     }
 
     const cacheRowMap = () => {
-      const { fullData } = internalData
+      const { fullData, fullKeyMaps, rowMaps } = internalData
       const keyField = computeKeyField.value
-      const keyMaps: Record<string, any> = {}
-      const rowMaps: Record<string, VxeListDefines.RowCacheItem> = {}
+      rowMaps.clear()
+      fullKeyMaps.clear()
       if (keyField) {
         fullData.forEach((row, rowIndex) => {
           const rowid = getRowIdByField(row, keyField)
           const rowKey = getRowKeyByField(row, keyField)
-          keyMaps[rowKey] = row
-          rowMaps[rowid] = {
+          fullKeyMaps.set(rowKey, row)
+          rowMaps.set(rowid, {
             item: row,
             index: rowIndex,
             $index: -1,
             _index: -1
-          }
+          })
         })
       }
-      internalData.fullKeyMaps = keyMaps
-      internalData.rowMaps = rowMaps
     }
 
     /**
@@ -666,7 +663,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
      * @param {Array} datas 数据
      */
     const loadData = (datas: any[]) => {
-      const { scrollYStore } = internalData
+      const { scrollYStore, insertRowMaps, removeRowMaps } = internalData
       const sYOpts = computeSYOpts.value
       const fullData = datas ? datas.slice(0) : []
       Object.assign(scrollYStore, {
@@ -674,10 +671,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         endIndex: 1,
         visibleSize: 0
       })
+      insertRowMaps.clear()
+      removeRowMaps.clear()
       internalData.fullData = fullData
-      internalData.insertRowMaps = {}
       reactData.insertRowFlag++
-      internalData.removeRowMaps = {}
       reactData.removeRowFlag++
       // 如果gt为0，则总是启用
       reactData.scrollYLoad = !!sYOpts.enabled && sYOpts.gt > -1 && (sYOpts.gt === 0 || sYOpts.gt <= fullData.length)
@@ -1179,7 +1176,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const isCheckedByCheckboxRowKey = (rowid: any) => {
       const { updateCheckboxFlag } = reactData
       const { selectCheckboxMaps } = internalData
-      return !!(updateCheckboxFlag && selectCheckboxMaps[rowid])
+      return !!(updateCheckboxFlag && selectCheckboxMaps.has(rowid))
     }
 
     const isCheckedByCheckboxRow = (row: any) => {
@@ -1255,15 +1252,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
         checked
           ? (obj) => {
               const rowid = getRowIdByField(obj, keyField)
-              if (!selectCheckboxMaps[rowid]) {
-                selectCheckboxMaps[rowid] = obj
-              }
+              selectCheckboxMaps.set(rowid, obj)
             }
           : (obj) => {
               const rowid = getRowIdByField(obj, keyField)
-              if (selectCheckboxMaps[rowid]) {
-                delete selectCheckboxMaps[rowid]
-              }
+              selectCheckboxMaps.delete(rowid)
             }
       )
       const value = getCheckboxRowKeys()
@@ -1278,21 +1271,17 @@ export default /* define-vxe-component start */ defineVxeComponent({
       rowKeys.forEach(
         checked
           ? (key) => {
-              const row = fullKeyMaps[key || '']
+              const row = fullKeyMaps.get(`${key}`)
               if (row) {
                 const rowid = getRowIdByField(row, keyField)
-                if (row && !selectCheckboxMaps[rowid]) {
-                  selectCheckboxMaps[rowid] = row
-                }
+                selectCheckboxMaps.set(rowid, row)
               }
             }
           : (key) => {
-              const row = fullKeyMaps[key || '']
+              const row = fullKeyMaps.get(`${key}`)
               if (row) {
                 const rowid = getRowIdByField(row, keyField)
-                if (selectCheckboxMaps[rowid]) {
-                  delete selectCheckboxMaps[rowid]
-                }
+                selectCheckboxMaps.delete(rowid)
               }
             }
       )
@@ -1332,7 +1321,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const clearCheckboxRow = () => {
-      internalData.selectCheckboxMaps = {}
+      const { selectCheckboxMaps } = internalData
+      selectCheckboxMaps.clear()
       reactData.updateCheckboxFlag++
       reactData.isAllChecked = false
       reactData.isAllIndeterminate = false
@@ -1349,7 +1339,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         for (const row of fullData) {
           const rowKey = getRowKeyByField(row, keyField)
           const rowid = getRowIdByField(row, keyField)
-          selectCheckboxMaps[rowid] = row
+          selectCheckboxMaps.set(rowid, row)
           value.push(rowKey)
         }
         emitCheckboxMode(value)
@@ -1370,7 +1360,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         for (const row of fullData) {
           if (checkMethod({ row, $list: $xeList })) {
             const rowid = getRowIdByField(row, keyField)
-            if (selectCheckboxMaps[rowid]) {
+            if (selectCheckboxMaps.has(rowid)) {
               hasChecked = true
             } else {
               hasUnchecked = true
@@ -1383,7 +1373,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       } else {
         for (const row of fullData) {
           const rowid = getRowIdByField(row, keyField)
-          if (selectCheckboxMaps[rowid]) {
+          if (selectCheckboxMaps.has(rowid)) {
             hasChecked = true
           } else {
             hasUnchecked = true
@@ -1422,12 +1412,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (isDisabled) {
         return
       }
-      let isChecked = false
-      if (selectCheckboxMaps[rowid]) {
-        delete selectCheckboxMaps[rowid]
-      } else {
-        isChecked = true
-        selectCheckboxMaps[rowid] = row
+      const isChecked = !selectCheckboxMaps.delete(rowid)
+      if (isChecked) {
+        selectCheckboxMaps.set(rowid, row)
       }
       reactData.updateCheckboxFlag++
       updateCheckboxStatus()
@@ -1489,7 +1476,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const rowid = getRowIdByField(item, keyField)
         const rowRest = getItemCacheObj(item)
         fullData[funcName](item)
-        rowMaps[rowid] = rowRest
+        rowMaps.set(rowid, rowRest)
       })
     }
 
@@ -1505,7 +1492,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       let targetRow = targetRowOrRowKey
       if (XEUtils.isString(targetRowOrRowKey) || XEUtils.isNumber(targetRowOrRowKey)) {
-        const rowRest = rowMaps[targetRowOrRowKey]
+        const rowRest = rowMaps.get(targetRowOrRowKey)
         if (rowRest) {
           targetRow = rowRest.item
         }
@@ -1526,7 +1513,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             newRecords.forEach((item) => {
               const rowid = getRowIdByField(item, keyField)
               const rowRest = getItemCacheObj(item)
-              rowMaps[rowid] = rowRest
+              rowMaps.set(rowid, rowRest)
             })
             let targetIndex = rowIndex
             if (isInsertNextRow) {
@@ -1540,16 +1527,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
 
-      newRecords.forEach((newItem: any) => {
+      newRecords.forEach((newItem) => {
         const rowid = getRowIdByField(newItem, keyField)
-        // 如果是被删除的数据，则还原状态
-        if (removeRowMaps[rowid]) {
-          delete removeRowMaps[rowid]
-          if (insertRowMaps[rowid]) {
-            delete insertRowMaps[rowid]
-          }
+        if (removeRowMaps.delete(rowid)) {
+          // 之前被删除，还原状态：确保不在 insert 中
+          insertRowMaps.delete(rowid)
         } else {
-          insertRowMaps[rowid] = newItem
+          insertRowMaps.set(rowid, newItem)
         }
       })
 
@@ -1681,8 +1665,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
         return insertRecords
       },
       isInsertByRow(row) {
+        const { insertRowMaps } = internalData
         const rowid = getRowId(row)
-        return !!reactData.insertRowFlag && !!internalData.insertRowMaps[rowid]
+        return !!reactData.insertRowFlag && !!insertRowMaps.has(rowid)
       },
       remove(rows) {
         const { fullData, insertRowMaps, removeRowMaps } = internalData
@@ -1705,7 +1690,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         rows.forEach((item: any) => {
           if (!$xeList.isInsertByRow(item)) {
             const rowid = getRowId(item)
-            removeRowMaps[rowid] = item
+            removeRowMaps.set(rowid, item)
           }
         })
 
@@ -1727,9 +1712,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         // 从新增中移除已删除的数据
         rows.forEach((item: any) => {
           const rowid = getRowId(item)
-          if (insertRowMaps[rowid]) {
-            delete insertRowMaps[rowid]
-          }
+          insertRowMaps.delete(rowid)
         })
 
         reactData.removeRowFlag++
@@ -1758,8 +1741,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
         return removeRecords
       },
       isRemoveByRow(row) {
+        const { removeRowMaps } = internalData
         const rowid = getRowId(row)
-        return !!reactData.removeRowFlag && !!internalData.removeRowMaps[rowid]
+        return !!reactData.removeRowFlag && !!removeRowMaps.has(rowid)
       },
       getRecordset() {
         return {
@@ -1790,7 +1774,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           const { row: dragRow } = crossListDragRowInfo
           if (dragRow) {
             const dragRowid = getRowId(dragRow)
-            const dragRowRest = rowMaps[dragRowid]
+            const dragRowRest = rowMaps.get(dragRowid)
             let dragRowHeight = 0
             let rsIndex = -1
             if (dragRowRest) {
@@ -1923,7 +1907,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 const { rowList } = reactData
                 const { rowMaps } = internalData
                 const oldRowid = getRowId(dragRow)
-                const oldRowRest = rowMaps[oldRowid]
+                const oldRowRest = rowMaps.get(oldRowid)
                 let dragRowHeight = 0
                 let rsIndex = -1
                 if (oldRowRest) {
@@ -2149,7 +2133,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       let isCheckboxChecked = false
       let isCheckboxDisabled = false
       if (showCheckbox) {
-        isCheckboxChecked = !!(updateCheckboxFlag && selectCheckboxMaps[rowid])
+        isCheckboxChecked = !!(updateCheckboxFlag && selectCheckboxMaps.has(rowid))
         isCheckboxDisabled = checkboxOpts.checkMethod ? !checkboxOpts.checkMethod({ $list: $xeList, row }) : false
       }
 

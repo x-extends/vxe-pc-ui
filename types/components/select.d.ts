@@ -380,10 +380,10 @@ export interface SelectInternalData extends VxeUseInitVScrollbarInternalData {
   synchData: any[]
   fullData: any[]
   afterVisibleList: any[]
-  optAddMaps: Record<string, any>
-  optGroupKeyMaps: Record<string, any>
-  optFullValMaps: Record<string, VxeSelectDefines.OptCacheItem>
-  remoteValMaps: Record<string, VxeSelectDefines.OptCacheItem>
+  optAddMaps: Map<string | number | boolean, any>
+  optGroupKeyMaps: Map<string | number | boolean, any>
+  optFullValMaps: Map<string | number | boolean, VxeSelectDefines.OptCacheItem>
+  remoteValMaps: Map<string | number | boolean, VxeSelectDefines.OptCacheItem>
   lastScrollLeft: number
   lastScrollTop: number
   scrollYStore: {

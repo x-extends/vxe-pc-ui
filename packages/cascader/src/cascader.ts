@@ -79,13 +79,13 @@ function createInternalData(): CascaderInternalData {
     afterTreeList: [],
     treeFullData: [],
     afterVisibleList: [],
-    nodeMaps: {},
-    fullNodeMaps: {},
-    lazyNodeMaps: {},
-    indeterminateRowMaps: {},
-    selectCheckboxMaps: {},
-    treeExpandedMaps: {},
-    treeExpandLazyLoadedMaps: {}
+    nodeMaps: new Map(),
+    fullNodeMaps: new Map(),
+    lazyNodeMaps: new Map(),
+    indeterminateRowMaps: new Map(),
+    selectCheckboxMaps: new Map(),
+    treeExpandedMaps: new Set(),
+    treeExpandLazyLoadedMaps: new Set()
     // isUpdateMode: false
   }
 }
@@ -300,12 +300,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const selectVals = computeSelectVals.value
       return selectVals
         .map((val) => {
-          const cacheItem = fullNodeMaps[val]
+          const cacheItem = fullNodeMaps.get(val)
           if (fullOptFlag && cacheItem) {
             return showFullLabel ? cacheItem.fullLabel : cacheItem.item[labelField]
           }
           if (lazyOptFlag) {
-            const lazyCacheItem = lazyNodeMaps[val]
+            const lazyCacheItem = lazyNodeMaps.get(val)
             if (lazyCacheItem) {
               return showFullLabel ? lazyCacheItem.fullLabel : lazyCacheItem.item[labelField]
             }
@@ -391,7 +391,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const isCheckedByCheckboxNodeId = (nodeid: any) => {
       const { updateCheckboxFlag } = reactData
       const { selectCheckboxMaps } = internalData
-      return !!(updateCheckboxFlag && selectCheckboxMaps[nodeid])
+      return !!(updateCheckboxFlag && selectCheckboxMaps.has(nodeid))
     }
 
     const handleCheckedCheckboxNode = (nodeList: any[], checked: boolean) => {
@@ -405,13 +405,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const handleSelect = (node: any) => {
         const nodeid = getNodeId(node)
         if (checked) {
-          if (!selectCheckboxMaps[nodeid]) {
-            selectCheckboxMaps[nodeid] = node
-          }
+          selectCheckboxMaps.set(nodeid, node)
         } else {
-          if (selectCheckboxMaps[nodeid]) {
-            delete selectCheckboxMaps[nodeid]
-          }
+          selectCheckboxMaps.delete(nodeid)
         }
       }
       if (checkStrictly) {
@@ -447,7 +443,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const nodeList: any[] = []
         nodeKeys.forEach((nodeKey: string) => {
           const nodeid = enNodeValue(nodeKey)
-          const nodeItem = nodeMaps[nodeid]
+          const nodeItem = nodeMaps.get(nodeid)
           if (nodeItem) {
             nodeList.push(nodeItem.item)
           }
@@ -458,14 +454,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const updateCheckboxChecked = (nodeKeys: any[]) => {
-      internalData.selectCheckboxMaps = {}
+      const { selectCheckboxMaps } = internalData
+      selectCheckboxMaps.clear()
       handleSetCheckboxByNodeId(nodeKeys, true)
     }
 
     const updateModelChecked = () => {
       const { modelValue } = props
-      const { nodeMaps } = internalData
-      const expandedMaps: Record<string, boolean> = {}
+      const { nodeMaps, treeExpandedMaps } = internalData
+      treeExpandedMaps.clear()
       if (props.multiple) {
         if (modelValue && modelValue.length) {
           updateCheckboxChecked(modelValue)
@@ -473,26 +470,25 @@ export default /* define-vxe-component start */ defineVxeComponent({
       } else {
         if (modelValue) {
           const nodeid = enNodeValue(XEUtils.isArray(modelValue) ? modelValue[0] : modelValue)
-          const itemRest = nodeMaps[nodeid]
+          const itemRest = nodeMaps.get(nodeid)
           if (itemRest) {
             itemRest.nodes.forEach((item) => {
-              expandedMaps[getNodeId(item)] = true
+              treeExpandedMaps.add(getNodeId(item))
             })
             reactData.selectRadioKey = nodeid
           }
         }
       }
-      internalData.treeExpandedMaps = expandedMaps
     }
 
     const cacheNodeMap = () => {
       const { separator } = props
-      const { treeFullData } = internalData
+      const { nodeMaps, fullNodeMaps, treeFullData } = internalData
       const valueField = computeValueField.value
       const labelField = computeLabelField.value
       const childrenField = computeChildrenField.value
-      const keyMaps: Record<string, VxeCascaderDefines.NodeCacheItem> = {}
-      const fullMaps: Record<string, VxeCascaderDefines.NodeCacheItem> = {}
+      nodeMaps.clear()
+      fullNodeMaps.clear()
       XEUtils.eachTree(
         treeFullData,
         (item, index, items, path, parenItem, nodes) => {
@@ -516,13 +512,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
             treeLoaded: false,
             fullLabel: nodes.map((item) => item[labelField]).join(separator || ' / ')
           }
-          keyMaps[nodeid] = itemRest
-          fullMaps[nodeVal] = itemRest
+          nodeMaps.set(nodeid, itemRest)
+          fullNodeMaps.set(nodeVal, itemRest)
         },
         { children: childrenField }
       )
-      internalData.nodeMaps = keyMaps
-      internalData.fullNodeMaps = fullMaps
       reactData.fullOptFlag++
     }
 
@@ -539,7 +533,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         afterTreeList,
         (item, index, items, path, parenItem, nodes) => {
           const nodeid = getNodeId(item)
-          const nodeItem = nodeMaps[nodeid]
+          const nodeItem = nodeMaps.get(nodeid)
           if (nodeItem) {
             nodeItem.items = items
             nodeItem.treeIndex = index
@@ -559,7 +553,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               treeLoaded: false,
               fullLabel: nodes.map((item) => item[labelField]).join(separator || ' / ')
             }
-            nodeMaps[nodeid] = rest
+            nodeMaps.set(nodeid, rest)
           }
           vtIndex++
         },
@@ -661,7 +655,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           (item, index, items, path, parentRow) => {
             const nodeid = getNodeId(item)
             const parentNodeid = getNodeId(parentRow)
-            if (!parentRow || (expandMaps[parentNodeid] && treeExpandedMaps[parentNodeid])) {
+            if (!parentRow || (expandMaps[parentNodeid] && treeExpandedMaps.has(parentNodeid))) {
               expandMaps[nodeid] = 1
               fullData.push(item)
             }
@@ -718,34 +712,29 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return nodeIds
     }
 
-    const triggerSearchEvent = XEUtils.debounce(
-      () => {
-        handleData(true)
-        updateCheckboxStatus()
-        const { currentItems } = reactData
-        const { afterTreeList } = internalData
-        const filterOpts = computeFilterOpts.value
-        const { autoExpandMode } = filterOpts
-        // 如果当前不在列表情况下，触发默认行为
-        if (!isPathInTree(afterTreeList, currentItems)) {
-          // 默认展开
-          if (autoExpandMode === 'first' || autoExpandMode === 'last') {
-            const stItems = handleHasChildNodeIds(afterTreeList, autoExpandMode)
-            const expandedMaps: Record<string, boolean> = {}
-            stItems.forEach((nodeid) => {
-              expandedMaps[nodeid] = true
-            })
-            internalData.treeExpandedMaps = expandedMaps
-            reactData.currentItems = stItems
-          } else {
-            handleCurrentItems()
-          }
+    const triggerSearchEvent = XEUtils.debounce(() => {
+      handleData(true)
+      updateCheckboxStatus()
+      const { currentItems } = reactData
+      const { afterTreeList, treeExpandedMaps } = internalData
+      const filterOpts = computeFilterOpts.value
+      const { autoExpandMode } = filterOpts
+      // 如果当前不在列表情况下，触发默认行为
+      if (!isPathInTree(afterTreeList, currentItems)) {
+        // 默认展开
+        if (autoExpandMode === 'first' || autoExpandMode === 'last') {
+          const stItems = handleHasChildNodeIds(afterTreeList, autoExpandMode)
+          treeExpandedMaps.clear()
+          stItems.forEach((nodeid) => {
+            treeExpandedMaps.add(nodeid)
+          })
+          reactData.currentItems = stItems
+        } else {
+          handleCurrentItems()
         }
-        updateCurrentChunk()
-      },
-      350,
-      { trailing: true }
-    )
+      }
+      updateCurrentChunk()
+    }, 350, { trailing: true })
 
     const loadData = (list: any[]) => {
       const treeOpts = computeTreeOpts.value
@@ -801,28 +790,27 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const handleCurrentItems = () => {
       const { currentNode } = reactData
-      const { afterTreeList } = internalData
+      const { afterTreeList, treeExpandedMaps } = internalData
       const selectVals = computeSelectVals.value
       const childrenField = computeChildrenField.value
       const mapChildrenField = computeMapChildrenField.value
       const treeOpts = computeTreeOpts.value
       const { transform } = treeOpts
       const stItems: string[] = []
-      const expandedMaps: Record<string, boolean> = {}
       const lastVal = currentNode ? getNodeId(currentNode) : enNodeValue(XEUtils.last(selectVals))
+      treeExpandedMaps.clear()
       if (lastVal) {
         const stRest = XEUtils.findTree(afterTreeList, (item) => lastVal === getNodeId(item), { children: transform ? mapChildrenField : childrenField })
         if (stRest) {
           const { nodes } = stRest
           nodes.forEach((item) => {
             const nodeid = getNodeId(item)
-            expandedMaps[nodeid] = true
+            treeExpandedMaps.add(nodeid)
             stItems.push(nodeid)
           })
         }
       }
       reactData.currentItems = stItems
-      internalData.treeExpandedMaps = expandedMaps
     }
 
     const updateZindex = () => {
@@ -901,13 +889,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const setAllCheckboxNode = (checked: boolean) => {
-      const selectMaps: Record<string, boolean> = {}
+      const { indeterminateRowMaps, selectCheckboxMaps } = internalData
       const childrenField = computeChildrenField.value
       const mapChildrenField = computeMapChildrenField.value
       const treeOpts = computeTreeOpts.value
       const { transform } = treeOpts
       const checkKeys: string[] = []
       const checkNodes: any[] = []
+      selectCheckboxMaps.clear()
+      indeterminateRowMaps.clear()
       if (checked) {
         XEUtils.eachTree(
           internalData.afterTreeList,
@@ -915,13 +905,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
             const nodeid = getNodeId(node)
             checkKeys.push(nodeid)
             checkNodes.push(node)
-            selectMaps[nodeid] = true
+            selectCheckboxMaps.set(nodeid, true)
           },
           { children: transform ? mapChildrenField : childrenField }
         )
       }
-      internalData.indeterminateRowMaps = {}
-      internalData.selectCheckboxMaps = selectMaps
       reactData.updateCheckboxFlag++
       updateCheckboxStatus()
       return nextTick().then(() => {
@@ -930,8 +918,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const clearSelectedNode = () => {
-      internalData.indeterminateRowMaps = {}
-      internalData.selectCheckboxMaps = {}
+      const { indeterminateRowMaps, selectCheckboxMaps } = internalData
+      selectCheckboxMaps.clear()
+      indeterminateRowMaps.clear()
       reactData.updateCheckboxFlag++
       reactData.selectRadioKey = null
       updateCheckboxStatus()
@@ -1070,7 +1059,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const nodeid = getNodeId(node)
       const childList: any[] = node[transform ? mapChildrenField : childrenField]
       const isExistChild = childList && childList.length > 0
-      const nodeItem = nodeMaps[nodeid] || {}
+      const nodeItem = nodeMaps.get(nodeid) || ({} as VxeCascaderDefines.NodeCacheItem)
       const nLevel = nodeItem.level
       const isDisabled = checkMethod ? !checkMethod({ $cascader: $xeCascader, node }) : !handleVisibleOrCheckMode(checkMode, isExistChild, nLevel)
       if (isDisabled) {
@@ -1093,25 +1082,24 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { checkStrictly } = checkboxOpts
       return new Promise<void>((resolve) => {
         if (loadMethod) {
-          const { nodeMaps } = internalData
+          const { nodeMaps, treeExpandLazyLoadedMaps } = internalData
           const nodeid = getNodeId(node)
-          const nodeItem = nodeMaps[nodeid]
-          internalData.treeExpandLazyLoadedMaps[nodeid] = true
+          const nodeItem = nodeMaps.get(nodeid)
+          treeExpandLazyLoadedMaps.add(nodeid)
           Promise.resolve(loadMethod({ $cascader: $xeCascader, node }))
             .then((childRecords: any) => {
-              const { treeExpandLazyLoadedMaps } = internalData
-              nodeItem.treeLoaded = true
-              if (treeExpandLazyLoadedMaps[nodeid]) {
-                treeExpandLazyLoadedMaps[nodeid] = false
+              if (nodeItem) {
+                nodeItem.treeLoaded = true
               }
+              treeExpandLazyLoadedMaps.delete(nodeid)
               if (!XEUtils.isArray(childRecords)) {
                 childRecords = []
               }
               if (childRecords) {
                 return $xeCascader.loadChildrenNode(node, childRecords).then((childRows) => {
                   const { treeExpandedMaps } = internalData
-                  if (childRows.length && !treeExpandedMaps[nodeid]) {
-                    treeExpandedMaps[nodeid] = true
+                  if (childRows.length) {
+                    treeExpandedMaps.add(nodeid)
                   }
                   reactData.updateExpandedFlag++
                   // 如果当前节点已选中，则展开后子节点也被选中
@@ -1126,11 +1114,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
               }
             })
             .catch((e) => {
-              const { treeExpandLazyLoadedMaps } = internalData
-              nodeItem.treeLoaded = false
-              if (treeExpandLazyLoadedMaps[nodeid]) {
-                treeExpandLazyLoadedMaps[nodeid] = false
+              if (nodeItem) {
+                nodeItem.treeLoaded = false
               }
+              treeExpandLazyLoadedMaps.delete(nodeid)
               dispatchEvent('load-error', { node, data: e }, new Event('load-error'))
             })
             .finally(() => {
@@ -1162,13 +1149,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       validNodes = validNodes.length ? [validNodes[validNodes.length - 1]] : []
       // 同一级只能展开一个
       const nodeid = getNodeId(validNodes[0])
-      const nodeItem = nodeMaps[nodeid]
+      const nodeItem = nodeMaps.get(nodeid)
       if (nodeItem) {
         nodeItem.items.forEach((item) => {
           const itemNodeId = getNodeId(item)
-          if (treeExpandedMaps[itemNodeId]) {
-            delete treeExpandedMaps[itemNodeId]
-          }
+          treeExpandedMaps.delete(itemNodeId)
         })
       }
 
@@ -1176,15 +1161,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (expanded) {
         validNodes.forEach((item) => {
           const itemNodeId = getNodeId(item)
-          if (!treeExpandedMaps[itemNodeId]) {
-            const nodeItem = nodeMaps[itemNodeId]
-            const isLoad = lazy && item[hasChildField] && !nodeItem.treeLoaded && !treeExpandLazyLoadedMaps[itemNodeId]
+          if (!treeExpandedMaps.has(itemNodeId)) {
+            const nodeItem = nodeMaps.get(itemNodeId)
+            const isLoad = lazy && nodeItem && item[hasChildField] && !nodeItem.treeLoaded && !treeExpandLazyLoadedMaps.has(itemNodeId)
             // 是否使用懒加载
             if (isLoad) {
               result.push(handleAsyncTreeExpandChilds(item))
             } else {
               if (item[childrenField] && item[childrenField].length) {
-                treeExpandedMaps[itemNodeId] = true
+                treeExpandedMaps.add(itemNodeId)
                 expandNodes.push(item)
               }
             }
@@ -1193,8 +1178,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       } else {
         validNodes.forEach((item) => {
           const itemNodeId = getNodeId(item)
-          if (treeExpandedMaps[itemNodeId]) {
-            delete treeExpandedMaps[itemNodeId]
+          if (treeExpandedMaps.delete(itemNodeId)) {
             expandNodes.push(item)
           }
         })
@@ -1216,7 +1200,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       evnt.stopPropagation()
       stItems.push(nodeid)
       reactData.currentItems = stItems
-      if (!lazy || !treeExpandLazyLoadedMaps[nodeid]) {
+      if (!lazy || !treeExpandLazyLoadedMaps.has(nodeid)) {
         handleBaseTreeExpand([node], expanded)
       }
       setCurrentNode(node)
@@ -1259,28 +1243,28 @@ export default /* define-vxe-component start */ defineVxeComponent({
             checkMethod
               ? (item) => {
                   const childNodeid = getNodeId(item)
-                  const isSelect = selectCheckboxMaps[childNodeid]
+                  const isSelect = selectCheckboxMaps.has(childNodeid)
                   if (checkMethod({ $cascader: $xeCascader, node: item })) {
                     if (isSelect) {
                       sLen++
-                    } else if (indeterminateRowMaps[childNodeid]) {
+                    } else if (indeterminateRowMaps.has(childNodeid)) {
                       hLen++
                     }
                     vLen++
                   } else {
                     if (isSelect) {
                       sLen++
-                    } else if (indeterminateRowMaps[childNodeid]) {
+                    } else if (indeterminateRowMaps.has(childNodeid)) {
                       hLen++
                     }
                   }
                 }
               : (item) => {
                   const childNodeid = getNodeId(item)
-                  const isSelect = selectCheckboxMaps[childNodeid]
+                  const isSelect = selectCheckboxMaps.has(childNodeid)
                   if (isSelect) {
                     sLen++
-                  } else if (indeterminateRowMaps[childNodeid]) {
+                  } else if (indeterminateRowMaps.has(childNodeid)) {
                     hLen++
                   }
                   vLen++
@@ -1295,7 +1279,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               // 如果存在子项禁用
               if (sLen > 0 && sLen >= vLen) {
                 isSelected = true
-              } else if (selectCheckboxMaps[nodeid]) {
+              } else if (selectCheckboxMaps.has(nodeid)) {
                 isSelected = true
               } else {
                 isSelected = false
@@ -1303,25 +1287,19 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
           } else {
             // 如果无子项
-            isSelected = selectCheckboxMaps[nodeid]
+            isSelected = selectCheckboxMaps.has(nodeid)
           }
           const halfSelect = !isSelected && (sLen > 0 || hLen > 0)
 
           if (isSelected) {
-            selectCheckboxMaps[nodeid] = node
-            if (indeterminateRowMaps[nodeid]) {
-              delete indeterminateRowMaps[nodeid]
-            }
+            selectCheckboxMaps.set(nodeid, node)
+            indeterminateRowMaps.delete(nodeid)
           } else {
-            if (selectCheckboxMaps[nodeid]) {
-              delete selectCheckboxMaps[nodeid]
-            }
+            selectCheckboxMaps.delete(nodeid)
             if (halfSelect) {
-              indeterminateRowMaps[nodeid] = node
+              indeterminateRowMaps.set(nodeid, node)
             } else {
-              if (indeterminateRowMaps[nodeid]) {
-                delete indeterminateRowMaps[nodeid]
-              }
+              indeterminateRowMaps.delete(nodeid)
             }
           }
         })
@@ -1344,18 +1322,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const nodeid = getNodeId(node)
       const childList: any[] = node[transform ? mapChildrenField : childrenField]
       const isExistChild = childList && childList.length > 0
-      const nodeItem = nodeMaps[nodeid] || {}
+      const nodeItem = nodeMaps.get(nodeid) || ({} as VxeCascaderDefines.NodeCacheItem)
       const nLevel = nodeItem.level
       const isDisabled = checkMethod ? !checkMethod({ $cascader: $xeCascader, node }) : !handleVisibleOrCheckMode(checkMode, isExistChild, nLevel)
       if (isDisabled) {
         return
       }
-      let isChecked = false
-      if (selectCheckboxMaps[nodeid]) {
-        delete selectCheckboxMaps[nodeid]
-      } else {
-        isChecked = true
-        selectCheckboxMaps[nodeid] = node
+      const isChecked = !selectCheckboxMaps.delete(nodeid)
+      if (isChecked) {
+        selectCheckboxMaps.set(nodeid, node)
       }
       if (!checkStrictly) {
         XEUtils.eachTree(
@@ -1363,23 +1338,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
           (childNode) => {
             const childNodeid = getNodeId(childNode)
             if (isChecked) {
-              if (!selectCheckboxMaps[childNodeid]) {
-                selectCheckboxMaps[childNodeid] = childNode
-              }
+              selectCheckboxMaps.set(childNodeid, childNode)
             } else {
-              if (selectCheckboxMaps[childNodeid]) {
-                delete selectCheckboxMaps[childNodeid]
-              }
+              selectCheckboxMaps.delete(childNodeid)
             }
           },
           { children: transform ? mapChildrenField : childrenField }
         )
       }
-      selectCheckboxMaps[nodeid] = node
       reactData.updateCheckboxFlag++
       updateCheckboxStatus()
-      const nodeids = XEUtils.keys(selectCheckboxMaps)
-      const value = nodeids
+      const vals: (string | number)[] = []
+      selectCheckboxMaps.forEach((val, key) => {
+        vals.push(key)
+      })
+      const value = vals
       changeEvent(evnt, value, node)
       if (!currentItems.includes(nodeid)) {
         changeCurrentEvent(evnt, node)
@@ -1502,7 +1475,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
         const childrenField = computeChildrenField.value
         const mapChildrenField = computeMapChildrenField.value
-        const parentNodeItem = nodeMaps[getNodeId(node)]
+        const parentNodeid = getNodeId(node)
+        const parentNodeItem = nodeMaps.get(parentNodeid)
         const parentLevel = parentNodeItem ? parentNodeItem.level : 0
         const parentNodes = parentNodeItem ? parentNodeItem.nodes : []
         return createNode(childRecords).then((nodeList) => {
@@ -1510,20 +1484,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
             nodeList,
             (childRow, index, items, path, parent, nodes) => {
               const itemNodeId = getNodeId(childRow)
-              nodeMaps[itemNodeId] = {
+              nodeMaps.set(itemNodeId, {
                 item: childRow,
                 index: -1,
                 $index: -1,
                 _index: -1,
                 items,
-                parent: parent || parentNodeItem.item,
+                parent: parent || (parentNodeItem ? parentNodeItem.item : null),
                 nodes: parentNodes.concat(nodes),
                 level: parentLevel + nodes.length,
                 treeIndex: -1,
                 lineCount: 0,
                 treeLoaded: false,
                 fullLabel: nodes.map((item) => item[labelField]).join(separator || ' / ')
-              }
+              })
             },
             { children: childrenField }
           )
@@ -1632,8 +1606,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const isExistChild = childList && childList.length > 0
       const iconSlot = slots.icon
       const titleSlot = slots.title
-      const isExpand = updateExpandedFlag && treeExpandedMaps[nodeid]
-      const nodeItem = nodeMaps[nodeid] || {}
+      const isExpand = updateExpandedFlag && treeExpandedMaps.has(nodeid)
+      const nodeItem = nodeMaps.get(nodeid) || ({} as VxeCascaderDefines.NodeCacheItem)
       const nodeTitle = node[labelField]
       const nLevel = nodeItem.level
 
@@ -1645,15 +1619,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       let isCheckboxChecked = false
       let isIndeterminate = false
       if (multiple) {
-        isCheckboxChecked = !!(updateCheckboxFlag && selectCheckboxMaps[nodeid])
-        isIndeterminate = !!(updateCheckboxFlag && indeterminateRowMaps[nodeid])
+        isCheckboxChecked = !!(updateCheckboxFlag && selectCheckboxMaps.has(nodeid))
+        isIndeterminate = !!(updateCheckboxFlag && indeterminateRowMaps.has(nodeid))
       }
 
       let hasLazyChilds = false
       let isLazyLoading = false
       let isLazyLoaded = false
       if (lazy) {
-        isLazyLoading = !!treeExpandLazyLoadedMaps[nodeid]
+        isLazyLoading = !!treeExpandLazyLoadedMaps.has(nodeid)
         hasLazyChilds = node[hasChildField]
         isLazyLoaded = !!nodeItem.treeLoaded
       }

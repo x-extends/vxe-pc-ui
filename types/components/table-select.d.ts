@@ -158,17 +158,7 @@ export interface TableSelectReactData {
 export interface TableSelectInternalData {
   fullData: any[]
   afterVisibleList: any[]
-  fullValMaps: Record<
-    string,
-    {
-      item: any
-      index: number
-      _index: number
-      items: any[]
-      parent: any
-      nodes: any[]
-    }
-  >
+  fullValMaps: Map<string, VxeTableSelectDefines.RowCacheObj>
   hpTimeout?: undefined | number
   vpTimeout?: undefined | number
 }
@@ -194,6 +184,15 @@ export type VxeTableSelectEmits = [
 ]
 
 export namespace VxeTableSelectDefines {
+  export interface RowCacheObj {
+    item: any
+    index: number
+    _index: number
+    items: any[]
+    parent: any
+    nodes: any[]
+  }
+
   export interface TableSelectEventParams extends VxeComponentEventParams {
     $tableSelect: VxeTableSelectConstructor
   }

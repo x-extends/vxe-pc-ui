@@ -14,7 +14,6 @@ import type {
   VxeSelectConstructor,
   SelectInternalData,
   SelectReactData,
-  VxeSelectDefines,
   VxeButtonEvents,
   ValueOf,
   VxeSelectEmits,
@@ -85,10 +84,10 @@ function createInternalData(): SelectInternalData {
     synchData: [],
     fullData: [],
     afterVisibleList: [],
-    optAddMaps: {},
-    optGroupKeyMaps: {},
-    optFullValMaps: {},
-    remoteValMaps: {},
+    optAddMaps: new Map(),
+    optGroupKeyMaps: new Map(),
+    optFullValMaps: new Map(),
+    remoteValMaps: new Map(),
 
     // 滚动条
     // scrollObserver: undefined,
@@ -644,7 +643,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { remoteValMaps, optFullValMaps } = internalData
       const valueField = computeValueField.value
       const labelField = computeLabelField.value
-      const remoteItem = remoteValMaps[value] || optFullValMaps[value]
+      const remoteItem = remoteValMaps.get(value) || optFullValMaps.get(value)
       const item = remoteItem ? remoteItem.item : null
       if (item) {
         return XEUtils.toValueString(item[labelField])
@@ -663,7 +662,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { optFullValMaps } = internalData
       const valueField = computeValueField.value
       const labelField = computeLabelField.value
-      const cacheItem = reactData.reactFlag ? optFullValMaps[value] : null
+      const cacheItem = reactData.reactFlag ? optFullValMaps.get(value) : null
       if (cacheItem) {
         return cacheItem.item[labelField as 'label']
       }
@@ -677,12 +676,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const cacheItemMap = (datas: any[]) => {
+      const { optGroupKeyMaps, optFullValMaps } = internalData
       const groupOptionsField = computeGroupOptionsField.value
       const valueField = computeValueField.value
       const key = getOptKey()
-      const groupKeyMaps: Record<string, any> = {}
-      const fullKeyMaps: Record<string, VxeSelectDefines.OptCacheItem> = {}
       const list: any[] = []
+      optGroupKeyMaps.clear()
+      optFullValMaps.clear()
       const handleOptItem = (item: any) => {
         list.push(item)
         let optid = getOptId(item)
@@ -690,22 +690,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
           optid = getOptUniqueId()
           item[key] = optid
         }
-        fullKeyMaps[item[valueField]] = {
+        optFullValMaps.set(item[valueField], {
           key: optid,
           item,
           _index: -1
-        }
+        })
       }
       datas.forEach((group: any) => {
         handleOptItem(group)
         if (group[groupOptionsField]) {
-          groupKeyMaps[group[key]] = group
+          optGroupKeyMaps.set(group[key], group)
           group[groupOptionsField].forEach(handleOptItem)
         }
       })
       internalData.fullData = list
-      internalData.optGroupKeyMaps = groupKeyMaps
-      internalData.optFullValMaps = fullKeyMaps
       reactData.reactFlag++
       handleOption()
     }
@@ -749,7 +747,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
       avList.forEach((item, index) => {
-        const cacheItem = optFullValMaps[item[valueField]]
+        const cacheItem = optFullValMaps.get(item[valueField])
         if (cacheItem) {
           cacheItem._index = index
         }
@@ -804,7 +802,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const { optFullValMaps } = internalData
         const selectVals = computeSelectVals.value
         if (selectVals.length && isAniVisible && visiblePanel) {
-          const cacheItem = reactData.reactFlag ? optFullValMaps[`${selectVals[0]}`] : null
+          const cacheItem = reactData.reactFlag ? optFullValMaps.get(selectVals[0]) : null
           if (cacheItem) {
             reactData.currentOption = cacheItem.item
             handleScrollToOption(cacheItem.item)
@@ -896,7 +894,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const clearValueEvent = (evnt: Event, selectValue: any) => {
-      internalData.remoteValMaps = {}
+      const { remoteValMaps } = internalData
+      remoteValMaps.clear()
       changeEvent(evnt, selectValue, null)
       dispatchEvent('clear', { value: selectValue }, evnt)
     }
@@ -960,18 +959,18 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { remoteValMaps } = internalData
       const valueField = computeValueField.value
       const selectValue = option[valueField]
-      const remoteItem = remoteValMaps[selectValue]
+      const remoteItem = remoteValMaps.get(selectValue)
       if (!reactData.visiblePanel) {
         return
       }
       if (remoteItem) {
         remoteItem.item = option
       } else {
-        remoteValMaps[selectValue] = {
+        remoteValMaps.set(selectValue, {
           key: getOptId(option),
           item: option,
           _index: -1
-        }
+        })
       }
       if (multiple) {
         let multipleValue: any[] = []
@@ -1026,9 +1025,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (allowCreate && optList.length) {
         const firstItem = optList[0]
         const optid = getOptId(firstItem)
-        if (optAddMaps[optid]) {
+        const oaOption = optAddMaps.get(optid)
+        if (oaOption) {
           offsetAddIndex = 1
-          fullList = [optAddMaps[optid]].concat(fullList)
+          fullList = [oaOption].concat(fullList)
         }
       }
       if (!option) {
@@ -1049,7 +1049,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
       let avIndex = 0
-      const cacheItem = option ? optFullValMaps[option[valueField]] : null
+      const cacheItem = option ? optFullValMaps.get(option[valueField]) : null
       if (cacheItem) {
         avIndex = cacheItem._index + offsetAddIndex
       }
@@ -1234,10 +1234,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
             reactData.searchLoading = false
             handleOption()
             updateYData()
+            reScrollFlag.value++
           })
       } else {
         handleOption()
         updateYData()
+        reScrollFlag.value++
       }
     }
 
@@ -1284,14 +1286,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const restList = scrollYLoad ? afterVisibleList.slice(scrollYStore.startIndex, scrollYStore.endIndex) : afterVisibleList.slice(0)
       if (filterable && allowCreate && searchValue) {
         if (!restList.some((option) => option[labelField] === searchValue)) {
-          const addItem =
-            optAddMaps[searchValue] ||
-            reactive({
-              [getOptKey()]: searchValue,
-              [labelField]: searchValue,
-              [valueField]: searchValue
-            })
-          optAddMaps[searchValue] = addItem
+          const addItem = optAddMaps.get(searchValue) || reactive({
+            [getOptKey()]: searchValue,
+            [labelField]: searchValue,
+            [valueField]: searchValue
+          })
+          optAddMaps.set(searchValue, addItem)
           restList.unshift(addItem)
         }
       }
@@ -1340,7 +1340,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const handleScrollToOption = (option: any, isDwArrow?: boolean) => {
       const { optFullValMaps, scrollYStore } = internalData
       const valueField = computeValueField.value
-      const cacheItem = optFullValMaps[option[valueField]]
+      const cacheItem = optFullValMaps.get(option[valueField])
       if (cacheItem) {
         const optid = cacheItem.key
         const avIndex = cacheItem._index
@@ -1550,7 +1550,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const hasOptGroupById = (optid: any) => {
       const { optGroupKeyMaps } = internalData
-      return !!optGroupKeyMaps[optid]
+      return !!optGroupKeyMaps.has(optid)
     }
 
     const selectMethods: SelectMethods = {
@@ -1734,7 +1734,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const optid = getOptId(option)
         const optionValue = option[valueField as 'value']
         const isOptGroup = hasOptGroupById(optid)
-        const isAdd = !!(allowCreate && optAddMaps[optid])
+        const isAdd = !!(allowCreate && optAddMaps.has(optid))
         const isSelected = !isAdd && selectVals.indexOf(optionValue) > -1
         const isVisible = isAdd || !isOptGroup || isOptionVisible(option)
         const isDisabled = !isAdd && checkOptionDisabled(isSelected, option)

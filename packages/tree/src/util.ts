@@ -15,7 +15,7 @@ function countTreeExpand($xeTree: VxeTreeConstructor, prevNode: any) {
   const childrenField = computeChildrenField.value
   const mapChildrenField = computeMapChildrenField.value
   const nodeChildren = prevNode[transform ? mapChildrenField : childrenField]
-  if (nodeChildren && updateExpandedFlag && treeExpandedMaps[$xeTree.getNodeId(prevNode)]) {
+  if (nodeChildren && updateExpandedFlag && treeExpandedMaps.has($xeTree.getNodeId(prevNode))) {
     for (let index = 0; index < nodeChildren.length; index++) {
       count += countTreeExpand($xeTree, nodeChildren[index])
     }

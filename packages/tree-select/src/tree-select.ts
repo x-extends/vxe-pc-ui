@@ -68,8 +68,8 @@ function createInternalData(): TreeSelectInternalData {
   return {
     // hpTimeout: undefined,
     fullOptionList: [],
-    fullNodeMaps: {},
-    lazyNodeMaps: {}
+    fullNodeMaps: new Map(),
+    lazyNodeMaps: new Map()
   }
 }
 
@@ -365,12 +365,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const selectVals = computeSelectVals.value
       return selectVals
         .map((val) => {
-          const cacheItem = fullNodeMaps[val]
+          const cacheItem = fullNodeMaps.get(val)
           if (fullOptFlag && cacheItem) {
             return showFullLabel ? cacheItem.fullLabel : cacheItem.item[labelField]
           }
           if (lazyOptFlag) {
-            const lazyCacheItem = lazyNodeMaps[val]
+            const lazyCacheItem = lazyNodeMaps.get(val)
             if (lazyCacheItem) {
               return showFullLabel ? lazyCacheItem.fullLabel : lazyCacheItem.item[labelField]
             }
@@ -446,29 +446,29 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const valueField = computeValueField.value
       const labelField = computeLabelField.value
       const { transform } = treeOpts
-      const nodeMaps: Record<string, VxeTreeSelectDefines.NodeCacheObj> = {}
-      const keyMaps: Record<string, boolean> = {}
+      const keySets = new Set<string | number>()
+      const nodeMaps: Map<string, VxeTreeSelectDefines.NodeCacheObj> = new Map()
       const handleOptNode = (item: any, index: number, items: any[], path: string[], parentItem: any, nodes: any[]) => {
         let nodeid = getNodeid(item)
         if (!nodeid) {
           nodeid = getOptUniqueId()
         }
-        if (keyMaps[nodeid]) {
+        if (keySets.has(nodeid)) {
           errLog('vxe.error.repeatKey', [nodeKeyField, nodeid])
         }
-        keyMaps[nodeid] = true
+        keySets.add(nodeid)
         const value = item[valueField]
-        if (nodeMaps[value]) {
+        if (nodeMaps.has(value)) {
           errLog('vxe.error.repeatKey', [valueField, value])
         }
-        nodeMaps[value] = {
+        nodeMaps.set(value, {
           item,
           index,
           items,
           parent: parentItem,
           nodes,
           fullLabel: nodes.map((item) => item[labelField]).join(separator || ' / ')
-        }
+        })
       }
       if (optList) {
         if (transform) {

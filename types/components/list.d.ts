@@ -300,8 +300,8 @@ export interface ListReactData {
 export interface ListInternalData {
   fullData: any[]
   afterList: any[]
-  fullKeyMaps: Record<string, any>
-  rowMaps: Record<string, VxeListDefines.RowCacheItem>
+  fullKeyMaps: Map<string | number, any>
+  rowMaps: Map<string | number, VxeListDefines.RowCacheItem>
 
   resizeObserver?: ResizeObserver
 
@@ -322,10 +322,10 @@ export interface ListInternalData {
     rowHeight: number
   }
   currentRow: any
-  selectCheckboxMaps: Record<string, any>
+  selectCheckboxMaps: Map<string | number, any>
 
-  insertRowMaps: Record<string, any>
-  removeRowMaps: Record<string, any>
+  insertRowMaps: Map<string | number, any>
+  removeRowMaps: Map<string | number, any>
 
   prevDragRow?: any
   prevDragPos?: 'top' | 'bottom' | ''
