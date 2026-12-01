@@ -26,17 +26,6 @@
   }
 }
 
-/*radio-group*/
-.vxe-radio-group {
-  display: inline-flex;
-  vertical-align: middle;
-  line-height: 1;
-  font-size: 0;
-  &.type--button {
-    border-radius: var(--vxe-ui-base-border-radius);
-  }
-}
-
 .vxe-radio--readonly {
   color: var(--vxe-ui-font-color);
   display: inline-flex;

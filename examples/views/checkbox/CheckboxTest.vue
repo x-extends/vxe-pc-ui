@@ -12,7 +12,7 @@
     </p>
 
     <p>
-      <vxe-checkbox v-model="demo1.value9" content="复选1"></vxe-checkbox>
+      <vxe-checkbox v-model="demo1.value9" content="复选1" disabled></vxe-checkbox>
       <vxe-checkbox v-model="demo1.value10" content="复选2" disabled></vxe-checkbox>
       <vxe-checkbox v-model="demo1.value11" content="自定义值" checked-value="1" unchecked-value="0"></vxe-checkbox>
     </p>
@@ -29,7 +29,7 @@
     </p>
 
     <p>
-      <vxe-checkbox-group v-model="demo1.value20" :max="3">
+      <vxe-checkbox-group v-model="demo1.value20" :max="3" vertical>
         <vxe-checkbox label="1" content="HTML"></vxe-checkbox>
         <vxe-checkbox label="2" content="CSS"></vxe-checkbox>
         <vxe-checkbox label="3" content="Javascript"></vxe-checkbox>
@@ -49,16 +49,19 @@
         <vxe-checkbox-button label="2" content="按钮2"></vxe-checkbox-button>
         <vxe-checkbox-button label="3" content="按钮3"></vxe-checkbox-button>
       </vxe-checkbox-group>
-      <vxe-checkbox-group v-model="demo1.value23" size="small">
-        <vxe-checkbox-button label="1" content="按钮1"></vxe-checkbox-button>
+      <vxe-checkbox-group v-model="demo1.value23" status="error" size="small">
+        <vxe-checkbox-button label="1" content="按钮1" icon="vxe-icon-home"></vxe-checkbox-button>
         <vxe-checkbox-button label="2" content="按钮2"></vxe-checkbox-button>
         <vxe-checkbox-button label="3" content="按钮3"></vxe-checkbox-button>
       </vxe-checkbox-group>
-      <vxe-checkbox-group v-model="demo1.value24" size="mini">
-        <vxe-checkbox-button label="1" content="按钮1"></vxe-checkbox-button>
-        <vxe-checkbox-button label="2" content="按钮2"></vxe-checkbox-button>
-        <vxe-checkbox-button label="3" content="按钮3"></vxe-checkbox-button>
+      <vxe-checkbox-group v-model="demo1.value24" status="success" size="mini" vertical>
+        <vxe-checkbox-button checked-value="1" content="按钮1" icon="vxe-icon-home"></vxe-checkbox-button>
+        <vxe-checkbox-button checked-value="2" content="按钮2"></vxe-checkbox-button>
+        <vxe-checkbox-button checked-value="3" content="按钮3"></vxe-checkbox-button>
       </vxe-checkbox-group>
+    </p>
+    <p>
+      <vxe-checkbox-group v-model="demo1.value25" :options="demo1.opts1" :default-config="{selectMode: 'first'}"></vxe-checkbox-group>
     </p>
   </div>
 </template>
@@ -93,7 +96,8 @@ export default Vue.extend({
           { value: '3', label: 'Javascript' },
           { value: '4', label: 'SASS' },
           { value: '5', label: 'LESS' }
-        ]
+        ],
+        value25: null
       }
     }
   }

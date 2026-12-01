@@ -8,7 +8,7 @@
     </p>
 
     <p>
-      <vxe-radio name="n2" v-model="demo1.value2" label="1" content="单选1"></vxe-radio>
+      <vxe-radio name="n2" v-model="demo1.value2" label="1" content="单选1" disabled></vxe-radio>
       <vxe-radio name="n2" v-model="demo1.value2" label="2" content="禁用2" disabled></vxe-radio>
       <vxe-radio name="n2" v-model="demo1.value2" label="3" content="单选3"></vxe-radio>
     </p>
@@ -25,7 +25,7 @@
     </p>
 
     <p>
-      <vxe-radio-group v-model="demo1.value9" :strict="false">
+      <vxe-radio-group v-model="demo1.value9" :strict="false" vertical>
         <vxe-radio label="1" content="HTML"></vxe-radio>
         <vxe-radio label="2" content="CSS"></vxe-radio>
         <vxe-radio label="3" content="Javascript"></vxe-radio>
@@ -35,7 +35,7 @@
     </p>
 
     <p>
-      <vxe-radio-group v-model="demo1.value4">
+      <vxe-radio-group v-model="demo1.value4" >
         <vxe-radio-button label="1" content="按钮1"></vxe-radio-button>
         <vxe-radio-button label="2" content="按钮2"></vxe-radio-button>
         <vxe-radio-button label="3" content="按钮3"></vxe-radio-button>
@@ -45,16 +45,19 @@
         <vxe-radio-button label="2" content="按钮2"></vxe-radio-button>
         <vxe-radio-button label="3" content="按钮3"></vxe-radio-button>
       </vxe-radio-group>
-      <vxe-radio-group v-model="demo1.value6" size="small" :strict="false">
-        <vxe-radio-button label="1" content="按钮1"></vxe-radio-button>
+      <vxe-radio-group v-model="demo1.value6" size="small" status="error" :strict="false" disabled>
+        <vxe-radio-button label="1" icon="vxe-icon-home"></vxe-radio-button>
         <vxe-radio-button label="2" content="按钮2"></vxe-radio-button>
         <vxe-radio-button label="3" content="按钮3"></vxe-radio-button>
       </vxe-radio-group>
-      <vxe-radio-group v-model="demo1.value7" size="mini" :strict="false">
-        <vxe-radio-button label="1" content="按钮1"></vxe-radio-button>
-        <vxe-radio-button label="2" content="按钮2"></vxe-radio-button>
-        <vxe-radio-button label="3" content="按钮3"></vxe-radio-button>
+      <vxe-radio-group v-model="demo1.value7" size="mini" status="success" :strict="false" vertical>
+        <vxe-radio-button checked-value="1" content="按钮1" icon="vxe-icon-home"></vxe-radio-button>
+        <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
+        <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>
       </vxe-radio-group>
+    </p>
+    <p>
+      <vxe-checkbox-group v-model="demo1.value10" :options="demo1.opts1" :default-config="{selectMode: 'last'}"></vxe-checkbox-group>
     </p>
   </div>
 </template>
@@ -80,7 +83,8 @@ export default Vue.extend({
           { value: '3', label: 'Javascript' },
           { value: '4', label: 'SASS' },
           { value: '5', label: 'LESS' }
-        ]
+        ],
+        value10: null
       }
     }
   }

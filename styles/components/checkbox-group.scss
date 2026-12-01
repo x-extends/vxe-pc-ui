@@ -1,0 +1,24 @@
+.vxe-checkbox-group {
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+  &.type--button {
+    border-radius: var(--vxe-ui-base-border-radius);
+  }
+  &.is--vertical {
+    flex-direction: column;
+    & > .vxe-checkbox--default,
+    & > .vxe-checkbox--button {
+      margin-left: 0;
+      margin-right: 0;
+      margin-bottom: var(--vxe-ui-checkbox-current-margin-right);
+    }
+    & > .vxe-checkbox--button {
+      width: 100%;
+      & > .vxe-checkbox--label {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  }
+}

@@ -36,6 +36,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeCheckboxGroupPropTypes.Disabled>,
       default: null
     },
+    vertical: {
+      type: Boolean as PropType<VxeCheckboxGroupPropTypes.Vertical>,
+      default: () => getConfig().checkboxGroup.vertical
+    },
     status: {
       type: String as PropType<VxeCheckboxGroupPropTypes.Status>,
       default: () => getConfig().checkboxGroup.status
@@ -251,7 +255,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeCheckboxGroup
       const slots = $xeCheckboxGroup.$scopedSlots
 
-      const { status, options, type } = props
+      const { status, options, type, vertical } = props
       const defaultSlot = slots.default
       const valueField = $xeCheckboxGroup.computeValueField
       const labelField = $xeCheckboxGroup.computeLabelField
@@ -266,9 +270,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         {
           class: [
             'vxe-checkbox-group',
-            `type--${type === 'button' ? type : ''}`,
+            type ? (`type--${type === 'button' ? type : ''}`) : '',
             {
               [`theme--${status}`]: status,
+              'is--vertical': vertical,
               'is--readonly': isReadonly,
               'is--disabled': isDisabled
             }

@@ -38,6 +38,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: String as PropType<VxeRadioGroupPropTypes.Status>,
       default: () => getConfig().radioGroup.status
     },
+    vertical: {
+      type: Boolean as PropType<VxeRadioGroupPropTypes.Vertical>,
+      default: () => getConfig().radioGroup.vertical
+    },
     options: Array as PropType<VxeRadioGroupPropTypes.Options>,
     optionProps: Object as PropType<VxeRadioGroupPropTypes.OptionProps>,
     strict: {
@@ -230,7 +234,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeRadioGroup
       const slots = $xeRadioGroup.$scopedSlots
 
-      const { options, type, status } = props
+      const { options, type, status, vertical } = props
       const vSize = $xeRadioGroup.computeSize
       const defaultSlot = slots.default
       const valueField = $xeRadioGroup.computeValueField
@@ -245,10 +249,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
         {
           class: [
             'vxe-radio-group',
-            `type--${type === 'button' ? type : ''}`,
+            type ? (`type--${type === 'button' ? type : ''}`) : '',
             {
               [`theme--${status}`]: status,
-              [`size--${vSize}`]: vSize
+              [`size--${vSize}`]: vSize,
+              'is--vertical': vertical
             }
           ]
         },

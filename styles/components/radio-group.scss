@@ -1,0 +1,38 @@
+.vxe-radio-group {
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+  &.type--button {
+    border-radius: var(--vxe-ui-base-border-radius);
+  }
+  &.is--vertical {
+    flex-direction: column;
+    & > .vxe-radio--default,
+    & > .vxe-radio--button {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    & > .vxe-radio--default {
+      margin-bottom: var(--vxe-ui-radio-current-margin-right);
+    }
+    & > .vxe-radio--button {
+      width: 100%;
+      &:first-child {
+        .vxe-radio--label {
+          border-top: 1px solid var(--vxe-ui-input-border-color);
+          border-radius: var(--vxe-ui-base-border-radius) var(--vxe-ui-base-border-radius) 0 0;
+        }
+      }
+      &:last-child {
+        .vxe-radio--label {
+          border-radius: 0 0 var(--vxe-ui-base-border-radius) var(--vxe-ui-base-border-radius);
+        }
+      }
+      .vxe-radio--label {
+        width: 100%;
+        text-align: center;
+        border-width: 0 1px 1px 1px;
+      }
+    }
+  }
+}
