@@ -1040,16 +1040,21 @@ export namespace VxeTreeSlotTypes {
     node: any
     isExpand: boolean
   }
-  export interface TitleSlotParams extends DefaultSlotParams {}
-  export interface ExtraSlotParams extends DefaultSlotParams {}
+  export interface TitleSlotParams extends DefaultSlotParams { }
+  export interface ExtraSlotParams extends DefaultSlotParams { }
 
-  export interface HeaderSlotParams {}
-  export interface FooterSlotParams {}
-  export interface LoadingSlotParams {}
+  export interface HeaderSlotParams { }
+  export interface FooterSlotParams { }
+  export interface LoadingSlotParams { }
   export interface TooltipSlotParams {
     node: any
   }
-  export interface EmptySlotParams {}
+  export interface EmptySlotParams { }
+
+  export interface DragTipSlotParams {
+    node: any
+    tipContent: string
+  }
 }
 
 export interface VxeTreeSlots {
@@ -1061,6 +1066,8 @@ export interface VxeTreeSlots {
   loading?: (params: VxeTreeSlotTypes.LoadingSlotParams) => any
   tooltip?: (params: VxeTreeSlotTypes.TooltipSlotParams) => any
   empty?: (params: VxeTreeSlotTypes.EmptySlotParams) => any
+  dragTip?: (params: VxeTreeSlotTypes.DragTipSlotParams) => any
+  'drag-tip'?: (params: VxeTreeSlotTypes.DragTipSlotParams) => any
 }
 
 export const Tree: typeof VxeTree
