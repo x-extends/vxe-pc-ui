@@ -1053,6 +1053,11 @@ export namespace VxeTreeSlotTypes {
     node: any
   }
   export interface EmptySlotParams { }
+
+  export interface DragTipSlotParams {
+    node: any
+    tipContent: string
+  }
 }
 
 export interface VxeTreeSlots {
@@ -1064,6 +1069,8 @@ export interface VxeTreeSlots {
   loading?: (params: VxeTreeSlotTypes.LoadingSlotParams) => any
   tooltip?: (params: VxeTreeSlotTypes.TooltipSlotParams) => any
   empty?: (params: VxeTreeSlotTypes.EmptySlotParams) => any
+  dragTip?: (params: VxeTreeSlotTypes.DragTipSlotParams) => any
+  'drag-tip'?: (params: VxeTreeSlotTypes.DragTipSlotParams) => any
 }
 
 export const Tree: typeof VxeTree

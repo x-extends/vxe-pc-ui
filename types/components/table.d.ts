@@ -7468,13 +7468,22 @@ export namespace VxeTableSlotTypes {
   export interface EmptySlotParams<D = any> extends BaseSlotParams<D> {}
   export interface LoadingSlotParams<D = any> extends BaseSlotParams<D> {}
 
+  export interface RowDragTipSlotParams<D = any> extends BaseSlotParams<D> {
+    row: D
+    tipContent: string
+  }
   export interface RowDragIconSlotParams<D = any> extends BaseSlotParams<D> {
     row: D
     column: VxeTableDefines.ColumnInfo
   }
+  export interface ColumnDragTipSlotParams<D = any> extends BaseSlotParams<D> {
+    column: VxeTableDefines.ColumnInfo
+    tipContent: string
+  }
   export interface ColumnDragIconSlotParams<D = any> extends BaseSlotParams<D> {
     column: VxeTableDefines.ColumnInfo
   }
+
   export interface ColumnGroupContentSlotParams<D = any> extends BaseSlotParams<D> {
     row: D
     column: VxeTableDefines.ColumnInfo
@@ -7539,12 +7548,16 @@ export interface VxeTableSlots<D = any> {
    */
   rowDragIcon?: (params: VxeTableSlotTypes.RowDragIconSlotParams<D>) => any
   'row-drag-icon'?: (params: VxeTableSlotTypes.RowDragIconSlotParams<D>) => any
+  rowDragTip?: (params: VxeTableSlotTypes.RowDragTipSlotParams<D>) => any
+  'row-drag-tip'?: (params: VxeTableSlotTypes.RowDragTipSlotParams<D>) => any
 
   /**
    * 只对 column-config.drag 开启后有效，自定义列拖拽按钮图标
    */
   columnDragIcon?: (params: VxeTableSlotTypes.ColumnDragIconSlotParams<D>) => any
   'column-drag-icon'?: (params: VxeTableSlotTypes.ColumnDragIconSlotParams<D>) => any
+  columnDragTip?: (params: VxeTableSlotTypes.ColumnDragTipSlotParams<D>) => any
+  'column-drag-tip'?: (params: VxeTableSlotTypes.ColumnDragTipSlotParams<D>) => any
 
   /**
    * 用于 show-header-overflow=tooltip，自定义表头单元格提示内容模板

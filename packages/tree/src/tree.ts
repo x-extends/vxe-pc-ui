@@ -3752,6 +3752,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { dragNode, dragTipText } = reactData
       const dragOpts = computeDragOpts.value
       const dNode = dragNode
+      const dragTipSlot = slots.dragTip || slots['drag-tip']
       if (drag) {
         return h('div', {
           class: 'vxe-tree--drag-wrapper'
@@ -3772,24 +3773,26 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }, [
               h('div', {
                 class: 'vxe-tree--drag-sort-tip-wrapper'
-              }, [
-                h('div', {
-                  class: 'vxe-tree--drag-sort-tip-status'
-                }, [
-                  h('span', {
-                    class: ['vxe-tree--drag-sort-tip-normal-status', getIcon().TREE_DRAG_STATUS_NODE]
-                  }),
-                  h('span', {
-                    class: ['vxe-tree--drag-sort-tip-sub-status', getIcon().TREE_DRAG_STATUS_SUB_NODE]
-                  }),
-                  h('span', {
-                    class: ['vxe-tree--drag-sort-tip-disabled-status', getIcon().TREE_DRAG_DISABLED]
-                  })
-                ]),
-                h('div', {
-                  class: 'vxe-tree--drag-sort-tip-content'
-                }, dragTipText)
-              ])
+              }, dragTipSlot
+                ? dragTipSlot({ node: dragNode, tipContent: dragTipText })
+                : [
+                    h('div', {
+                      class: 'vxe-tree--drag-sort-tip-status'
+                    }, [
+                      h('span', {
+                        class: ['vxe-tree--drag-sort-tip-normal-status', getIcon().TREE_DRAG_STATUS_NODE]
+                      }),
+                      h('span', {
+                        class: ['vxe-tree--drag-sort-tip-sub-status', getIcon().TREE_DRAG_STATUS_SUB_NODE]
+                      }),
+                      h('span', {
+                        class: ['vxe-tree--drag-sort-tip-disabled-status', getIcon().TREE_DRAG_DISABLED]
+                      })
+                    ]),
+                    h('div', {
+                      class: 'vxe-tree--drag-sort-tip-content'
+                    }, dragTipText)
+                  ])
             ])
             : renderEmptyElement($xeTree)
         ])
