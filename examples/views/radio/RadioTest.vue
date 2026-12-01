@@ -25,7 +25,7 @@
     </p>
 
     <p>
-      <vxe-radio-group v-model="demo1.value9" :strict="false">
+      <vxe-radio-group v-model="demo1.value9" :strict="false" vertical>
         <vxe-radio label="1" content="HTML"></vxe-radio>
         <vxe-radio label="2" content="CSS"></vxe-radio>
         <vxe-radio label="3" content="Javascript"></vxe-radio>
@@ -50,7 +50,7 @@
         <vxe-radio-button label="2" content="按钮2"></vxe-radio-button>
         <vxe-radio-button label="3" content="按钮3"></vxe-radio-button>
       </vxe-radio-group>
-      <vxe-radio-group v-model="demo1.value7" size="mini" status="success" :strict="false">
+      <vxe-radio-group v-model="demo1.value7" size="mini" status="success" :strict="false" vertical>
         <vxe-radio-button checked-value="1" content="按钮1" icon="vxe-icon-home"></vxe-radio-button>
         <vxe-radio-button checked-value="2" content="按钮2"></vxe-radio-button>
         <vxe-radio-button checked-value="3" content="按钮3"></vxe-radio-button>

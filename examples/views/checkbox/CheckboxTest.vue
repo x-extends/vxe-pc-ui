@@ -29,7 +29,7 @@
     </p>
 
     <p>
-      <vxe-checkbox-group v-model="demo1.value20" :max="3">
+      <vxe-checkbox-group v-model="demo1.value20" :max="3" vertical>
         <vxe-checkbox label="1" content="HTML"></vxe-checkbox>
         <vxe-checkbox label="2" content="CSS"></vxe-checkbox>
         <vxe-checkbox label="3" content="Javascript"></vxe-checkbox>
@@ -54,7 +54,7 @@
         <vxe-checkbox-button label="2" content="按钮2"></vxe-checkbox-button>
         <vxe-checkbox-button label="3" content="按钮3"></vxe-checkbox-button>
       </vxe-checkbox-group>
-      <vxe-checkbox-group v-model="demo1.value24" status="success" size="mini">
+      <vxe-checkbox-group v-model="demo1.value24" status="success" size="mini" vertical>
         <vxe-checkbox-button checked-value="1" content="按钮1" icon="vxe-icon-home"></vxe-checkbox-button>
         <vxe-checkbox-button checked-value="2" content="按钮2"></vxe-checkbox-button>
         <vxe-checkbox-button checked-value="3" content="按钮3"></vxe-checkbox-button>

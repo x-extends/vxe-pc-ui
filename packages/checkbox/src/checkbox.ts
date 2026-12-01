@@ -68,7 +68,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeCheckValue = computed(() => {
       const { checkedValue, label } = props
-      return XEUtils.isUndefined(checkedValue) ? label : checkedValue
+      return label === null ? checkedValue : label
     })
 
     const computeIsChecked = computed(() => {

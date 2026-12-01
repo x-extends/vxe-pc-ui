@@ -45,6 +45,7 @@ export namespace VxeCheckboxGroupPropTypes {
   export type Max = string | number
   export type Disabled = boolean
   export type Readonly = boolean
+  export type Vertical = boolean
   export type Type = 'button' | 'default' | '' | null
   export interface DefaultConfig {
     /**
@@ -69,6 +70,7 @@ export type VxeCheckboxGroupProps = {
    */
   disabled?: VxeCheckboxGroupPropTypes.Disabled
   readonly?: VxeCheckboxGroupPropTypes.Readonly
+  vertical?: VxeCheckboxGroupPropTypes.Vertical
   type?: VxeCheckboxGroupPropTypes.Type
   defaultConfig?: VxeCheckboxGroupPropTypes.DefaultConfig
 }

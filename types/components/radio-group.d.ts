@@ -47,6 +47,7 @@ export namespace VxeRadioGroupPropTypes {
   export type Strict = boolean
   export type Disabled = boolean
   export type Readonly = boolean
+  export type Vertical = boolean
   export interface DefaultConfig {
     /**
      * 默认选择模式，默认选中行为只会在初始化时触发一次
@@ -68,6 +69,7 @@ export interface VxeRadioGroupProps {
   modelValue?: VxeRadioGroupPropTypes.ModelValue
   disabled?: VxeRadioGroupPropTypes.Disabled
   readonly?: VxeRadioGroupPropTypes.Readonly
+  vertical?: VxeRadioGroupPropTypes.Vertical
   defaultConfig?: VxeRadioGroupPropTypes.DefaultConfig
 }
 

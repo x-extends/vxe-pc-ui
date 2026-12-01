@@ -1,0 +1,38 @@
+.vxe-checkbox-group {
+  display: inline-flex;
+  vertical-align: middle;
+  line-height: 1;
+  &.type--button {
+    border-radius: var(--vxe-ui-base-border-radius);
+  }
+  &.is--vertical {
+    flex-direction: column;
+    .vxe-checkbox--default,
+    .vxe-checkbox--button {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    & > .vxe-checkbox--default {
+      margin-bottom: var(--vxe-ui-checkbox-current-margin-right);
+    }
+    & > .vxe-checkbox--button {
+      width: 100%;
+      &:first-child {
+        .vxe-checkbox--label {
+          border-top: 1px solid var(--vxe-ui-input-border-color);
+          border-radius: var(--vxe-ui-base-border-radius) var(--vxe-ui-base-border-radius) 0 0;
+        }
+      }
+      &:last-child {
+        .vxe-checkbox--label {
+          border-radius: 0 0 var(--vxe-ui-base-border-radius) var(--vxe-ui-base-border-radius);
+        }
+      }
+      .vxe-checkbox--label {
+        width: 100%;
+        text-align: center;
+        border-width: 0 1px 1px 1px;
+      }
+    }
+  }
+}

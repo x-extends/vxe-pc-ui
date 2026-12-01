@@ -26,16 +26,6 @@
   }
 }
 
-/*checkbox-group*/
-.vxe-checkbox-group {
-  display: inline-flex;
-  vertical-align: middle;
-  line-height: 1;
-  &.type--button {
-    border-radius: var(--vxe-ui-base-border-radius);
-  }
-}
-
 .vxe-checkbox-slots {
   display: none;
 }
