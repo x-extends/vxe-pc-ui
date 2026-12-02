@@ -23,14 +23,15 @@ export interface VxeCheckboxGroupPrivateRef extends CheckboxGroupPrivateRef {}
 export namespace VxeCheckboxGroupPropTypes {
   export type Size = VxeComponentSizeType
   export type ModelValue = any[] | null
-  export type Options = {
+  export type Option = {
     value?: VxeCheckboxPropTypes.Label
     label?: VxeCheckboxPropTypes.Content
     icon?: string
     title?: string
 
     [key: string]: any
-  }[]
+  }
+  export type Options = Option[]
   export type OptionProps = {
     value?: string
     label?: string
@@ -135,13 +136,16 @@ export namespace VxeCheckboxGroupEvents {
 }
 
 export namespace VxeCheckboxGroupSlotTypes {
-  export interface DefaultSlotParams {
-    [key: string]: any
+  export interface DefaultSlotParams {}
+  export interface OptionSlotParams {
+    option: VxeCheckboxGroupPropTypes.Option
+    options: VxeCheckboxGroupPropTypes.Options
   }
 }
 
 export interface VxeCheckboxGroupSlots {
   default?: (params: VxeCheckboxGroupSlotTypes.DefaultSlotParams) => any
+  option?: (params: VxeCheckboxGroupSlotTypes.OptionSlotParams) => any
 }
 
 export const CheckboxGroup: typeof VxeCheckboxGroup

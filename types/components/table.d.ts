@@ -3907,13 +3907,13 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 单选框属性，已选中保留的行
   radioReserveRow: any
   // 复选框属性，已选中保留的行
-  checkboxReserveRowMap: Map<string, D>
+  checkboxReserveRowMap: Map<string | number, D>
   // 行数据，已展开保留的行集合
-  rowExpandedReserveRowMap: Map<string, D>
+  rowExpandedReserveRowMap: Map<string | number, D>
   // 树结构数据，已展开保留的行集合
-  treeExpandedReserveRowMap: Map<string, D>
+  treeExpandedReserveRowMap: Map<string | number, D>
   // 树结构数据，不确定状态的集合
-  treeIndeterminateRowMaps: Map<string, D>
+  treeIndeterminateRowMaps: Map<string | number, D>
   // 列表完整数据、条件处理后
   tableFullData: D[]
   afterFullData: D[]
@@ -3941,12 +3941,12 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 数据集（仅可视）
   visibleDataRowIdData: Record<string, D>
 
-  keepUpdateFieldMaps: Record<string, number>
+  keepUpdateFieldMaps: Set<string>
 
   headerFullDataColData: Record<string, VxeTableDefines.HeaderColCacheItem>
   footerFullDataRowData: Record<string, VxeTableDefines.FooterRowCacheItem>
 
-  sourceDataRowIdData: Record<string, D>
+  sourceDataRowIdData: Map<string | number, D>
   fullColumnIdData: Record<string, VxeTableDefines.ColumnCacheItem<D>>
   fullColumnFieldData: Record<string, VxeTableDefines.ColumnCacheItem<D>>
   fullCellHeightMaps: Map<string | number, Record<string, number>>
@@ -3989,22 +3989,22 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 懒加载中的展开行
   rowExpandLazyLoadedMaps: Set<string>
   // 已展开的分组行
-  rowGroupExpandedMaps: Record<string, D | null>
+  rowGroupExpandedMaps: Map<string | number, D | null>
   // 已展开树节点
   treeExpandedMaps: Record<string, D | null>
   // 懒加载中的树节点的集合
   treeExpandLazyLoadedMaps: Set<string>
   // 复选框属性，已选中的行集合
-  selectCheckboxMaps: Record<string, D>
+  selectCheckboxMaps: Map<string | number, D>
   // 已标记的对象集
   pendingRowMaps: Record<string, D | null>
   // 已新增的临时行
-  insertRowMaps: Record<string, D | null>
+  insertRowMaps: Map<string | number, D | null>
   // 已删除行
-  removeRowMaps: Record<string, D | null>
+  removeRowMaps: Map<string | number, D | null>
 
   // 单元格值缓存
-  cvCacheMaps: Map<string, any>
+  cvCacheMaps: Map<string | number, any>
 
   // 上一个拖动的行
   prevDragRow?: any

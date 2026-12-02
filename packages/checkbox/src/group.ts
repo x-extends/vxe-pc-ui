@@ -257,6 +257,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { status, options, type, vertical } = props
       const defaultSlot = slots.default
+      const optionSlot = slots.option
       const valueField = $xeCheckboxGroup.computeValueField
       const labelField = $xeCheckboxGroup.computeLabelField
       const disabledField = $xeCheckboxGroup.computeDisabledField
@@ -291,7 +292,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
                   icon: item[iconField],
                   title: item[titleField],
                   disabled: item[disabledField]
-                }
+                },
+                scopedSlots: optionSlot
+                  ? {
+                      default: () => optionSlot({ option: item, options })
+                    }
+                  : undefined
               })
             })
             : []

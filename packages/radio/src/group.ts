@@ -237,6 +237,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { options, type, status, vertical } = props
       const vSize = $xeRadioGroup.computeSize
       const defaultSlot = slots.default
+      const optionSlot = slots.option
       const valueField = $xeRadioGroup.computeValueField
       const labelField = $xeRadioGroup.computeLabelField
       const disabledField = $xeRadioGroup.computeDisabledField
@@ -269,7 +270,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
                   icon: item[iconField],
                   title: item[titleField],
                   disabled: item[disabledField]
-                }
+                },
+                scopedSlots: optionSlot
+                  ? {
+                      default: () => optionSlot({ option: item, options })
+                    }
+                  : undefined
               })
             })
             : []
