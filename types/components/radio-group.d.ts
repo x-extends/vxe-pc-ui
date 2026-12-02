@@ -27,14 +27,15 @@ export interface VxeRadioGroupPrivateRef extends RadioGroupPrivateRef {}
 export namespace VxeRadioGroupPropTypes {
   export type Size = VxeComponentSizeType
   export type Type = 'button' | 'default' | '' | null
-  export type Options = {
+  export interface Option {
     value?: VxeRadioPropTypes.CheckedValue
     label?: VxeRadioPropTypes.Content
     icon?: string
     title?: string
 
     [key: string]: any
-  }[]
+  }
+  export type Options = Option[]
   export type OptionProps = {
     value?: string
     label?: string
@@ -143,10 +144,15 @@ export namespace VxeRadioGroupEvents {
 
 export namespace VxeRadioGroupSlotTypes {
   export interface DefaultSlotParams {}
+  export interface OptionSlotParams {
+    option: VxeRadioGroupPropTypes.Option
+    options: VxeRadioGroupPropTypes.Options
+  }
 }
 
 export interface VxeRadioGroupSlots {
   default?: (params: VxeRadioGroupSlotTypes.DefaultSlotParams) => any
+  option?: (params: VxeRadioGroupSlotTypes.OptionSlotParams) => any
 }
 
 export const RadioGroup: typeof VxeRadioGroup

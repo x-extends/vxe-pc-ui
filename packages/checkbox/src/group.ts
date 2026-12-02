@@ -228,6 +228,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const renderVN = () => {
       const { status, options, type, vertical } = props
       const defaultSlot = slots.default
+      const optionSlot = slots.option
       const valueField = computeValueField.value
       const labelField = computeLabelField.value
       const disabledField = computeDisabledField.value
@@ -261,7 +262,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 icon: item[iconField],
                 title: item[titleField],
                 disabled: item[disabledField]
-              })
+              }, optionSlot
+                ? {
+                    default: () => optionSlot({ option: item, options })
+                  }
+                : undefined)
             })
             : []
       )
