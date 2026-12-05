@@ -2,7 +2,7 @@ import { h, Teleport, ref, Ref, onUnmounted, reactive, inject, computed, nextTic
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
 
 import type {
@@ -24,7 +24,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, globalEvents, createEvent, useFns, renderEmptyElement } = VxeUI
+const { getConfig, globalEvents, popperUtils, createEvent, useFns, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxePulldown',
@@ -155,7 +155,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     /**
      * 手动更新位置
      */
-    const updatePlacement = () => {
+    const handlePlacement = () => {
       const { placement } = props
       const { panelIndex } = reactData
       const targetElem = refPulldownContent.value
@@ -163,7 +163,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = computeBtnTransfer.value
       const popupOpts = computePopupOpts.value
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -196,9 +196,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
           setTimeout(() => {
             reactData.visiblePanel = true
             emit('update:modelValue', true)
-            updatePlacement()
+            handlePlacement()
             setTimeout(() => {
-              resolve(updatePlacement())
+              resolve(handlePlacement())
             }, 40)
           }, 10)
           updateZindex()
@@ -307,14 +307,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const handleGlobalResizeEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
     const handleGlobalScrollEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 

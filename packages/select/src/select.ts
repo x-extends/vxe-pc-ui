@@ -2,7 +2,7 @@ import { h, Teleport, PropType, ref, inject, computed, provide, onUnmounted, rea
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, getPopupContainer, toCssUnit, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, getFuncText, eqEmptyValue } from '../../ui/src/utils'
 import { getSlotVNs } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -37,7 +37,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, baseUtils, domUtils, useFns, globalEvents, GLOBAL_EVENT_KEYS, globalResize, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, baseUtils, domUtils, popperUtils, useFns, globalEvents, GLOBAL_EVENT_KEYS, globalResize, createEvent, renderEmptyElement } = VxeUI
 const { getDefVal } = baseUtils
 
 const { errLog } = createComponentLog('select')
@@ -772,7 +772,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
 
-    const updatePlacement = () => {
+    const handlePlacement = () => {
       const { placement } = props
       const { panelIndex } = reactData
       const targetElem = refElem.value
@@ -780,7 +780,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = computeBtnTransfer.value
       const popupOpts = computePopupOpts.value
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -848,13 +848,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
               refreshScroll()
             }
           })
-          updatePlacement()
+          handlePlacement()
         }, 10)
         setTimeout(() => {
           recalculate().then(() => refreshScroll())
         }, 100)
         updateZIndex()
-        updatePlacement()
+        handlePlacement()
         dispatchEvent('visible-change', { visible: true }, null)
       }
     }
@@ -1149,14 +1149,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const handleGlobalResizeEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
     const handleGlobalScrollEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
@@ -2027,7 +2027,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           h(
             Teleport,
             {
-              to: getPopupContainer(appendTo),
+              to: popperUtils.getAppendSelector(appendTo),
               disabled: btnTransfer ? !initialized : true
             },
             [

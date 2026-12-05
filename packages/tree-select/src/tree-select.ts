@@ -1,7 +1,7 @@
 import { ref, computed, h, PropType, nextTick, inject, provide, reactive, Teleport, onMounted, onBeforeUnmount, watch, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, updatePanelPlacement, toCssUnit, getPopupContainer } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, deModelValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs } from '../../ui/src/vn'
@@ -39,7 +39,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getI18n, getIcon, globalEvents, createEvent, useFns, renderEmptyElement } = VxeUI
+const { getConfig, getI18n, getIcon, popperUtils, globalEvents, createEvent, useFns, renderEmptyElement } = VxeUI
 
 const { warnLog, errLog } = createComponentLog('tree-select')
 
@@ -516,7 +516,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
 
-    const updatePlacement = () => {
+    const handlePlacement = () => {
       const { placement } = props
       const { panelIndex } = reactData
       const targetElem = refElem.value
@@ -524,7 +524,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = computeBtnTransfer.value
       const popupOpts = computePopupOpts.value
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           isMinWidth: !popupOpts.width,
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
@@ -561,10 +561,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         setTimeout(() => {
           reactData.visiblePanel = true
           handleFocusSearch()
-          updatePlacement()
+          handlePlacement()
         }, 10)
         updateZindex()
-        updatePlacement()
+        handlePlacement()
         dispatchEvent('visible-change', { visible: true }, evnt || null)
       }
     }
@@ -691,14 +691,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const handleGlobalResizeEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
     const handleGlobalScrollEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
@@ -772,7 +772,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const nodeExpandEvent = () => {
-      updatePlacement()
+      handlePlacement()
     }
 
     const nodeClickEvent: VxeTreeEvents.NodeClick = (params) => {
@@ -911,7 +911,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           h(
             Teleport,
             {
-              to: getPopupContainer(appendTo),
+              to: popperUtils.getAppendSelector(appendTo),
               disabled: btnTransfer ? !initialized : true
             },
             [

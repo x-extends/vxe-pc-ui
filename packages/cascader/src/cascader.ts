@@ -1,7 +1,7 @@
 import { ref, computed, h, PropType, nextTick, inject, provide, reactive, Teleport, onMounted, onUnmounted, watch } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, updatePanelPlacement, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
 import { enNodeValue, deNodeValue } from './util'
 import XEUtils from 'xe-utils'
@@ -36,7 +36,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getI18n, getIcon, globalEvents, createEvent, useFns, renderEmptyElement, getSlotVNs } = VxeUI
+const { getConfig, getI18n, getIcon, globalEvents, popperUtils, createEvent, useFns, renderEmptyElement, getSlotVNs } = VxeUI
 
 /**
  * 生成节点的唯一主键
@@ -823,14 +823,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
 
-    const updatePlacement = () => {
+    const handlePlacement = () => {
       const { panelIndex } = reactData
       const targetElem = refElem.value
       const panelElem = refOptionPanel.value
       const btnTransfer = computeBtnTransfer.value
       const popupOpts = computePopupOpts.value
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -869,7 +869,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           handleFocusSearch()
         }, 10)
         updateZindex()
-        updatePlacement()
+        handlePlacement()
         dispatchEvent('visible-change', { visible: true }, evnt || null)
       }
     }
@@ -1016,14 +1016,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const handleGlobalResizeEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
     const handleGlobalScrollEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 

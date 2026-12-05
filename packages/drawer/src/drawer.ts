@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getLastZIndex, nextZIndex, getFuncText, getDefaultConfig } from '../../ui/src/utils'
-import { getPopupContainer, getPopupWrapperElement, toCssUnit } from '../../ui/src/dom'
+import { toCssUnit } from '../../ui/src/dom'
 import { allActiveDrawers } from './store'
 import { getSlotVNs } from '../../ui/src/vn'
 import VxeButtonComponent from '../../button'
@@ -30,7 +30,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getIcon, getConfig, getI18n, useFns, globalEvents, GLOBAL_EVENT_KEYS, createEvent, renderEmptyElement } = VxeUI
+const { getIcon, getConfig, getI18n, popperUtils, useFns, globalEvents, GLOBAL_EVENT_KEYS, createEvent, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeDrawer',
@@ -448,7 +448,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       evnt.preventDefault()
       const { resize, isWithinAppendTo } = props
       const el = refElem.value
-      const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+      const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
       if (!parentWrapperEl) {
         return
       }
@@ -772,7 +772,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return h(
         Teleport,
         {
-          to: getPopupContainer(appendTo),
+          to: popperUtils.getAppendSelector(appendTo),
           disabled: btnTransfer ? !initialized : true
         },
         [

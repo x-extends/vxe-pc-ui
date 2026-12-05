@@ -2,7 +2,7 @@ import { ref, h, reactive, Teleport, PropType, inject, resolveComponent, watch, 
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getPopupContainer, scrollToView, toCssUnit } from '../../ui/src/dom'
+import { scrollToView, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, isEnableConf, getDefaultConfig } from '../../ui/src/utils'
 import { getSlotVNs } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -30,7 +30,7 @@ import type {
 
 const { errLog } = createComponentLog('menu')
 
-const { menus, useFns, getConfig, getIcon, createEvent, permission, globalEvents, renderEmptyElement } = VxeUI
+const { menus, useFns, getConfig, getIcon, popperUtils, createEvent, permission, globalEvents, renderEmptyElement } = VxeUI
 
 function createInternalData(): MenuInternalData {
   return {
@@ -849,7 +849,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           h(
             Teleport,
             {
-              to: getPopupContainer(appendTo),
+              to: popperUtils.getAppendSelector(appendTo),
               disabled: !initialized
             },
             [

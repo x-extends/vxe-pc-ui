@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getFuncText, getLastZIndex, nextZIndex, isEnableConf } from '../../ui/src/utils'
-import { updatePanelPlacement, getEventTargetNode, getPopupContainer, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { parseDateString, parseDateObj, getRangeDateByCode, handleValueFormat, hasTimestampValueType, hasDateValueType, parseDateValue, getNextMonth, getPrevMonth, getNextYear, getPrevYear } from '../../date-panel/src/util'
 import { getSlotVNs } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -38,7 +38,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, commands, globalEvents, createEvent, GLOBAL_EVENT_KEYS, useFns, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, popperUtils, commands, globalEvents, createEvent, GLOBAL_EVENT_KEYS, useFns, renderEmptyElement } = VxeUI
 
 const { errLog } = createComponentLog('date-range-picker')
 
@@ -1019,14 +1019,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const handleGlobalResizeEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
     const handleGlobalScrollEvent = () => {
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        updatePlacement()
+        handlePlacement()
       }
     }
 
@@ -1041,7 +1041,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
 
-    const updatePlacement = () => {
+    const handlePlacement = () => {
       const { placement } = props
       const { panelIndex } = reactData
       const targetElem = refInputTarget.value
@@ -1052,7 +1052,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = computeBtnTransfer.value
       const popupOpts = computePopupOpts.value
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -1085,10 +1085,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         setTimeout(() => {
           reactData.visiblePanel = true
           handleUpdateStartPanelDate()
-          updatePlacement()
+          handlePlacement()
         }, 10)
         updateZindex()
-        return updatePlacement()
+        return handlePlacement()
       }
       return nextTick()
     }
@@ -1220,7 +1220,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       },
       showPanel,
       hidePanel,
-      updatePlacement
+      updatePlacement: handlePlacement
     }
 
     Object.assign($xeDateRangePicker, dateRangePickerMethods)
@@ -1285,7 +1285,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return h(
         Teleport,
         {
-          to: getPopupContainer(appendTo),
+          to: popperUtils.getAppendSelector(appendTo),
           disabled: btnTransfer ? !initialized : true
         },
         [

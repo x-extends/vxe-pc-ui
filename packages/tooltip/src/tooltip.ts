@@ -3,13 +3,13 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
-import { getPopupAppendElement, toCssUnit, updatePanelPlacement } from '../../ui/src/dom'
+import { toCssUnit } from '../../ui/src/dom'
 import { getSlotVNs } from '../../ui/src/vn'
 import VxeScrollbarComponent from '../../scrollbar'
 
 import type { VxeTooltipPropTypes, VxeTooltipConstructor, VxeTooltipEmits, TooltipInternalData, TooltipPrivateMethods, TooltipReactData, TooltipMethods, TooltipPrivateRef, VxeComponentStyleType, ValueOf, VxeScrollbarInstance } from '../../../types'
 
-const { baseUtils, useFns, getConfig, createEvent, globalEvents } = VxeUI
+const { baseUtils, useFns, getConfig, popperUtils, createEvent, globalEvents } = VxeUI
 const { getDefVal } = baseUtils
 
 function createReactData(): TooltipReactData {
@@ -251,7 +251,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (panelElem) {
         const parentNode = panelElem.parentNode
         if (!parentNode) {
-          getPopupAppendElement(appendTo).appendChild(panelElem)
+          const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+          if (appendWrapperEl) {
+            appendWrapperEl.appendChild(panelElem)
+          }
         }
       }
       updateValue(true)
@@ -259,8 +262,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       tipStore.placement = 'top'
       tipStore.style = { width: 'auto', left: 0, top: 0, zIndex: props.zIndex || reactData.tipZindex }
       tipStore.arrowStyle = { left: '50%' }
-      return $xeTooltip.updatePlacement().then(() => {
-        return $xeTooltip.updatePlacement()
+      return handlePlacement().then(() => {
+        return handlePlacement()
       })
     }
 
@@ -298,7 +301,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.tipTarget = target
         reactData.tipContent = content
         if (reactData.visible) {
-          return $xeTooltip.updatePlacement()
+          return handlePlacement()
         }
         if (enterDelay && trigger === 'hover') {
           if (showDelayTip) {
@@ -357,7 +360,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
 
-      const ppObj = updatePanelPlacement(targetElem, panelElem, {
+      const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
         defaultTop: top,
         defaultLeft: left,
         placement: placement,
@@ -373,6 +376,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
       tipStore.style = panelStyle
       tipStore.arrowStyle.left = ppObj.arrowLeft ? `${ppObj.arrowLeft}px` : ''
       return nextTick()
+    }
+
+    const handlePlacement = () => {
+      return updateTipStyle()
+        .then(() => {
+          return updateTipStyle()
+        })
+        .then(() => {
+          return updateTipStyle()
+        })
     }
 
     const tooltipMethods: TooltipMethods = {
@@ -400,13 +413,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         return handleVisible(target, content)
       },
       updatePlacement() {
-        return updateTipStyle()
-          .then(() => {
-            return updateTipStyle()
-          })
-          .then(() => {
-            return updateTipStyle()
-          })
+        return handlePlacement()
       },
       isActived() {
         return reactData.tipActive
@@ -422,7 +429,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const handleGlobalScrollEvent = () => {
       if (reactData.visible) {
-        $xeTooltip.updatePlacement()
+        handlePlacement()
       }
     }
 

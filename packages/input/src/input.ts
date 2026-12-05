@@ -1787,7 +1787,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
 
-    const updatePlacement = () => {
+    const handlePlacement = () => {
       return nextTick().then(() => {
         const { placement } = props
         const { panelIndex } = reactData
@@ -1882,7 +1882,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           reactData.visiblePanel = true
         }, 10)
         updateZindex()
-        return updatePlacement()
+        return handlePlacement()
       }
       return nextTick()
     }
@@ -1999,7 +1999,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (visiblePanel) {
           const panelWrapperElem = refPanelWrapper.value
           if (getEventTargetNode(evnt, panelWrapperElem).flag) {
-            updatePlacement()
+            handlePlacement()
           } else {
             hidePanel()
             afterCheckValue()
@@ -2047,7 +2047,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       },
       showPanel,
       hidePanel,
-      updatePlacement
+      updatePlacement: handlePlacement
     }
 
     Object.assign($xeInput, inputMethods)
