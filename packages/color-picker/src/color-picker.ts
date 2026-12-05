@@ -2,7 +2,7 @@ import { CreateElement, VNode, PropType } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, getPopupAppendElement, toCssUnit, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
 import { parseValColor, updateColorAlpha, hexToHsv, rgbToHsv, rgbToHexVal, hexToRgb, hsvToRgb, toValRgb } from './util'
 import { handleEmitModelVal } from '../../ui/src/vn'
@@ -30,7 +30,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getIcon, getConfig, getI18n, globalEvents, createEvent, globalMixins, renderEmptyElement } = VxeUI
+const { getIcon, getConfig, getI18n, popperUtils, globalEvents, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 const WinEyeDropper = typeof window !== 'undefined' ? (window as any).EyeDropper : null
 
@@ -384,7 +384,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeColorPicker = this
       const props = $xeColorPicker
       const reactData = $xeColorPicker.reactData
@@ -396,7 +396,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeColorPicker.computeBtnTransfer
       const popupOpts = $xeColorPicker.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -431,7 +431,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           if (btnTransfer) {
             if (panelElem) {
               const { appendTo } = popupOpts
-              getPopupAppendElement(appendTo).appendChild(panelElem)
+              const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+              if (appendWrapperEl) {
+                appendWrapperEl.appendChild(panelElem)
+              }
             }
           }
         }
@@ -442,7 +445,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           reactData.visiblePanel = true
         }, 10)
         $xeColorPicker.updateZindex()
-        $xeColorPicker.updatePlacement()
+        $xeColorPicker.handlePlacement()
       }
     },
     hideOptionPanel() {
@@ -827,7 +830,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeColorPicker.updatePlacement()
+        $xeColorPicker.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -836,7 +839,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeColorPicker.updatePlacement()
+        $xeColorPicker.handlePlacement()
       }
     },
 

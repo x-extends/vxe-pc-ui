@@ -2,7 +2,7 @@ import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, getPopupAppendElement, toCssUnit, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, getFuncText, eqEmptyValue } from '../../ui/src/utils'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -38,7 +38,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, baseUtils, domUtils, globalEvents, GLOBAL_EVENT_KEYS, globalMixins, globalResize, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, baseUtils, domUtils, popperUtils, globalEvents, GLOBAL_EVENT_KEYS, globalMixins, globalResize, createEvent, renderEmptyElement } = VxeUI
 const { getDefVal } = baseUtils
 
 const { errLog } = createComponentLog('select')
@@ -1016,7 +1016,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeSelect = this
       const props = $xeSelect
       const reactData = $xeSelect.reactData
@@ -1028,7 +1028,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeSelect.computeBtnTransfer
       const popupOpts = $xeSelect.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -1084,7 +1084,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           const panelElem = $xeSelect.$refs.refOptionPanel as HTMLElement
           if (btnTransfer && panelElem) {
             const { appendTo } = popupOpts
-            getPopupAppendElement(appendTo).appendChild(panelElem)
+            const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+            if (appendWrapperEl) {
+              appendWrapperEl.appendChild(panelElem)
+            }
           }
           $xeSelect.$nextTick(() => {
             $xeSelect.bindScrollbarResize()
@@ -1110,13 +1113,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
               $xeSelect.refreshScroll()
             }
           })
-          $xeSelect.updatePlacement()
+          $xeSelect.handlePlacement()
         }, 10)
         setTimeout(() => {
           $xeSelect.recalculate().then(() => $xeSelect.refreshScroll())
         }, 100)
         $xeSelect.updateZIndex()
-        $xeSelect.updatePlacement()
+        $xeSelect.handlePlacement()
         $xeSelect.dispatchEvent('visible-change', { visible: true }, null)
       }
     },
@@ -1447,7 +1450,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeSelect.updatePlacement()
+        $xeSelect.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -1456,7 +1459,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeSelect.updatePlacement()
+        $xeSelect.handlePlacement()
       }
     },
     handleFocusSearch() {

@@ -2,7 +2,7 @@ import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getPopupAppendElement, scrollToView, toCssUnit } from '../../ui/src/dom'
+import { scrollToView, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, isEnableConf, getDefaultConfig } from '../../ui/src/utils'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -13,7 +13,7 @@ import type { VxeMenuDefines, MenuInternalData, MenuReactData, VxeMenuPropTypes,
 
 const { errLog } = createComponentLog('menu')
 
-const { createEvent, permission, globalMixins, globalEvents, renderEmptyElement, menus, getConfig, getIcon } = VxeUI
+const { createEvent, permission, popperUtils, globalMixins, globalEvents, renderEmptyElement, menus, getConfig, getIcon } = VxeUI
 
 function createInternalData(): MenuInternalData {
   return {
@@ -455,7 +455,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
             $xeMenu.$nextTick(() => {
               const collapseEl = $xeMenu.$refs.refCollapseElem as HTMLDivElement
               if (collapseEl) {
-                getPopupAppendElement(appendTo).appendChild(collapseEl)
+                const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+                if (appendWrapperEl) {
+                  appendWrapperEl.appendChild(collapseEl)
+                }
               }
             })
           }

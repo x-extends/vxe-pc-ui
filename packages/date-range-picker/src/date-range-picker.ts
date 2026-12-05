@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getFuncText, getLastZIndex, nextZIndex, isEnableConf } from '../../ui/src/utils'
-import { updatePanelPlacement, getEventTargetNode, getPopupAppendElement, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { parseDateString, parseDateObj, getRangeDateByCode, handleValueFormat, hasTimestampValueType, hasDateValueType, parseDateValue, getNextMonth, getPrevMonth, getNextYear, getPrevYear } from '../../date-panel/src/util'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -35,7 +35,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, commands, globalEvents, createEvent, GLOBAL_EVENT_KEYS, globalMixins, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, commands, popperUtils, globalEvents, createEvent, GLOBAL_EVENT_KEYS, globalMixins, renderEmptyElement } = VxeUI
 
 const { errLog } = createComponentLog('date-range-picker')
 
@@ -1155,7 +1155,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeDateRangePicker.updatePlacement()
+        $xeDateRangePicker.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -1164,7 +1164,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeDateRangePicker.updatePlacement()
+        $xeDateRangePicker.handlePlacement()
       }
     },
     // 弹出面板
@@ -1181,7 +1181,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeDateRangePicker = this
       const props = $xeDateRangePicker
       const reactData = $xeDateRangePicker.reactData
@@ -1196,7 +1196,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeDateRangePicker.computeBtnTransfer
       const popupOpts = $xeDateRangePicker.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -1210,6 +1210,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       handleStyle()
       return $xeDateRangePicker.$nextTick().then(handleStyle)
+    },
+    updatePlacement () {
+      const $xeDateRangePicker = this
+
+      return $xeDateRangePicker.handlePlacement()
     },
     showPanel() {
       const $xeDateRangePicker = this
@@ -1226,7 +1231,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           reactData.initialized = true
           if (btnTransfer && panelElem) {
             const { appendTo } = popupOpts
-            getPopupAppendElement(appendTo).appendChild(panelElem)
+            const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+            if (appendWrapperEl) {
+              appendWrapperEl.appendChild(panelElem)
+            }
           }
         }
         if (internalData.hpTimeout) {
@@ -1239,10 +1247,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         setTimeout(() => {
           reactData.visiblePanel = true
           $xeDateRangePicker.handleUpdateStartPanelDate()
-          $xeDateRangePicker.updatePlacement()
+          $xeDateRangePicker.handlePlacement()
         }, 10)
         $xeDateRangePicker.updateZindex()
-        return $xeDateRangePicker.updatePlacement()
+        return $xeDateRangePicker.handlePlacement()
       }
       return $xeDateRangePicker.$nextTick()
     },

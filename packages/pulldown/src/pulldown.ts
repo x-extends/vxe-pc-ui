@@ -2,14 +2,14 @@ import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
 import type { PulldownInternalData, VxePulldownPropTypes, VxePulldownEmits, VxeComponentSizeType, PulldownReactData, VxeFormConstructor, VxeFormPrivateMethods, VxeModalConstructor, VxeDrawerConstructor, VxeDrawerMethods, VxeModalMethods, ValueOf } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, globalEvents, createEvent, globalMixins, renderEmptyElement } = VxeUI
+const { getConfig, globalEvents, popperUtils, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxePulldown',
@@ -168,7 +168,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     /**
      * 手动更新位置
      */
-    updatePlacement() {
+    handlePlacement() {
       const $xePulldown = this
       const props = $xePulldown
       const reactData = $xePulldown.reactData
@@ -180,7 +180,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xePulldown.computeBtnTransfer
       const popupOpts = $xePulldown.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -224,9 +224,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
           setTimeout(() => {
             reactData.visiblePanel = true
             $xePulldown.emitModel(true)
-            $xePulldown.updatePlacement()
+            $xePulldown.handlePlacement()
             setTimeout(() => {
-              resolve($xePulldown.updatePlacement())
+              resolve($xePulldown.handlePlacement())
             }, 40)
           }, 10)
           $xePulldown.updateZindex()
@@ -358,7 +358,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xePulldown.updatePlacement()
+        $xePulldown.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -367,7 +367,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xePulldown.updatePlacement()
+        $xePulldown.handlePlacement()
       }
     },
 

@@ -2,7 +2,7 @@ import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, getPopupAppendElement, toCssUnit, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, getFuncText } from '../../ui/src/utils'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeInputComponent from '../../input'
@@ -27,7 +27,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, baseUtils, globalEvents, createEvent, renderer, globalMixins, GLOBAL_EVENT_KEYS, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, baseUtils, popperUtils, globalEvents, createEvent, renderer, globalMixins, GLOBAL_EVENT_KEYS, renderEmptyElement } = VxeUI
 const { getDefVal } = baseUtils
 
 function createReactData(): IconPickerReactData {
@@ -371,7 +371,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeIconPicker = this
       const props = $xeIconPicker
       const reactData = $xeIconPicker.reactData
@@ -384,7 +384,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const popupOpts = $xeIconPicker.computePopupOpts
       const { width, transfer } = popupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -425,7 +425,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           if (btnTransfer) {
             if (panelElem) {
               const { appendTo } = popupOpts
-              getPopupAppendElement(appendTo).appendChild(panelElem)
+              const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+              if (appendWrapperEl) {
+                appendWrapperEl.appendChild(panelElem)
+              }
             }
           }
         }
@@ -434,10 +437,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         setTimeout(() => {
           reactData.visiblePanel = true
           $xeIconPicker.handleFocusSearch()
-          $xeIconPicker.updatePlacement()
+          $xeIconPicker.handlePlacement()
         }, 10)
         $xeIconPicker.updateZindex()
-        $xeIconPicker.updatePlacement()
+        $xeIconPicker.handlePlacement()
       }
     },
     hideOptionPanel() {
@@ -635,7 +638,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeIconPicker.updatePlacement()
+        $xeIconPicker.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -644,7 +647,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeIconPicker.updatePlacement()
+        $xeIconPicker.handlePlacement()
       }
     },
     handleClickIconEvent(evnt: MouseEvent, item: VxeIconPickerDefines.IconItemObj) {

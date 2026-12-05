@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getFuncText, getLastZIndex, nextZIndex, isEnableConf } from '../../ui/src/utils'
-import { updatePanelPlacement, getEventTargetNode, hasControlKey, getPopupAppendElement, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, hasControlKey, toCssUnit } from '../../ui/src/dom'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { parseDateObj, parseDateValue, getDateByCode, handleValueFormat, hasDateValueType, hasTimestampValueType, isAllSameChar, getChunkDefaultNum, checkDateInputFormat } from '../../date-panel/src/util'
 import { createComponentLog } from '../../ui/src/log'
@@ -36,7 +36,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, commands, createEvent, globalEvents, GLOBAL_EVENT_KEYS, globalMixins, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, commands, popperUtils, createEvent, globalEvents, GLOBAL_EVENT_KEYS, globalMixins, renderEmptyElement } = VxeUI
 
 const { warnLog, errLog } = createComponentLog('date-picker')
 
@@ -1384,7 +1384,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeDatePicker.updatePlacement()
+        $xeDatePicker.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -1393,7 +1393,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeDatePicker.updatePlacement()
+        $xeDatePicker.handlePlacement()
       }
     },
     // 弹出面板
@@ -1410,7 +1410,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeDatePicker = this
       const props = $xeDatePicker
       const reactData = $xeDatePicker.reactData
@@ -1425,7 +1425,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeDatePicker.computeBtnTransfer
       const popupOpts = $xeDatePicker.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -1439,6 +1439,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       handleStyle()
       return $xeDatePicker.$nextTick().then(handleStyle)
+    },
+    updatePlacement () {
+      const $xeDatePicker = this
+
+      return $xeDatePicker.handlePlacement()
     },
     showPanel() {
       const $xeDatePicker = this
@@ -1455,7 +1460,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           reactData.initialized = true
           if (btnTransfer && panelElem) {
             const { appendTo } = popupOpts
-            getPopupAppendElement(appendTo).appendChild(panelElem)
+            const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+            if (appendWrapperEl) {
+              appendWrapperEl.appendChild(panelElem)
+            }
           }
         }
         if (internalData.hpTimeout) {
@@ -1466,10 +1474,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.isAniVisible = true
         setTimeout(() => {
           reactData.visiblePanel = true
-          $xeDatePicker.updatePlacement()
+          $xeDatePicker.handlePlacement()
         }, 10)
         $xeDatePicker.updateZindex()
-        return $xeDatePicker.updatePlacement()
+        return $xeDatePicker.handlePlacement()
       }
       return $xeDatePicker.$nextTick()
     },

@@ -2,7 +2,7 @@ import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, updatePanelPlacement, toCssUnit, getPopupAppendElement } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, deModelValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
@@ -34,7 +34,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getI18n, getIcon, globalEvents, createEvent, globalMixins, renderEmptyElement } = VxeUI
+const { getConfig, getI18n, getIcon, popperUtils, globalEvents, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 const { warnLog, errLog } = createComponentLog('tree-select')
 
@@ -580,7 +580,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeTreeSelect = this
       const props = $xeTreeSelect
       const reactData = $xeTreeSelect.reactData
@@ -592,7 +592,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeTreeSelect.computeBtnTransfer
       const popupOpts = $xeTreeSelect.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           isMinWidth: !popupOpts.width,
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
@@ -630,7 +630,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           if (btnTransfer) {
             if (panelElem) {
               const { appendTo } = popupOpts
-              getPopupAppendElement(appendTo).appendChild(panelElem)
+              const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+              if (appendWrapperEl) {
+                appendWrapperEl.appendChild(panelElem)
+              }
             }
           }
         }
@@ -644,10 +647,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         setTimeout(() => {
           reactData.visiblePanel = true
           $xeTreeSelect.handleFocusSearch()
-          $xeTreeSelect.updatePlacement()
+          $xeTreeSelect.handlePlacement()
         }, 10)
         $xeTreeSelect.updateZindex()
-        $xeTreeSelect.updatePlacement()
+        $xeTreeSelect.handlePlacement()
         $xeTreeSelect.dispatchEvent('visible-change', { visible: true }, evnt || null)
       }
     },
@@ -797,7 +800,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeTreeSelect.updatePlacement()
+        $xeTreeSelect.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -806,7 +809,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeTreeSelect.updatePlacement()
+        $xeTreeSelect.handlePlacement()
       }
     },
     handleFocusSearch() {
@@ -895,7 +898,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     nodeExpandEvent() {
       const $xeTreeSelect = this
 
-      $xeTreeSelect.updatePlacement()
+      $xeTreeSelect.handlePlacement()
     },
     nodeClickEvent(params: VxeTreeDefines.NodeClickEventParams) {
       const $xeTreeSelect = this

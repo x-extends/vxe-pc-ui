@@ -2062,7 +2062,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeInput = this
       const props = $xeInput
       const reactData = $xeInput.reactData
@@ -2138,6 +2138,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       })
     },
+    updatePlacement () {
+      const $xeInput = this
+
+      return $xeInput.handlePlacement()
+    },
     showPanel() {
       const $xeInput = this
       const reactData = $xeInput.reactData
@@ -2171,7 +2176,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           reactData.visiblePanel = true
         }, 10)
         $xeInput.updateZindex()
-        return $xeInput.updatePlacement()
+        return $xeInput.handlePlacement()
       }
       return $xeInput.$nextTick()
     },
@@ -2294,7 +2299,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (visiblePanel) {
           const panelWrapperElem = $xeInput.$refs.refPanelWrapper as HTMLDivElement
           if (getEventTargetNode(evnt, panelWrapperElem).flag) {
-            $xeInput.updatePlacement()
+            $xeInput.handlePlacement()
           } else {
             $xeInput.hidePanel()
             $xeInput.afterCheckValue()

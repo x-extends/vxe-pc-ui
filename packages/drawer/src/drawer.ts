@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getLastZIndex, nextZIndex, getFuncText, getDefaultConfig } from '../../ui/src/utils'
-import { getPopupAppendElement, getPopupWrapperElement, toCssUnit } from '../../ui/src/dom'
+import { toCssUnit } from '../../ui/src/dom'
 import { allActiveDrawers } from './store'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeButtonComponent from '../../button'
@@ -13,7 +13,7 @@ import VxeScrollbarComponent from '../../scrollbar'
 import type { VxeDrawerPropTypes, DrawerReactData, VxeDrawerEmits, VxeDrawerMethods, ValueOf, VxeDrawerConstructor, VxeButtonConstructor, DrawerEventTypes, VxeModalConstructor, VxeModalMethods, VxeFormConstructor, VxeFormPrivateMethods, VxeComponentSizeType, VxeComponentIsVScrollbar } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getIcon, getConfig, getI18n, globalMixins, globalEvents, GLOBAL_EVENT_KEYS, createEvent, renderEmptyElement } = VxeUI
+const { getIcon, getConfig, getI18n, popperUtils, globalMixins, globalEvents, GLOBAL_EVENT_KEYS, createEvent, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeDrawer',
@@ -419,7 +419,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.initialized = true
         if (btnTransfer) {
           const panelElem = $xeDrawer.$refs.refElem as HTMLDivElement
-          getPopupAppendElement(appendTo).appendChild(panelElem)
+          const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+          if (appendWrapperEl) {
+            appendWrapperEl.appendChild(panelElem)
+          }
         }
       }
       if (!visible) {
@@ -505,7 +508,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       evnt.preventDefault()
       const { isWithinAppendTo } = props
       const el = $xeDrawer.$refs.refElem as HTMLDivElement
-      const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+      const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
       if (!parentWrapperEl) {
         return
       }

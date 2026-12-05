@@ -2,7 +2,7 @@ import { CreateElement, VNode, PropType } from 'vue'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { defineVxeComponent } from '../../ui/src/comp'
-import { getEventTargetNode, getPopupAppendElement, updatePanelPlacement } from '../../ui/src/dom'
+import { getEventTargetNode } from '../../ui/src/dom'
 import { getFuncText, getLastZIndex, nextZIndex } from '../../ui/src/utils'
 import { getSlotVNs, getEventCaseName } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -31,7 +31,7 @@ import type {
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 import type { VxeGridConstructor, VxeGridPrivateMethods } from '../../../types/components/grid'
 
-const { getConfig, globalEvents, getIcon, createEvent, renderer, globalMixins, permission, renderEmptyElement } = VxeUI
+const { getConfig, globalEvents, getIcon, popperUtils, createEvent, renderer, globalMixins, permission, renderEmptyElement } = VxeUI
 
 const { warnLog } = createComponentLog('button')
 
@@ -365,7 +365,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           reactData.initialized = true
           if (btnTransfer) {
             const { appendTo } = popupOpts
-            getPopupAppendElement(appendTo).appendChild(panelElem)
+            const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+            if (appendWrapperEl) {
+              appendWrapperEl.appendChild(panelElem)
+            }
           }
         }
         internalData.showTime = setTimeout(
@@ -446,7 +449,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeButton = this
       const props = $xeButton
       const reactData = $xeButton.reactData
@@ -458,7 +461,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeButton.computeBtnTransfer
       const popupOpts = $xeButton.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement || placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -528,10 +531,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
           if (panelElem.dataset.active === 'Y') {
             reactData.visiblePanel = true
             $xeButton.updateZindex()
-            $xeButton.updatePlacement()
+            $xeButton.handlePlacement()
             setTimeout(() => {
               if (reactData.visiblePanel) {
-                $xeButton.updatePlacement()
+                $xeButton.handlePlacement()
               }
             }, 50)
           }
@@ -615,7 +618,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeButton.updatePlacement()
+        $xeButton.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -624,7 +627,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeButton.updatePlacement()
+        $xeButton.handlePlacement()
       }
     },
 

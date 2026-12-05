@@ -2,7 +2,7 @@ import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, getPopupAppendElement, getPopupWrapperElement, isScale, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, isScale, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, getSubLastZIndex, nextSubZIndex, getFuncText, handleBooleanDefaultValue, getDefaultConfig } from '../../ui/src/utils'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
@@ -32,7 +32,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getIcon, getI18n, dbUtils, globalEvents, GLOBAL_EVENT_KEYS, createEvent, globalMixins, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, dbUtils, popperUtils, globalEvents, GLOBAL_EVENT_KEYS, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 const { warnLog, errLog } = createComponentLog('modal')
 
@@ -591,7 +591,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (!boxElem) {
           return
         }
-        const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+        const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
         if (!parentWrapperEl) {
           return
         }
@@ -872,7 +872,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             status: false
           }
         }
-        const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+        const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
         if (!parentWrapperEl) {
           return {
             status: false
@@ -950,7 +950,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           // 如果当前处于复原状态
           if (!prevZoomStatus) {
             const el = $xeModal.$refs.refElem as HTMLDivElement
-            const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+            const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
             if (!parentWrapperEl) {
               return {
                 status: false
@@ -1038,7 +1038,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.initialized = true
         if (btnTransfer) {
           const panelElem = $xeModal.$refs.refElem as HTMLDivElement
-          getPopupAppendElement(appendTo).appendChild(panelElem)
+          const appendWrapperEl = popperUtils.getAppendElement(appendTo)
+          if (appendWrapperEl) {
+            appendWrapperEl.appendChild(panelElem)
+          }
         }
       }
       if (!visible) {
@@ -1286,7 +1289,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (zoomStatus !== 'maximize' && evnt.button === 0 && !getEventTargetNode(evnt, boxElem, 'trigger--btn').flag) {
         evnt.preventDefault()
         const el = $xeModal.$refs.refElem as HTMLDivElement
-        const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+        const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
         if (!parentWrapperEl) {
           return
         }
@@ -1346,7 +1349,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       evnt.preventDefault()
       const { minWidth, minHeight, storage, isWithinAppendTo } = props
       const el = $xeModal.$refs.refElem as HTMLDivElement
-      const parentWrapperEl = getPopupWrapperElement(isWithinAppendTo ? el : document.body)
+      const parentWrapperEl = popperUtils.getWrapperElement(isWithinAppendTo ? el : document.body)
       if (!parentWrapperEl) {
         return
       }

@@ -1,7 +1,7 @@
 import { PropType, CreateElement, VNode } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import { VxeUI } from '@vxe-ui/core'
-import { getEventTargetNode, updatePanelPlacement, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
 import { enNodeValue, deNodeValue } from './util'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
@@ -32,7 +32,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getI18n, getIcon, globalEvents, createEvent, renderEmptyElement, globalMixins } = VxeUI
+const { getConfig, getI18n, getIcon, popperUtils, globalEvents, createEvent, renderEmptyElement, globalMixins } = VxeUI
 
 /**
  * 生成节点的唯一主键
@@ -929,7 +929,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.panelIndex = nextZIndex()
       }
     },
-    updatePlacement() {
+    handlePlacement() {
       const $xeCascader = this
       const reactData = $xeCascader.reactData
 
@@ -939,7 +939,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const btnTransfer = $xeCascader.computeBtnTransfer
       const popupOpts = $xeCascader.computePopupOpts
       const handleStyle = () => {
-        const ppObj = updatePanelPlacement(targetElem, panelElem, {
+        const ppObj = popperUtils.updatePlacement(targetElem, panelElem, {
           placement: popupOpts.placement,
           defaultPlacement: popupOpts.defaultPlacement,
           appendTo: popupOpts.appendTo,
@@ -989,7 +989,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           $xeCascader.handleFocusSearch()
         }, 10)
         $xeCascader.updateZindex()
-        $xeCascader.updatePlacement()
+        $xeCascader.handlePlacement()
         $xeCascader.dispatchEvent('visible-change', { visible: true }, evnt || null)
       }
     },
@@ -1164,7 +1164,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeCascader.updatePlacement()
+        $xeCascader.handlePlacement()
       }
     },
     handleGlobalScrollEvent() {
@@ -1173,7 +1173,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { visiblePanel } = reactData
       if (visiblePanel) {
-        $xeCascader.updatePlacement()
+        $xeCascader.handlePlacement()
       }
     },
     handleFocusSearch() {
