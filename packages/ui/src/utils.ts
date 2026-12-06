@@ -58,7 +58,7 @@ export function getText(content: string | number | boolean | null | undefined) {
 /**
  * 判断值为：'' | null | undefined 时都属于空值
  */
-export function eqEmptyValue(cellValue: any) {
+export function eqEmptyValue(cellValue: any): cellValue is null | undefined | '' {
   return cellValue === null || cellValue === undefined || cellValue === ''
 }
 

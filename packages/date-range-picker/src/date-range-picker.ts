@@ -657,11 +657,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       reactData.selectEdValue = endRest
       const value = $xeDateRangePicker.getRangeValue(startRest, endRest)
       const isFinish = (startRest && endRest) || (!startRest && !endRest)
+      const evntParams = { value, startValue: startRest, endValue: endRest, isFinish }
       $xeDateRangePicker.emitModel(value)
       $xeDateRangePicker.$emit('update:startValue', startRest || '')
       $xeDateRangePicker.$emit('update:endValue', endRest || '')
+      $xeDateRangePicker.dispatchEvent('partial-change', evntParams, evnt as any)
       if (XEUtils.toValueString(modelValue) !== value) {
-        $xeDateRangePicker.dispatchEvent('change', { value, startValue: startRest, endValue: endRest, isFinish }, evnt as any)
+        $xeDateRangePicker.dispatchEvent('change', evntParams, evnt as any)
         // 自动更新校验状态
         if ($xeForm && formItemInfo) {
           $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
@@ -1870,7 +1872,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                   name,
                   type: 'text',
                   placeholder: inpPlaceholder,
-                  editable: false,
+                  readonly: false,
                   disabled: isDisabled,
                   autocomplete: autoComplete
                 },

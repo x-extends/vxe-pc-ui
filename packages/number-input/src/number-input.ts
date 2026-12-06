@@ -672,12 +672,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
             return
           }
           let inpNumVal = null
-          let inpValue = inputValue
+          let inpValue = ''
           if (min || min === 0) {
             inpNumVal = XEUtils.toNumber(min)
-            inpValue = `${inpNumVal}`
+            inpValue = '' + inpNumVal
           }
-          $xeNumberInput.handleChange(inpNumVal, `${inpValue || ''}`, { type: 'check' })
+          $xeNumberInput.handleChange(inpNumVal, inpValue || '', { type: 'check' })
           return
         }
         if (inputValue || min || max) {

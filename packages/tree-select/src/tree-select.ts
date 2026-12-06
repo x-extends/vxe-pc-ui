@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { getLastZIndex, nextZIndex, deModelValue } from '../../ui/src/utils'
+import { getLastZIndex, nextZIndex, deModelValue, eqEmptyValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeInputComponent from '../../input'
@@ -408,8 +408,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeTreeSelect = this
       const props = $xeTreeSelect
 
-      const { value: modelValue } = props
-      return XEUtils.eqNull(modelValue) ? [] : XEUtils.isArray(modelValue) ? modelValue : [modelValue]
+      const { value: modelValue, multiple } = props
+      let vals: (string | number)[] = []
+      if (XEUtils.isArray(modelValue)) {
+        vals = modelValue
+      } else {
+        if (multiple) {
+          if (!eqEmptyValue(modelValue)) {
+            vals = `${modelValue}`.indexOf(',') > -1 ? `${modelValue}`.split(',') : ([modelValue] as any[])
+          }
+        } else {
+          vals = modelValue === null || modelValue === undefined ? [] : [modelValue]
+        }
+      }
+      return vals
     },
     computeSelectLabel() {
       const $xeTreeSelect = this
