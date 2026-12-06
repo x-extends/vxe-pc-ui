@@ -183,7 +183,27 @@ export default /* define-vxe-component start */ defineVxeComponent({
     popupConfig: Object as PropType<VxeDateRangePickerPropTypes.PopupConfig>,
     shortcutConfig: Object as PropType<VxeDateRangePickerPropTypes.ShortcutConfig>
   },
-  emits: ['update:modelValue', 'update:startValue', 'update:endValue', 'input', 'change', 'keydown', 'keyup', 'click', 'focus', 'blur', 'clear', 'confirm', 'prefix-click', 'suffix-click', 'date-prev', 'date-today', 'date-next', 'shortcut-click'] as VxeDateRangePickerEmits,
+  emits: [
+    'update:modelValue',
+    'update:startValue',
+    'update:endValue',
+    'input',
+    'change',
+    'partial-change',
+    'keydown',
+    'keyup',
+    'click',
+    'focus',
+    'blur',
+    'clear',
+    'confirm',
+    'prefix-click',
+    'suffix-click',
+    'date-prev',
+    'date-today',
+    'date-next',
+    'shortcut-click'
+  ] as VxeDateRangePickerEmits,
   setup(props, context) {
     const { slots, emit } = context
 
@@ -561,11 +581,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       reactData.selectEdValue = endRest
       const value = getRangeValue(startRest, endRest)
       const isFinish = (startRest && endRest) || (!startRest && !endRest)
+      const evntParams = { value, startValue: startRest, endValue: endRest, isFinish }
       emitModel(value)
       emit('update:startValue', startRest || '')
       emit('update:endValue', endRest || '')
-      if (XEUtils.toValueString(modelValue) !== value) {
-        dispatchEvent('change', { value, startValue: startRest, endValue: endRest, isFinish }, evnt as any)
+      dispatchEvent('partial-change', evntParams, evnt as any)
+      if (isFinish && XEUtils.toValueString(modelValue) !== value) {
+        dispatchEvent('change', evntParams, evnt as any)
         // 自动更新校验状态
         if ($xeForm && formItemInfo) {
           $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
@@ -1658,7 +1680,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 name,
                 type: 'text',
                 placeholder: inpPlaceholder,
-                editable: false,
+                readonly: false,
                 disabled: isDisabled,
                 autocomplete: autoComplete,
                 onKeydown: keydownEvent,

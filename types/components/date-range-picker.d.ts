@@ -260,7 +260,27 @@ export interface VxeDateRangePickerMethods extends DateRangePickerMethods {}
 export interface DateRangePickerPrivateMethods {}
 export interface VxeDateRangePickerPrivateMethods extends DateRangePickerPrivateMethods {}
 
-export type VxeDateRangePickerEmits = ['update:modelValue', 'update:startValue', 'update:endValue', 'input', 'change', 'keydown', 'keyup', 'click', 'focus', 'blur', 'clear', 'confirm', 'prefix-click', 'suffix-click', 'date-prev', 'date-today', 'date-next', 'shortcut-click']
+export type VxeDateRangePickerEmits = [
+  'update:modelValue',
+  'update:startValue',
+  'update:endValue',
+  'input',
+  'change',
+  'partial-change',
+  'keydown',
+  'keyup',
+  'click',
+  'focus',
+  'blur',
+  'clear',
+  'confirm',
+  'prefix-click',
+  'suffix-click',
+  'date-prev',
+  'date-today',
+  'date-next',
+  'shortcut-click'
+]
 
 export namespace VxeDateRangePickerDefines {
   export interface DateRangePickerEventParams extends VxeComponentEventParams {
@@ -288,6 +308,8 @@ export namespace VxeDateRangePickerDefines {
   }
   export interface ChangeEventParams extends DateRangePickerEventParams, ChangeParams {}
 
+  export interface PartialChangeEventParams extends ChangeEventParams {}
+
   export interface ClearEventParams extends DateRangePickerEventParams {}
   export interface ConfirmEventParams extends DateRangePickerEventParams {}
 
@@ -304,6 +326,7 @@ export type VxeDateRangePickerEventProps = {
   'onUpdate:endValue'?: VxeDateRangePickerEvents.UpdateEndValueValue
   onInput?: VxeDateRangePickerEvents.Input
   onChange?: VxeDateRangePickerEvents.Change
+  onPartialChange?: VxeDateRangePickerEvents.PartialChange
   onClear?: VxeDateRangePickerEvents.Clear
   onConfirm?: VxeDateRangePickerEvents.Confirm
   onShortcutClick?: VxeDateRangePickerEvents.ShortcutClick
@@ -315,6 +338,7 @@ export interface VxeDateRangePickerListeners {
   'update:endValue'?: VxeDateRangePickerEvents.UpdateEndValueValue
   input?: VxeDateRangePickerEvents.Input
   change?: VxeDateRangePickerEvents.Change
+  partialChange?: VxeDateRangePickerEvents.PartialChange
   clear?: VxeDateRangePickerEvents.Clear
   confirm?: VxeDateRangePickerEvents.Confirm
   shortcutClick?: VxeDateRangePickerEvents.ShortcutClick
@@ -326,6 +350,7 @@ export namespace VxeDateRangePickerEvents {
   export type UpdateEndValueValue = (modelValue: VxeDateRangePickerPropTypes.EndValue) => void
   export type Input = (params: VxeDateRangePickerDefines.InputEventParams) => void
   export type Change = (params: VxeDateRangePickerDefines.ChangeEventParams) => void
+  export type PartialChange = (params: VxeDateRangePickerDefines.PartialChangeEventParams) => void
   export type Clear = (params: VxeDateRangePickerDefines.ClearEventParams) => void
   export type Confirm = (params: VxeDateRangePickerDefines.ConfirmEventParams) => void
   export type ShortcutClick = (params: VxeDateRangePickerDefines.ShortcutClickEventParams) => void

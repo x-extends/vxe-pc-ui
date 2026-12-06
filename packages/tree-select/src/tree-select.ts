@@ -2,7 +2,7 @@ import { ref, computed, h, PropType, nextTick, inject, provide, reactive, Telepo
 import { defineVxeComponent } from '../../ui/src/comp'
 import { VxeUI } from '@vxe-ui/core'
 import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { getLastZIndex, nextZIndex, deModelValue } from '../../ui/src/utils'
+import { getLastZIndex, nextZIndex, deModelValue, eqEmptyValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs } from '../../ui/src/vn'
 import XEUtils from 'xe-utils'
@@ -353,8 +353,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
     })
 
     const computeSelectVals = computed(() => {
-      const { modelValue } = props
-      return XEUtils.eqNull(modelValue) ? [] : XEUtils.isArray(modelValue) ? modelValue : [modelValue]
+      const { modelValue, multiple } = props
+      let vals: (string | number)[] = []
+      if (XEUtils.isArray(modelValue)) {
+        vals = modelValue
+      } else {
+        if (multiple) {
+          if (!eqEmptyValue(modelValue)) {
+            vals = `${modelValue}`.indexOf(',') > -1 ? `${modelValue}`.split(',') : ([modelValue] as any[])
+          }
+        } else {
+          vals = modelValue === null || modelValue === undefined ? [] : [modelValue]
+        }
+      }
+      return vals
     })
 
     const computeSelectLabel = computed(() => {
