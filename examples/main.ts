@@ -13,17 +13,40 @@ import '../styles/all.scss'
 import VxeUITable from 'vxe-table'
 import 'vxe-table/lib/style.css'
 
+// 模拟用户路由权限数据
+const userRouteMaps: Record<string, boolean> = {
+  HomePage: true,
+  UserManagePage: true,
+  SystemManagePage: true
+}
+// 模拟用户无操作权限数据
+const userBtnMaps: Record<string, boolean> = {
+  AddUserBtn1: true,
+  DeleteUserBtn1: true
+}
+
 VxeUI.setConfig({
+  // 全局权限码控制方法
   permissionMethod ({ code }) {
-    if (code === 'xx') {
+    if (userRouteMaps[code]) {
       return {
+        // 是否可视
         visible: true,
+        // 是否禁用
+        disabled: false
+      }
+    }
+    if (userBtnMaps[code]) {
+      return {
+        // 是否可视
+        visible: true,
+        // 是否禁用
         disabled: true
       }
     }
     return {
       visible: false,
-      disabled: true
+      disabled: false
     }
   }
 })
