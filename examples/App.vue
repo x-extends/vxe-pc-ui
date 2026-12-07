@@ -1,4 +1,5 @@
 <template>
+  <!-- <div style="height: 1000px;"></div> -->
   <vxe-layout-container :size="componentsSize" :use-scrollbar="isScrollbar" vertical>
     <vxe-layout-header>
       <vxe-button @click="collapsed = !collapsed">折叠</vxe-button>
@@ -23,6 +24,7 @@
     </vxe-layout-container>
   </vxe-layout-container>
    <!-- <RouterView /> -->
+  <!-- <div style="height: 1000px;"></div> -->
 </template>
 
 <script lang="ts" setup>
