@@ -78,6 +78,7 @@
   background-color: var(--vxe-ui-scrollbar-track-background-color);
   overflow: hidden;
   user-select: none;
+  pointer-events: none;
 }
 .vxe-scrollbar {
   &.overflow-x {
@@ -201,6 +202,7 @@
 
 .vxe-scrollbar--thumb-x,
 .vxe-scrollbar--thumb-y {
+  pointer-events: all;
   border-radius: var(--vxe-ui-scrollbar-thumb-border-radius);
   background-color: var(--vxe-ui-scrollbar-thumb-background-color);
   &:hover {
