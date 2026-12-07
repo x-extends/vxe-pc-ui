@@ -356,6 +356,8 @@ export namespace VxeFormDefines {
     itemRender: VxeFormItemPropTypes.ItemRender
     rules: VxeFormItemPropTypes.Rules
     formatter: VxeFormItemPropTypes.Formatter
+    permissionCode: VxeFormItemPropTypes.PermissionCode
+    params: any
     // 渲染属性
     showError: boolean
     showIconMsg: boolean

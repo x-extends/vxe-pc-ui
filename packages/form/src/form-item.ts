@@ -87,6 +87,7 @@ export const formItemProps = {
   collapseNode: Boolean as PropType<VxeFormItemPropTypes.CollapseNode>,
   itemRender: Object as PropType<VxeFormItemPropTypes.ItemRender>,
   rules: Array as PropType<VxeFormItemPropTypes.Rules>,
+  permissionCode: String as PropType<VxeFormItemPropTypes.PermissionCode>,
   params: Object as PropType<VxeFormItemPropTypes.Params>
 }
 

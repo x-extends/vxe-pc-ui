@@ -2,13 +2,19 @@ import { VxeUI } from '@vxe-ui/core'
 import XEUtils from 'xe-utils'
 import { createComponentLog } from '../../ui/src/log'
 
-const { formats } = VxeUI
+const { formats, permission } = VxeUI
 
 const { errLog } = createComponentLog('form')
 
 export class ItemInfo {
   constructor($xeForm: any, item: any) {
-    const { field, itemRender, formatter } = item
+    const { field, itemRender, formatter, permissionCode, visible } = item
+
+    /**
+     * 如果使用自定义的 visible 则优先级最高，否则检查权限码
+     */
+    const defaultVisible = XEUtils.isBoolean(visible) ? visible : (permissionCode ? permission.checkVisible(permissionCode) : true)
+
     if (formatter) {
       if (XEUtils.isString(formatter)) {
         const gFormatOpts = formats.get(formatter)
@@ -53,7 +59,7 @@ export class ItemInfo {
       showTitle: item.showTitle,
       resetValue: item.resetValue,
       visibleMethod: item.visibleMethod,
-      visible: item.visible,
+      visible: defaultVisible,
       showContent: item.showContent,
       folding: item.folding,
       collapseNode: item.collapseNode,

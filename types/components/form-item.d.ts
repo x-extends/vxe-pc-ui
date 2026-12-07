@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentEventParams, DefineVxeComponentInstance, VxeComponentStyleType, VxeComponentSlotType } from '@vxe-ui/core'
+import { DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentEventParams, DefineVxeComponentInstance, VxeComponentStyleType, VxeComponentSlotType, VxeComponentPermissionCodeType } from '@vxe-ui/core'
 import { VxeFormDefines, VxeFormConstructor, VxeFormPropTypes } from './form'
 import { VxeGridConstructor } from './grid'
 import { VxeTooltipDefines } from './tooltip'
@@ -145,6 +145,11 @@ export namespace VxeFormItemPropTypes {
   }
 
   /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+
+  /**
    * 额外的参数
    */
   export type Params = any
@@ -265,6 +270,11 @@ export interface VxeFormItemProps<D = any> {
   rules?: VxeFormItemPropTypes.Rules<D>
   slots?: VxeFormItemPropTypes.Slots
   children?: VxeFormItemProps<D>[]
+
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeFormItemPropTypes.PermissionCode
 
   /**
    * 额外的参数
