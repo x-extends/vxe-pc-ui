@@ -17,7 +17,8 @@ import {
   VxeUseVScrollbarResult,
   VxeUseInitVScrollbarResult,
   VxeUseInitVScrollbarReactData,
-  VxeUseInitVScrollbarInternalData
+  VxeUseInitVScrollbarInternalData,
+  VxeComponentPermissionCodeType
 } from '@vxe-ui/core'
 import { VxeColumnPropTypes, VxeColumnProps, VxeColumnSlotTypes } from './column'
 import { VxeTableExtendCellAreaDefines, VxeTableExtendCellAreaEmits } from './table-plugins'
@@ -6205,6 +6206,8 @@ export namespace VxeTableDefines {
     cutMethod: VxeColumnPropTypes.CutMethod
     pasteMethod: VxeColumnPropTypes.PasteMethod
 
+    permissionCode: VxeColumnPropTypes.PermissionCode
+
     /**
      * 已废弃，请使用 titlePrefix
      * @deprecated
@@ -7139,6 +7142,7 @@ export namespace VxeTableDefines {
   export interface MenuFirstOption {
     code?: string
     name?: string
+    permissionCode?: VxeComponentPermissionCodeType
     prefixConfig?: {
       icon?: string | ((params: {}) => VxeComponentSlotType[] | VxeComponentSlotType)
       content?: string
@@ -7165,6 +7169,7 @@ export namespace VxeTableDefines {
   export interface MenuChildOption {
     code?: string
     name?: string
+    permissionCode?: VxeComponentPermissionCodeType
     prefixConfig?: {
       icon?: string | ((params: {}) => VxeComponentSlotType[] | VxeComponentSlotType)
       content?: string

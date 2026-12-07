@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, VxeComponentSlotType, ValueOf } from '@vxe-ui/core'
+import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, VxeComponentSlotType, ValueOf, VxeComponentPermissionCodeType } from '@vxe-ui/core'
 import { VxeTableDefines, VxeTablePropTypes, VxeTableConstructor, VxeTablePrivateMethods, VxeTableSlotTypes } from './table'
 import { VxeGridConstructor } from './grid'
 import { VxeTooltipDefines } from './tooltip'
@@ -342,6 +342,11 @@ export namespace VxeColumnPropTypes {
 
   export type PasteMethod<D = any> = (params: VxeColumnDefines.CellPasteParams<D>) => void
 
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+
   export type Params = any
 
   export type Slots<D = any> = {
@@ -628,6 +633,10 @@ export interface VxeColumnProps<D = any> {
    * 用于 clip-config.isPaste，重写单元格粘贴赋值的方法，从剪贴板赋值到单元格
    */
   pasteMethod?: VxeColumnPropTypes.PasteMethod
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeColumnPropTypes.PermissionCode
   /**
    * 额外的参数
    */
