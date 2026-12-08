@@ -1,7 +1,7 @@
 .vxe-textarea {
   position: relative;
   display: inline-flex;
-  flex-direction: row;
+  flex-direction: column;
   &:not(.is--cols) {
     width: 100%;
     .vxe-textarea--inner {
@@ -18,6 +18,11 @@
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.vxe-textarea--wrapper {
+  display: flex;
+  flex-direction: row;
 }
 
 .vxe-textarea--inner {
@@ -44,7 +49,7 @@
 }
 
 .vxe-textarea {
-  &.is-clear {
+  &.is--clear {
     .vxe-textarea--inner {
       padding-right: 2em;
     }
@@ -80,15 +85,35 @@
   visibility: hidden;
 }
 
+.vxe-textarea--count-wrapper {
+  text-align: right;
+  flex-shrink: 0;
+}
 .vxe-textarea--count {
-  position: absolute;
-  bottom: 0.3em;
-  right: 1.4em;
   padding-left: 0.2em;
   color: var(--vxe-ui-input-count-color);
   background-color: var(--vxe-ui-layout-background-color);
   &.is--error {
     color: var(--vxe-ui-input-count-error-color);
+  }
+}
+.vxe-textarea {
+  &.is--inside-top,
+  &.is--inside-bottom {
+    .vxe-textarea--count {
+      position: absolute;
+      right: 1.4em;
+    }
+  }
+  &.is--inside-top {
+    .vxe-textarea--count {
+      top: 0.3em;
+    }
+  }
+  &.is--inside-bottom {
+    .vxe-textarea--count {
+      bottom: 0.3em;
+    }
   }
 }
 

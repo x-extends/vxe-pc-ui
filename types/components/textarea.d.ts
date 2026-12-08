@@ -41,6 +41,7 @@ export namespace VxeTextareaPropTypes {
   export type Rows = string | number | null
   export type Cols = string | number | null
   export type ShowWordCount = boolean
+  export type CountPosition = 'inside-top' | 'inside-bottom' | 'outside-top' | 'outside-bottom' | '' | null
   export type CountMethod = (params: { value: string }) => number
   /**
    * 已废弃，被 AutoSize 替换
@@ -120,6 +121,10 @@ export type VxeTextareaProps = {
    * 是否显示字数统计
    */
   showWordCount?: VxeTextareaPropTypes.ShowWordCount
+  /**
+   * 字数统计的显示位置
+   */
+  countPosition?: VxeTextareaPropTypes.CountPosition
   /**
    * 自定义字数统计方法
    */
