@@ -848,41 +848,57 @@ export namespace VxeTablePropTypes {
      */
     modalOptions?: {
       title?: VxeModalPropTypes.Title
-      width?: VxeModalPropTypes.Width
-      minWidth?: VxeModalPropTypes.MinWidth
-      height?: VxeModalPropTypes.Height
-      minHeight?: VxeModalPropTypes.MinHeight
       className?: VxeModalPropTypes.ClassName
+      width?: VxeModalPropTypes.Width
+      height?: VxeModalPropTypes.Height
+      minWidth?: VxeModalPropTypes.MinWidth
+      minHeight?: VxeModalPropTypes.MinHeight
+      mask?: VxeModalPropTypes.Mask
+      lockView?: VxeModalPropTypes.LockView
+      fullscreen?: VxeModalPropTypes.Fullscreen
+      remember?: VxeModalPropTypes.Remember
+      escClosable?: VxeModalPropTypes.EscClosable
+      maskClosable?: VxeModalPropTypes.MaskClosable
+      position?: VxeModalPropTypes.Position
+      /**
+       * 已废弃，请使用 showMaximize 和 showMinimize
+       * @deprecated
+       */
       showZoom?: VxeModalPropTypes.ShowZoom
       showMaximize?: VxeModalPropTypes.ShowMaximize
       showMinimize?: VxeModalPropTypes.ShowMinimize
-      mask?: VxeModalPropTypes.Mask
-      lockView?: VxeModalPropTypes.LockView
       resize?: VxeModalPropTypes.Resize
-      escClosable?: VxeModalPropTypes.EscClosable
-      maskClosable?: VxeModalPropTypes.MaskClosable
+      destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      showFooter?: VxeModalPropTypes.ShowFooter
       /**
        * 是否启用元素挂载
        */
-      transfer?: boolean
+      transfer?: VxeModalPropTypes.Transfer
+      appendTo?: VxeModalPropTypes.AppendTo
     }
     /**
      * 抽屉模式配置项，用于 mode='drawer'
      */
     drawerOptions?: {
       title?: VxeDrawerPropTypes.Title
-      width?: VxeDrawerPropTypes.Width
       className?: VxeDrawerPropTypes.ClassName
-      position?: VxeDrawerPropTypes.Position
+      width?: VxeDrawerPropTypes.Width
+      height?: VxeDrawerPropTypes.Height
+      minWidth?: VxeDrawerPropTypes.MinWidth
+      minHeight?: VxeDrawerPropTypes.MinHeight
       mask?: VxeDrawerPropTypes.Mask
       lockView?: VxeDrawerPropTypes.LockView
-      resize?: VxeDrawerPropTypes.Resize
       escClosable?: VxeDrawerPropTypes.EscClosable
       maskClosable?: VxeDrawerPropTypes.MaskClosable
+      position?: VxeDrawerPropTypes.Position
+      resize?: VxeDrawerPropTypes.Resize
+      destroyOnClose?: VxeDrawerPropTypes.DestroyOnClose
+      showFooter?: VxeDrawerPropTypes.ShowFooter
       /**
        * 是否启用元素挂载
        */
-      transfer?: boolean
+      transfer?: VxeDrawerPropTypes.Transfer
+      appendTo?: VxeDrawerPropTypes.AppendTo
     }
     /**
      * 默认模式配置项
@@ -2132,19 +2148,33 @@ export namespace VxeTablePropTypes {
      */
     modalOptions?: {
       title?: VxeModalPropTypes.Title
-      width?: VxeModalPropTypes.Width
-      minWidth?: VxeModalPropTypes.MinWidth
-      height?: VxeModalPropTypes.Height
-      minHeight?: VxeModalPropTypes.MinHeight
       className?: VxeModalPropTypes.ClassName
-      resize?: VxeModalPropTypes.Resize
+      width?: VxeModalPropTypes.Width
+      height?: VxeModalPropTypes.Height
+      minWidth?: VxeModalPropTypes.MinWidth
+      minHeight?: VxeModalPropTypes.MinHeight
+      mask?: VxeModalPropTypes.Mask
+      lockView?: VxeModalPropTypes.LockView
+      fullscreen?: VxeModalPropTypes.Fullscreen
+      remember?: VxeModalPropTypes.Remember
+      escClosable?: VxeModalPropTypes.EscClosable
+      maskClosable?: VxeModalPropTypes.MaskClosable
+      position?: VxeModalPropTypes.Position
+      /**
+       * 已废弃，请使用 showMaximize 和 showMinimize
+       * @deprecated
+       */
+      showZoom?: VxeModalPropTypes.ShowZoom
       showMaximize?: VxeModalPropTypes.ShowMaximize
       showMinimize?: VxeModalPropTypes.ShowMinimize
-      showZoom?: VxeModalPropTypes.ShowZoom
-      lockView?: VxeModalPropTypes.LockView
-      mask?: VxeModalPropTypes.Mask
-      maskClosable?: VxeModalPropTypes.MaskClosable
-      escClosable?: VxeModalPropTypes.EscClosable
+      resize?: VxeModalPropTypes.Resize
+      destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      showFooter?: VxeModalPropTypes.ShowFooter
+      /**
+       * 是否启用元素挂载
+       */
+      transfer?: VxeModalPropTypes.Transfer
+      appendTo?: VxeModalPropTypes.AppendTo
     }
   }
   export interface FNROpts<DT = any> extends FnrConfig<DT> {}
@@ -2694,13 +2724,24 @@ export namespace VxeTablePropTypes {
       lockView?: VxeModalPropTypes.LockView
       fullscreen?: VxeModalPropTypes.Fullscreen
       remember?: VxeModalPropTypes.Remember
-      showFooter?: VxeModalPropTypes.ShowFooter
       escClosable?: VxeModalPropTypes.EscClosable
       maskClosable?: VxeModalPropTypes.MaskClosable
       position?: VxeModalPropTypes.Position
+      /**
+       * 已废弃，请使用 showMaximize 和 showMinimize
+       * @deprecated
+       */
+      showZoom?: VxeModalPropTypes.ShowZoom
       showMaximize?: VxeModalPropTypes.ShowMaximize
       showMinimize?: VxeModalPropTypes.ShowMinimize
       resize?: VxeModalPropTypes.Resize
+      destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      showFooter?: VxeModalPropTypes.ShowFooter
+      /**
+       * 是否启用元素挂载
+       */
+      transfer?: VxeModalPropTypes.Transfer
+      appendTo?: VxeModalPropTypes.AppendTo
     }
 
     /**
@@ -2850,13 +2891,24 @@ export namespace VxeTablePropTypes {
       lockView?: VxeModalPropTypes.LockView
       fullscreen?: VxeModalPropTypes.Fullscreen
       remember?: VxeModalPropTypes.Remember
-      showFooter?: VxeModalPropTypes.ShowFooter
       escClosable?: VxeModalPropTypes.EscClosable
       maskClosable?: VxeModalPropTypes.MaskClosable
       position?: VxeModalPropTypes.Position
+      /**
+       * 已废弃，请使用 showMaximize 和 showMinimize
+       * @deprecated
+       */
+      showZoom?: VxeModalPropTypes.ShowZoom
       showMaximize?: VxeModalPropTypes.ShowMaximize
       showMinimize?: VxeModalPropTypes.ShowMinimize
       resize?: VxeModalPropTypes.Resize
+      destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      showFooter?: VxeModalPropTypes.ShowFooter
+      /**
+       * 是否启用元素挂载
+       */
+      transfer?: VxeModalPropTypes.Transfer
+      appendTo?: VxeModalPropTypes.AppendTo
     }
 
     /**
