@@ -2,7 +2,7 @@ import { ref, computed, h, PropType, nextTick, inject, provide, reactive, Telepo
 import { defineVxeComponent } from '../../ui/src/comp'
 import { VxeUI } from '@vxe-ui/core'
 import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { getLastZIndex, nextZIndex, deModelValue, eqEmptyValue } from '../../ui/src/utils'
+import { getLastZIndex, nextZIndex, eqEmptyValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs } from '../../ui/src/vn'
 import XEUtils from 'xe-utils'
@@ -597,7 +597,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const changeEvent = (evnt: Event, selectValue: any, node: any) => {
-      const value = XEUtils.isArray(selectValue) ? selectValue.map(deModelValue) : deModelValue(selectValue)
+      const value = selectValue
       emitModel(value)
       if (value !== props.modelValue) {
         dispatchEvent('change', { value, node, option: node }, evnt)
