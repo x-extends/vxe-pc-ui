@@ -63,7 +63,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: [String, Number] as PropType<VxeTextareaPropTypes.Cols>,
       default: null
     },
-    showWordCount: Boolean as PropType<VxeTextareaPropTypes.ShowWordCount>,
+    showWordCount: {
+      type: Boolean as PropType<VxeTextareaPropTypes.ShowWordCount>,
+      default: () => getConfig().textarea.showWordCount
+    },
+    countPosition: {
+      type: String as PropType<VxeTextareaPropTypes.CountPosition>,
+      default: () => getConfig().textarea.countPosition
+    },
     countMethod: Function as PropType<VxeTextareaPropTypes.CountMethod>,
     autoFocus: {
       type: Boolean as PropType<VxeTextareaPropTypes.AutoFocus>,
@@ -382,63 +389,67 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     // Render
     //
+    renderWordCount (h: CreateElement) {
+      const $xeTextarea = this
+      const props = $xeTextarea
+      const reactData = $xeTextarea.reactData
+
+      const { countMethod } = props
+      const { inputValue } = reactData
+      const isCountError = $xeTextarea.computeIsCountError
+      const inputCount = $xeTextarea.computeInputCount
+      const inpMaxLength = $xeTextarea.computeInpMaxLength
+      return h('span', {
+        class: ['vxe-textarea--count', {
+          'is--error': isCountError
+        }]
+      }, countMethod ? `${countMethod({ value: inputValue })}` : `${inputCount}${inpMaxLength ? `/${inpMaxLength}` : ''}`)
+    },
     renderVN(h: CreateElement): VNode {
       const $xeTextarea = this
       const props = $xeTextarea
       const reactData = $xeTextarea.reactData
 
-      const { className, inputClassName, resize, autosize, autoSize, showWordCount, countMethod, rows, cols, clearable } = props
+      const { className, inputClassName, resize, autosize, autoSize, showWordCount, countPosition, rows, cols, clearable } = props
       const { inputValue } = reactData
       const vSize = $xeTextarea.computeSize
       const isDisabled = $xeTextarea.computeIsDisabled
-      const isCountError = $xeTextarea.computeIsCountError
-      const inputCount = $xeTextarea.computeInputCount
       const inputReadonly = $xeTextarea.computeInputReadonly
       const formReadonly = $xeTextarea.computeFormReadonly
       const inpPlaceholder = $xeTextarea.computeInpPlaceholder
       const inpMaxLength = $xeTextarea.computeInpMaxLength
       if (formReadonly) {
-        return h(
-          'div',
-          {
-            ref: 'refElem',
-            class: ['vxe-textarea--readonly', className]
-          },
-          [
-            h(
-              'div',
-              {
-                ref: 'refContent',
-                class: 'vxe-textarea--content'
-              },
-              inputValue
-            )
-          ]
+        return h('div', {
+          ref: 'refElem',
+          class: ['vxe-textarea--readonly', className]
+        }, [
+          h('div', {
+            ref: 'refContent',
+            class: 'vxe-textarea--content'
+          }, inputValue)
+        ])
+      }
+      const isWcOutTop = countPosition === 'outside-top'
+      const isWcOutBottom = countPosition === 'outside-bottom'
+      const isWcOutside = isWcOutTop || isWcOutBottom
+
+      const contVNs: VNode[] = []
+      if (showWordCount && isWcOutside && isWcOutTop) {
+        contVNs.push(
+          h('div', {
+            key: 'ot',
+            class: 'vxe-textarea--count-wrapper'
+          }, [
+            $xeTextarea.renderWordCount(h)
+          ])
         )
       }
-      return h(
-        'div',
-        {
-          ref: 'refElem',
-          class: [
-            'vxe-textarea',
-            className,
-            {
-              [`size--${vSize}`]: vSize,
-              'is--autosize': autosize || autoSize,
-              'is--count': showWordCount,
-              'is--disabled': isDisabled,
-              'is-clear': clearable,
-              'is--rows': !XEUtils.eqNull(rows),
-              'is--cols': !XEUtils.eqNull(cols),
-              'show--clear': clearable && !isDisabled && !(inputValue === '' || XEUtils.eqNull(inputValue))
-            }
-          ],
-          attrs: {
-            spellcheck: false
-          }
-        },
-        [
+
+      contVNs.push(
+        h('div', {
+          key: 'tt',
+          class: 'vxe-textarea--wrapper'
+        }, [
           h('textarea', {
             ref: 'refTextarea',
             class: ['vxe-textarea--inner', inputClassName || ''],
@@ -470,47 +481,54 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
           }),
           clearable || showWordCount
-            ? h(
-              'div',
-              {
-                class: 'vxe-textarea--suffix'
-              },
-              [
-                clearable
-                  ? h(
-                    'div',
-                    {
-                      class: 'vxe-textarea--clear-icon',
-                      on: {
-                        click: $xeTextarea.clearValueEvent
-                      }
-                    },
-                    [
-                      h('i', {
-                        class: getIcon().TEXTAREA_CLEAR
-                      })
-                    ]
-                  )
-                  : renderEmptyElement($xeTextarea),
-                showWordCount
-                  ? h(
-                    'span',
-                    {
-                      class: [
-                        'vxe-textarea--count',
-                        {
-                          'is--error': isCountError
-                        }
-                      ]
-                    },
-                    countMethod ? `${countMethod({ value: inputValue })}` : `${inputCount}${inpMaxLength ? `/${inpMaxLength}` : ''}`
-                  )
-                  : renderEmptyElement($xeTextarea)
-              ]
-            )
+            ? h('div', {
+              class: 'vxe-textarea--suffix'
+            }, [
+              clearable
+                ? h('div', {
+                  class: 'vxe-textarea--clear-icon',
+                  on: {
+                    click: $xeTextarea.clearValueEvent
+                  }
+                }, [
+                  h('i', {
+                    class: getIcon().TEXTAREA_CLEAR
+                  })
+                ])
+                : renderEmptyElement($xeTextarea),
+              (showWordCount && !isWcOutside) ? $xeTextarea.renderWordCount(h) : renderEmptyElement($xeTextarea)
+            ])
             : renderEmptyElement($xeTextarea)
-        ]
+        ])
       )
+
+      if (showWordCount && isWcOutside && isWcOutBottom) {
+        contVNs.push(
+          h('div', {
+            key: 'ob',
+            class: 'vxe-textarea--count-wrapper'
+          }, [
+            $xeTextarea.renderWordCount(h)
+          ])
+        )
+      }
+
+      return h('div', {
+        ref: 'refElem',
+        class: ['vxe-textarea', className, showWordCount ? `is--${countPosition || 'inside-bottom'}` : '', {
+          [`size--${vSize}`]: vSize,
+          'is--autosize': autosize || autoSize,
+          'is--count': showWordCount,
+          'is--disabled': isDisabled,
+          'is--clear': clearable,
+          'is--rows': !XEUtils.eqNull(rows),
+          'is--cols': !XEUtils.eqNull(cols),
+          'show--clear': clearable && !isDisabled && !(inputValue === '' || XEUtils.eqNull(inputValue))
+        }],
+        attrs: {
+          spellcheck: false
+        }
+      }, contVNs)
     }
   },
   watch: {

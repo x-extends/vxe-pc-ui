@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { getLastZIndex, nextZIndex, deModelValue, eqEmptyValue } from '../../ui/src/utils'
+import { getLastZIndex, nextZIndex, eqEmptyValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeInputComponent from '../../input'
@@ -691,7 +691,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeTreeSelect.$xeForm
       const formItemInfo = $xeTreeSelect.formItemInfo
 
-      const value = XEUtils.isArray(selectValue) ? selectValue.map(deModelValue) : deModelValue(selectValue)
+      const value = selectValue
       $xeTreeSelect.emitModel(value)
       if (value !== props.value) {
         $xeTreeSelect.dispatchEvent('change', { value, node, option: node }, evnt)
