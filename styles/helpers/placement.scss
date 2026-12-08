@@ -10,9 +10,6 @@
   &:not(.is--transfer) {
     min-width: $minWidth;
   }
-  &.is--transfer {
-    position: fixed;
-  }
   &.ani--leave {
     display: block;
     opacity: 0;
