@@ -77,6 +77,10 @@ export namespace VxeModalPropTypes {
   export type ShowTitleBackground = boolean
   export type ShowHeader = boolean
   export type ShowFooter = boolean
+  /**
+   * 已废弃，请使用 showMaximize 和 showMinimize
+   * @deprecated
+   */
   export type ShowZoom = boolean
   export type Preload = boolean
   export interface ZoomConfig {
@@ -164,6 +168,10 @@ export interface VxeModalProps {
   showTitleBackground?: VxeModalPropTypes.ShowTitleBackground
   showHeader?: VxeModalPropTypes.ShowHeader
   showFooter?: VxeModalPropTypes.ShowFooter
+  /**
+   * 已废弃，请使用 showMaximize 和 showMinimize
+   * @deprecated
+   */
   showZoom?: VxeModalPropTypes.ShowZoom
   preload?: VxeModalPropTypes.Preload
   zoomConfig?: VxeModalPropTypes.ZoomConfig

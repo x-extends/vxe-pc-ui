@@ -156,6 +156,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       default: () => getConfig().modal.showFooter
     },
     preload: Boolean as PropType<VxeModalPropTypes.Preload>,
+    /**
+     * 已废弃，请使用 showMaximize 和 showMinimize
+     * @deprecated
+     */
     showZoom: Boolean as PropType<VxeModalPropTypes.ShowZoom>,
     zoomConfig: Object as PropType<VxeModalPropTypes.ZoomConfig>,
     showMaximize: {
