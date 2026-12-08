@@ -1,4 +1,5 @@
 @use '../helpers/baseMixin.scss';
+@use '../helpers/placement.scss';
 
 // 局部变量
 .vxe-ico-picker,
@@ -31,7 +32,6 @@
 .vxe-ico-picker {
   position: relative;
   display: inline-block;
-  font-size: var(--vxe-ui-ico-picker-current-font-size);
   color: var(--vxe-ui-font-color);
   width: 100px;
   border: 1px solid var(--vxe-ui-input-border-color);
@@ -54,6 +54,11 @@
   &.is--active {
     border-color: var(--vxe-ui-font-primary-color);
   }
+}
+
+.vxe-ico-picker,
+.vxe-ico-picker--panel {
+  font-size: var(--vxe-ui-ico-picker-current-font-size);
 }
 
 .vxe-ico-picker--inner {
@@ -207,35 +212,11 @@
 }
 
 .vxe-ico-picker--panel {
-  display: none;
-  position: absolute;
-  left: 0;
-  padding: 4px 0;
-  font-size: var(--vxe-ui-ico-picker-current-font-size);
-  color: var(--vxe-ui-font-color);
-  text-align: left;
   width: 20em;
-  &:not(.is--transfer) {
-    min-width: 100%;
-  }
-  &.is--transfer {
-    position: fixed;
-  }
-  &.ani--leave {
-    display: block;
-    opacity: 0;
-    transform: scaleY(0.5);
-    transition: transform .3s cubic-bezier(.23,1,.32,1), opacity .3s cubic-bezier(.23,1,.32,1);
-    transform-origin: center top;
-    backface-visibility: hidden;
-    &[placement="top"] {
-      transform-origin: center bottom;
-    }
-  }
-  &.ani--enter {
-    opacity: 1;
-    transform: scaleY(1);
-  }
+}
+
+.vxe-ico-picker--panel {
+  @include placement.createPlacementPanel();
 }
 
 .vxe-ico-picker--empty-placeholder {

@@ -256,9 +256,6 @@
   color: var(--vxe-ui-font-color);
   font-size: var(--vxe-ui-font-size-default);
   text-align: left;
-  &.is--transfer {
-    position: fixed;
-  }
   &.ani--leave {
     display: block;
     opacity: 0;

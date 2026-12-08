@@ -53,7 +53,6 @@
   background-color: var(--vxe-ui-layout-background-color);
   outline: 0;
   max-width: var(--vxe-ui-button-max-width);
-  font-size: var(--vxe-ui-button-current-font-size);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -215,6 +214,10 @@
   }
 }
 
+.vxe-button,
+.vxe-button--dropdown {
+  font-size: var(--vxe-ui-button-current-font-size);
+}
 
 .vxe-button {
   &.type--button {
