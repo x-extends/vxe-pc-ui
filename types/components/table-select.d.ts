@@ -179,7 +179,8 @@ export type VxeTableSelectEmits = [
   'form-submit',
   'form-reset',
   'form-collapse',
-  'page-change'
+  'page-change',
+  'visible-change'
 ]
 
 export namespace VxeTableSelectDefines {

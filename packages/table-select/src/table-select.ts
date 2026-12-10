@@ -28,7 +28,7 @@ import type {
 import type { VxeTableConstructor, VxeTablePrivateMethods, VxeTablePropTypes } from '../../../types/components/table'
 import type { VxeGridInstance, VxeGridDefines, VxeGridPropTypes } from '../../../types/components/grid'
 
-const { getConfig, getIcon, popperUtils, globalMixins, globalEvents, getI18n, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, popperUtils, globalMixins, globalEvents, getI18n, createEvent, GLOBAL_EVENT_KEYS, renderEmptyElement } = VxeUI
 
 const { errLog } = createComponentLog('table-select')
 
@@ -615,7 +615,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       handleStyle()
       return $xeTableSelect.$nextTick().then(handleStyle)
     },
-    showOptionPanel() {
+    showOptionPanel(evnt?: Event) {
       const $xeTableSelect = this
       const props = $xeTableSelect
       const reactData = $xeTableSelect.reactData
@@ -663,9 +663,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }, 10)
         $xeTableSelect.updateZindex()
         $xeTableSelect.handlePlacement()
+        $xeTableSelect.dispatchEvent('visible-change', { visible: true }, evnt || null)
       }
     },
-    hideOptionPanel() {
+    hideOptionPanel(evnt?: Event) {
       const $xeTableSelect = this
       const props = $xeTableSelect
       const reactData = $xeTableSelect.reactData
@@ -683,6 +684,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       internalData.hpTimeout = setTimeout(() => {
         reactData.isAniVisible = false
       }, 350)
+      $xeTableSelect.dispatchEvent('visible-change', { visible: false }, evnt || null)
     },
     handleData() {
       const $xeTableSelect = this
@@ -766,7 +768,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         $grid.clearCheckboxRow()
       }
       $xeTableSelect.clearValueEvent(evnt, null)
-      $xeTableSelect.hideOptionPanel()
+      $xeTableSelect.hideOptionPanel(evnt)
     },
     handleGlobalMousedownEvent(evnt: MouseEvent) {
       const $xeTableSelect = this
@@ -779,17 +781,52 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const panelElem = $xeTableSelect.$refs.refOptionPanel as HTMLDivElement
         reactData.isActivated = getEventTargetNode(evnt, el).flag || getEventTargetNode(evnt, panelElem).flag
         if (visiblePanel && !reactData.isActivated) {
-          $xeTableSelect.hideOptionPanel()
+          $xeTableSelect.hideOptionPanel(evnt)
         }
       }
     },
-    handleGlobalBlurEvent() {
+    handleGlobalKeydownEvent (evnt: KeyboardEvent) {
+      const $xeTableSelect = this
+      const props = $xeTableSelect
+      const reactData = $xeTableSelect.reactData
+
+      const { clearable } = props
+      const { visiblePanel } = reactData
+      const isDisabled = $xeTableSelect.computeIsDisabled
+      const popupOpts = $xeTableSelect.computePopupOpts
+      const { trigger } = popupOpts
+      if (!isDisabled) {
+        const isTab = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.TAB)
+        const isEnter = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.ENTER)
+        const isEsc = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.ESCAPE)
+        const isDel = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.DELETE)
+        if (isTab) {
+          reactData.isActivated = false
+        }
+        if (visiblePanel) {
+          if (isEsc || isTab) {
+            if (trigger !== 'manual') {
+              $xeTableSelect.hideOptionPanel(evnt)
+            }
+          }
+        } else if (isEnter && reactData.isActivated) {
+          evnt.preventDefault()
+          $xeTableSelect.showOptionPanel(evnt)
+        }
+        if (reactData.isActivated) {
+          if (isDel && clearable) {
+            $xeTableSelect.clearValueEvent(evnt, null)
+          }
+        }
+      }
+    },
+    handleGlobalBlurEvent(evnt: Event) {
       const $xeTableSelect = this
       const reactData = $xeTableSelect.reactData
 
       const { visiblePanel, isActivated } = reactData
       if (visiblePanel) {
-        $xeTableSelect.hideOptionPanel()
+        $xeTableSelect.hideOptionPanel(evnt)
       }
       if (isActivated) {
         reactData.isActivated = false
@@ -840,7 +877,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (!isDisabled) {
         if (!reactData.visiblePanel) {
           reactData.triggerFocusPanel = true
-          $xeTableSelect.showOptionPanel()
+          $xeTableSelect.showOptionPanel(evnt)
           setTimeout(() => {
             reactData.triggerFocusPanel = false
           }, 150)
@@ -871,9 +908,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.triggerFocusPanel = false
       } else {
         if (reactData.visiblePanel) {
-          $xeTableSelect.hideOptionPanel()
+          $xeTableSelect.hideOptionPanel($event)
         } else {
-          $xeTableSelect.showOptionPanel()
+          $xeTableSelect.showOptionPanel($event)
         }
       }
     },
@@ -884,7 +921,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const valueField = $xeTableSelect.computeValueField
       const value = row[valueField]
       $xeTableSelect.changeEvent($event, value, row)
-      $xeTableSelect.hideOptionPanel()
+      $xeTableSelect.hideOptionPanel($event)
     },
     checkboxChangeEvent(params: VxeGridDefines.CheckboxChangeEventParams) {
       const $xeTableSelect = this
@@ -1188,6 +1225,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
     globalEvents.on($xeTableSelect, 'mousedown', $xeTableSelect.handleGlobalMousedownEvent)
+    globalEvents.on($xeTableSelect, 'keydown', $xeTableSelect.handleGlobalKeydownEvent)
     globalEvents.on($xeTableSelect, 'blur', $xeTableSelect.handleGlobalBlurEvent)
     globalEvents.on($xeTableSelect, 'resize', $xeTableSelect.handleGlobalResizeEvent)
     globalEvents.on($xeTableSelect, 'scroll', $xeTableSelect.handleGlobalScrollEvent)
@@ -1202,6 +1240,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       panelElem.parentNode.removeChild(panelElem)
     }
     globalEvents.off($xeTableSelect, 'mousedown')
+    globalEvents.off($xeTableSelect, 'keydown')
     globalEvents.off($xeTableSelect, 'blur')
     globalEvents.off($xeTableSelect, 'resize')
     globalEvents.off($xeTableSelect, 'scroll')

@@ -121,6 +121,10 @@ export namespace VxeCascaderPropTypes {
      * 默认弹出面板方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
+    /**
+     * 触发方式
+     */
+    trigger?: 'default' | 'icon' | 'manual' | '' | null
     transfer?: boolean
     /**
      * 挂载到指定元素下

@@ -3734,7 +3734,7 @@ export interface TableReactData<D = any> extends VxeUseInitVScrollbarReactData {
   // 复选框属性，有选中且非全选状态
   isIndeterminate: boolean
   // 单选框属性，选中行
-  selectRadioRow: D | null
+  selectRadioRowId: string | number | null
   // 表尾合计数据
   footerTableData: any[][]
   // 行分组列信息
@@ -3906,9 +3906,9 @@ export interface TableReactData<D = any> extends VxeUseInitVScrollbarReactData {
   ctPopupFlag: number
 
   isCrossDragRow: Boolean
-  dragRow: any
+  dragRowId: string | number | null
   isCrossDragCol: boolean
-  dragCol: VxeTableDefines.ColumnInfo | null
+  dragColId: string | null
   dragTipText: string
 
   isDragResize: boolean
@@ -3954,11 +3954,15 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   customMinHeight: number
   customMaxHeight: number
 
+  selectRadioRowObj?: D | null
+
   // 当前 hover 行
-  hoverRow: D | null
+  hoverRowObj: D | null
+  hoverRowId: string | number | null
   hoverCol: VxeTableDefines.ColumnInfo[] | null
   // 当前行
-  currentRow: D | null
+  currentRowObj: D | null
+  currentRowId: string | number | null
   currentCol: VxeTableDefines.ColumnInfo | null
 
   resizeObserver?: ResizeObserver
@@ -4071,6 +4075,9 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   prevDragCol?: VxeTableDefines.ColumnInfo | null
   prevDragToChild?: boolean
   prevDragPos?: 'top' | 'bottom' | 'left' | 'right' | ''
+
+  dragRowlObj?: any
+  dragColObj?: VxeTableDefines.ColumnInfo | null
 
   // 特殊标识
   inited: boolean
@@ -6551,6 +6558,14 @@ export namespace VxeTableDefines {
     isHidden: boolean
     isEdit: boolean
     level: number
+
+    // 单选框/复选框
+    checked: boolean
+    disabled: boolean
+    visible: boolean
+    // 复选框
+    indeterminate: boolean
+
     /**
      * @deprecated
      * @private
