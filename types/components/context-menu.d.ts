@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, ValueOf, VxeComponentSlotType, VxeComponentSizeType } from '@vxe-ui/core'
+import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, ValueOf, VxeComponentSlotType, VxeComponentSizeType, VxeComponentPermissionCodeType } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -98,6 +98,10 @@ export namespace VxeContextMenuDefines {
      */
     name?: string
     /**
+     * 权限码
+     */
+    permissionCode?: VxeComponentPermissionCodeType
+    /**
      * 前缀配置项
      */
     prefixConfig?: {
@@ -156,6 +160,10 @@ export namespace VxeContextMenuDefines {
      * 菜单名称
      */
     name?: string
+    /**
+     * 权限码
+     */
+    permissionCode?: VxeComponentPermissionCodeType
     /**
      * 前缀配置项
      */
