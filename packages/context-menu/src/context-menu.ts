@@ -5,6 +5,7 @@ import { VxeUI } from '@vxe-ui/core'
 import { getLastZIndex, nextSubZIndex, nextZIndex, getFuncText } from '../../ui/src/utils'
 import { getDomNode, getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
+import { isMenuVisible, isMenuDisabled } from './util'
 
 import type { VxeContextMenuConstructor, VxeContextMenuPrivateMethods, ContextMenuInternalData, VxeContextMenuPropTypes, ContextMenuReactData, VxeContextMenuEmits, VxeComponentSizeType, ValueOf, VxeContextMenuDefines } from '../../../types'
 
@@ -32,11 +33,11 @@ function createReactData(): ContextMenuReactData {
 
 function hasChildMenu(item: VxeContextMenuDefines.MenuFirstOption | VxeContextMenuDefines.MenuChildOption) {
   const { children } = item as VxeContextMenuDefines.MenuFirstOption
-  return children && children.some((child) => child.visible !== false)
+  return children && children.some((childItem) => isMenuVisible(childItem))
 }
 
 function hasValidItem(item: VxeContextMenuDefines.MenuFirstOption | VxeContextMenuDefines.MenuChildOption) {
-  return !item.loading && !item.disabled && item.visible !== false
+  return !item.loading && !item.disabled && isMenuVisible(item)
 }
 
 function findNextFirstItem(allFirstList: VxeContextMenuDefines.MenuFirstOption[], firstItem: VxeContextMenuDefines.MenuFirstOption) {
@@ -368,7 +369,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       evnt.preventDefault()
       evnt.stopPropagation()
-      if (!item.disabled && !item.loading && !hasChildMenu(item)) {
+      if (!isMenuDisabled(item) && !item.loading && !hasChildMenu(item)) {
         $xeContextMenu.dispatchEvent('option-click', { option: item }, evnt)
         closeMenu($xeContextMenu)
       }
@@ -518,107 +519,57 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderMenuItem(h: CreateElement, item: VxeContextMenuDefines.MenuFirstOption | VxeContextMenuDefines.MenuChildOption, parentItem: VxeContextMenuDefines.MenuFirstOption | VxeContextMenuDefines.MenuChildOption | null, hasChildMenus?: boolean) {
       const $xeContextMenu = this
 
-      const { visible, disabled, loading } = item
-      if (visible === false) {
-        return renderEmptyElement($xeContextMenu)
-      }
+      const { loading } = item
       const prefixOpts = Object.assign({}, item.prefixConfig)
       const prefixIcon = prefixOpts.icon || item.prefixIcon
       const suffixOpts = Object.assign({}, item.suffixConfig)
       const suffixIcon = suffixOpts.icon || item.suffixIcon
       const menuContent = loading ? getI18n('vxe.contextMenu.loadingText') : getFuncText(item.name)
-      return h(
-        'div',
-        {
-          class: [
-            'vxe-context-menu--item-inner',
-            {
-              'is--disabled': disabled,
-              'is--loading': loading
-            }
-          ],
-          on: {
-            click(evnt: MouseEvent) {
-              $xeContextMenu.handleItemClickEvent(evnt, item)
-            },
-            mouseenter(evnt: MouseEvent) {
-              $xeContextMenu.handleItemMouseenterEvent(evnt, item, parentItem)
-            },
-            mouseleave: $xeContextMenu.handleItemMouseleaveEvent
+      return h('div', {
+        class: [
+          'vxe-context-menu--item-inner',
+          {
+            'is--disabled': isMenuDisabled(item),
+            'is--loading': loading
           }
-        },
-        [
-          h(
-            'div',
-            {
-              class: ['vxe-context-menu--item-prefix', prefixOpts.className || '']
-            },
-            loading
-              ? [
-                  h(
-                    'span',
-                    {
-                      key: '1'
-                    },
-                    [
-                      h('i', {
-                        class: getIcon().CONTEXT_MENU_OPTION_LOADING
-                      })
-                    ]
-                  )
-                ]
-              : [
-                  prefixIcon && XEUtils.isFunction(prefixIcon)
-                    ? h(
-                      'span',
-                      {
-                        key: '2'
-                      },
-                      getSlotVNs(prefixIcon({}))
-                    )
-                    : h(
-                      'span',
-                      {
-                        key: '3'
-                      },
-                      [
-                        h('i', {
-                          class: prefixIcon
-                        })
-                      ]
-                    ),
-                  prefixOpts.content
-                    ? h(
-                      'span',
-                      {
-                        key: '4'
-                      },
-                        `${prefixOpts.content || ''}`
-                    )
-                    : renderEmptyElement($xeContextMenu)
-                ]
-          ),
-          h(
-            'div',
-            {
-              class: 'vxe-context-menu--item-label'
-            },
-            menuContent
-          ),
-          !loading && (suffixIcon || suffixOpts.content)
-            ? h(
-              'div',
-              {
-                class: ['vxe-context-menu--item-suffix', suffixOpts.className || '']
-              },
-              [
-                suffixIcon && XEUtils.isFunction(suffixIcon)
+        ],
+        on: {
+          click(evnt: MouseEvent) {
+            $xeContextMenu.handleItemClickEvent(evnt, item)
+          },
+          mouseenter(evnt: MouseEvent) {
+            $xeContextMenu.handleItemMouseenterEvent(evnt, item, parentItem)
+          },
+          mouseleave: $xeContextMenu.handleItemMouseleaveEvent
+        }
+      }, [
+        h(
+          'div',
+          {
+            class: ['vxe-context-menu--item-prefix', prefixOpts.className || '']
+          },
+          loading
+            ? [
+                h(
+                  'span',
+                  {
+                    key: '1'
+                  },
+                  [
+                    h('i', {
+                      class: getIcon().CONTEXT_MENU_OPTION_LOADING
+                    })
+                  ]
+                )
+              ]
+            : [
+                prefixIcon && XEUtils.isFunction(prefixIcon)
                   ? h(
                     'span',
                     {
                       key: '2'
                     },
-                    getSlotVNs(suffixIcon({}))
+                    getSlotVNs(prefixIcon({}))
                   )
                   : h(
                     'span',
@@ -627,37 +578,102 @@ export default /* define-vxe-component start */ defineVxeComponent({
                     },
                     [
                       h('i', {
-                        class: suffixIcon
+                        class: prefixIcon
                       })
                     ]
                   ),
-                suffixOpts.content
+                prefixOpts.content
                   ? h(
                     'span',
                     {
                       key: '4'
                     },
-                        `${suffixOpts.content || ''}`
+                        `${prefixOpts.content || ''}`
                   )
                   : renderEmptyElement($xeContextMenu)
               ]
-            )
-            : renderEmptyElement($xeContextMenu),
-          hasChildMenus
-            ? h(
-              'div',
-              {
-                class: 'vxe-context-menu--item-subicon'
-              },
-              [
-                h('i', {
-                  class: getIcon().CONTEXT_MENU_CHILDREN
-                })
-              ]
-            )
-            : renderEmptyElement($xeContextMenu)
-        ]
-      )
+        ),
+        h(
+          'div',
+          {
+            class: 'vxe-context-menu--item-label'
+          },
+          menuContent
+        ),
+        !loading && (suffixIcon || suffixOpts.content)
+          ? h(
+            'div',
+            {
+              class: ['vxe-context-menu--item-suffix', suffixOpts.className || '']
+            },
+            [
+              suffixIcon && XEUtils.isFunction(suffixIcon)
+                ? h(
+                  'span',
+                  {
+                    key: '2'
+                  },
+                  getSlotVNs(suffixIcon({}))
+                )
+                : h(
+                  'span',
+                  {
+                    key: '3'
+                  },
+                  [
+                    h('i', {
+                      class: suffixIcon
+                    })
+                  ]
+                ),
+              suffixOpts.content
+                ? h(
+                  'span',
+                  {
+                    key: '4'
+                  },
+                        `${suffixOpts.content || ''}`
+                )
+                : renderEmptyElement($xeContextMenu)
+            ]
+          )
+          : renderEmptyElement($xeContextMenu),
+        hasChildMenus
+          ? h(
+            'div',
+            {
+              class: 'vxe-context-menu--item-subicon'
+            },
+            [
+              h('i', {
+                class: getIcon().CONTEXT_MENU_CHILDREN
+              })
+            ]
+          )
+          : renderEmptyElement($xeContextMenu)
+      ])
+    },
+    renderChildList(h: CreateElement, childList: VxeContextMenuDefines.MenuChildOption[], firstItem: VxeContextMenuDefines.MenuFirstOption) {
+      const $xeContextMenu = this
+      const reactData = $xeContextMenu.reactData
+
+      const { activeChildOption } = reactData
+      const childVN: VNode[] = []
+      childList.forEach((childItem) => {
+        const isVisible = isMenuVisible(childItem)
+        if (isVisible) {
+          childVN.push(
+            h('div', {
+              class: ['vxe-context-menu--item-wrapper vxe-context-menu--child-item', childItem.className || '', {
+                'is--active': activeChildOption === childItem
+              }]
+            }, [
+              $xeContextMenu.renderMenuItem(h, childItem, firstItem)
+            ])
+          )
+        }
+      })
+      return childVN
     },
     renderMenus(h: CreateElement) {
       const $xeContextMenu = this
@@ -669,65 +685,40 @@ export default /* define-vxe-component start */ defineVxeComponent({
       menuGroups.forEach((menuList, gIndex) => {
         const moVNs: VNode[] = []
         menuList.forEach((firstItem, i) => {
-          const { children } = firstItem
-          const hasChildMenus = children && children.some((child) => child.visible !== false)
-          const isActiveFirst = activeOption === firstItem
-          const showChild = isActiveFirst && !!activeChildOption
-          moVNs.push(
-            h(
-              'div',
-              {
+          const isVisible = isMenuVisible(firstItem)
+          if (isVisible) {
+            const childList = firstItem.children || []
+            const isActiveFirst = activeOption === firstItem
+            const showChild = isActiveFirst && !!activeChildOption
+
+            const childVNs = $xeContextMenu.renderChildList(h, childList, firstItem)
+
+            moVNs.push(
+              h('div', {
                 key: `${gIndex}_${i}`,
-                class: [
-                  'vxe-context-menu--item-wrapper vxe-context-menu--first-item',
-                  firstItem.className || '',
-                  {
-                    'is--active': isActiveFirst,
-                    'is--subactive': isActiveFirst && !!activeChildOption
-                  }
-                ]
-              },
-              [
-                hasChildMenus && showChild
-                  ? h(
-                    'div',
-                    {
-                      class: 'vxe-context-menu--children-wrapper',
-                      style: {
-                        transform: `translate(${childOffsetX}px, -2px)`
-                      }
-                    },
-                    children.map((twoItem) => {
-                      return h(
-                        'div',
-                        {
-                          class: [
-                            'vxe-context-menu--item-wrapper vxe-context-menu--child-item',
-                            twoItem.className || '',
-                            {
-                              'is--active': activeChildOption === twoItem
-                            }
-                          ]
-                        },
-                        [$xeContextMenu.renderMenuItem(h, twoItem, firstItem)]
-                      )
-                    })
-                  )
+                class: ['vxe-context-menu--item-wrapper vxe-context-menu--first-item', firstItem.className || '', {
+                  'is--active': isActiveFirst,
+                  'is--subactive': isActiveFirst && !!activeChildOption
+                }]
+              }, [
+                childList.length && showChild
+                  ? h('div', {
+                    class: 'vxe-context-menu--children-wrapper',
+                    style: {
+                      transform: `translate(${childOffsetX}px, -2px)`
+                    }
+                  }, childVNs)
                   : renderEmptyElement($xeContextMenu),
-                $xeContextMenu.renderMenuItem(h, firstItem, null, hasChildMenus)
-              ]
+                $xeContextMenu.renderMenuItem(h, firstItem, null, !!childList.length)
+              ])
             )
-          )
+          }
         })
         mgVNs.push(
-          h(
-            'div',
-            {
-              key: gIndex,
-              class: 'vxe-context-menu--group-wrapper'
-            },
-            moVNs
-          )
+          h('div', {
+            key: gIndex,
+            class: 'vxe-context-menu--group-wrapper'
+          }, moVNs)
         )
       })
       return mgVNs

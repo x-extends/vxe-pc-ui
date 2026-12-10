@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf, VxeComponentSizeType, VxeComponentSlotType } from '@vxe-ui/core'
+import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf, VxeComponentSizeType, VxeComponentSlotType, VxeComponentPermissionCodeType } from '@vxe-ui/core'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
 
@@ -112,6 +112,10 @@ export namespace VxeContextMenuDefines {
      */
     name?: string
     /**
+     * 权限码
+     */
+    permissionCode?: VxeComponentPermissionCodeType
+    /**
      * 前缀配置项
      */
     prefixConfig?: {
@@ -170,6 +174,10 @@ export namespace VxeContextMenuDefines {
      * 菜单名称
      */
     name?: string
+    /**
+     * 权限码
+     */
+    permissionCode?: VxeComponentPermissionCodeType
     /**
      * 前缀配置项
      */
