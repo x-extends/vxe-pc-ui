@@ -36,7 +36,7 @@ import type {
 } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
-const { getConfig, getI18n, getIcon, globalEvents, popperUtils, createEvent, useFns, renderEmptyElement, getSlotVNs } = VxeUI
+const { getConfig, getI18n, getIcon, globalEvents, popperUtils, createEvent, useFns, GLOBAL_EVENT_KEYS, renderEmptyElement, getSlotVNs } = VxeUI
 
 /**
  * 生成节点的唯一主键
@@ -993,6 +993,38 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.isActivated = getEventTargetNode(evnt, el).flag || getEventTargetNode(evnt, panelElem).flag
         if (visiblePanel && !reactData.isActivated) {
           hideOptionPanel(evnt)
+        }
+      }
+    }
+
+    const handleGlobalKeydownEvent = (evnt: KeyboardEvent) => {
+      const { clearable } = props
+      const { visiblePanel } = reactData
+      const isDisabled = computeIsDisabled.value
+      const popupOpts = computePopupOpts.value
+      const { trigger } = popupOpts
+      if (!isDisabled) {
+        const isTab = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.TAB)
+        const isEnter = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.ENTER)
+        const isEsc = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.ESCAPE)
+        const isDel = globalEvents.hasKey(evnt, GLOBAL_EVENT_KEYS.DELETE)
+        if (isTab) {
+          reactData.isActivated = false
+        }
+        if (visiblePanel) {
+          if (isEsc || isTab) {
+            if (trigger !== 'manual') {
+              hideOptionPanel(evnt)
+            }
+          }
+        } else if (isEnter && reactData.isActivated) {
+          evnt.preventDefault()
+          showOptionPanel()
+        }
+        if (reactData.isActivated) {
+          if (isDel && clearable) {
+            clearValueEvent(evnt, null)
+          }
         }
       }
     }
@@ -2022,6 +2054,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     onMounted(() => {
       globalEvents.on($xeCascader, 'mousedown', handleGlobalMousedownEvent)
+      globalEvents.on($xeCascader, 'keydown', handleGlobalKeydownEvent)
       globalEvents.on($xeCascader, 'blur', handleGlobalBlurEvent)
       globalEvents.on($xeCascader, 'resize', handleGlobalResizeEvent)
       globalEvents.on($xeCascader, 'scroll', handleGlobalScrollEvent)
@@ -2029,6 +2062,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     onUnmounted(() => {
       globalEvents.off($xeCascader, 'mousedown')
+      globalEvents.off($xeCascader, 'keydown')
       globalEvents.off($xeCascader, 'blur')
       globalEvents.off($xeCascader, 'resize')
       globalEvents.off($xeCascader, 'scroll')
