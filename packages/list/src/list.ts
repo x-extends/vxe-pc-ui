@@ -13,7 +13,9 @@ import VxeLoadingComponent from '../../loading'
 
 import type { VxeListPropTypes, VxeListEmits, ListReactData, VxeListDefines, ValueOf, ListInternalData, VxeListConstructor, VxeListPrivateMethods, VxeComponentStyleType, VxeScrollbarPropTypes, VxeUseSizeComputed, VxeUseVScrollbarComputed, VxeUseInitVScrollbarComputed } from '../../../types'
 
-const { getConfig, getIcon, getI18n, domUtils, menus, globalEvents, globalResize, createEvent, globalMixins, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, baseUtils, domUtils, menus, globalEvents, globalResize, createEvent, globalMixins, renderEmptyElement } = VxeUI
+
+const { isEmptyVal } = baseUtils
 
 const { warnLog, errLog } = createComponentLog('tree')
 
@@ -27,7 +29,13 @@ function eqRowKey(rowKey1: any, rowKey2: any) {
 }
 
 function getRowKeyByField(row: any, keyField: string) {
-  return row ? '' + (row[keyField] || '') : ''
+  if (row) {
+    const val = row[keyField]
+    if (!isEmptyVal(val)) {
+      return '' + val
+    }
+  }
+  return ''
 }
 
 function getRowIdByField(row: any, keyField: string) {
@@ -742,7 +750,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
         if (parentEl) {
           const parentStyle = getComputedStyle(parentEl)
-          parentHeight = parentEl.clientHeight - Math.ceil(XEUtils.toNumber(parentStyle.paddingLeft) + XEUtils.toNumber(parentStyle.paddingRight))
+          parentHeight = parentEl.clientHeight - Math.ceil(XEUtils.toNumber(parentStyle.paddingTop) + XEUtils.toNumber(parentStyle.paddingBottom))
         }
         reactData.parentHeight = parentHeight
         $xeList.updateHeight()
@@ -922,8 +930,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeList.internalData
 
       const { fullData } = internalData
-      reactData.selectRadioRow = $xeList.findRowByKey(fullData, rowKey)
-      const value = rowKey as string
+      const row = $xeList.findRowByKey(fullData, rowKey)
+      reactData.selectRadioRow = row || null
+      const value = row ? $xeList.getRowKey(row) : null
       $xeList.emitRadioMode(value)
       return $xeList.$nextTick()
     },
@@ -1007,9 +1016,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { updateCheckboxFlag } = reactData
       const { selectCheckboxMaps } = internalData
-      const rowList: string[] = []
+      const rowList: any[] = []
       if (updateCheckboxFlag) {
-        XEUtils.each(selectCheckboxMaps, (row) => {
+        selectCheckboxMaps.forEach((row) => {
           if (row) {
             rowList.push(row)
           }
@@ -1032,7 +1041,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const keyField = $xeList.computeKeyField
       const rowKeys: string[] = []
       if (updateCheckboxFlag) {
-        XEUtils.each(selectCheckboxMaps, (row) => {
+        selectCheckboxMaps.forEach((row) => {
           if (row) {
             const rowKey = getRowKeyByField(row, keyField)
             rowKeys.push(rowKey)
@@ -1192,11 +1201,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (isDisabled) {
         return
       }
-      const value = rowKey
+      let value: any = rowKey
       let isChecked = true
       if (strict) {
         if (selectRadioRow && rowKey === $xeList.getRowKey(selectRadioRow)) {
           isChecked = false
+          value = null
           reactData.selectRadioRow = null
         } else {
           reactData.selectRadioRow = row
@@ -1726,7 +1736,6 @@ export default /* define-vxe-component start */ defineVxeComponent({
       reactData.insertRowFlag++
       $xeList.cacheRowMap()
       $xeList.handleData(true)
-      $xeList.updateAfterDataIndex()
       $xeList.updateCheckboxStatus()
       if (reactData.scrollYLoad) {
         $xeList.updateYSpace()
@@ -1759,7 +1768,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { insertRowMaps } = internalData
       const insertRecords: any[] = []
-      XEUtils.each(insertRowMaps, (item) => {
+      insertRowMaps.forEach((item) => {
         insertRecords.push(item)
       })
       return insertRecords
@@ -1827,7 +1836,6 @@ export default /* define-vxe-component start */ defineVxeComponent({
       reactData.insertRowFlag++
       $xeList.cacheRowMap()
       $xeList.handleData(true)
-      $xeList.updateAfterDataIndex()
       $xeList.updateCheckboxStatus()
       if (reactData.scrollYLoad) {
         $xeList.updateYSpace()
@@ -1847,7 +1855,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { removeRowMaps } = internalData
       const removeRecords: any[] = []
-      XEUtils.each(removeRowMaps, (item) => {
+      removeRowMaps.forEach((item) => {
         removeRecords.push(item)
       })
       return removeRecords
@@ -2316,7 +2324,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const hasKey = keyField || useKey || isDrag || isCurrent || showRadio || showCheckbox
 
-      const rowKey = hasKey && keyField ? getRowIdByField(row, keyField) : ''
+      const rowKey = hasKey && keyField ? getRowKeyByField(row, keyField) : ''
       const rowid = enModelValue(rowKey)
       const rowParams = { row, $list: $xeList }
 
@@ -2324,14 +2332,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       let isRadioDisabled = false
       if (showRadio) {
         isRadioChecked = selectRadioRow && (row === selectRadioRow || $xeList.eqRowByKey(selectRadioRow, rowKey))
-        isRadioDisabled = radioOpts.checkMethod ? !radioOpts.checkMethod({ $list: $xeList, row }) : false
+        isRadioDisabled = radioOpts.checkMethod ? !radioOpts.checkMethod(rowParams) : false
       }
 
       let isCheckboxChecked = false
       let isCheckboxDisabled = false
       if (showCheckbox) {
         isCheckboxChecked = !!(updateCheckboxFlag && selectCheckboxMaps.has(rowid))
-        isCheckboxDisabled = checkboxOpts.checkMethod ? !checkboxOpts.checkMethod({ $list: $xeList, row }) : false
+        isCheckboxDisabled = checkboxOpts.checkMethod ? !checkboxOpts.checkMethod(rowParams) : false
       }
 
       const ctVNs: VNode[] = []
