@@ -476,7 +476,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xePasswordInput.reactData
       const slots = $xePasswordInput.$scopedSlots
 
-      const { className, inputClassName, name, floatContent, autocomplete, autoComplete, maxLength } = props
+      const { className, inputClassName, name, floatContent, autocomplete, autoComplete, maxLength, floatAlign } = props
       const { inputValue, isActivated } = reactData
       const isDisabled = $xePasswordInput.computeIsDisabled
       const formReadonly = $xePasswordInput.computeFormReadonly
@@ -505,6 +505,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           ref: 'refElem',
           class: [
             'vxe-password-input',
+            floatContent ? `fla--${floatAlign || 'center'}` : '',
             className,
             {
               [`size--${vSize}`]: vSize,

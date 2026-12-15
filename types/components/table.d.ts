@@ -1322,6 +1322,7 @@ export namespace VxeTablePropTypes {
      */
     showAll?: boolean
     theme?: VxeTooltipPropTypes.Theme
+    isArrow?: VxeTooltipPropTypes.IsArrow
     /**
      * 鼠标是否可进入到工具提示中
      */
@@ -1342,6 +1343,8 @@ export namespace VxeTablePropTypes {
      * 固定方向
      */
     placement?: VxeTooltipPropTypes.Placement
+    appendTo?: VxeTooltipPropTypes.AppendTo
+    zIndex?: VxeTooltipPropTypes.ZIndex
     /**
      * 默认方向
      */
