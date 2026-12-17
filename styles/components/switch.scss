@@ -48,7 +48,7 @@
     .vxe-switch--icon {
       left: 100%;
       transform: translateY(-50%) translateX(calc(var(--vxe-ui-switch-current-height) * -1));
-      color: var(--vxe-primary-color);
+      color: var(--vxe-ui-font-primary-color);
     }
   }
   &.is--off {
