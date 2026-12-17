@@ -4093,6 +4093,9 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
 
   isResizeCellHeight?: boolean
 
+  autoHeightTimer1?: undefined | number
+  autoHeightTimer2?: undefined | number
+
   // 展开手风琴
   treeEATime?: undefined | number
 
