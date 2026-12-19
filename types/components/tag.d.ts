@@ -67,7 +67,12 @@ export interface VxeTagMethods extends TagMethods {}
 export interface TagPrivateMethods {}
 export interface VxeTagPrivateMethods extends TagPrivateMethods {}
 
-export type VxeTagEmits = ['click', 'dblclick', 'close', 'update:visible']
+export type VxeTagEmits = [
+  'click',
+  'dblclick',
+  'close',
+  'update:visible'
+]
 
 export namespace VxeTagDefines {
   export interface TagEventParams extends VxeComponentEventParams {
@@ -75,21 +80,25 @@ export namespace VxeTagDefines {
   }
 
   export interface ClickEventParams extends TagEventParams {}
+  export interface DblclickEventParams extends TagEventParams {}
   export interface CloseEventParams extends TagEventParams {}
 }
 
 export type VxeTagEventProps = {
   onClick?: VxeTagEvents.Click
+  onDblclick?: VxeTagEvents.Dblclick
   onClose?: VxeTagEvents.Close
 }
 
 export interface VxeTagListeners {
   click?: VxeTagEvents.Click
+  dblclick?: VxeTagEvents.Dblclick
   close?: VxeTagEvents.Close
 }
 
 export namespace VxeTagEvents {
   export type Click = (params: VxeTagDefines.ClickEventParams) => void
+  export type Dblclick = (params: VxeTagDefines.DblclickEventParams) => void
   export type Close = (params: VxeTagDefines.CloseEventParams) => void
 }
 

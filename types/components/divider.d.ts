@@ -61,11 +61,11 @@ export interface VxeDividerListeners {}
 export namespace VxeDividerEvents {}
 
 export namespace VxeDividerSlotTypes {
-  export interface DefaultSlotParams {}
+  export interface TitleSlotParams {}
 }
 
 export interface VxeDividerSlots {
-  default?: (params: VxeDividerSlotTypes.DefaultSlotParams) => any
+  title?: (params: VxeDividerSlotTypes.TitleSlotParams) => any
 }
 
 export const Divider: typeof VxeDivider

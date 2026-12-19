@@ -5,7 +5,7 @@ import { VxeUI } from '@vxe-ui/core'
 import { getOffsetPos } from '../../ui/src/dom'
 import VxeAnchorLinkComponent from './anchor-link'
 
-import type { VxeAnchorPropTypes, AnchorReactData, VxeAnchorEmits, AnchorPrivateRef, VxeAnchorPrivateComputed, VxeAnchorConstructor, VxeAnchorPrivateMethods, AnchorMethods, AnchorPrivateMethods } from '../../../types'
+import type { VxeAnchorPropTypes, AnchorReactData, VxeAnchorEmits, AnchorPrivateRef, VxeAnchorPrivateComputed, VxeAnchorConstructor, VxeAnchorPrivateMethods, AnchorMethods, AnchorPrivateMethods, ValueOf } from '../../../types'
 
 const { createEvent, renderEmptyElement } = VxeUI
 
@@ -20,7 +20,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       default: true
     }
   },
-  emits: ['update:modelValue', 'change', 'click'] as VxeAnchorEmits,
+  emits: [
+    'update:modelValue',
+    'change',
+    'click'
+  ] as VxeAnchorEmits,
   setup(props, context) {
     const { slots, emit } = context
 
@@ -63,10 +67,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
       getComputeMaps: () => computeMaps
     } as unknown as VxeAnchorConstructor & VxeAnchorPrivateMethods
 
+    const dispatchEvent = (type: ValueOf<VxeAnchorEmits>, params: Record<string, any>, evnt: Event | null) => {
+      emit(type, createEvent(evnt, { $anchor: $xeAnchor }, params))
+    }
+
+    const emitModel = (value: any) => {
+      emit('update:modelValue', value)
+    }
+
     const anchorMethods: AnchorMethods = {
-      dispatchEvent(type, params, evnt) {
-        emit(type, createEvent(evnt, { $anchor: $xeAnchor }, params))
-      }
+      dispatchEvent
     }
 
     const getContainerElem = () => {
@@ -85,9 +95,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return null
     }
 
-    const emitEvent = (value?: VxeAnchorPropTypes.ModelValue) => {
+    const changeEvent = (evnt: Event, value?: VxeAnchorPropTypes.ModelValue) => {
       reactData.activeHref = value
-      emit('update:modelValue', value)
+      emitModel(value)
+      if (value !== props.modelValue) {
+        dispatchEvent('change', { value }, evnt)
+      }
     }
 
     const handleContainerScrollEvent = () => {
@@ -150,7 +163,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             behavior: 'smooth'
           })
         }
-        emitEvent(href)
+        changeEvent(evnt, href)
         anchorMethods.dispatchEvent('click', { href }, evnt)
       }
     }

@@ -1980,65 +1980,49 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { dragRow, dragTipText } = reactData
       const dragOpts = computeDragOpts.value
       const isDrag = computeIsDrag.value
-      const dRow = dragRow
+      const dragTipSlot = slots.dragTip || slots['drag-tip']
       if (isDrag) {
-        return h(
-          'div',
-          {
-            class: 'vxe-list--drag-wrapper'
-          },
-          [
-            h('div', {
-              ref: refDragRowLineElem,
-              class: [
-                'vxe-list--drag-row-line',
-                {
-                  'is--guides': dragOpts.showGuidesStatus
-                }
-              ]
-            }),
-            dRow && dragOpts.showDragTip
-              ? h(
-                'div',
-                {
-                  ref: refDragTipElem,
-                  class: 'vxe-list--drag-sort-tip'
-                },
-                [
-                  h(
-                    'div',
-                    {
-                      class: 'vxe-list--drag-sort-tip-wrapper'
-                    },
-                    [
-                      h(
-                        'div',
-                        {
-                          class: 'vxe-list--drag-sort-tip-status'
-                        },
-                        [
-                          h('span', {
-                            class: ['vxe-list--drag-sort-tip-normal-status', getIcon().LIST_DRAG_STATUS_NODE]
-                          }),
-                          h('span', {
-                            class: ['vxe-list--drag-sort-tip-disabled-status', getIcon().LIST_DRAG_DISABLED]
-                          })
-                        ]
-                      ),
-                      h(
-                        'div',
-                        {
-                          class: 'vxe-list--drag-sort-tip-content'
-                        },
-                        dragTipText
-                      )
+        return h('div', {
+          class: 'vxe-list--drag-wrapper'
+        }, [
+          h('div', {
+            ref: refDragRowLineElem,
+            class: [
+              'vxe-list--drag-row-line',
+              {
+                'is--guides': dragOpts.showGuidesStatus
+              }
+            ]
+          }),
+          dragRow && dragOpts.showDragTip
+            ? h('div', {
+              ref: refDragTipElem,
+              class: 'vxe-list--drag-sort-tip'
+            }, [
+              h('div', {
+                class: 'vxe-list--drag-sort-tip-wrapper'
+              }, dragTipSlot
+                ? dragTipSlot({ row: dragRow, tipContent: dragTipText })
+                : [
+                    h('div', {
+                      class: 'vxe-list--drag-sort-tip-status'
+                    }, [
+                      h('span', {
+                        class: ['vxe-list--drag-sort-tip-normal-status', getIcon().LIST_DRAG_STATUS_NODE]
+                      }),
+                      h('span', {
+                        class: ['vxe-list--drag-sort-tip-disabled-status', getIcon().LIST_DRAG_DISABLED]
+                      })
                     ]
-                  )
-                ]
-              )
-              : renderEmptyElement($xeList)
-          ]
-        )
+                    ),
+                    h('div', {
+                      class: 'vxe-list--drag-sort-tip-content'
+                    }, dragTipText
+                    )
+                  ])
+            ])
+            : renderEmptyElement($xeList)
+        ])
       }
       return renderEmptyElement($xeList)
     }

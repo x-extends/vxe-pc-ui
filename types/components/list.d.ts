@@ -660,8 +660,9 @@ export namespace VxeListSlotTypes {
     row: D
   }
   export interface ExtraSlotParams<D = any> extends ContentSlotParams<D> {}
-  export interface DragSlotParams<D = any> {
+  export interface DragTipSlotParams<D = any> {
     row: D
+    tipContent: string
   }
 }
 
@@ -671,7 +672,8 @@ export interface VxeListSlots {
   footer?: (params: VxeListSlotTypes.FooterSlotParams) => any
   content?: (params: VxeListSlotTypes.ContentSlotParams) => any
   extra?: (params: VxeListSlotTypes.ExtraSlotParams) => any
-  tip?: (params: VxeListSlotTypes.DragSlotParams) => any
+  dragTip?: (params: VxeListSlotTypes.DragTipSlotParams) => any
+  'drag-tip'?: (params: VxeListSlotTypes.DragTipSlotParams) => any
 }
 
 export const List: typeof VxeList

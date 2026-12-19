@@ -38,7 +38,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       default: () => getConfig().tag.size || getConfig().size
     }
   },
-  emits: ['click', 'dblclick', 'close', 'update:visible'] as VxeTagEmits,
+  emits: [
+    'click',
+    'dblclick',
+    'close',
+    'update:visible'
+  ] as VxeTagEmits,
   setup(props, context) {
     const { slots, emit } = context
 
