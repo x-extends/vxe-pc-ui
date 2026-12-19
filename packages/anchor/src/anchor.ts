@@ -106,17 +106,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       return null
     },
-    emitEvent(value?: VxeAnchorPropTypes.ModelValue) {
+    changeEvent(evnt: Event, value?: VxeAnchorPropTypes.ModelValue) {
       const $xeAnchor = this
+      const props = $xeAnchor
       const reactData = $xeAnchor.reactData
 
-      const { _events } = $xeAnchor as any
       reactData.activeHref = value
       $xeAnchor.emitModel(value)
-      if (_events && _events.modelValue) {
-        $xeAnchor.$emit('modelValue', value)
-      } else {
-        $xeAnchor.$emit('model-value', value)
+      if (value !== props.value) {
+        $xeAnchor.dispatchEvent('change', { value }, evnt)
       }
     },
     handleContainerScrollEvent() {
@@ -188,7 +186,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           behavior: 'smooth'
         })
       }
-      $xeAnchor.emitEvent(href)
+      $xeAnchor.changeEvent(evnt, href)
       $xeAnchor.dispatchEvent('click', { href }, evnt)
     },
 
