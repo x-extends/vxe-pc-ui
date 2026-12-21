@@ -149,7 +149,6 @@ export namespace VxeTreePropTypes {
   export type CheckNodeKeys = (string | number | null)[]
   export type ShowCheckbox = boolean
   export interface CheckboxConfig<D = any> {
-    showHeader?: boolean
     checkStrictly?: boolean
     highlight?: boolean
     visibleMode?: 'all' | 'first' | 'last' | '' | null

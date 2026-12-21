@@ -8,6 +8,7 @@ node_modules
 /es
 /lib
 /docs
+/skills
 package-lock.json
 yarn.lock
 
