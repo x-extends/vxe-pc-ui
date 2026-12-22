@@ -67,12 +67,8 @@ $btnThemeList: (
   color: var(--vxe-ui-font-color);
   padding: var(--vxe-ui-layout-padding-default);
   margin-bottom: var(--vxe-ui-layout-padding-default);
-  font-size: var(--vxe-ui-font-size-default);
+  font-size: var(--vxe-ui-alert-current-font-size);
   border-radius: var(--vxe-ui-base-border-radius);
-  &[class^="size--"],
-  &[class*=" size--"] {
-    font-size: var(--vxe-ui-alert-current-font-size);
-  }
   @for $index from 0 to list.length($btnThemeList) {
     $item: list.nth($btnThemeList, $index + 1);
     &.theme--#{map.get($item, name)} {

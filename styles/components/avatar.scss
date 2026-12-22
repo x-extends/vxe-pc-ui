@@ -1,6 +1,32 @@
 @use 'sass:map';
 @use "sass:list";
 
+// 局部变量
+.vxe-avatar {
+  --vxe-ui-avatar-current-font-size: var(--vxe-ui-font-size-default);
+  --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-default);
+  &.size--xlarge {
+    --vxe-ui-avatar-current-font-size: var(--vxe-ui-font-size-xlarge);
+    --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-xlarge);
+  }
+  &.size--large {
+    --vxe-ui-avatar-current-font-size: var(--vxe-ui-font-size-large);
+    --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-large);
+  }
+  &.size--medium {
+    --vxe-ui-avatar-current-font-size: var(--vxe-ui-font-size-medium);
+    --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-medium);
+  }
+  &.size--small {
+    --vxe-ui-avatar-current-font-size: var(--vxe-ui-font-size-small);
+    --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-small);
+  }
+  &.size--mini {
+    --vxe-ui-avatar-current-font-size: var(--vxe-ui-font-size-mini);
+    --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-mini);
+  }
+}
+
 $avatarThemeList: (
   (
     name: "primary",
@@ -40,8 +66,11 @@ $avatarThemeList: (
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  width: var(--vxe-ui-avatar-current-wh-default);
+  height: var(--vxe-ui-avatar-current-wh-default); 
   border-radius: var(--vxe-ui-base-border-radius);
   vertical-align: middle;
+  font-size: var(--vxe-ui-avatar-current-font-size);
   &.is--circle {
     border-radius: 50%;
     .vxe-avatar--img {
@@ -93,24 +122,4 @@ $avatarThemeList: (
   background-color: #ff4d4f;
   color: #fff;
   z-index: 1;
-}
-
-.vxe-avatar {
-  width: 36px;
-  height: 36px;
-  &.size--medium {
-    width: 32px;
-    height: 32px;
-    font-size: var(--vxe-ui-font-size-medium);
-  }
-  &.size--small {
-    width: 28px;
-    height: 28px;
-    font-size: var(--vxe-ui-font-size-small);
-  }
-  &.size--mini {
-    width: 24px;
-    height: 24px;
-    font-size: var(--vxe-ui-font-size-mini);
-  }
 }

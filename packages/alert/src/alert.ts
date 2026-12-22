@@ -6,7 +6,7 @@ import { getSlotVNs } from '../../ui/src/vn'
 
 import type { VxeAlertPropTypes, AlertReactData, AlertPrivateRef, VxeAlertEmits, AlertMethods, AlertPrivateMethods, VxeAlertPrivateComputed, VxeAlertConstructor, VxeAlertPrivateMethods } from '../../../types'
 
-const { getConfig, getIcon, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, useFns, createEvent, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeAlert',
@@ -17,6 +17,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     content: [String, Number] as PropType<VxeAlertPropTypes.Content>,
     status: String as PropType<VxeAlertPropTypes.Status>,
+    size: {
+      type: String as PropType<VxeAlertPropTypes.Size>,
+      default: () => getConfig().alert.size || getConfig().size
+    },
     showIcon: Boolean as PropType<VxeAlertPropTypes.ShowIcon>,
     showClose: Boolean as PropType<VxeAlertPropTypes.ShowClose>,
     icon: {
@@ -29,6 +33,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const { emit, slots } = context
 
     const xID = XEUtils.uniqueId()
+
+    const { computeSize } = useFns.useSize(props)
 
     const refElem = ref<HTMLDivElement>()
 
@@ -66,6 +72,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const renderVN = () => {
       const { status, content, icon, title, showIcon, showClose } = props
+      const vSize = computeSize.value
       const defaultSlot = slots.default
       const titleSlot = slots.title
       const iconSlot = slots.icon
@@ -76,6 +83,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           class: [
             'vxe-alert',
             {
+              [`size--${vSize}`]: vSize,
               [`theme--${status}`]: status
             }
           ]
