@@ -4,12 +4,13 @@ import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getSlotVNs } from '../../ui/src/vn'
 
-import type { VxeAlertPropTypes, AlertReactData, VxeAlertEmits, ValueOf } from '../../../types'
+import type { VxeAlertPropTypes, AlertReactData, VxeAlertEmits, ValueOf, VxeComponentSizeType } from '../../../types'
 
-const { getConfig, getIcon, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, globalMixins, createEvent, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeAlert',
+  mixins: [globalMixins.sizeMixin],
   props: {
     title: {
       type: [String, Number] as PropType<VxeAlertPropTypes.Title>,
@@ -17,6 +18,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     content: [String, Number] as PropType<VxeAlertPropTypes.Content>,
     status: String as PropType<VxeAlertPropTypes.Status>,
+    size: {
+      type: String as PropType<VxeAlertPropTypes.Size>,
+      default: () => getConfig().alert.size || getConfig().size
+    },
     showIcon: Boolean as PropType<VxeAlertPropTypes.ShowIcon>,
     showClose: Boolean as PropType<VxeAlertPropTypes.ShowClose>,
     icon: {
@@ -31,6 +36,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       xID,
       reactData
     }
+  },
+  computed: {
+    ...({} as {
+      computeSize(): VxeComponentSizeType
+    })
   },
   methods: {
     //
@@ -54,6 +64,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const slots = $xeAlert.$scopedSlots
 
       const { status, content, icon, title, showIcon, showClose } = props
+      const vSize = $xeAlert.computeSize
       const defaultSlot = slots.default
       const titleSlot = slots.title
       const iconSlot = slots.icon
@@ -64,6 +75,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           class: [
             'vxe-alert',
             {
+              [`size--${vSize}`]: vSize,
               [`theme--${status}`]: status
             }
           ]
