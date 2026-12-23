@@ -5,7 +5,7 @@ import { VxeUI } from '@vxe-ui/core'
 import { getSlotVNs } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
 import { initTpImg, getTpImg, getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { readLocalFile } from './util'
+import { readLocalFile, readEntryFiles } from './util'
 import VxeButtonComponent from '../../button'
 
 import type {
@@ -111,6 +111,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     pasteToUpload: {
       type: Boolean as PropType<VxeUploadPropTypes.PasteToUpload>,
       default: () => XEUtils.clone(getConfig().upload.pasteToUpload, true)
+    },
+    directory: {
+      type: Boolean as PropType<VxeUploadPropTypes.Directory>,
+      default: () => getConfig().upload.directory
     },
     keyField: String as PropType<VxeUploadPropTypes.KeyField>,
     singleMode: Boolean as PropType<VxeUploadPropTypes.SingleMode>,
@@ -332,7 +336,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (limitMaxCount) {
           return fileList.length >= limitMaxCount
         }
-        return true
+        return false
       }
       return fileList.length >= 1
     })
@@ -793,8 +797,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       // 校验文件大小
       if (showLimitSize && limitMaxSize) {
-        for (let i = 0; i < files.length; i++) {
-          const file = files[0]
+        for (let i = 0; i < selectFiles.length; i++) {
+          const file = selectFiles[i]
           if (file.size > limitMaxSize) {
             if (VxeUI.modal) {
               VxeUI.modal.notification({
@@ -869,7 +873,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const handleChoose = (evnt: MouseEvent | null) => {
-      const { multiple, imageTypes, fileTypes } = props
+      const { multiple, directory, imageTypes, fileTypes } = props
       const isDisabled = computeIsDisabled.value
       const isImage = computeIsImage.value
       if (isDisabled) {
@@ -881,6 +885,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       return readLocalFile({
         multiple,
+        directory,
         types: isImage ? imageTypes : fileTypes
       }).then((params) => {
         handleUploadFile(params.files, evnt)
@@ -896,7 +901,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const handleRemoveEvent = (evnt: Event | null, item: VxeUploadDefines.FileObjItem, index: number) => {
       const { fileList } = reactData
-      fileList.splice(index, 1)
+      // 异步删除时列表可能已变化，按引用重新定位，避免误删其他文件
+      const currIndex = fileList[index] === item ? index : XEUtils.findIndexOf(fileList, (obj) => obj === item)
+      if (currIndex === -1) {
+        return
+      }
+      fileList.splice(currIndex, 1)
       handleChangeEvent(evnt, fileList)
       // 自动更新校验状态
       if ($xeForm && formItemInfo) {
@@ -1003,7 +1013,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const uploadTransferFileEvent = (evnt: Event, files: File[]) => {
       const { imageTypes, fileTypes } = props
       const { imagePreviewTypes } = internalData
+      const isDisabled = computeIsDisabled.value
+      const formReadonly = computeFormReadonly.value
       const isImage = computeIsImage.value
+      // 禁用或只读状态下不允许粘贴、拖拽上传
+      if (isDisabled || formReadonly) {
+        return
+      }
       if (isImage) {
         const pasteImgTypes = imagePreviewTypes.concat(imageTypes && imageTypes.length ? imageTypes : [])
         files = files.filter((file) => {
@@ -1048,14 +1064,33 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const handleUploadDropEvent = (evnt: DragEvent) => {
+      const { directory } = props
       const dataTransfer = evnt.dataTransfer
       if (dataTransfer) {
         const { items } = dataTransfer
         if (items && items.length) {
           evnt.preventDefault()
-          const files = handleTransferFiles(items)
-          if (files.length) {
-            uploadTransferFileEvent(evnt, files)
+          if (directory) {
+            // 必须在事件回调内同步获取条目，异步后 dataTransfer 会失效
+            const entries: FileSystemEntry[] = []
+            XEUtils.arrayEach(items, (item) => {
+              const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null
+              if (entry) {
+                entries.push(entry)
+              }
+            })
+            if (entries.length) {
+              readEntryFiles(entries).then((files) => {
+                if (files.length) {
+                  uploadTransferFileEvent(evnt, files)
+                }
+              })
+            }
+          } else {
+            const files = handleTransferFiles(items)
+            if (files.length) {
+              uploadTransferFileEvent(evnt, files)
+            }
           }
         }
       }
@@ -1441,10 +1476,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
             if (file && (cacheItem.status === 'pending' || (isFull && cacheItem.status === 'error'))) {
               cacheItem.loading = true
               cacheItem.percent = 0
-              return handleUploadResult(item, file).then(handleNextSubmit)
+              return handleUploadResult(item, file)
             }
           }
-          return handleNextSubmit()
+          return Promise.resolve()
         }
 
         const handleNextSubmit = (): Promise<void> => {
@@ -1456,7 +1491,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
           return Promise.resolve()
         }
 
-        return Promise.all(allPendingList.splice(0, msNum).map(handleSubmit)).then(() => {
+        // 启动 msNum 条并发链，每条链完成后继续取下一个待上传文件
+        const submitRests: Promise<void>[] = []
+        for (let i = 0; i < msNum; i++) {
+          submitRests.push(handleNextSubmit())
+        }
+        return Promise.all(submitRests).then(() => {
           // 完成
         })
       },
@@ -2237,6 +2277,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     onMounted(() => {
       if (props.multiple && props.singleMode) {
         errLog('vxe.error.errConflicts', ['multiple', 'single-mode'])
+      }
+      if (props.directory && !props.multiple) {
+        errLog('vxe.error.errConflicts', ['directory', 'multiple'])
       }
       if (props.imageStyle) {
         warnLog('vxe.error.delProp', ['image-style', 'image-config'])

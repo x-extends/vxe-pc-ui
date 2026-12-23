@@ -3622,7 +3622,6 @@ export interface TablePrivateComputed<D = any> {
   computeLoadingOpts: ComputedRef<VxeTablePropTypes.LoadingOpts>
   computeCellOffsetWidth: ComputedRef<number>
   computeCustomOpts: ComputedRef<VxeTablePropTypes.CustomOpts<D>>
-  computeCustomSimpleMode: ComputedRef<'inside' | 'outside' | 'auto' | '' | null>
   computeLeftFixedWidth: ComputedRef<number>
   computeRightFixedWidth: ComputedRef<number>
   computeBodyMergeCoverFixed: ComputedRef<boolean>
@@ -5258,9 +5257,15 @@ export interface TablePrivateMethods<D = any> {
    */
   getParentHeight(): number
   /**
+   * 内部方法
    * @private
    */
   getExcludeHeight(): number
+  /**
+   * 内部方法
+   * @private
+   */
+  getCustomSimpleMode(): 'inside' | 'outside' | ''
   /**
    * 内部方法
    * @private

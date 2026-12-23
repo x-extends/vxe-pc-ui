@@ -58,6 +58,7 @@ export namespace VxeUploadPropTypes {
   export type DragToUpload = boolean
   export type DragPlaceholder = string
   export type PasteToUpload = boolean
+  export type Directory = boolean
   export type KeyField = string
   export type UrlMode = boolean
   export type UrlArgs = boolean
@@ -129,6 +130,10 @@ export interface VxeUploadProps {
   dragToUpload?: VxeUploadPropTypes.DragToUpload
   dragPlaceholder?: VxeUploadPropTypes.DragPlaceholder
   pasteToUpload?: VxeUploadPropTypes.PasteToUpload
+  /**
+   * 是否支持文件夹上传，需配合 multiple 使用；开启后选择框改为选择文件夹，拖拽文件夹会递归读取内部文件
+   */
+  directory?: VxeUploadPropTypes.Directory
   keyField?: VxeUploadPropTypes.KeyField
   urlMode?: VxeUploadPropTypes.UrlMode
   urlArgs?: VxeUploadPropTypes.UrlArgs
@@ -311,7 +316,12 @@ export namespace VxeUploadDefines {
         }
   ) => Promise<any>
 
-  export type ReadFileFunction = (options?: { multiple?: boolean; types?: string[]; message?: boolean }) => Promise<{
+  export type ReadFileFunction = (options?: {
+    multiple?: boolean;
+    directory?: boolean;
+    types?: string[];
+    message?: boolean
+  }) => Promise<{
     status: boolean
     files: File[]
     file: File
