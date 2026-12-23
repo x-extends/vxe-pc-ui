@@ -3615,7 +3615,6 @@ export interface TablePrivateComputed<D = any> {
   computeLoadingOpts: VxeTablePropTypes.LoadingOpts
   computeCellOffsetWidth: number
   computeCustomOpts: VxeTablePropTypes.CustomOpts<D>
-  computeCustomSimpleMode: 'inside' | 'outside' | 'auto' | '' | null
   computeAutoWidthColumnList: VxeTableDefines.ColumnInfo[]
   computeLeftFixedWidth: number
   computeRightFixedWidth: number
@@ -5292,6 +5291,11 @@ export interface TablePrivateMethods<D = any> {
    * @private
    */
   getExcludeHeight(): number
+  /**
+   * 内部方法
+   * @private
+   */
+  getCustomSimpleMode(): 'inside' | 'outside' | ''
   /**
    * 内部方法
    * @private

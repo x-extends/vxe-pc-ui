@@ -10,9 +10,11 @@ let fileInput: HTMLInputElement | null = null
 export function parseFile(file: File) {
   const name = file.name
   const tIndex = XEUtils.lastIndexOf(name, '.')
-  const type = name.substring(tIndex + 1, name.length).toLowerCase()
-  const filename = name.substring(0, tIndex)
-  return { filename, type }
+  // 无后缀时（含 .gitignore 这类隐藏文件）不解析类型，避免把整个文件名当作后缀
+  if (tIndex > 0) {
+    return { filename: name.substring(0, tIndex), type: name.substring(tIndex + 1).toLowerCase() }
+  }
+  return { filename: name, type: '' }
 }
 
 /**
@@ -35,7 +37,8 @@ export const readLocalFile: VxeUploadDefines.ReadFileFunction = (options) => {
 
     const types = opts.types || []
     const isAllType = !types.length || types.some((type) => type === '*')
-    fileInput.multiple = !!opts.multiple
+    fileInput.multiple = !!opts.multiple || !!opts.directory
+    fileInput.webkitdirectory = !!opts.directory
     fileInput.accept = isAllType ? '' : `.${types.join(', .')}`
     fileInput.onchange = (evnt) => {
       const eventTarget = evnt.target as EventTarget & { files: FileList }
@@ -70,6 +73,54 @@ export const readLocalFile: VxeUploadDefines.ReadFileFunction = (options) => {
     fileForm.reset()
     fileInput.click()
   })
+}
+
+/**
+ * 递归读取拖拽的文件/文件夹条目
+ */
+export function readEntryFiles(entries: FileSystemEntry[]): Promise<File[]> {
+  const readEntry = (entry: FileSystemEntry, parentPath: string): Promise<File[]> => {
+    if (entry.isFile) {
+      return new Promise((resolve) => {
+        (entry as FileSystemFileEntry).file(
+          (file) => {
+            if (parentPath) {
+              // 与 input[webkitdirectory] 行为一致，保留相对路径
+              Object.defineProperty(file, 'webkitRelativePath', { value: `${parentPath}${file.name}`, configurable: true })
+            }
+            resolve([file])
+          },
+          () => resolve([])
+        )
+      })
+    }
+    if (entry.isDirectory) {
+      const reader = (entry as FileSystemDirectoryEntry).createReader()
+      const dirPath = `${parentPath}${entry.name}/`
+      const readBatch = (): Promise<File[]> => {
+        return new Promise((resolve) => {
+          reader.readEntries(
+            (subEntries) => {
+              if (subEntries.length) {
+                // readEntries 每次最多返回100条，必须继续读取直到返回空
+                Promise.all(subEntries.map((subEntry) => readEntry(subEntry, dirPath))).then((rests) => {
+                  readBatch().then((moreFiles) => {
+                    resolve(([] as File[]).concat(...rests).concat(moreFiles))
+                  })
+                })
+              } else {
+                resolve([])
+              }
+            },
+            () => resolve([])
+          )
+        })
+      }
+      return readBatch()
+    }
+    return Promise.resolve([])
+  }
+  return Promise.all(entries.map((entry) => readEntry(entry, ''))).then((rests) => ([] as File[]).concat(...rests))
 }
 
 export function getExportBlobByContent(content: string, options: { type: string }) {

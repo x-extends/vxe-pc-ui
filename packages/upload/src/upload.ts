@@ -5,7 +5,7 @@ import { VxeUI } from '@vxe-ui/core'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { createComponentLog } from '../../ui/src/log'
 import { initTpImg, getTpImg, getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { readLocalFile } from './util'
+import { readLocalFile, readEntryFiles } from './util'
 import VxeButtonComponent from '../../button'
 
 import type { VxeUploadDefines, VxeUploadConstructor, VxeUploadPropTypes, UploadReactData, UploadInternalData, VxeUploadEmits, VxeComponentSizeType, VxeFormDefines, VxeFormConstructor, VxeFormPrivateMethods, ValueOf, VxeComponentEventParams } from '../../../types'
@@ -199,6 +199,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     pasteToUpload: {
       type: Boolean as PropType<VxeUploadPropTypes.PasteToUpload>,
       default: () => XEUtils.clone(getConfig().upload.pasteToUpload, true)
+    },
+    directory: {
+      type: Boolean as PropType<VxeUploadPropTypes.Directory>,
+      default: () => getConfig().upload.directory
     },
     keyField: String as PropType<VxeUploadPropTypes.KeyField>,
     singleMode: Boolean as PropType<VxeUploadPropTypes.SingleMode>,
@@ -453,7 +457,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (limitMaxCount) {
           return fileList.length >= limitMaxCount
         }
-        return true
+        return false
       }
       return fileList.length >= 1
     },
@@ -1057,8 +1061,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       // 校验文件大小
       if (showLimitSize && limitMaxSize) {
-        for (let i = 0; i < files.length; i++) {
-          const file = files[0]
+        for (let i = 0; i < selectFiles.length; i++) {
+          const file = selectFiles[i]
           if (file.size > limitMaxSize) {
             if (VxeUI.modal) {
               VxeUI.modal.notification({
@@ -1135,7 +1139,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeUpload = this
       const props = $xeUpload
 
-      const { multiple, imageTypes, fileTypes } = props
+      const { multiple, directory, imageTypes, fileTypes } = props
       const isDisabled = $xeUpload.computeIsDisabled
       const isImage = $xeUpload.computeIsImage
       if (isDisabled) {
@@ -1147,6 +1151,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       return readLocalFile({
         multiple,
+        directory,
         types: isImage ? imageTypes : fileTypes
       }).then((params) => {
         $xeUpload.handleUploadFile(params.files, evnt)
@@ -1167,7 +1172,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const formItemInfo = $xeUpload.formItemInfo
 
       const { fileList } = reactData
-      fileList.splice(index, 1)
+      // 异步删除时列表可能已变化，按引用重新定位，避免误删其他文件
+      const currIndex = fileList[index] === item ? index : XEUtils.findIndexOf(fileList, (obj) => obj === item)
+      if (currIndex === -1) {
+        return
+      }
+      fileList.splice(currIndex, 1)
       $xeUpload.handleChangeEvent(evnt, fileList)
       // 自动更新校验状态
       if ($xeForm && formItemInfo) {
@@ -1284,7 +1294,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { imageTypes, fileTypes } = props
       const { imagePreviewTypes } = internalData
+      const isDisabled = $xeUpload.computeIsDisabled
+      const formReadonly = $xeUpload.computeFormReadonly
       const isImage = $xeUpload.computeIsImage
+      // 禁用或只读状态下不允许粘贴、拖拽上传
+      if (isDisabled || formReadonly) {
+        return
+      }
       if (isImage) {
         const pasteImgTypes = imagePreviewTypes.concat(imageTypes && imageTypes.length ? imageTypes : [])
         files = files.filter((file) => {
@@ -1329,16 +1345,36 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     handleUploadDropEvent(evnt: DragEvent) {
       const $xeUpload = this
+      const props = $xeUpload
       const reactData = $xeUpload.reactData
 
+      const { directory } = props
       const dataTransfer = evnt.dataTransfer
       if (dataTransfer) {
         const { items } = dataTransfer
         if (items && items.length) {
           evnt.preventDefault()
-          const files = handleTransferFiles(items)
-          if (files.length) {
-            $xeUpload.uploadTransferFileEvent(evnt, files)
+          if (directory) {
+            // 必须在事件回调内同步获取条目，异步后 dataTransfer 会失效
+            const entries: FileSystemEntry[] = []
+            XEUtils.arrayEach(items, (item) => {
+              const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null
+              if (entry) {
+                entries.push(entry)
+              }
+            })
+            if (entries.length) {
+              readEntryFiles(entries).then((files) => {
+                if (files.length) {
+                  $xeUpload.uploadTransferFileEvent(evnt, files)
+                }
+              })
+            }
+          } else {
+            const files = handleTransferFiles(items)
+            if (files.length) {
+              $xeUpload.uploadTransferFileEvent(evnt, files)
+            }
           }
         }
       }
