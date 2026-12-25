@@ -23,20 +23,56 @@ export interface TipPrivateRef {
 export interface VxeTipPrivateRef extends TipPrivateRef {}
 
 export namespace VxeTipPropTypes {
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 图标
+   */
   export type Icon = string
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 权限码
+   */
   export type PermissionCode = VxeComponentPermissionCodeType
 }
 
 export interface VxeTipProps {
+  /**
+   * 标题
+   */
   title?: VxeTipPropTypes.Title
+  /**
+   * 内容
+   */
   content?: VxeTipPropTypes.Content
+  /**
+   * 状态颜色
+   */
   status?: VxeTipPropTypes.Status
+  /**
+   * 图标
+   */
   icon?: VxeTipPropTypes.Icon
+  /**
+   * 尺寸大小
+   */
   size?: VxeTipPropTypes.Size
+  /**
+   * 权限码
+   */
   permissionCode?: VxeTipPropTypes.PermissionCode
 }
 
@@ -72,8 +108,14 @@ export namespace VxeTipSlotTypes {
 }
 
 export interface VxeTipSlots {
+  /**
+   * 自定义内容插槽
+   */
   default?: (params: VxeTipSlotTypes.DefaultSlotParams) => any
   title?: (params: VxeTipSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义图标插槽
+   */
   icon?: (params: VxeTipSlotTypes.DefaultSlotParams) => any
 }
 

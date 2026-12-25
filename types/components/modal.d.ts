@@ -44,174 +44,507 @@ export type ModalPosition = {
 export type ModalEventTypes = 'model' | 'mask' | 'close' | 'confirm' | 'cancel' | 'exit' | 'exist'
 
 export namespace VxeModalPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = boolean
   export type ID = string | null
+  /**
+   * 窗口类型
+   */
   export type Type = ModalType
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
+  /**
+   * 只对 type=alert,confirm,message 有效，消息状态
+   */
   export type Status = ModalStatus
+  /**
+   * 自定义状态图标
+   */
   export type IconStatus = string
+  /**
+   * 显示边框
+   */
   export type Border = boolean
+  /**
+   * 给窗口附加 className
+   */
   export type ClassName = string
+  /**
+   * 只对 type=message 有效，消息距离顶部的位置
+   */
   export type Top = number | string
+  /**
+   * 只对 type=modal 有效，窗口的默认位置，可以设置为 center 居中显示
+   */
   export type Position = 'center' | 'top-left' | 'top-right' | ModalPosition
+  /**
+   * 窗口的标题（支持开启国际化）
+   */
   export type Title = string | number
+  /**
+   * 只对 type=message 有效，自动关闭的延时，如果为 -1 禁用自动关闭
+   */
   export type Duration = number | string
+  /**
+   * 显示的文本（支持开启国际化）
+   */
   export type Content = number | string | null
+  /**
+   * 显示为 HTML 标签
+   */
   export type UseHtml = boolean
   /**
-   * 请使用 content
-   * @deprecated
+   * 已废弃，请使用 content
    */
   export type Message = Content
+  /**
+   * 是否显示取消按钮
+   */
   export type ShowCancelButton = boolean | null
+  /**
+   * 只对 type=confirm 有效，取消按钮的文本内容
+   */
   export type CancelButtonText = string
+  /**
+   * 是否显示确认按钮
+   */
   export type ShowConfirmButton = boolean | null
+  /**
+   * 只对 type=alert,confirm 有效，确定按钮的文本内容
+   */
   export type ConfirmButtonText = string
+  /**
+   * 是否锁住页面，不允许窗口之外的任何操作
+   */
   export type LockView = boolean
+  /**
+   * 是否锁住滚动条，不允许页面滚动
+   */
   export type LockScroll = boolean
+  /**
+   * 是否显示遮罩层
+   */
   export type Mask = boolean
+  /**
+   * 是否允许点击遮罩层关闭窗口
+   */
   export type MaskClosable = boolean
+  /**
+   * 是否允许按 Esc 键关闭窗口
+   */
   export type EscClosable = boolean
+  /**
+   * 点击取消按钮时自动关闭窗口
+   */
   export type CancelClosable = boolean
+  /**
+   * 点击确认按钮时自动关闭窗口
+   */
   export type ConfirmClosable = boolean
+  /**
+   * 是否允许窗口边缘拖动调整窗口大小
+   */
   export type Resize = boolean
+  /**
+   * 显示标题背景
+   */
   export type ShowTitleBackground = boolean
+  /**
+   * 是否显示头部
+   */
   export type ShowHeader = boolean
+  /**
+   * 是否显示底部
+   */
   export type ShowFooter = boolean
   /**
-   * 已废弃，请使用 showMaximize 和 showMinimize
-   * @deprecated
+   * 不建议使用，被 show-maximize 和 show-minimize 替换
    */
   export type ShowZoom = boolean
+  /**
+   * 是否预加载
+   */
   export type Preload = boolean
+  /**
+   * 缩放配置项
+   */
   export interface ZoomConfig {
+    /**
+     * 用于窗口最小化，排列模式，支持窗口最小化后的纵向和横向排列
+     */
     minimizeLayout?: null | '' | 'vertical' | 'horizontal'
+    /**
+     * 用于窗口最小化，限制最小化窗口的数量
+     */
     minimizeMaxSize?: number
+    /**
+     * 用于窗口最小化，自定义排列位置的方法，返回定位 top 和 left 信息
+     */
     minimizeOffsetMethod?(params: { $modal: VxeModalConstructor; top: number; left: number }): {
+      /**
+       * 只对 type=message 有效，消息距离顶部的位置
+       */
       top: number
       left: number
     }
+    /**
+     * 用于窗口最小化，设置窗口纵向排列的偏移量
+     */
     minimizeVerticalOffset?: {
+      /**
+       * 只对 type=message 有效，消息距离顶部的位置
+       */
       top?: number
       left?: number
     }
+    /**
+     * 用于窗口最小化，设置窗口横向排列的偏移量
+     */
     minimizeHorizontalOffset?: {
+      /**
+       * 只对 type=message 有效，消息距离顶部的位置
+       */
       top?: number
       left?: number
     }
   }
+  /**
+   * 是否显示最大化按钮
+   */
   export type ShowMaximize = boolean
+  /**
+   * 是否显示最小化按钮
+   */
   export type ShowMinimize = boolean
+  /**
+   * 是否显示关闭按钮
+   */
   export type ShowClose = boolean
+  /**
+   * 只对 type=modal 有效，是否允许通过双击头部放大或还原窗口
+   */
   export type DblclickZoom = boolean
+  /**
+   * 窗口的宽度
+   */
   export type Width = number | string | null
+  /**
+   * 窗口的高度
+   */
   export type Height = number | string | null
+  /**
+   * 窗口的最小宽度
+   */
   export type MinWidth = number | string | null
+  /**
+   * 窗口的最小高度
+   */
   export type MinHeight = number | string | null
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = number
+  /**
+   * 只对 resize 启用后有效，用于设置可拖动界限范围，如果为负数则允许拖动超出屏幕边界
+   */
   export type MarginSize = number | string
+  /**
+   * 窗口打开时默认最大化显示（默认只会在首次打开触发一次，如果需要每次都发可以通过 remember 设置）
+   */
   export type Fullscreen = boolean
+  /**
+   * 是否启用窗口拖动
+   */
   export type Draggable = boolean
+  /**
+   * 记忆功能，会记住最后操作状态，再次打开窗口时还原窗口状态
+   */
   export type Remember = boolean
+  /**
+   * 在窗口关闭时销毁内容
+   */
   export type DestroyOnClose = boolean
+  /**
+   * 设置标题内容过长时显示为省略号
+   */
   export type ShowTitleOverflow = boolean
+  /**
+   * 是否将弹框容器插入于 body 内
+   */
   export type Transfer = boolean
+  /**
+   * 挂载到指定元素下，默认 body
+   */
   export type AppendTo = string | HTMLElement | ((params: {}) => string | HTMLElement)
+  /**
+   * 是否在指定元素 append-to 的范围内显示
+   */
   export type IsWithinAppendTo = boolean
+  /**
+   * 是否启用 localStorage 本地保存，会将窗口拖动的状态保存到本地（需要有 id）
+   */
   export type Storage = boolean
+  /**
+   * 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式
+   */
   export type StoreDriver = 'indexedDB' | 'localStorage'
   export type StorageKey = string
   export type Animat = boolean
   export type Padding = boolean
+  /**
+   * 在窗口隐藏之前执行，可以返回 Error 阻止关闭，支持异步
+   */
   export type BeforeHideMethod = (params: { type: ModalEventTypes }) => Promise<any>
   export type Slots = VxeModalSlots
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
-     * 滚动条宽度
+     * 窗口的宽度
      */
     width?: number | string
     /**
-     * 滚动条高度
+     * 窗口的高度
      */
     height?: number | string
   }
 }
 
 export interface VxeModalProps {
+  /**
+   * 尺寸
+   */
   size?: VxeModalPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeModalPropTypes.ModelValue
+  /**
+   * 设置唯一的 id（对于 Message 防止重复弹出 或 Storage 拖动状态保存等场景可能会用到）
+   */
   id?: VxeModalPropTypes.ID
+  /**
+   * 窗口类型
+   */
   type?: VxeModalPropTypes.Type
+  /**
+   * 是否加载中
+   */
   loading?: VxeModalPropTypes.Loading
+  /**
+   * 只对 type=alert,confirm,message 有效，消息状态
+   */
   status?: VxeModalPropTypes.Status
+  /**
+   * 自定义状态图标
+   */
   iconStatus?: VxeModalPropTypes.IconStatus
+  /**
+   * 显示边框
+   */
   border?: VxeModalPropTypes.Border
+  /**
+   * 给窗口附加 className
+   */
   className?: VxeModalPropTypes.ClassName
+  /**
+   * 只对 type=message 有效，消息距离顶部的位置
+   */
   top?: VxeModalPropTypes.Top
+  /**
+   * 只对 type=modal 有效，窗口的默认位置，可以设置为 center 居中显示
+   */
   position?: VxeModalPropTypes.Position
+  /**
+   * 窗口的标题（支持开启国际化）
+   */
   title?: VxeModalPropTypes.Title
+  /**
+   * 只对 type=message 有效，自动关闭的延时，如果为 -1 禁用自动关闭
+   */
   duration?: VxeModalPropTypes.Duration
+  /**
+   * 显示的文本（支持开启国际化）
+   */
   content?: VxeModalPropTypes.Content
+  /**
+   * 显示为 HTML 标签
+   */
   useHtml?: VxeModalPropTypes.UseHtml
+  /**
+   * 是否显示取消按钮
+   */
   showCancelButton?: VxeModalPropTypes.ShowCancelButton
+  /**
+   * 只对 type=confirm 有效，取消按钮的文本内容
+   */
   cancelButtonText?: VxeModalPropTypes.CancelButtonText
+  /**
+   * 是否显示确认按钮
+   */
   showConfirmButton?: VxeModalPropTypes.ShowConfirmButton
+  /**
+   * 只对 type=alert,confirm 有效，确定按钮的文本内容
+   */
   confirmButtonText?: VxeModalPropTypes.ConfirmButtonText
+  /**
+   * 是否锁住页面，不允许窗口之外的任何操作
+   */
   lockView?: VxeModalPropTypes.LockView
+  /**
+   * 是否锁住滚动条，不允许页面滚动
+   */
   lockScroll?: VxeModalPropTypes.LockScroll
+  /**
+   * 是否显示遮罩层
+   */
   mask?: VxeModalPropTypes.Mask
+  /**
+   * 是否允许点击遮罩层关闭窗口
+   */
   maskClosable?: VxeModalPropTypes.MaskClosable
+  /**
+   * 是否允许按 Esc 键关闭窗口
+   */
   escClosable?: VxeModalPropTypes.EscClosable
+  /**
+   * 点击取消按钮时自动关闭窗口
+   */
   cancelClosable?: VxeModalPropTypes.CancelClosable
+  /**
+   * 点击确认按钮时自动关闭窗口
+   */
   confirmClosable?: VxeModalPropTypes.ConfirmClosable
+  /**
+   * 是否允许窗口边缘拖动调整窗口大小
+   */
   resize?: VxeModalPropTypes.Resize
+  /**
+   * 显示标题背景
+   */
   showTitleBackground?: VxeModalPropTypes.ShowTitleBackground
+  /**
+   * 是否显示头部
+   */
   showHeader?: VxeModalPropTypes.ShowHeader
+  /**
+   * 是否显示底部
+   */
   showFooter?: VxeModalPropTypes.ShowFooter
   /**
-   * 已废弃，请使用 showMaximize 和 showMinimize
-   * @deprecated
+   * 不建议使用，被 show-maximize 和 show-minimize 替换
    */
   showZoom?: VxeModalPropTypes.ShowZoom
+  /**
+   * 是否预加载
+   */
   preload?: VxeModalPropTypes.Preload
+  /**
+   * 缩放配置项
+   */
   zoomConfig?: VxeModalPropTypes.ZoomConfig
+  /**
+   * 是否显示最大化按钮
+   */
   showMaximize?: VxeModalPropTypes.ShowMaximize
+  /**
+   * 是否显示最小化按钮
+   */
   showMinimize?: VxeModalPropTypes.ShowMinimize
+  /**
+   * 是否显示关闭按钮
+   */
   showClose?: VxeModalPropTypes.ShowClose
+  /**
+   * 只对 type=modal 有效，是否允许通过双击头部放大或还原窗口
+   */
   dblclickZoom?: VxeModalPropTypes.DblclickZoom
+  /**
+   * 是否启用窗口拖动
+   */
   draggable?: VxeModalPropTypes.Draggable
+  /**
+   * 窗口的宽度
+   */
   width?: VxeModalPropTypes.Width
+  /**
+   * 窗口的高度
+   */
   height?: VxeModalPropTypes.Height
+  /**
+   * 窗口的最小宽度
+   */
   minWidth?: VxeModalPropTypes.MinWidth
+  /**
+   * 窗口的最小高度
+   */
   minHeight?: VxeModalPropTypes.MinHeight
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeModalPropTypes.ZIndex
+  /**
+   * 只对 resize 启用后有效，用于设置可拖动界限范围，如果为负数则允许拖动超出屏幕边界
+   */
   marginSize?: VxeModalPropTypes.MarginSize
+  /**
+   * 窗口打开时默认最大化显示（默认只会在首次打开触发一次，如果需要每次都发可以通过 remember 设置）
+   */
   fullscreen?: VxeModalPropTypes.Fullscreen
+  /**
+   * 记忆功能，会记住最后操作状态，再次打开窗口时还原窗口状态
+   */
   remember?: VxeModalPropTypes.Remember
+  /**
+   * 在窗口关闭时销毁内容
+   */
   destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+  /**
+   * 设置标题内容过长时显示为省略号
+   */
   showTitleOverflow?: VxeModalPropTypes.ShowTitleOverflow
   /**
-   * 是否启用元素挂载
+   * 是否将弹框容器插入于 body 内
    */
   transfer?: VxeModalPropTypes.Transfer
   /**
-   * 挂载到指定元素下
+   * 挂载到指定元素下，默认 body
    */
   appendTo?: VxeModalPropTypes.AppendTo
   /**
    * 是否在指定元素 append-to 的范围内显示
    */
   isWithinAppendTo?: VxeModalPropTypes.IsWithinAppendTo
+  /**
+   * 是否启用 localStorage 本地保存，会将窗口拖动的状态保存到本地（需要有 id）
+   */
   storage?: VxeModalPropTypes.Storage
+  /**
+   * 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式
+   */
   storeDriver?: VxeModalPropTypes.StoreDriver
   storageKey?: VxeModalPropTypes.StorageKey
   animat?: VxeModalPropTypes.Animat
   padding?: VxeModalPropTypes.Padding
+  /**
+   * 在窗口隐藏之前执行，可以返回 Error 阻止关闭，支持异步
+   */
   beforeHideMethod?: VxeModalPropTypes.BeforeHideMethod
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeModalPropTypes.UseScrollbar
   /**
@@ -220,7 +553,7 @@ export interface VxeModalProps {
   scrollbarConfig?: VxeModalPropTypes.ScrollbarConfig
   slots?: VxeModalPropTypes.Slots
   /**
-   * @deprecated 已废弃，请使用 content
+   * 已废弃，请使用 content
    */
   message?: VxeModalPropTypes.Content
 }
@@ -395,14 +728,38 @@ export type VxeModalEventProps = {
 
 export interface VxeModalListeners {
   'update:modelValue'?: VxeModalEvents.UpdateModelValue
+  /**
+   * 在窗口显示时会触发该事件
+   */
   show?: VxeModalEvents.Show
+  /**
+   * 在窗口隐藏时会触发该事件
+   */
   hide?: VxeModalEvents.Hide
   beforeHide?: VxeModalEvents.BeforeHide
+  /**
+   * 点击确定按钮时会触发该事件
+   */
   confirm?: VxeModalEvents.Confirm
+  /**
+   * 点击取消按钮时会触发该事件
+   */
   cancel?: VxeModalEvents.Cancel
+  /**
+   * 点击关闭按钮时会触发该事件
+   */
   close?: VxeModalEvents.Close
+  /**
+   * 窗口缩放时会触发该事件
+   */
   zoom?: VxeModalEvents.Zoom
+  /**
+   * 窗口调整大小时会触发该事件
+   */
   resize?: VxeModalEvents.Resize
+  /**
+   * 窗口移动时会触发该事件
+   */
   move?: VxeModalEvents.Move
 }
 
@@ -532,43 +889,43 @@ export namespace VxeModalSlotTypes {
 
 export interface VxeModalSlots {
   /**
-   * 自定义内容模板
+   * 窗口内容模板
    */
   default?: (params: VxeModalSlotTypes.DefaultSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义左侧内容模板
+   * 自定义左侧模板
    */
   left?: (params: VxeModalSlotTypes.LeftSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义右侧内容模板
+   * 自定义右侧模板
    */
   right?: (params: VxeModalSlotTypes.RightSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义侧边栏的模板
+   * 窗口侧边栏的模板
    */
   aside?: (params: VxeModalSlotTypes.AsideSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义头部的模板
+   * 窗口头部的模板（如果使用了，则 slot title 无效）
    */
   header?: (params: VxeModalSlotTypes.HeaderSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义标题的模板（如果使用了 header 插槽，则该插槽无效）
+   * 窗口标题的模板
    */
   title?: (params: VxeModalSlotTypes.TitleSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义右上角的模板
+   * 窗口右上角的模板
    */
   corner?: (params: VxeModalSlotTypes.CornerSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义底部的模板
+   * 窗口底部的模板
    */
   footer?: (params: VxeModalSlotTypes.FooterSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义底部左侧的模板
+   * 窗口底部左侧的模板
    */
   leftfoot?: (params: VxeModalSlotTypes.LeftfootSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
   /**
-   * 自定义底部右侧的模板
+   * 窗口底部右侧的模板
    */
   rightfoot?: (params: VxeModalSlotTypes.RightfootSlotParams) => VxeComponentSlotType[] | VxeComponentSlotType
 }

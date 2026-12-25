@@ -25,40 +25,127 @@ export interface SliderPrivateRef {
 export interface VxeSliderPrivateRef extends SliderPrivateRef {}
 
 export namespace VxeSliderPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = number | string | null | (number | string | null)[]
+  /**
+   * 双向绑定起始值
+   */
   export type StartValue = number | string | null
+  /**
+   * 双向绑定结束值
+   */
   export type EndValue = number | string | null
+  /**
+   * 最大值
+   */
   export type Max = number | string
+  /**
+   * 最小值
+   */
   export type Min = number | string
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 范围拖动
+   */
   export type Range = boolean
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
   export type Step = number | string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 是否实时更新
+   */
   export type Immediate = boolean
+  /**
+   * 是否在输入时显示工具提示
+   */
   export type ShowTooltip = boolean
+  /**
+   * tooltip 配置项
+   */
   export interface TooltipConfig extends Omit<VxeTooltipProps, 'content' | 'transfer' | 'appendTo'> {
+    /**
+     * 该方法可以通过返回值来重写默认的提示内容
+     */
     contentMethod?: (params: { $slider: VxeSliderConstructor; value: number }) => string | number | null | undefined
   }
 }
 
 export interface VxeSliderProps {
+  /**
+   * 尺寸大小
+   */
   size?: VxeSliderPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeSliderPropTypes.ModelValue
+  /**
+   * 双向绑定起始值
+   */
   startValue?: VxeSliderPropTypes.StartValue
+  /**
+   * 双向绑定结束值
+   */
   endValue?: VxeSliderPropTypes.EndValue
+  /**
+   * 最大值
+   */
   max?: VxeSliderPropTypes.Max
+  /**
+   * 最小值
+   */
   min?: VxeSliderPropTypes.Min
+  /**
+   * 使用垂直布局
+   */
   vertical?: VxeSliderPropTypes.Vertical
+  /**
+   * 范围拖动
+   */
   range?: VxeSliderPropTypes.Range
+  /**
+   * 状态颜色
+   */
   status?: VxeSliderPropTypes.Status
   step?: VxeSliderPropTypes.Step
+  /**
+   * 是否只读
+   */
   readonly?: VxeSliderPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeSliderPropTypes.Disabled
+  /**
+   * 是否实时更新
+   */
   immediate?: VxeSliderPropTypes.Immediate
+  /**
+   * 是否在输入时显示工具提示
+   */
   showTooltip?: VxeSliderPropTypes.ShowTooltip
+  /**
+   * tooltip 配置项
+   */
   tooltipConfig?: VxeSliderPropTypes.TooltipConfig
 }
 
@@ -111,9 +198,21 @@ export type VxeSliderEventProps = {
 
 export interface VxeSliderListeners {
   'update:modelValue'?: VxeSliderEvents.UpdateModelValue
+  /**
+   * 值改变时触发该事件
+   */
   change?: VxeSliderEvents.Change
+  /**
+   * 在拖拽开始时会触发该事件
+   */
   trackDragstart?: VxeSliderEvents.TrackDragstart
+  /**
+   * 在拖拽过程中会触发该事件
+   */
   trackDragover?: VxeSliderEvents.TrackDragover
+  /**
+   * 在拖拽结束时会触发该事件
+   */
   trackDragend?: VxeSliderEvents.TrackDragend
 }
 

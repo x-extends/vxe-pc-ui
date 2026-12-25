@@ -43,12 +43,14 @@ export interface VxeTableConstructor<D = any> extends VxeComponentBaseOptions, V
   props: VxeTableProps
   context: SetupContext<VxeTableEmits>
   /**
-   * 组件内部属性
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   reactData: TableReactData
   /**
-   * 组件内部属性
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   internalData: TableInternalData
@@ -103,73 +105,190 @@ export interface VxeTablePrivateRef extends TablePrivateRef {}
 export type VxeTableDataRow = VxeTablePropTypes.Row
 
 export namespace VxeTablePropTypes {
+  /**
+   * 表格的尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 唯一标识（被某些特定的功能所依赖）
+   */
   export type ID<D = any> = string | ((params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined }) => string | number | null)
 
   export interface Row {
     [key: string]: any
   }
 
+  /**
+   * 表格数据
+   */
   export type Data<T = Row> = T[]
+  /**
+   * 表格的高度；支持铺满父容器或者固定高度
+   */
   export type Height = number | string
+  /**
+   * 表格最小高度
+   */
   export type MinHeight = number | string
+  /**
+   * 表格的最大高度
+   */
   export type MaxHeight = number | string
+  /**
+   * 已废弃，被 column-config.resizable 替换
+   */
   export type Resizable = boolean
+  /**
+   * 是否带有斑马纹样式
+   */
   export type Stripe = boolean
+  /**
+   * 是否为圆角边框
+   */
   export type Round = boolean
+  /**
+   * 已废弃，请使用 cell-config.padding
+   */
   export type Padding = boolean
+  /**
+   * 是否带有边框
+   */
   export type Border = boolean | 'default' | 'full' | 'outer' | 'inner' | 'none' | ''
+  /**
+   * 表格是否显示加载中
+   */
   export type Loading = boolean
+  /**
+   * 所有的列对齐方式
+   */
   export type Align = VxeComponentAlignType
+  /**
+   * 所有的表头列的对齐方式
+   */
   export type HeaderAlign = Align
+  /**
+   * 所有的表尾列的对齐方式
+   */
   export type FooterAlign = Align
+  /**
+   * 是否显示表头
+   */
   export type ShowHeader = boolean
+  /**
+   * 已废弃，被 row-config.isCurrent 替换
+   */
   export type HighlightCurrentRow = boolean
+  /**
+   * 已废弃，被 row-config.isHover 替换
+   */
   export type HighlightHoverRow = boolean
+  /**
+   * 已废弃，被 column-config.isCurrent 替换
+   */
   export type HighlightCurrentColumn = boolean
+  /**
+   * 已废弃，被 column-config.isHover 替换
+   */
   export type HighlightHoverColumn = boolean
   export type HighlightCell = boolean
+  /**
+   * 是否显示表尾
+   */
   export type ShowFooter = boolean
+  /**
+   * 表尾数据
+   */
   export type FooterData = Record<string, any>[]
 
+  /**
+   * 不建议使用，表尾的数据获取方法，返回一个二维数组
+   */
   export type FooterMethod<D = any> = (params: { $table: VxeTableConstructor<D>; $grid: VxeGridConstructor<D> | null | undefined; $gantt: VxeGanttConstructor<D> | null | undefined; columns: VxeTableDefines.ColumnInfo[]; data: D[] }) => Array<string | number | null>[] | any[]
 
+  /**
+   * 给行附加 className
+   */
   export type RowClassName<D = VxeTablePropTypes.Row> = string | ((params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number }) => void | null | string | { [key: string]: boolean | null | undefined })
 
+  /**
+   * 给单元格附加 className
+   */
   export type CellClassName<D = VxeTablePropTypes.Row> =
     | string
     | ((params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }) => void | null | string | { [key: string]: boolean | null | undefined })
 
+  /**
+   * 给表头的行附加 className
+   */
   export type HeaderRowClassName<D = VxeTablePropTypes.Row> = string | ((params: { $table: VxeTableConstructor<D>; $rowIndex: number; fixed: VxeColumnPropTypes.Fixed; type: string }) => void | null | string | { [key: string]: boolean | null | undefined })
 
+  /**
+   * 给表头的单元格附加 className
+   */
   export type HeaderCellClassName<D = VxeTablePropTypes.Row> =
     | string
     | ((params: { $table: VxeTableConstructor<D>; $rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number; fixed: VxeColumnPropTypes.Fixed; type: string }) => void | null | string | { [key: string]: boolean | null | undefined })
 
+  /**
+   * 给表尾的行附加 className
+   */
   export type FooterRowClassName<D = VxeTablePropTypes.Row> = string | ((params: { $table: VxeTableConstructor<D>; row: D; $rowIndex: number; _rowIndex: number; fixed: VxeColumnPropTypes.Fixed; type: string }) => void | null | string | { [key: string]: boolean | null | undefined })
 
+  /**
+   * 给表尾的单元格附加 className
+   */
   export type FooterCellClassName<D = VxeTablePropTypes.Row> =
     | string
     | ((params: { $table: VxeTableConstructor<D>; row: D; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }) => void | null | string | { [key: string]: boolean | null | undefined })
 
+  /**
+   * 不建议使用，给单元格附加样式
+   */
   export type CellStyle<D = VxeTablePropTypes.Row> =
     | Partial<CSSStyleDeclaration>
     | ((params: { row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }) => void | null | Partial<CSSStyleDeclaration> | VxeComponentStyleType)
 
+  /**
+   * 不建议使用，给表头单元格附加样式
+   */
   export type HeaderCellStyle<D = VxeTablePropTypes.Row> = Partial<CSSStyleDeclaration> | ((params: { $table: VxeTableConstructor<D>; $rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number }) => void | null | Partial<CSSStyleDeclaration> | VxeComponentStyleType)
 
+  /**
+   * 不建议使用，给表尾单元格附加样式
+   */
   export type FooterCellStyle<D = any> = VxeComponentStyleType | ((params: { $table: VxeTableConstructor<D>; row: D; $rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }) => void | null | Partial<CSSStyleDeclaration> | VxeComponentStyleType)
 
+  /**
+   * 不建议使用，给行附加样式，也可以是函数
+   */
   export type RowStyle<D = VxeTablePropTypes.Row> = Partial<CSSStyleDeclaration> | ((params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number }) => void | null | Partial<CSSStyleDeclaration> | VxeComponentStyleType)
 
+  /**
+   * 不建议使用，给表头行附加样式
+   */
   export type HeaderRowStyle<D = VxeTablePropTypes.Row> = Partial<CSSStyleDeclaration> | ((params: { $table: VxeTableConstructor<D>; $rowIndex: number; fixed: VxeColumnPropTypes.Fixed; type: string }) => void | null | Partial<CSSStyleDeclaration> | VxeComponentStyleType)
 
+  /**
+   * 不建议使用，给表尾行附加样式
+   */
   export type FooterRowStyle<D = any> = Partial<CSSStyleDeclaration> | ((params: { $table: VxeTableConstructor<D>; row: D; $rowIndex: number; _rowIndex: number; fixed: VxeColumnPropTypes.Fixed; type: string }) => void | null | Partial<CSSStyleDeclaration> | VxeComponentStyleType)
 
+  /**
+   * 用于分组表头，显示为自定义列头，配合 mergeHeaderCells 灵活实现自定义合并
+   */
   export type ShowCustomHeader = boolean
 
+  /**
+   * 临时合并指定的表头单元格
+   */
   export type MergeHeaderCells = VxeTableDefines.MergeOptions[]
+  /**
+   * 临时合并指定的单元格 (不能用于展开行，不建议用于固定列、树形结构)
+   */
   export type MergeCells<D = VxeTablePropTypes.Row> = VxeTableDefines.MergeOptions<D>[]
+  /**
+   * 临时合并指定的表尾单元格
+   */
   export type MergeFooterCells<D = any> = VxeTableDefines.MergeOptions<D>[]
 
   /**
@@ -181,11 +300,13 @@ export namespace VxeTablePropTypes {
    */
   export type MergeFooterItem<D = any> = VxeTableDefines.MergeOptions<D>
   /**
-   * 已废弃，请使用 VxeTablePropTypes.MergeFooterCells
-   * @deprecated
+   * 临时合并表尾 (不能用于展开行，不建议用于固定列、树形结构)
    */
   export type MergeFooterItems<D = any> = VxeTableDefines.MergeOptions<D>[]
 
+  /**
+   * 不建议使用，自定义当前合并函数，该函数只用于合并已渲染的单元格，返回计算后的值（如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列）
+   */
   export type SpanMethod<D = VxeTablePropTypes.Row> = (params: {
     $table: VxeTableConstructor<D>
     column: VxeTableDefines.ColumnInfo
@@ -201,22 +322,55 @@ export namespace VxeTablePropTypes {
     visibleData: D[]
   }) => void | { rowspan: number; colspan: number }
 
+  /**
+   * 不建议使用，表尾合并行或列，该函数只用于合并已渲染的单元格，返回计算后的值 （如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列）
+   */
   export type FooterSpanMethod<D = any> = (params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; row: D; $rowIndex: number; _rowIndex: number; items: any[]; data: D[][] }) => void | { rowspan: number; colspan: number }
 
+  /**
+   * 设置所有内容过长时显示为省略号（如果是固定列建议设置该值，提升渲染速度）
+   */
   export type ShowOverflow = boolean | 'ellipsis' | 'title' | 'tooltip' | '' | null
+  /**
+   * 设置表头所有内容过长时显示为省略号
+   */
   export type ShowHeaderOverflow = ShowOverflow
+  /**
+   * 设置表尾所有内容过长时显示为省略号
+   */
   export type ShowFooterOverflow = ShowOverflow
+  /**
+   * 已废弃，被 column-config.useKey 替换
+   */
   export type ColumnKey = boolean
+  /**
+   * 已废弃，被 row-config.useKey 替换
+   */
   export type RowKey = boolean
+  /**
+   * 已废弃，被 row-config.keyField 替换
+   */
   export type RowId = string
+  /**
+   * 保持原始值的状态，被某些功能所依赖，比如编辑状态、还原数据等（开启后影响性能，具体取决于数据量）
+   */
   export type KeepSource = boolean
+  /**
+   * 自动监听父元素的变化去重新调用 recalculate  方法计算样式（对于父元素可能存在动态变化、显示隐藏的容器中、列宽异常等场景中的可能会用到）
+   */
   export type AutoResize = boolean
+  /**
+   * 自动跟随某个属性的变化去重新计算样式，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来控制显示/隐藏切换时可能会用到）
+   */
   export type SyncResize = boolean | string | number
 
   /**
-   * 响应式布局配置项
+   * 不建议使用，响应式布局配置项
    */
   export interface ResizeConfig {
+    /**
+     * 不建议使用，只对 auto-resize 有效，刷新延时，当父容器发生变化时，至少多少毫秒刷新布局
+     */
     refreshDelay?: number
   }
   export interface ResizeOpts extends ResizeConfig {}
@@ -239,15 +393,14 @@ export namespace VxeTablePropTypes {
     isHover?: boolean
     /**
      * 已废弃，请使用 current-column-config.beforeSelectMethod
-     * @deprecated
      */
     currentMethod?(params: { column: VxeTableDefines.ColumnInfo }): boolean
     /**
-     * 每一列是否启用列宽调整
+     * 已废弃，被 column-config.resizable 替换
      */
     resizable?: VxeColumnPropTypes.Resizable
     /**
-     * 每一列的宽度
+     * 每一列的宽度，如果为 auto 则根据内容自适应宽度
      */
     width?: VxeColumnPropTypes.Width
     /**
@@ -259,7 +412,7 @@ export namespace VxeTablePropTypes {
      */
     maxWidth?: VxeColumnPropTypes.MaxWidth
     /**
-     * 用于 column.width=auto | column.min-width=auto 自适应单元格宽度参数
+     * 用于 column.width=auto,column.min-width=auto 自适应单元格宽度参数
      */
     autoOptions?: {
       /**
@@ -276,11 +429,11 @@ export namespace VxeTablePropTypes {
       isCalcFooter?: boolean
     }
     /**
-     * 固定列允许设置的最大数量（如果是分组，则一个分组算一个）
+     * 冻结列允许设置的最大数量（如果是分组，则一个分组算一个）
      */
     maxFixedSize?: number
     /**
-     * 是否启用列拖拽排序
+     * 启用列拖拽调整顺序
      */
     drag?: boolean
     /**
@@ -324,7 +477,6 @@ export namespace VxeTablePropTypes {
     isMergeCurrent?: boolean
     /**
      * 已废弃，请使用 current-row-config.beforeSelectMethod
-     * @deprecated
      */
     currentMethod?(params: { row: D }): boolean
     /**
@@ -336,16 +488,15 @@ export namespace VxeTablePropTypes {
      */
     isMergeHover?: boolean
     /**
-     * 每一行开启调整行高度
+     * 已废弃，被 column-config.resizable 替换
      */
     resizable?: boolean
     /**
-     * 已废弃，被 cell-config.height 替换
-     * @deprecated
+     * 表格的高度；支持铺满父容器或者固定高度
      */
     height?: number
     /**
-     * 是否启用行拖拽排序
+     * 启用行拖拽调整顺序
      */
     drag?: boolean
   }
@@ -356,7 +507,7 @@ export namespace VxeTablePropTypes {
    */
   export interface AggregateConfig<D = any> {
     /**
-     * 分组列展示方式，column独立列展示，combined 将多个分组字段合并为一组进行展示
+     * 分组列展示方式
      */
     mode?: 'column' | 'combined' | 'default' | '' | null
     /**
@@ -372,7 +523,7 @@ export namespace VxeTablePropTypes {
      */
     groupFields?: string[]
     /**
-     * 是否显示边距
+     * 已废弃，请使用 cell-config.padding
      */
     padding?: boolean
     /**
@@ -400,7 +551,7 @@ export namespace VxeTablePropTypes {
      */
     expandAll?: boolean
     /**
-     * 默认展开指定分组行的字段（只会在初始化时被触发一次）
+     * 默认展开指定分组行（只会在初始化时被触发一次，需要有 row-config.keyField）
      */
     expandGroupFields?: string[]
     /**
@@ -412,7 +563,7 @@ export namespace VxeTablePropTypes {
      */
     trigger?: 'default' | 'row' | 'cell' | 'manual' | '' | null
     /**
-     * 是否显示图标按钮
+     * 是否显示展开图标按钮
      */
     showIcon?: boolean
     /**
@@ -456,15 +607,15 @@ export namespace VxeTablePropTypes {
      */
     excludeValuesFields?: string[]
     /**
-     * 个性化设置聚合数据的计算方法
+     * 自定义列聚合数据的计算方法
      */
     calcValuesMethod?: (params: { $table: VxeTableConstructor<D>; groupField: VxeColumnPropTypes.Field; groupColumn: VxeTableDefines.ColumnInfo; column: VxeTableDefines.ColumnInfo; groupValue: any; childCount: number; children: D[]; aggValue: number }) => number
     /**
-     * 个性化设置聚合数据的显示值
+     * 自定义列聚合数据的格式化方法，可以对 calcValuesMethod 的计算结果进行格式化显示
      */
     formatValuesMethod?: (params: { $table: VxeTableConstructor<D>; groupField: VxeColumnPropTypes.Field; groupColumn: VxeTableDefines.ColumnInfo; column: VxeTableDefines.ColumnInfo; groupValue: any; childCount: number; children: D[]; aggValue: number }) => number | string
     /**
-     * 自定义分组统计的方法
+     * 自定义分组的统计的方法
      */
     totalMethod?: (params: { $table: VxeTableConstructor<D>; groupField: VxeColumnPropTypes.Field; groupColumn: VxeTableDefines.ColumnInfo; column: VxeTableDefines.ColumnInfo; groupValue: any; childCount: number; children: D[] }) => number | string
     /**
@@ -478,8 +629,7 @@ export namespace VxeTablePropTypes {
      */
     countFields?: string[]
     /**
-     * 请使用 calcValuesMethod
-     * @deprecated
+     * 自定义数据聚合的方法
      */
     aggregateMethod?: (params: { $table: VxeTableConstructor<D>; groupField: VxeColumnPropTypes.Field; groupColumn: VxeTableDefines.ColumnInfo; column: VxeTableDefines.ColumnInfo; groupValue: any; childCount: number; aggValue: any; children: D[] }) => number
     /**
@@ -497,13 +647,12 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 已废弃，请使用 AggregateConfig
-   * @deprecated
+   * 已废弃，请使用 aggregate-config
    */
   export interface RowGroupConfig<D = any> extends AggregateConfig<D> {}
 
   /**
-   * 当前行配置项
+   * 当前行配置信息
    */
   export interface CurrentRowConfig<D = any> {
     /**
@@ -519,13 +668,13 @@ export namespace VxeTablePropTypes {
      */
     isFollowSelected?: boolean
     /**
-     * 用于选中当前行执行之前的方法，返回 false 可以阻止默认行为
+     * 是否允许选中当前行的方法，该方法的返回值用来决定这一行是否可以选中
      */
     beforeSelectMethod?(params: { $table: VxeTableConstructor<D>; row: D; selected: boolean }): boolean
   }
 
   /**
-   * 当前列配置项
+   * 当前列配置信息
    */
   export interface CurrentColumnConfig<D = any> {
     /**
@@ -541,7 +690,7 @@ export namespace VxeTablePropTypes {
      */
     isFollowSelected?: boolean
     /**
-     * 用于选中当前列执行之前的方法，返回 false 可以阻止默认行为
+     * 是否允许选中当前列的方法，该方法的返回值用来决定这一列是否可以选中
      */
     beforeSelectMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; selected: boolean }): boolean
   }
@@ -551,23 +700,23 @@ export namespace VxeTablePropTypes {
    */
   export interface CellConfig<D = any> {
     /**
-     * 单元格默认高度
+     * 表格的高度；支持铺满父容器或者固定高度
      */
     height?: number
     /**
-     * 单元格最小高度
+     * 表格最小高度
      */
     minHeight?: number
     /**
-     * 单元格最大高度
+     * 表格的最大高度
      */
     maxHeight?: number
     /**
-     * 是否显示间距
+     * 已废弃，请使用 cell-config.padding
      */
     padding?: VxeColumnPropTypes.Padding
     /**
-     * 垂直对齐方式
+     * 垂直居中
      */
     verticalAlign?: VxeColumnPropTypes.VerticalAlign
   }
@@ -577,11 +726,11 @@ export namespace VxeTablePropTypes {
    */
   export interface HeaderCellConfig<D = any> {
     /**
-     * 单元格默认高度
+     * 表格的高度；支持铺满父容器或者固定高度
      */
     height?: number | 'unset'
     /**
-     * 是否显示间距
+     * 已废弃，请使用 cell-config.padding
      */
     padding?: VxeColumnPropTypes.Padding
   }
@@ -591,18 +740,17 @@ export namespace VxeTablePropTypes {
    */
   export interface FooterCellConfig<D = any> {
     /**
-     * 单元格默认高度
+     * 表格的高度；支持铺满父容器或者固定高度
      */
     height?: number | 'unset'
     /**
-     * 是否显示间距
+     * 已废弃，请使用 cell-config.padding
      */
     padding?: VxeColumnPropTypes.Padding
   }
 
   /**
-   * 已废弃，被 RowDragConfig 替换
-   * @deprecated
+   * 已废弃，被 row-drag-config 替换
    */
   export interface DragConfig<D = any> {
     /**
@@ -611,18 +759,15 @@ export namespace VxeTablePropTypes {
      */
     rowIcon?: string
     /**
-     * 是否显示拖拽按钮图标
-     * @deprecated
+     * 已废弃，被 row-drag-config.show-icon 替换
      */
     showRowIcon?: boolean
     /**
-     * 是否禁用拖拽按钮
-     * @deprecated
+     * 已废弃，被 row-drag-config.disabled-method 替换
      */
     rowDisabledMethod?(params: { row: D; column: VxeTableDefines.ColumnInfo }): boolean
     /**
-     * 是否显示拖拽按钮
-     * @deprecated
+     * 已废弃，被 row-drag-config.visible-method 替换
      */
     rowVisibleMethod?(params: { row: D; column: VxeTableDefines.ColumnInfo }): boolean
     /**
@@ -631,13 +776,11 @@ export namespace VxeTablePropTypes {
      */
     rowTooltipMethod?(params: { row: D }): string | number | null
     /**
-     * 拖拽开始时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽
-     * @deprecated
+     * 已废弃，被 row-drag-config.drag-start-method 替换
      */
     dragStartMethod?(params: VxeTableDefines.RowDragstartEventParams<D>): boolean
     /**
-     * 拖拽结束时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽调整顺序
-     * @deprecated
+     * 已废弃，被 row-drag-config.drag-end-method 替换
      */
     dragEndMethod?(params: Omit<VxeTableDefines.RowDragendEventParams<D>, '_index'>): Promise<boolean> | boolean
     /**
@@ -650,7 +793,7 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 行拖拽排序配置项
+   * 行拖拽配置项
    */
   export interface RowDragConfig<D = any> {
     /**
@@ -658,7 +801,7 @@ export namespace VxeTablePropTypes {
      */
     icon?: string
     /**
-     * 是否显示拖拽按钮图标
+     * 显示触发按钮图标
      */
     showIcon?: boolean
     /**
@@ -666,7 +809,7 @@ export namespace VxeTablePropTypes {
      */
     showDragTip?: boolean
     /**
-     * 触发拖拽方式
+     * 触发方式，支持默认default、单元格cell、行row
      */
     trigger?: 'default' | 'cell' | 'row' | '' | null
     /**
@@ -674,23 +817,23 @@ export namespace VxeTablePropTypes {
      */
     isPeerDrag?: boolean
     /**
-     * 只对 tree-config 启用有效，是否允许同级/跨层行拖拽，用于树结构，启用后允许跨层级拖拽（除了上级拖到子级）
+     * 只对 tree-config 启用有效，是否跨节点拖拽，用于树结构，启用后允许跨级拖拽到其他的节点的子节点，除自身相邻节点之外
      */
     isCrossDrag?: boolean
     /**
-     * 需要 isCrossDrag，只对 tree-config 启用有效，是否允许拖拽成目标行的子级
+     * 只对 tree-config 启用有效，是否允许拖拽成目标节点的子级
      */
     isToChildDrag?: boolean
     /**
-     * 需要 isCrossDrag，只对 tree-config 启用有效，是否允许将自己拖拽到子级中
+     * 只对 tree-config 启用有效，是否允许将自己拖拽到子孙节点中
      */
     isSelfToChildDrag?: boolean
     /**
-     * 需要 isToChildDrag 启用有效，只对 tree-config 和 tree-config.lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略
+     * 用于 isToChildDrag 启用有效，只对 tree-config 和 tree-config.lazy 启用有效，是否在拖拽到未展开的懒加载树节点时，自动触发加载子级并将当前数据插入子级；如果已设置 isAutoExpandToChild 则该属性会被忽略
      */
     isAutoLazyLoadToChild?: boolean
     /**
-     * 需要 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点
+     * 用于 isToChildDrag 启用有效，是否在拖拽成子级时自动展开目标节点
      */
     isAutoExpandToChild?: boolean
     /**
@@ -702,15 +845,15 @@ export namespace VxeTablePropTypes {
      */
     showGuidesStatus?: boolean
     /**
-     * 是否显示拖拽动画，启用后由数据量的大小来影响渲染性能
+     * 是否显示拖拽动画
      */
     animation?: boolean
     /**
-     * 是否禁用拖拽按钮
+     * 是否禁用拖拽按钮，该返回值决定是否为拖拽按钮禁用状态
      */
     disabledMethod?(params: { $table: VxeTableConstructor<D>; row: D; column: VxeTableDefines.ColumnInfo }): boolean
     /**
-     * 是否显示拖拽按钮
+     * 是否显示拖拽按钮，该返回值决定该行是否显示拖拽按钮
      */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; row: D; column: VxeTableDefines.ColumnInfo }): boolean
     /**
@@ -718,11 +861,11 @@ export namespace VxeTablePropTypes {
      */
     tooltipMethod?(params: { $table: VxeTableConstructor<D>; row: D }): string | number | null
     /**
-     * 拖拽开始时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽
+     * 拖拽开始时，可以通过返回值是否允许拖拽
      */
     dragStartMethod?(params: VxeTableDefines.RowDragstartEventParams<D>): boolean
     /**
-     * 拖拽结束时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽调整顺序
+     * 拖拽结束时，可以通过返回值是否插入目标位置
      */
     dragEndMethod?(params: Omit<VxeTableDefines.RowDragendEventParams<D>, '_index'>): Promise<boolean> | boolean
     /**
@@ -738,7 +881,7 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 列拖拽排序配置项
+   * 列拖拽配置项
    */
   export interface ColumnDragConfig<D = any> {
     /**
@@ -746,7 +889,7 @@ export namespace VxeTablePropTypes {
      */
     icon?: string
     /**
-     * 是否显示拖拽按钮图标
+     * 显示触发按钮图标
      */
     showIcon?: boolean
     /**
@@ -754,7 +897,7 @@ export namespace VxeTablePropTypes {
      */
     showDragTip?: boolean
     /**
-     * 触发拖拽方式
+     * 触发方式，支持默认default、单元格cell
      */
     trigger?: 'default' | 'cell' | '' | null
     /**
@@ -762,11 +905,11 @@ export namespace VxeTablePropTypes {
      */
     isPeerDrag?: boolean
     /**
-     * 需要 isCrossDrag，用于分组表头，是否同级/跨层列拖拽，启用后允许跨拖拽列拖拽（除了上级拖到子级）
+     * 用于分组表头，是否跨级拖拽，启用后允许跨级拖拽到其他的分组中，除自身相邻列之外
      */
     isCrossDrag?: boolean
     /**
-     * 需要 isCrossDrag，是否允许拖拽成目标列的子级
+     * 是否允许拖拽成目标列的子级
      */
     isToChildDrag?: boolean
     /**
@@ -778,15 +921,15 @@ export namespace VxeTablePropTypes {
      */
     showGuidesStatus?: boolean
     /**
-     * 是否显示拖拽动画，启用后由数据量的大小来影响渲染性能
+     * 是否显示拖拽动画
      */
     animation?: boolean
     /**
-     * 是否禁用拖拽按钮
+     * 是否禁用拖拽按钮，该返回值决定是否为拖拽按钮禁用状态
      */
     disabledMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): boolean
     /**
-     * 是否显示拖拽按钮
+     * 是否显示拖拽按钮，该返回值决定该行是否显示拖拽按钮
      */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): boolean
     /**
@@ -794,11 +937,11 @@ export namespace VxeTablePropTypes {
      */
     tooltipMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): string | number | null
     /**
-     * 拖拽开始时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽
+     * 拖拽开始时，可以通过返回值是否允许拖拽
      */
     dragStartMethod?(params: VxeTableDefines.ColumnDragstartEventParams<D>): boolean
     /**
-     * 拖拽结束时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽调整顺序
+     * 拖拽结束时，可以通过返回值是否插入目标位置
      */
     dragEndMethod?(params: Omit<VxeTableDefines.ColumnDragendEventParams<D>, '_index'>): Promise<boolean> | boolean
     /**
@@ -814,20 +957,19 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 个性化设置配置项
+   * 个性化信息配置项
    */
   export interface CustomConfig<D = VxeTablePropTypes.Row> {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 是否启用本地保存，会将列操作状态保留在本地（需要有 id）
+     * 是否启用 localStorage 本地保存，会将列操作状态保留在本地（需要有 id）
      */
     storage?: boolean | VxeTableDefines.VxeTableCustomStorageObj
     /**
-     * 本地保存支持 indexedDB 和 localStorage
-     * 如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式
+     * 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式
      */
     storeDriver?: 'indexedDB' | 'localStorage'
     /**
@@ -835,67 +977,144 @@ export namespace VxeTablePropTypes {
      */
     storeOptions?: VxeTableDefines.VxeTableCustomStorageObj
     /**
-     * 只对 storage 有效，用于重写默认的恢复自定义配置逻辑，用于实现服务端保存
+     * 只对 storage 有效，用于重写默认的恢复自定义配置逻辑，比如需要将服务器保持的个性化信息恢复到本地时可能会用到
      */
     restoreStore?(params: { $table: VxeTableConstructor<D>; id: string; type: 'restore'; storeData: VxeTableDefines.CustomStoreData }): VxeTableDefines.CustomStoreData | Promise<VxeTableDefines.CustomStoreData>
     /**
-     * 只对 storage 有效，重写默认的保存方法，用于实现服务端保存
+     * 只对 storage 有效，重写默认的保存方法，比如需要将个性化列信息保持到服务器时可能会用到
      */
     updateStore?(params: { $table: VxeTableConstructor<D>; id: string; type: VxeTableDefines.CustomEventType; storeData: VxeTableDefines.CustomStoreData }): Promise<any>
+    /**
+     * 操作模式，simple简化模式；popup 弹窗模式（只对 trigger=click 有效）
+     */
     mode?: 'default' | 'modal' | 'drawer' | 'simple' | 'popup' | '' | null
     /**
-     * 窗口模式配置项，用于 mode='modal'
+     * 只对 mode=popup 有效，设置弹窗的参数
      */
     modalOptions?: {
+      /**
+       * 标题
+       */
       title?: VxeModalPropTypes.Title
+      /**
+       * 给弹窗添加 class
+       */
       className?: VxeModalPropTypes.ClassName
+      /**
+       * 宽度
+       */
       width?: VxeModalPropTypes.Width
+      /**
+       * 表格的高度；支持铺满父容器或者固定高度
+       */
       height?: VxeModalPropTypes.Height
+      /**
+       * 最小宽度
+       */
       minWidth?: VxeModalPropTypes.MinWidth
+      /**
+       * 表格最小高度
+       */
       minHeight?: VxeModalPropTypes.MinHeight
+      /**
+       * 是否显示遮罩层
+       */
       mask?: VxeModalPropTypes.Mask
+      /**
+       * 是否锁住页面，不允许窗口之外的任何操作
+       */
       lockView?: VxeModalPropTypes.LockView
       fullscreen?: VxeModalPropTypes.Fullscreen
       remember?: VxeModalPropTypes.Remember
+      /**
+       * 是否允许按 Esc 键关闭窗口
+       */
       escClosable?: VxeModalPropTypes.EscClosable
+      /**
+       * 是否允许点击遮罩层关闭窗口
+       */
       maskClosable?: VxeModalPropTypes.MaskClosable
       position?: VxeModalPropTypes.Position
       /**
-       * 已废弃，请使用 showMaximize 和 showMinimize
-       * @deprecated
+       * 不建议使用，被 show-maximize 和 show-minimize 替换
        */
       showZoom?: VxeModalPropTypes.ShowZoom
+      /**
+       * 是否显示最大化按钮
+       */
       showMaximize?: VxeModalPropTypes.ShowMaximize
+      /**
+       * 是否显示最小化按钮
+       */
       showMinimize?: VxeModalPropTypes.ShowMinimize
+      /**
+       * 是否允许窗口边缘拖动调整窗口大小
+       */
       resize?: VxeModalPropTypes.Resize
       destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      /**
+       * 是否显示表尾
+       */
       showFooter?: VxeModalPropTypes.ShowFooter
       /**
-       * 是否启用元素挂载
+       * 是否将弹框容器插入于 body 内
        */
       transfer?: VxeModalPropTypes.Transfer
       appendTo?: VxeModalPropTypes.AppendTo
     }
     /**
-     * 抽屉模式配置项，用于 mode='drawer'
+     * 抽屉配置项
      */
     drawerOptions?: {
+      /**
+       * 抽屉标题
+       */
       title?: VxeDrawerPropTypes.Title
+      /**
+       * 设置抽屉的 className
+       */
       className?: VxeDrawerPropTypes.ClassName
+      /**
+       * 抽屉的宽度
+       */
       width?: VxeDrawerPropTypes.Width
+      /**
+       * 表格的高度；支持铺满父容器或者固定高度
+       */
       height?: VxeDrawerPropTypes.Height
       minWidth?: VxeDrawerPropTypes.MinWidth
+      /**
+       * 表格最小高度
+       */
       minHeight?: VxeDrawerPropTypes.MinHeight
+      /**
+       * 是否显示遮罩层
+       */
       mask?: VxeDrawerPropTypes.Mask
+      /**
+       * 是否锁住页面，不允许抽屉之外的任何操作
+       */
       lockView?: VxeDrawerPropTypes.LockView
+      /**
+       * 是否允许通过 Esc 按键关闭窗口
+       */
       escClosable?: VxeDrawerPropTypes.EscClosable
+      /**
+       * 是否允许点击遮罩层关闭窗口
+       */
       maskClosable?: VxeDrawerPropTypes.MaskClosable
       position?: VxeDrawerPropTypes.Position
+      /**
+       * 是否允许调整抽屉大小
+       */
       resize?: VxeDrawerPropTypes.Resize
       destroyOnClose?: VxeDrawerPropTypes.DestroyOnClose
+      /**
+       * 是否显示表尾
+       */
       showFooter?: VxeDrawerPropTypes.ShowFooter
       /**
-       * 是否启用元素挂载
+       * 是否将弹框容器插入于 body 内
        */
       transfer?: VxeDrawerPropTypes.Transfer
       appendTo?: VxeDrawerPropTypes.AppendTo
@@ -904,28 +1123,49 @@ export namespace VxeTablePropTypes {
      * 默认模式配置项
      */
     popupOptions?: {
+      /**
+       * 弹出层展示模式，支持auto(自适应表格高度)、inside(最大为表格高度)、outside（允许超过表格高度显示）
+       */
       mode?: 'inside' | 'outside' | 'auto' | '' | null
+      /**
+       * 宽度
+       */
       width?: number | string
+      /**
+       * 最小宽度
+       */
       minWidth?: number | string
+      /**
+       * 最大宽度
+       */
       maxWidth?: number | string
+      /**
+       * 表格的最大高度
+       */
       maxHeight?: number | string
       /**
-       * 是否启用元素挂载
+       * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
        */
       transfer?: boolean
     }
+    /**
+     * 不建议使用，触发方式
+     */
     trigger?: 'manual' | 'hover' | 'click' | '' | null
     /**
      * 是否实时同步操作
      */
     immediate?: boolean
+    /**
+     * 设置自定义弹窗面板的位置
+     */
     placement?: 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
     /**
-     * 个性化设置是否允许列选中的方法，该方法的返回值用来决定这一列的 checkbox 是否可以选中
+     * 个性化列是否允许选中的方法，该方法的返回值用来决定这一列的 checkbox 是否可以选中
      */
     checkMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): boolean
     /**
-     * 个性化设置是否的方法，该方法的返回值用来决定这一列是否显示
+     * 个性化列是否的方法，该方法的返回值用来决定这一列是否显示
      */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): boolean
     /**
@@ -933,19 +1173,19 @@ export namespace VxeTablePropTypes {
      */
     allowPager?: boolean
     /**
-     * 是否允许设置列的显示与隐藏
+     * 是否允许个性化列显示与隐藏
      */
     allowVisible?: boolean
     /**
-     * 是否允许自定义对齐方式
+     * 是否允许自定义列对齐方式
      */
     allowAlign?: boolean
     /**
-     * 是否允许自定义表头对齐方式
+     * 是否允许自定义表头列对齐方式
      */
     allowHeaderAlign?: boolean
     /**
-     * 是否允许自定义表尾对齐方式
+     * 是否允许自定义表尾列对齐方式
      */
     allowFooterAlign?: boolean
     /**
@@ -981,43 +1221,70 @@ export namespace VxeTablePropTypes {
      */
     autoAggGroupValues?: boolean
     /**
-     * 显示排序拖拽按钮
+     * 是否显示排序拖拽按钮
      */
     showSortDragButton?: boolean
     /**
-     * 显示上移/下移排序按钮
+     * 是否显示上移/下移排序按钮
      */
     showSortMoveButton?: boolean
     /**
-     * 显示置顶/置尾排序按钮
+     * 是否显示置顶/置尾排序按钮
      */
     showSortPutButton?: boolean
+    /**
+     * 是否显示表尾
+     */
     showFooter?: boolean
+    /**
+     * 自定义图标
+     */
     icon?: string
+    /**
+     * 重置按钮的文本内容
+     */
     resetButtonText?: string
     closeButtonText?: string
     cancelButtonText?: string
+    /**
+     * 确定按钮的文本内容
+     */
     confirmButtonText?: string
 
     /**
-     * 个性化设置的插槽模板
+     * 自定义面板插槽
      */
     slots?: {
+      /**
+       * 自定义头部插槽
+       */
       header?: string | ((params: VxeTableDefines.CustomSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义顶部插槽
+       */
       top?: string | ((params: VxeTableDefines.CustomSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义底部插槽
+       */
       bottom?: string | ((params: VxeTableDefines.CustomSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义面板默认插槽
+       */
       default?: string | ((params: VxeTableDefines.CustomSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义尾部插槽
+       */
       footer?: string | ((params: VxeTableDefines.CustomSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
   export interface CustomOpts<D = VxeTablePropTypes.Row> extends CustomConfig<D> {}
 
   /**
-   * 调整列宽和行高整配置项
+   * 列宽拖动配置项
    */
   export interface ResizableConfig<D = VxeTablePropTypes.Row> {
     /**
-     * 拖拽模式，如果是列拖拽，则支持自适应和固定模式
+     * 列宽拖拽模式，支持自适应和固定模式
      */
     dragMode?: 'auto' | 'fixed' | ''
     /**
@@ -1029,11 +1296,11 @@ export namespace VxeTablePropTypes {
      */
     isAllColumnDrag?: boolean
     /**
-     * 显示列宽拖拽提示，拖拽过程中实时显示列宽
+     * 显示拖拽提示，拖拽过程中显示信息
      */
     showDragTip?: boolean
     /**
-     * 双击自适应列宽，启用后双击拖拽线，自动根据整列的内容自适应调整列宽
+     * 双击自适应列宽，启用后双向拖拽线，自动根据整列的内容自适应调整列宽
      */
     isDblclickAutoWidth?: boolean
     /**
@@ -1049,19 +1316,19 @@ export namespace VxeTablePropTypes {
      */
     isSyncAutoHeight?: boolean
     /**
-     * 行高拖动的最小高度
+     * 自定义列宽拖动的最小行高限制
      */
     minHeight?: number | string | ((params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; rowIndex: number; _rowIndex: number; $rowIndex: number; row: any }) => number | string)
     /**
-     * 行高拖动的最大高度
+     * 自定义列宽拖动的最大行高限制
      */
     maxHeight?: number | string | ((params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; rowIndex: number; _rowIndex: number; $rowIndex: number; row: any }) => number | string)
     /**
-     * 列宽拖动的最小宽度
+     * 自定义列宽拖动的最小宽度限制，默认继承 column.min-width，该方式优先级最高，谨慎使用
      */
     minWidth?: number | string | ((params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; rowIndex: number; _rowIndex: number; $rowIndex: number; cell?: HTMLElement }) => number | string)
     /**
-     * 列宽拖动的最大宽度
+     * 自定义列宽拖动的最大宽度限制，默认继承 column.max-width，该方式优先级最高，谨慎使用
      */
     maxWidth?: number | string | ((params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; rowIndex: number; _rowIndex: number; $rowIndex: number; cell?: HTMLElement }) => number | string)
   }
@@ -1071,7 +1338,13 @@ export namespace VxeTablePropTypes {
    * 序号配置项
    */
   export interface SeqConfig<D = VxeTablePropTypes.Row> {
+    /**
+     * 已废弃，请使用 seqMethod
+     */
     startIndex?: number
+    /**
+     * 自定义序号的方法，返回处理后的值
+     */
     seqMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; row: D; rowIndex: number; _rowIndex: number; $rowIndex: number }): number | string
   }
   export interface SeqOpts<D = VxeTablePropTypes.Row> extends SeqConfig<D> {}
@@ -1085,15 +1358,24 @@ export namespace VxeTablePropTypes {
    * 排序配置项
    */
   export interface SortConfig<D = VxeTablePropTypes.Row> {
+    /**
+     * 默认排序（只会在初始化时被触发一次）
+     */
     defaultSort?: SortConfigDefaultSort | SortConfigDefaultSort[]
+    /**
+     * 自定义轮转顺序
+     */
     orders?: SortOrder[]
+    /**
+     * 全局排序方法，当触发排序时会调用该函数，返回排序后的列表
+     */
     sortMethod?(params: { $table: VxeTableConstructor<D>; data: D[]; sortList: VxeTableDefines.SortCheckedParams[] }): any[]
     /**
-     * 是否使用服务端排序，如果设置为 true 则不会对数据进行处理
+     * 所有列是否使用服务端排序，如果设置为 true 则不会对数据进行处理
      */
     remote?: boolean
     /**
-     * 是否允许多列排序
+     * 是否启用多列排序
      */
     multiple?: boolean
     /**
@@ -1108,30 +1390,41 @@ export namespace VxeTablePropTypes {
      * 是否允许点击排序图标进行操作
      */
     allowBtn?: boolean
+    /**
+     * 触发方式（注：当多种功能重叠时，会同时触发）
+     */
     trigger?: 'default' | 'cell'
     /**
      * 只对 tree-config.transform 有效，是否允许同时排序子孙层级
      */
     isDeep?: boolean
     /**
-     * 是否显示排序按钮图标
+     * 是否显示列头排序图标
      */
     showIcon?: boolean
     /**
      * 排序按钮图标的显示方法，该方法的返回值用于决定该列是否显示排序按钮图标
-     * @param params
      */
     iconVisibleMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): boolean
     /**
-     * 自定义列头升序按钮的 title 提示语
+     * 个性化列头升级按钮的 title 提示语
      */
     ascTitle?: string | number
     /**
-     * 自定义列头倒序按钮的 title 提示语
+     * 个性化列头倒序按钮的 title 提示语
      */
     descTitle?: string | number
+    /**
+     * 图标布局方式，支持纵向和横向
+     */
     iconLayout?: 'horizontal' | 'vertical'
+    /**
+     * 自定义升序的图标
+     */
     iconAsc?: string
+    /**
+     * 自定义降序的图标
+     */
     iconDesc?: string
   }
   export type SortOrder = 'asc' | 'desc' | '' | null
@@ -1143,13 +1436,16 @@ export namespace VxeTablePropTypes {
    * 筛选配置项
    */
   export interface FilterConfig<D = VxeTablePropTypes.Row> {
+    /**
+     * 全局筛选方法，当触发筛选时会调用该函数，返回是否有效
+     */
     filterMethod?: (params: { $table: VxeTableConstructor<D>; options: VxeTableDefines.FilterOption[]; values: any[]; cellValue: any; row: D; column: VxeTableDefines.ColumnInfo }) => any
     /**
      * 是否精确筛选到每一行，默认情况下是父级被匹配到则所有子级也被匹配；如果传 true 则会对每一行进行筛选
      */
     isEvery?: boolean
     /**
-     * 是否使用服务端筛选，如果设置为 true 则不会对数据进行处理
+     * 所有列是否使用服务端筛选，如果设置为 true 则不会对数据进行处理
      */
     remote?: boolean
     /**
@@ -1157,80 +1453,121 @@ export namespace VxeTablePropTypes {
      */
     multiple?: boolean
     /**
-     * 是否显示筛选按钮图标
+     * 是否显示列头筛选图标
      */
     showIcon?: boolean
     /**
-     * 只对 tree-config.transform 有效，是否允许同时筛选子孙层级
+     * 只对 tree-config.transform 有效，是否允许筛选排序子孙层级
      */
     isDeep?: boolean
     /**
      * 筛选按钮图标的显示方法，该方法的返回值用于决定该列是否显示筛选按钮图标
-     * @param params
      */
     iconVisibleMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo }): boolean
+    /**
+     * 筛选面板的 className
+     */
     className?: string
+    /**
+     * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+     */
     zIndex?: number
     /**
-     * 是否启用元素挂载
+     * 是否将弹框容器插入于 body 内
      */
     transfer?: boolean
+    /**
+     * 自定义无条件时显示的图标
+     */
     iconNone?: string
+    /**
+     * 自定义带条件时显示的图标
+     */
     iconMatch?: string
     /**
-     * 筛选面板最大高度
+     * 表格的最大高度
      */
     maxHeight?: number
     /**
-     * 弹出层在关闭时是否销毁
+     * 在筛选面板被关闭时是否销毁内容
      */
     destroyOnClose?: boolean
     /**
-     * 自定义确认按钮内容
+     * 自定义确认按钮文本
      */
     confirmButtonText?: string
     /**
-     * 自定义重置按钮内容
+     * 自定义重置按钮文本
      */
     resetButtonText?: string
     /**
-     * 是否显示底部按钮
+     * 是否显示表尾
      */
     showFooter?: boolean
     /**
-     * 使用虚拟滚动条
+     * 是否使用虚拟滚动条
      */
     useScrollbar?: VxeTooltipPropTypes.UseScrollbar
   }
   export interface FilterOpts<D = VxeTablePropTypes.Row> extends FilterConfig<D> {}
 
+  /**
+   * 浮动筛选配置项
+   */
   export interface FloatingFilterConfig<D = VxeTablePropTypes.Row> {
     /**
      * 是否启用
      */
     enabled?: boolean
     /**
-     * 是否启用浮动筛选
+     * 所有列头显示浮动筛选
      */
     floatingFilters?: VxeColumnPropTypes.FloatingFilters
     /**
      * 显示位置，支持显示表头的上方或下方
      */
     position?: 'top' | 'bottom' | ''
+    /**
+     * 给行附加 className
+     */
     rowClassName?: string
+    /**
+     * 给单元格附加 className
+     */
     cellClassName?: string
   }
 
   /**
-   * 单选框配置
+   * 单选框配置项
    */
   export interface RadioConfig<D = VxeTablePropTypes.Row> {
+    /**
+     * 是否保留勾选状态，例如：数据被刷新或者分页之后还保留之前选中的状态（需要有 row-config.keyField）
+     */
     reserve?: boolean
+    /**
+     * 单选框显示的字段名，可以直接显示在单选框中
+     */
     labelField?: string
+    /**
+     * 默认选中指定行（只会在初始化时被触发一次，需要有 row-config.keyField）
+     */
     checkRowKey?: string | number
+    /**
+     * 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中
+     */
     checkMethod?(params: { $table: VxeTableConstructor<D>; row: D }): boolean
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示
+     */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; row: D }): boolean
+    /**
+     * 触发方式（注：当多种功能重叠时，会同时触发）
+     */
     trigger?: 'default' | 'cell' | 'row' | 'manual' | '' | null
+    /**
+     * 高亮选中行
+     */
     highlight?: boolean
     /**
      * 严格模式，选中后不能取消
@@ -1244,11 +1581,11 @@ export namespace VxeTablePropTypes {
    */
   export interface CheckboxConfig<D = VxeTablePropTypes.Row> {
     /**
-     * 自定义列头复选框的 title 提示语
+     * 个性化列头复选框的 title 提示语
      */
     headerTitle?: string | number
     /**
-     * 是否保留勾选状态，对于某些场景可能会用到，比如数据被刷新之后还保留之前选中的状态
+     * 是否保留勾选状态，对于某些场景可能会用到，比如数据被刷新之后还保留之前选中的状态（需要有 row-config.keyField）
      */
     reserve?: boolean
     /**
@@ -1260,23 +1597,23 @@ export namespace VxeTablePropTypes {
      */
     labelField?: string
     /**
-     * 绑定选中属性，支持读写，行数据中必须存在该字段，否则无效
+     * 绑定选中属性（行数据中必须存在该字段，否则无效）
      */
     checkField?: string
     /**
-     * 绑定半选只读属性，仅有只读权限，不支持修改，行数据中必须存在该字段，否则无效
+     * 绑定半选只读属性（仅有只读权限，行数据中必须存在该字段，否则无效）
      */
     indeterminateField?: string
     /**
-     * 是否显示全选按钮，如果 checkStrictly=true 则默认为 false
+     * 是否显示表头
      */
     showHeader?: boolean
     /**
-     * 默认勾选所有，只会在初始化时被触发一次
+     * 默认勾选所有（只会在初始化时被触发一次）
      */
     checkAll?: boolean
     /**
-     * 默认勾选指定行，只会在初始化时被触发一次，需要有 row-config.keyField
+     * 默认勾选指定行（只会在初始化时被触发一次，需要有 row-config.keyField）
      */
     checkRowKeys?: string[] | number[]
     /**
@@ -1288,27 +1625,27 @@ export namespace VxeTablePropTypes {
      */
     strict?: boolean
     /**
-     * 开启复选框指定行选择功能，启用后通过鼠标点击和 shift 键选取指定范围的行
+     * 开启复选框指定行选择功能（启用后通过鼠标点击和 shift 键选取指定范围的行）
      */
     isShiftKey?: boolean
     /**
-     * 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否可以勾选
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选
      */
     checkMethod?(params: { $table: VxeTableConstructor<D>; row: D }): boolean
     /**
-     * 是否允许勾选的方法，该方法，的返回值用来决定这一行的 checkbox 是否显示
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示
      */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; row: D }): boolean
     /**
-     * 触发方式
+     * 触发方式（注：当多种功能重叠时，会同时触发）
      */
     trigger?: 'default' | 'cell' | 'row' | 'manual' | '' | null
     /**
-     * 是否高亮勾选行
+     * 高亮勾选行
      */
     highlight?: boolean
     /**
-     * 开启复选框范围选择功能，启用后通过鼠标在复选框的列内滑动选中或取消指定行
+     * 开启复选框范围选择功能（启用后通过鼠标在复选框的列内滑动选中或取消指定行）
      */
     range?: boolean
 
@@ -1328,30 +1665,57 @@ export namespace VxeTablePropTypes {
   // }
 
   /**
-   * 提示信息配置项
+   * tooltip 配置项
    */
   export interface TooltipConfig<D = VxeTablePropTypes.Row> {
     /**
-     * 当 show-overflow=true 时，默认使用指定提示类型
+     * 当设置 show-overflow=true 的默认值
      */
     mode?: 'ellipsis' | 'title' | 'tooltip' | '' | null
     /**
      * 所有单元格开启工具提示
      */
     showAll?: boolean
+    /**
+     * 主题颜色
+     */
     theme?: VxeTooltipPropTypes.Theme
     isArrow?: VxeTooltipPropTypes.IsArrow
     /**
      * 鼠标是否可进入到工具提示中
      */
     enterable?: VxeTooltipPropTypes.Enterable
+    /**
+     * 鼠标移入后延时多少才显示工具提示
+     */
     enterDelay?: VxeTooltipPropTypes.EnterDelay
+    /**
+     * 鼠标移出后延时多少才隐藏工具提示
+     */
     leaveDelay?: VxeTooltipPropTypes.LeaveDelay
+    /**
+     * 宽度
+     */
     width?: VxeTooltipPropTypes.Width
+    /**
+     * 表格的高度；支持铺满父容器或者固定高度
+     */
     height?: VxeTooltipPropTypes.Height
+    /**
+     * 最小宽度
+     */
     minWidth?: VxeTooltipPropTypes.MinWidth
+    /**
+     * 表格最小高度
+     */
     minHeight?: VxeTooltipPropTypes.MinHeight
+    /**
+     * 最大宽度
+     */
     maxWidth?: VxeTooltipPropTypes.MaxWidth
+    /**
+     * 表格的最大高度
+     */
     maxHeight?: VxeTooltipPropTypes.MaxHeight
     /**
      * 显示为 HTML 标签
@@ -1367,7 +1731,13 @@ export namespace VxeTablePropTypes {
      * 默认方向
      */
     defaultPlacement?: VxeTooltipPropTypes.DefaultPlacement
+    /**
+     * 给容器附加 className
+     */
     popupClassName?: VxeTooltipPropTypes.PopupClassName
+    /**
+     * 是否使用虚拟滚动条
+     */
     useScrollbar?: VxeTooltipPropTypes.UseScrollbar
     /**
      * 该方法可以通过返回值来重写默认的提示内容，可以返回 null 使用默认的提示内容，可以返回空内容去掉指定单元格的提示内容
@@ -1379,12 +1749,18 @@ export namespace VxeTablePropTypes {
      */
     useHTML?: VxeTooltipPropTypes.UseHTML
   }
+  /**
+   * 表头提示信息配置项
+   */
   export interface HeaderTooltipConfig<D = VxeTablePropTypes.Row> extends Omit<TooltipConfig<D>, 'contentMethod'> {
     /**
      * 该方法可以通过返回值来重写默认的提示内容，可以返回 null 使用默认的提示内容，可以返回空内容去掉指定单元格的提示内容
      */
     contentMethod?(params: { $table: VxeTableConstructor<D>; $rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number; type: 'header'; cell: HTMLElement; $event: any }): string | boolean | null | void
   }
+  /**
+   * 表尾提示信息配置项
+   */
   export interface FooterTooltipConfig<D = VxeTablePropTypes.Row> extends Omit<TooltipConfig<D>, 'contentMethod'> {
     /**
      * 该方法可以通过返回值来重写默认的提示内容，可以返回 null 使用默认的提示内容，可以返回空内容去掉指定单元格的提示内容
@@ -1396,6 +1772,9 @@ export namespace VxeTablePropTypes {
    * 展开行配置项
    */
   export interface ExpandConfig<D = any> {
+    /**
+     * 展开列显示的字段名，可以直接显示在单元格中
+     */
     labelField?: string
     /**
      * 默认展开所有行（只会在初始化时被触发一次）
@@ -1405,11 +1784,29 @@ export namespace VxeTablePropTypes {
      * 默认展开指定行（只会在初始化时被触发一次，需要有 row-config.keyField）
      */
     expandRowKeys?: string[] | number[]
+    /**
+     * 每次只能展开一行
+     */
     accordion?: boolean
+    /**
+     * 触发方式（注：当多种功能重叠时，会同时触发）
+     */
     trigger?: 'default' | 'cell' | 'row' | 'manual' | '' | null
+    /**
+     * 是否使用懒加载
+     */
     lazy?: boolean
+    /**
+     * 是否保留展开状态，对于某些场景可能会用到，比如数据被刷新之后还保留之前展开的状态（需要有 row-config.keyField）
+     */
     reserve?: boolean
+    /**
+     * 表格的高度；支持铺满父容器或者固定高度
+     */
     height?: number
+    /**
+     * 已废弃，请使用 cell-config.padding
+     */
     padding?: boolean
     /**
      * 展开内容的显示模式
@@ -1419,12 +1816,33 @@ export namespace VxeTablePropTypes {
      * 当存在树结构时，展开内容的缩进，默认继承树配置
      */
     indent?: number
+    /**
+     * 该方法用于异步加载展开后的内容
+     */
     loadMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number }): Promise<void>
+    /**
+     * 该方法在展开或关闭触发之前调用，可以通过返回值来决定是否允许继续执行
+     */
     toggleMethod?(params: { $table: VxeTableConstructor<D>; expanded: boolean; row: D; rowIndex: number; $rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number }): boolean
+    /**
+     * 该函数的返回值用来决定是否允许显示展开按钮
+     */
     visibleMethod?(params: VxeTableDefines.CellRenderBodyParams<D>): boolean
+    /**
+     * 是否显示图标按钮
+     */
     showIcon?: boolean
+    /**
+     * 自定义展开后显示的图标
+     */
     iconOpen?: string
+    /**
+     * 自定义收起后显示的图标
+     */
     iconClose?: string
+    /**
+     * 自定义懒加载中显示的图标
+     */
     iconLoaded?: string
   }
   export interface ExpandOpts<D = any> extends ExpandConfig<D> {}
@@ -1434,7 +1852,7 @@ export namespace VxeTablePropTypes {
    */
   export interface TreeConfig<D = any> {
     /**
-     * 自动将列表转为树结构
+     * 自动将列表转为树结构（支持虚拟滚动）
      */
     transform?: boolean
     /**
@@ -1454,7 +1872,7 @@ export namespace VxeTablePropTypes {
      */
     mapChildrenField?: string
     /**
-     * 是否显示边距
+     * 已废弃，请使用 cell-config.padding
      */
     padding?: boolean
     /**
@@ -1470,15 +1888,15 @@ export namespace VxeTablePropTypes {
      */
     showLine?: boolean
     /**
-     * 只对 showLine 有效，连接线的样式（实线、虚线、点线）
+     * 连接线样式类型
      */
     lineType?: 'solid' | 'dashed' | 'dotted' | '' | null
     /**
-     * 只对 showLine 有效，连接线的宽度（单位 px）
+     * 连接线宽度
      */
     lineWidth?: number | string
     /**
-     * 只对 showLine 有效，连接线的颜色
+     * 连接线颜色
      */
     lineColor?: string
     /**
@@ -1486,7 +1904,7 @@ export namespace VxeTablePropTypes {
      */
     showRootLine?: boolean
     /**
-     * 树结构序号显示模式，支持层级序号和自增序号（仅支持 transform）个固定序号
+     * 树结构序号显示模式，支持层级序号和自增序号（仅支持 transform）和固定序号
      */
     seqMode?: 'default' | 'increasing' | 'fixed' | '' | null
     /**
@@ -1506,7 +1924,7 @@ export namespace VxeTablePropTypes {
      */
     trigger?: 'default' | 'cell' | 'row' | 'manual' | '' | null
     /**
-     * 是否使用懒加载（启用后只有指定 hasChildField 字段的节点才允许被点击）
+     * 是否使用懒加载（启用后只有指定 hasChild 字段的节点才允许被点击）
      */
     lazy?: boolean
     /**
@@ -1522,7 +1940,7 @@ export namespace VxeTablePropTypes {
      */
     loadMethod?(params: { $table: VxeTableConstructor<D>; row: D }): Promise<any[]>
     /**
-     * 该方法返回值用来决定该行是否显示树展开按钮
+     * 该方法的返回值用来决定该树节点图标是否显示
      */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }): boolean
     /**
@@ -1548,24 +1966,21 @@ export namespace VxeTablePropTypes {
 
     /**
      * 已废弃，请使用 showLine
-     * @deprecated
      */
     line?: boolean
     /**
      * 已废弃，请使用 hasChildField
-     * @deprecated
      */
     hasChild?: string
     /**
      * 已废弃，请使用 childrenField
-     * @deprecated
      */
     children?: string
   }
   export type TreeOpts<D = any> = Required<TreeConfig<D>>
 
   /**
-   * 快捷菜单配置项
+   * 右键菜单配置项
    */
   export interface MenuConfig<D = any> {
     /**
@@ -1586,18 +2001,23 @@ export namespace VxeTablePropTypes {
     footer?: VxeTableDefines.MenuOptions
     /**
      * 触发方式
-     * default（默认右键表格触发）, cell（右键单元格触发）
      */
     trigger?: 'default' | 'cell' | '' | null
     /**
      * 菜单面板的 className
      */
     className?: string
+    /**
+     * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+     */
     zIndex?: number
     /**
-     * 是否启用元素挂载
+     * 是否将弹框容器插入于 body 内
      */
     transfer?: boolean
+    /**
+     * 在菜单面板被关闭时是否销毁内容
+     */
     destroyOnClose?: boolean
     /**
      * 菜单宽度
@@ -1615,7 +2035,7 @@ export namespace VxeTablePropTypes {
    */
   export interface MouseConfig {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
@@ -1623,7 +2043,7 @@ export namespace VxeTablePropTypes {
      */
     selected?: boolean
     /**
-     * 如果功能被支持，则开启单元格区域选取功能，非连续的区域，按住 Ctrl 键，用鼠标逐一选取
+     * 如果功能被支持，则开启鼠标左键单元格区域选取功能，非连续的区域，同时按住 鼠标左键 + Ctrl 键，用鼠标逐一选取
      */
     area?: boolean
     /**
@@ -1634,19 +2054,19 @@ export namespace VxeTablePropTypes {
   export interface MouseOpts extends MouseConfig {}
 
   /**
-   * 区域配置项
+   * 区域选取配置项
    */
   export interface AreaConfig<D = any> {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 是否显示操作提示消息
+     * 是否显示区域选取操作提示消息
      */
     showActionMsg?: boolean
     /**
-     * 自定义操作提示消息
+     * 自定义区域选取的所有操作提示消息
      */
     customModalMsg?: (params: { $table: VxeTableConstructor<D>; type: 'fnr' | 'clip' | 'merge' | 'selected'; message: string; status: VxeModalPropTypes.Status }) => void
     /**
@@ -1666,11 +2086,11 @@ export namespace VxeTablePropTypes {
      */
     excludeFields?: string[]
     /**
-     * 单元格选取的方法，返回是否允许被选取
+     * 与 includeFields、excludeFields 行为一致，用于控制指定区域范围内的单元格是否被允许被选取
      */
     selectedMethod?(params: { $table: VxeTableConstructor<D>; row: D; column: VxeTableDefines.ColumnInfo; $grid: VxeGridConstructor<D> | null | undefined }): boolean
     /**
-     * 只对 mouse-config.area 启用后有效，表格头部选取功能
+     * 只对 mouse-config.area 启用后有效，点击列头是否选取当前列的所有单元格
      */
     selectCellByHeader?: boolean
     /**
@@ -1678,19 +2098,19 @@ export namespace VxeTablePropTypes {
      */
     selectCellByBody?: boolean
     /**
-     * 只对 mouse-config.area 启用后有效，点击单元格后自动选取当前行的单元格;如果为 true，当选中第一列时联动选择当前行的单元格
+     * 点击单元格后自动选取当前行的单元格;如果为 true，当选中第一列时联动选择当前行的单元格
      */
     selectCellToRow?: boolean
     /**
-     * 只对 mouse-config.area 启用后有效，选择单元格后显示列状态
+     * 显示列选取状态
      */
     showColumnStatus?: boolean
     /**
-     * 只对 mouse-config.area 启用后有效，选择单元格后显示行状态
+     * 显示行选取状态
      */
     showRowStatus?: boolean
     /**
-     * 是否启用选中复制填充功能，自动把上面的单元格内容填到下面
+     * 只对 mouse-config.area 启用后有效，将被选取区域的值复制到扩展区域中（同时按住 shift 键可取消值复制功能）
      */
     isFillByCopy?: boolean
     /**
@@ -1732,12 +2152,10 @@ export namespace VxeTablePropTypes {
     }
     /**
      * 只对 mouse-config.extension 启用后有效，扩展区域之前的方法，可以通过返回 false 阻止扩展行为
-     * @param params
      */
     beforeExtendMethod?(params: VxeTableExtendCellAreaDefines.CellAreaExtensionStartParams<D>): boolean
     /**
      * 只对 mouse-config.extension 启用后有效，扩展区域之后的方法
-     * @param params
      */
     afterExtendMethod?(params: VxeTableExtendCellAreaDefines.CellAreaExtensionEndParams<D>): void
     /**
@@ -1746,12 +2164,10 @@ export namespace VxeTablePropTypes {
     autoClear?: boolean
     /**
      * 只对 extendByCalc 启用后有效，重写单元格扩展区域计算值的方法
-     * @param params
      */
     extendCalcMethod?(params: VxeTableExtendCellAreaDefines.ExtendCellAreaCalcBaseParams<D>): any[][]
     /**
-     * 只对 extendByCopy | extendByCalc 启用后有效，重写单元格扩展区域赋值的方法
-     * @param params
+     * 只对 extendByCopy 或 extendByCalc 启用后有效，重写单元格扩展区域赋值的方法
      */
     extendSetMethod?(
       params: {
@@ -1762,13 +2178,11 @@ export namespace VxeTablePropTypes {
       } & VxeTableExtendCellAreaDefines.ExtendCellAreaCalcBaseParams<D>
     ): void
     /**
-     * 只对 extendByCopy | extendByCalc 启用后有效，自定义单元格扩展区域赋值之前的方法，可以通过返回 false 阻止扩展赋值行为
-     * @param params
+     * 只对 extendByCopy 或 extendByCalc 启用后有效，自定义单元格扩展区域赋值之前的方法，可以通过返回 false 阻止扩展区域赋值行为
      */
     beforeExtendSetMethod?(params: VxeTableExtendCellAreaDefines.ExtendCellAreaCalcBaseParams<D>): boolean
     /**
-     * 只对 extendByCopy | extendByCalc 启用后有效，自定义单元格扩展区域赋值之后的方法
-     * @param params
+     * 只对 extendByCopy 或 extendByCalc 启用后有效，自定义单元格扩展区域赋值之后的方法
      */
     afterExtendSetMethod?(
       params: {
@@ -1784,33 +2198,31 @@ export namespace VxeTablePropTypes {
    */
   export interface KeyboardConfig<D = any> {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 是否启用全选
-     * Window/Linux对应按键: Ctrl+A
-     * MacOS对应按键: Command+A
+     * 开启快捷键全选功能
      */
     isAll?: boolean
     /**
-     * 是否开启非编辑状态下，上下左右移动功能
+     * 开启方向键功能
      */
     isArrow?: boolean
     /**
-     * 是否开启Esc键退出编辑功能
+     * 开启Esc键关闭编辑功能
      */
     isEsc?: boolean
     /**
-     * 是否开启删除键功能
+     * 开启删除键功能，用于 edit-config.mode 和 column.editRender 编辑模式
      */
     isDel?: boolean
     /**
-     * 是否开启回退键功能
+     * 是否启用 Backspace 键功能
      */
     isBack?: boolean
     /**
-     * 是否开启回车移动上下行移动
+     * 开启回车键功能
      */
     isEnter?: boolean
     /**
@@ -1818,50 +2230,39 @@ export namespace VxeTablePropTypes {
      */
     isShift?: boolean
     /**
-     * 是否开启TAB键左右移动功能
+     * 开启 Tab 键功能
      */
     isTab?: boolean
     /**
-     * 是否开启单元格选择编辑
+     * 开启任意键进入编辑（功能键除外），用于 edit-config.mode 和 column.editRender 编辑模式
      */
     isEdit?: boolean
     /**
-     * 用于 mouse-config.area，开启合并和取消合并功能
+     * 如果功能被支持，用于 mouse-config.area，开启合并和取消合并功能
      */
     isMerge?: boolean
     /**
-     * 用于 mouse-config.area，开启复制/剪贴/粘贴功能
-     * Window/Linux对应按键: Ctrl+X, Ctrl+C, Ctrl+V
-     * MacOS对应按键: Command+C Command+C, Command+V
+     * 如果功能被支持，用于 mouse-config.area，开启复制、剪贴、粘贴功能
      */
     isClip?: boolean
     /**
      * 如果功能被支持，用于 mouse-config.area，开启查找和替换功能
-     * Window/Linux对应按键: Ctrl+F, Ctrl+H
-     * MacOS对应按键: Command+F, Command+H
      */
     isFNR?: boolean
     /**
-     * 是否开启撤销功能
-     * Window/Linux对应按键: Ctrl+Z
-     * MacOS对应按键: Command+Z
-     * 恢复/重做功能
-     * Window/Linux对应按键: Ctrl+Y, Ctrl+Shift+Y
-     * MacOS对应按键: Command+Shift+Y
+     * 是否开启撤销/重做功能
      */
     isUndoRedo?: boolean
     /**
-     * 用于 mouse-config.area & column.type=checkbox|radio，开启空格键切换复选框或单选框状态功能
+     * 如果功能被支持，用于 column.type=checkbox,radio，开启空格键切换复选框或单选框状态功能
      */
     isChecked?: boolean
     /**
-     * 用于 mouse-config.area，方向键光标锁，开启后将支持两种状态
-     * 非聚焦式输入状态：默认情况下，可以按方向键移动单元格。
-     * 聚焦式输入状态：如果需要移动光标，可以按 F2 键或者鼠标左键点击输入框，切换为聚焦输入状态，就可以用方向键左右移动光标
+     * 用于 mouse-config.area 与 edit-config.mode=cell，方向键光标锁，开启后处于非聚焦式编辑状态，将支持在编辑状态中通过方向键切换单元格。（切换为聚焦编辑状态，可以按 F2 键或者鼠标左键点击输入框，就可以用方向键左右移动输入框的光标）
      */
     arrowCursorLock?: boolean
     /**
-     * 用于 mouse-config.area，是否将回车键行为改成 Tab 键行为
+     * 是否将回车键行为改成 Tab 键行为
      */
     enterToTab?: boolean
     /**
@@ -1869,7 +2270,7 @@ export namespace VxeTablePropTypes {
      */
     editMode?: 'coverage' | 'insert' | '' | null
     /**
-     * 当在最后一行按下回车键时，自动插入新行
+     * 当活动单元格在最后一行时，按回车键自动在尾部追加一行
      */
     isLastEnterAppendRow?: boolean
     /**
@@ -1877,23 +2278,23 @@ export namespace VxeTablePropTypes {
      */
     isLastTabAppendRow?: boolean
     /**
-     * 只对 isEnter=true 有效，用于回车键执行之前的方法，返回 false 可以阻止默认行为
+     * 只对 isEnter=true 有效，用于 mouse-config.selected 或 mouse-config.area 按键操作时回车键执行之前的方法，返回 false 可以阻止默认行为
      */
     beforeEnterMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }): boolean
     /**
-     * 只对 isEnter=true 有效，用于重写回车键的方法
+     * 只对 isEnter=true 有效，用于 mouse-config.selected 或 mouse-config.area 按键操作时重写回车键的方法
      */
     enterMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }): void
     /**
-     * 只对 isEnter=true 有效，用于Tab键执行之前的方法，返回 false 可以阻止默认行为
+     * 只对 isTab=true 有效，用于Tab键执行之前的方法，返回 false 可以阻止默认行为
      */
     beforeTabMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }): boolean
     /**
-     * 只对 isEnter=true 有效，用于重写Tab键的方法
+     * 只对 isTab=true 有效，用于重写Tab键的方法
      */
     tabMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number; $columnIndex: number; _columnIndex: number }): void
     /**
-     * 只对 isDel=true 有效，用于重写删除键的方法
+     * 只对 isDel=true 有效，用于删除键清空单元格内容方法
      */
     delMethod?(params: { $table: VxeTableConstructor<D>; row: D; rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number }): void
     /**
@@ -1929,11 +2330,10 @@ export namespace VxeTablePropTypes {
     isCopyToContent?: boolean
     /**
      * 已废弃，请使用 clip-config.trailingNewline
-     * @deprecated
      */
     isTrimCopyContent?: boolean
     /**
-     * 用于 isCopy，是否给复制到剪贴板文本的末尾带一个换行符
+     * 用于 isCopy，是否给复制到剪贴板的文本的末尾带一个换行符
      */
     trailingNewline?: boolean
     /**
@@ -2078,7 +2478,6 @@ export namespace VxeTablePropTypes {
 
     /**
      * 已废弃，请使用 isCopyToContent
-     * @deprecated
      */
     copyToLabel?: boolean
   }
@@ -2150,28 +2549,69 @@ export namespace VxeTablePropTypes {
      * 弹窗配置项
      */
     modalOptions?: {
+      /**
+       * 窗口类型
+       */
       title?: VxeModalPropTypes.Title
+      /**
+       * 给窗口附加 className
+       */
       className?: VxeModalPropTypes.ClassName
+      /**
+       * 窗口的宽度
+       */
       width?: VxeModalPropTypes.Width
+      /**
+       * 表格的高度；支持铺满父容器或者固定高度
+       */
       height?: VxeModalPropTypes.Height
+      /**
+       * 窗口的最小宽度
+       */
       minWidth?: VxeModalPropTypes.MinWidth
+      /**
+       * 表格最小高度
+       */
       minHeight?: VxeModalPropTypes.MinHeight
+      /**
+       * 是否显示遮罩层
+       */
       mask?: VxeModalPropTypes.Mask
+      /**
+       * 是否锁住页面，不允许窗口之外的任何操作
+       */
       lockView?: VxeModalPropTypes.LockView
       fullscreen?: VxeModalPropTypes.Fullscreen
       remember?: VxeModalPropTypes.Remember
+      /**
+       * 是否允许按 Esc 键关闭窗口
+       */
       escClosable?: VxeModalPropTypes.EscClosable
+      /**
+       * 是否允许点击遮罩层关闭窗口
+       */
       maskClosable?: VxeModalPropTypes.MaskClosable
       position?: VxeModalPropTypes.Position
       /**
-       * 已废弃，请使用 showMaximize 和 showMinimize
-       * @deprecated
+       * 不建议使用，被 show-maximize 和 show-minimize 替换
        */
       showZoom?: VxeModalPropTypes.ShowZoom
+      /**
+       * 是否显示最大化按钮
+       */
       showMaximize?: VxeModalPropTypes.ShowMaximize
+      /**
+       * 是否显示最小化按钮
+       */
       showMinimize?: VxeModalPropTypes.ShowMinimize
+      /**
+       * 是否允许窗口边缘拖动调整窗口大小
+       */
       resize?: VxeModalPropTypes.Resize
       destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      /**
+       * 是否显示表尾
+       */
       showFooter?: VxeModalPropTypes.ShowFooter
       /**
        * 是否启用元素挂载
@@ -2189,14 +2629,11 @@ export namespace VxeTablePropTypes {
   export interface FNRConfig<DT = any> extends FnrConfig<DT> {}
 
   /**
-   * 编辑配置项
+   * 可编辑配置项
    */
   export interface EditConfig<DT = any> {
     /**
      * 触发方式
-     * - manual（手动触发方式，只能用于 mode=row）
-     * - click（点击触发编辑）
-     * - dblclick（双击触发编辑）
      */
     trigger?: 'manual' | 'click' | 'dblclick' | '' | null
     /**
@@ -2205,8 +2642,6 @@ export namespace VxeTablePropTypes {
     enabled?: boolean
     /**
      * 编辑模式
-     * - cell（单元格编辑模式）
-     * - row（行编辑模式）
      */
     mode?: 'cell' | 'row' | '' | null
     /**
@@ -2234,11 +2669,11 @@ export namespace VxeTablePropTypes {
      */
     showAsterisk?: boolean
     /**
-     * 当单元格被激活为编辑状态时，是否自动聚焦，默认 input，可以通过 item-render.autoFocus 指定
+     * 当单元格被激活为编辑状态时自动聚焦
      */
     autoFocus?: boolean
     /**
-     * 当单元格被激活为编辑状态时，是否自动定位
+     * 当单元格被激活为编辑状态时自动定位
      */
     autoPos?: boolean
     /**
@@ -2262,13 +2697,12 @@ export namespace VxeTablePropTypes {
      */
     beforeEditAsyncMethod?(params: { $table: VxeTableConstructor<DT> & VxeTablePrivateMethods; $grid: VxeGridConstructor<DT> | null | undefined; $gantt: VxeGanttConstructor<DT> | null | undefined; row: DT; rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number }): boolean | Promise<boolean>
     /**
-     * 自定义编辑之后逻辑
+     * 自定义激活编辑之后逻辑（激活编辑是单元格转为编辑状态之后，并不是指编辑完成）
      */
     afterEditMethod?(params: { $table: VxeTableConstructor<DT> & VxeTablePrivateMethods; $grid: VxeGridConstructor<DT> | null | undefined; $gantt: VxeGanttConstructor<DT> | null | undefined; row: DT; rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number }): void
 
     /**
-     * 请使用 beforeEditMethod
-     * @deprecated
+     * 已废弃，请使用 beforeEditMethod
      */
     activeMethod?(params: { $table: VxeTableConstructor<DT> & VxeTablePrivateMethods; $grid: VxeGridConstructor<DT> | null | undefined; $gantt: VxeGanttConstructor<DT> | null | undefined; row: DT; rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number }): boolean
   }
@@ -2279,15 +2713,15 @@ export namespace VxeTablePropTypes {
    */
   export interface EditDirtyConfig {
     /**
-     * 监听数据额外的列的字段，如果同时指定 includeFields 则无效
+     * 监听数据额外的列的字段，如果同时指定 includeFields 则会被覆盖
      */
     extraFields?: string[]
     /**
-     * 监听数据指定列字段
+     * 监听数据指定列的字段
      */
     includeFields?: string[]
     /**
-     * 排除监听数据指定列字段
+     * 排除监听数据指定列的字段
      */
     excludeFields?: string[]
   }
@@ -2310,12 +2744,10 @@ export namespace VxeTablePropTypes {
     showErrorBackground?: boolean
     /**
      * 校验消息提示方式
-     * - single 单个提示
-     * - full - 全量提示
      */
     msgMode?: 'single' | 'full' | null | ''
     /**
-     * 提示消息主题样式
+     * 主题色，支持普通样式和高亮样式
      */
     theme?: 'normal' | 'beautify' | ''
     /**
@@ -2323,7 +2755,7 @@ export namespace VxeTablePropTypes {
      */
     autoClear?: boolean
     /**
-     * 校验提示框的最大宽度
+     * 不建议使用，校验提示框的最大宽度
      */
     maxWidth?: number
     /**
@@ -2333,7 +2765,6 @@ export namespace VxeTablePropTypes {
 
     /**
      * 已废弃，被 showErrorMessage 替换
-     * @deprecated
      */
     showMessage?: boolean
     /**
@@ -2352,18 +2783,24 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 撤销/恢复历史配置项
+   * 撤销/恢重做历史配置项
    */
   export interface UndoRedoHistoryConfig {
     /**
-     * 撤销栈的最大步数，最多保留多少步‌撤销操作 ‌‌
+     * 栈的最大步数，最多保留多少步‌撤销/重做操作
      */
     stackSize?: number
   }
 
   export type ZIndex = number
+  /**
+   * 空数据时显示的内容
+   */
   export type EmptyText = string
 
+  /**
+   * 加载中配置项
+   */
   export interface LoadingConfig {
     /**
      * 显示图标
@@ -2376,6 +2813,9 @@ export namespace VxeTablePropTypes {
   }
   export interface LoadingOpts extends LoadingConfig {}
 
+  /**
+   * 空内容渲染配置项，empty-render 的优先级大于 empty-text
+   */
   export interface EmptyRender {
     /**
      * 渲染器名称
@@ -2401,32 +2841,31 @@ export namespace VxeTablePropTypes {
   export type DelayHover = number
 
   /**
-   * 已被 VirtualXConfig 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-x-config
    */
   export interface ScrollX {
     /**
-     * 指定大于指定列时自动启动横向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false
+     * 已废弃，请使用 virtual-x-config.gt
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数）
+     * 已废弃，请使用 virtual-x-config.oSize
      */
     oSize?: number
     /**
-     * 是否启用，支持局部/全局启用
+     * 已废弃，请使用 virtual-x-config.enabled
      */
     enabled?: boolean
     /**
-     * 是否开启实时渲染，当单元格渲染量太大时应该关闭，避免卡顿
+     * 已废弃，请使用 virtual-x-config.immediate
      */
     immediate?: boolean
     /**
-     * 当数据源被更改时，自动将横向滚动条滚动到左侧
+     * 已废弃，请使用 virtual-x-config.scrollToLeftOnChange
      */
     scrollToLeftOnChange?: boolean
     /**
-     * 滚动到边界触发的阈值会触发 scroll-boundary 事件
+     * 已废弃，请使用 virtual-x-config.threshold
      */
     threshold?: string | number
   }
@@ -2436,36 +2875,35 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 已被 VirtualYConfig 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-y-config
    */
   export interface ScrollY {
     /**
-     * 滚动模式，会在受支持的场景中使用该模式，不建议修改
+     * 已废弃，请使用 virtual-y-config.mode
      */
     mode?: 'default' | 'scroll' | 'wheel' | ''
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高）
+     * 已废弃，请使用 virtual-y-config.gt
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久（对于低性能浏览器可以设置大一点，减低渲染次数）
+     * 已废弃，请使用 virtual-y-config.oSize
      */
     oSize?: number
     /**
-     * 是否启用，支持局部/全局启用
+     * 已废弃，请使用 virtual-y-config.enabled
      */
     enabled?: boolean
     /**
-     * 是否开启实时渲染，当单元格渲染量太大时应该关闭，避免卡顿
+     * 已废弃，请使用 virtual-y-config.immediate
      */
     immediate?: boolean
     /**
-     * 当数据源被更改时，自动将纵向滚动条复原到顶部
+     * 已废弃，请使用 virtual-y-config.scrollToLeftOnChange
      */
     scrollToTopOnChange?: boolean
     /**
-     * 滚动到边界触发的阈值会触发 scroll-boundary 事件
+     * 已废弃，请使用 virtual-y-config.threshol
      */
     threshold?: string | number
 
@@ -2485,13 +2923,16 @@ export namespace VxeTablePropTypes {
     oSize: number
   }
 
+  /**
+   * 横向虚拟滚动配置项
+   */
   export interface VirtualXConfig {
     /**
-     * 指定大于指定列时自动启动横向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false
+     * 指定大于指定列时自动启动横向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false，支持全局设置
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久
+     * 指定每次渲染更多的数据，值越大渲染耗时就越久
      */
     oSize?: number
     /**
@@ -2499,30 +2940,33 @@ export namespace VxeTablePropTypes {
      */
     preSize?: number
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 是否开启实时渲染，当单元格渲染量太大时应该关闭，避免卡顿
+     * 启用实时渲染
      */
     immediate?: boolean
     /**
-     * 当数据源被更改时，自动将横向滚动条滚动到左侧
+     * 当数据源被更改时，自动将纵向滚动条滚动到左侧
      */
     scrollToLeftOnChange?: boolean
     /**
-     * 滚动到边界触发的阈值会触发 scroll-boundary 事件
+     * 指定滚动到边界距离的阈值，当滚动位置达到时会触发 scroll-boundary 事件
      */
     threshold?: string | number
   }
 
+  /**
+   * 纵向虚拟滚动配置项
+   */
   export interface VirtualYConfig {
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高）
+     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false，支持全局设置
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久
+     * 指定每次渲染更多的数据，值越大渲染耗时就越久
      */
     oSize?: number
     /**
@@ -2530,30 +2974,30 @@ export namespace VxeTablePropTypes {
      */
     preSize?: number
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 是否开启实时渲染，当单元格渲染量太大时应该关闭，避免卡顿
+     * 启用实时渲染
      */
     immediate?: boolean
     /**
-     * 当数据源被更改时，自动将纵向滚动条复原到顶部
+     * 当数据源被更改时，自动将纵向滚动条滚动到顶部
      */
     scrollToTopOnChange?: boolean
     /**
-     * 滚动到边界触发的阈值会触发 scroll-boundary 事件
+     * 滚指定滚动到边界距离的阈值，当滚动位置达到时会触发 scroll-boundary 事件
      */
     threshold?: string | number
     /**
-     * 滚动模式，会在受支持的场景中使用该模式，不建议修改
+     * 滚动模式，会在受支持的场景中使用该模式
      */
     mode?: 'default' | 'scroll' | 'wheel' | ''
   }
 
   export interface ScrollbarXConfig {
     /**
-     * 滚动条高度
+     * 表格的高度；支持铺满父容器或者固定高度
      */
     height?: number
     /**
@@ -2597,6 +3041,9 @@ export namespace VxeTablePropTypes {
      */
     overscrollBehavior?: 'contain' | 'none' | ''
   }
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
   /**
    * 滚动条配置项
@@ -2607,12 +3054,15 @@ export namespace VxeTablePropTypes {
      */
     width?: number
     /**
-     * 滚动条高度
+     * 表格的高度；支持铺满父容器或者固定高度
      */
     height?: number
+    /**
+     * 已废弃，请使用 cell-config.padding
+     */
     padding?: boolean
     /**
-     * 是否自动隐藏滚动条
+     * 是否自动隐藏
      */
     autoHide?: boolean
     /**
@@ -2624,13 +3074,11 @@ export namespace VxeTablePropTypes {
      */
     visible?: boolean
     /**
-     * 滚动行为
-     * @deprecated
+     * 已废弃
      */
     overscrollBehavior?: 'contain' | 'none' | ''
     /**
      * 已废弃，请使用 xConfig
-     * @deprecated
      */
     x?: ScrollbarXConfig
     /**
@@ -2639,7 +3087,6 @@ export namespace VxeTablePropTypes {
     xConfig?: ScrollbarXConfig
     /**
      * 已废弃，请使用 yConfig
-     * @deprecated
      */
     y?: ScrollbarYConfig
     /**
@@ -2653,24 +3100,28 @@ export namespace VxeTablePropTypes {
    */
   export type RendererConfig = Record<string, VxeGlobalRendererOptions>
 
+  /**
+   * 自定义参数（可以用来存放一些自定义的数据）
+   */
   export type Params = any
 
   /**
-   * 导入参数
+   * 导入配置项
    */
   export interface ImportConfig<D = any> {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 内置属性
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     _typeMaps?: Record<string, number>
 
     /**
-     * 可选文件类型列表
+     * 导入的文件类型列表
      */
     types?: string[]
     /**
@@ -2692,12 +3143,15 @@ export namespace VxeTablePropTypes {
      */
     message?: boolean
     /**
-     * 是否服务端导出
+     * 是否服务端导入
      */
     remote?: boolean
+    /**
+     * 导入的文件的编码类型
+     */
     encoding?: string
     /**
-     * 自定义参数
+     * 自定义参数（可以用来存放一些自定义的数据）
      */
     params?: Record<string, any>
     /**
@@ -2705,40 +3159,82 @@ export namespace VxeTablePropTypes {
      */
     importMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; file: File; options: ImportHandleOptions }): Promise<any>
     /**
-     * 导入之前的方法，可以返回false阻止导入行为
+     * 该方法会在导入之前触发，可以通过返回 false 阻止导入行为
      */
     beforeImportMethod?(params: { $table: VxeTableConstructor; options: any }): boolean
     /**
-     * 导入之后的方法
+     * 该方法会在导入之后触发
      */
     afterImportMethod?(params: { $table: VxeTableConstructor; options: any; status: boolean }): void
 
     /**
-     * 面板参数配置项
+     * 弹窗参数
      */
     modelOptions?: {
+      /**
+       * 标题
+       */
       title?: VxeModalPropTypes.Title
       className?: VxeModalPropTypes.ClassName
+      /**
+       * 宽度
+       */
       width?: VxeModalPropTypes.Width
+      /**
+       * 表格的高度；支持铺满父容器或者固定高度
+       */
       height?: VxeModalPropTypes.Height
+      /**
+       * 最小宽度
+       */
       minWidth?: VxeModalPropTypes.MinWidth
+      /**
+       * 表格最小高度
+       */
       minHeight?: VxeModalPropTypes.MinHeight
+      /**
+       * 是否显示遮罩层
+       */
       mask?: VxeModalPropTypes.Mask
+      /**
+       * 是否锁住页面，不允许窗口之外的任何操作
+       */
       lockView?: VxeModalPropTypes.LockView
+      /**
+       * 窗口打开时默认最大化显示（默认只会在首次打开触发一次，如果需要每次都发可以通过 remember 设置）
+       */
       fullscreen?: VxeModalPropTypes.Fullscreen
+      /**
+       * 记忆功能，会记住最后操作状态，再次打开窗口时还原窗口状态
+       */
       remember?: VxeModalPropTypes.Remember
       escClosable?: VxeModalPropTypes.EscClosable
       maskClosable?: VxeModalPropTypes.MaskClosable
+      /**
+       * 只对 type=modal 有效，窗口的默认位置，可以设置为 center 居中显示
+       */
       position?: VxeModalPropTypes.Position
       /**
        * 已废弃，请使用 showMaximize 和 showMinimize
        * @deprecated
        */
       showZoom?: VxeModalPropTypes.ShowZoom
+      /**
+       * 是否显示最大化按钮
+       */
       showMaximize?: VxeModalPropTypes.ShowMaximize
+      /**
+       * 是否显示最小化按钮
+       */
       showMinimize?: VxeModalPropTypes.ShowMinimize
+      /**
+       * 是否允许窗口边缘拖动调整窗口大小
+       */
       resize?: VxeModalPropTypes.Resize
       destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      /**
+       * 是否显示表尾
+       */
       showFooter?: VxeModalPropTypes.ShowFooter
       /**
        * 是否启用元素挂载
@@ -2748,7 +3244,7 @@ export namespace VxeTablePropTypes {
     }
 
     /**
-     * 面板选项配置项
+     * 功能设置
      */
     settingOptions?: {
       /**
@@ -2758,17 +3254,32 @@ export namespace VxeTablePropTypes {
     }
 
     /**
-     * 自定义高级导入窗口的插槽模板
+     * 自定义导入面板插槽
      */
     slots?: {
+      /**
+       * 自定义顶部插槽
+       */
       top?: string | ((params: VxeTableDefines.ImportSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义底部插槽
+       */
       bottom?: string | ((params: VxeTableDefines.ImportSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义面板默认插槽
+       */
       default?: string | ((params: VxeTableDefines.ImportSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义面板尾部按钮插槽
+       */
       footer?: string | ((params: VxeTableDefines.ImportSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
   export interface ImportOpts extends ImportConfig {}
   export interface ImportHandleOptions extends ImportConfig {
+    /**
+     * 表格数据
+     */
     data: any[]
     columns: VxeTableDefines.ColumnInfo[]
     colgroups: VxeTableDefines.ColumnInfo[][]
@@ -2840,7 +3351,7 @@ export namespace VxeTablePropTypes {
      */
     download?: boolean
     /**
-     * 自定义数据
+     * 表格数据
      */
     data?: any[]
     /**
@@ -2876,7 +3387,7 @@ export namespace VxeTablePropTypes {
      */
     footerFilterMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined; items: any[]; $rowIndex: number }): boolean
     /**
-     * 自定义参数
+     * 自定义参数（可以用来存放一些自定义的数据）
      */
     params?: Record<string, any>
 
@@ -2887,8 +3398,14 @@ export namespace VxeTablePropTypes {
       title?: VxeModalPropTypes.Title
       className?: VxeModalPropTypes.ClassName
       width?: VxeModalPropTypes.Width
+      /**
+       * 表格的高度；支持铺满父容器或者固定高度
+       */
       height?: VxeModalPropTypes.Height
       minWidth?: VxeModalPropTypes.MinWidth
+      /**
+       * 表格最小高度
+       */
       minHeight?: VxeModalPropTypes.MinHeight
       mask?: VxeModalPropTypes.Mask
       lockView?: VxeModalPropTypes.LockView
@@ -2906,6 +3423,9 @@ export namespace VxeTablePropTypes {
       showMinimize?: VxeModalPropTypes.ShowMinimize
       resize?: VxeModalPropTypes.Resize
       destroyOnClose?: VxeModalPropTypes.DestroyOnClose
+      /**
+       * 是否显示表尾
+       */
       showFooter?: VxeModalPropTypes.ShowFooter
       /**
        * 是否启用元素挂载
@@ -2961,11 +3481,11 @@ export namespace VxeTablePropTypes {
   }
 
   /**
-   * 导出参数
+   * 导出配置项
    */
   export interface ExportConfig<D = any> extends ExportAndPrintConfig<D> {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     // 内置属性
@@ -2983,11 +3503,11 @@ export namespace VxeTablePropTypes {
      */
     remote?: boolean
     /**
-     * 只对 remote=html,xlsx 有效，是否使用样式
+     * 只对 type=html,xlsx 有效，支持带样式
      */
     useStyle?: boolean
     /**
-     * 用于特定的文件类型，例如 xlsx，自定义文件处理逻辑
+     * 只对 type=xlsx 有效，该函数用于自定义工作簿的单元格
      */
     sheetMethod?(params: VxeTableDefines.ExtortSheetMethodParams): void
     /**
@@ -2995,11 +3515,11 @@ export namespace VxeTablePropTypes {
      */
     exportMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined; options: ExportHandleOptions }): Promise<any>
     /**
-     * 导出之前的方法，可以返回false阻止导出行为
+     * 该方法会在导出之前触发，可以通过返回 false 阻止导出行为
      */
     beforeExportMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined; options: ExportHandleOptions }): boolean
     /**
-     * 导出之后的方法
+     * 该方法会在导出之后触发
      */
     afterExportMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined; status: boolean; options: ExportHandleOptions }): void
   }
@@ -3007,41 +3527,52 @@ export namespace VxeTablePropTypes {
   export interface ExportHandleOptions extends Exclude<ExportConfig, 'filename' | 'sheetName'>, PrintConfig {
     filename: string
     sheetName: string
+    /**
+     * 表格数据
+     */
     data: any[]
     columns: VxeTableDefines.ColumnInfo[]
     colgroups: VxeTableDefines.ColumnInfo[][]
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     _isCustomColumn?: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     _isCustomData?: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     _columnConfs?: VxeTableDefines.ColumnInfo[] | ExportOrPrintColumnOption[]
-    /**
+     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     print?: boolean
   }
 
   /**
-   * 打印参数
+   * 打印配置项
    */
   export interface PrintConfig<D = any> extends ExportAndPrintConfig<D> {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 列宽计算模式，支持默认default，等比例scale，自适应auto
+     * 列宽计算模式
      */
     widthMode?: 'default' | 'scale' | 'auto' | '' | null
     /**
-     * 打印样式
+     * 只对 type=html 有效，自定义文档的 css 样式信息
      */
     style?: string
     /**
@@ -3049,7 +3580,7 @@ export namespace VxeTablePropTypes {
      */
     html?: string
     /**
-     * 打印之前的方法，可以通过返回自false阻止打印
+     * 该方法会在打印之前触发，可以通过返回 false 阻止打印行为
      */
     beforePrintMethod?(params: {
       $table: VxeTableConstructor
@@ -3086,8 +3617,7 @@ export namespace VxeTablePropTypes {
     afterPrintMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined; html: string; options: PrintHandleOptions }): string
 
     /**
-     * 已被 html 替换
-     * @deprecated
+     * 自定义打印的内容
      */
     content?: string
   }
@@ -3097,21 +3627,19 @@ export namespace VxeTablePropTypes {
 
 export interface VxeTableProps<D = any> {
   /**
-   * 尺寸大小
+   * 表格的尺寸
    */
   size?: VxeTablePropTypes.Size
   /**
-   * 唯一标识
-   * 当使用某个特定功能时，需要设置才能生效
+   * 唯一标识（被某些特定的功能所依赖）
    */
   id?: VxeTablePropTypes.ID<D>
   /**
    * 表格数据
-   * 与 loadData 行为一致，更新数据是不会重置状态
    */
   data?: VxeTablePropTypes.Data<D>
   /**
-   * 表格的高度；支持铺满父容器或者固定高度，如果设置 auto 为铺满父容器（如果设置为 auto，则必须确保存在父节点且不允许存在相邻元素）
+   * 表格的高度；支持铺满父容器或者固定高度
    */
   height?: VxeTablePropTypes.Height
   /**
@@ -3119,16 +3647,15 @@ export interface VxeTableProps<D = any> {
    */
   minHeight?: VxeTablePropTypes.MinHeight
   /**
-   * max-height
+   * 表格的最大高度
    */
   maxHeight?: VxeTablePropTypes.MaxHeight
   /**
-   * 是否带有斑马纹（需要注意的是，在可编辑表格场景下，临时插入的数据不会有斑马纹样式）
+   * 是否带有斑马纹样式
    */
   stripe?: VxeTablePropTypes.Stripe
   /**
-   * 已废弃，被 cell-config.padding 替换
-   * @deprecated
+   * 已废弃，请使用 cell-config.padding
    */
   padding?: VxeTablePropTypes.Padding
   /**
@@ -3168,7 +3695,7 @@ export interface VxeTableProps<D = any> {
    */
   footerData?: VxeTablePropTypes.FooterData
   /**
-   * 表尾的数据获取方法，返回一个二维数组
+   * 不建议使用，表尾的数据获取方法，返回一个二维数组
    */
   footerMethod?: VxeTablePropTypes.FooterMethod<D>
   /**
@@ -3196,27 +3723,27 @@ export interface VxeTableProps<D = any> {
    */
   footerCellClassName?: VxeTablePropTypes.FooterCellClassName<D>
   /**
-   * 给单元格附加样式
+   * 不建议使用，给单元格附加样式
    */
   cellStyle?: VxeTablePropTypes.CellStyle<D>
   /**
-   * 给行附加样式，也可以是函数
+   * 不建议使用，给行附加样式，也可以是函数
    */
   rowStyle?: VxeTablePropTypes.RowStyle<D>
   /**
-   * 给表头单元格附加样式
+   * 不建议使用，给表头单元格附加样式
    */
   headerCellStyle?: VxeTablePropTypes.HeaderCellStyle<D>
   /**
-   * 给表头行附加样式
+   * 不建议使用，给表头行附加样式
    */
   headerRowStyle?: VxeTablePropTypes.HeaderRowStyle<D>
   /**
-   * 给表尾行附加样式
+   * 不建议使用，给表尾行附加样式
    */
   footerRowStyle?: VxeTablePropTypes.FooterRowStyle<D>
   /**
-   * 给表尾单元格附加样式
+   * 不建议使用，给表尾单元格附加样式
    */
   footerCellStyle?: VxeTablePropTypes.FooterCellStyle<D>
   /**
@@ -3228,20 +3755,23 @@ export interface VxeTableProps<D = any> {
    */
   mergeHeaderCells?: VxeTablePropTypes.MergeHeaderCells
   /**
-   * 临时合并指定的单元格 (不能用于展开行)
+   * 临时合并指定的单元格 (不能用于展开行，不建议用于固定列、树形结构)
    */
   mergeCells?: VxeTablePropTypes.MergeCells<D>
   /**
    * 临时合并指定的表尾单元格
    */
   mergeFooterCells?: VxeTablePropTypes.MergeFooterCells<D>
+  /**
+   * 临时合并表尾 (不能用于展开行，不建议用于固定列、树形结构)
+   */
   mergeFooterItems?: VxeTablePropTypes.MergeFooterItems<D>
   /**
-   * 自定义合并函数，返回计算后的值（如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列）
+   * 不建议使用，自定义当前合并函数，该函数只用于合并已渲染的单元格，返回计算后的值（如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列）
    */
   spanMethod?: VxeTablePropTypes.SpanMethod<D>
   /**
-   * 表尾合并行或列，返回计算后的值（如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列）
+   * 不建议使用，表尾合并行或列，该函数只用于合并已渲染的单元格，返回计算后的值 （如果是虚拟滚动、展开行，不建议用于固定列、树形结构的场景，不能同时跨行与跨列）
    */
   footerSpanMethod?: VxeTablePropTypes.FooterSpanMethod<D>
   /**
@@ -3257,15 +3787,15 @@ export interface VxeTableProps<D = any> {
    */
   showFooterOverflow?: VxeTablePropTypes.ShowFooterOverflow
   /**
-   * 保持原始值的状态，被某些功能所依赖，比如编辑状态、还原数据等
+   * 保持原始值的状态，被某些功能所依赖，比如编辑状态、还原数据等（开启后影响性能，具体取决于数据量）
    */
   keepSource?: VxeTablePropTypes.KeepSource
   /**
-   * 自动监听父元素的变化去重新计算表格（对于父元素可能存在动态变化、显示隐藏的容器中、列宽异常等场景中的可能会用到）
+   * 自动监听父元素的变化去重新调用 recalculate  方法计算样式（对于父元素可能存在动态变化、显示隐藏的容器中、列宽异常等场景中的可能会用到）
    */
   autoResize?: VxeTablePropTypes.AutoResize
   /**
-   * 自动跟随某个属性的变化去重新计算表格，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来控制显示/隐藏切换时可能会用到）
+   * 自动跟随某个属性的变化去重新计算样式，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来控制显示/隐藏切换时可能会用到）
    */
   syncResize?: VxeTablePropTypes.SyncResize
   /**
@@ -3277,15 +3807,15 @@ export interface VxeTableProps<D = any> {
    */
   rowConfig?: VxeTablePropTypes.RowConfig<D>
   /**
-   * 单元格配置信息
+   * 单元格配置项
    */
   cellConfig?: VxeTablePropTypes.CellConfig<D>
   /**
-   * 表头单元格配置信息
+   * 表头单元格配置项
    */
   headerCellConfig?: VxeTablePropTypes.HeaderCellConfig<D>
   /**
-   * 表尾单元格配置信息
+   * 表尾单元格配置项
    */
   footerCellConfig?: VxeTablePropTypes.FooterCellConfig<D>
   /**
@@ -3297,29 +3827,27 @@ export interface VxeTableProps<D = any> {
    */
   aggregateAccuracyConfig?: VxeTablePropTypes.AggregateAccuracyConfig<D>
   /**
-   * 已废弃，请使用 aggregateConfig
-   * @deprecated
+   * 已废弃，请使用 aggregate-config
    */
   rowGroupConfig?: VxeTablePropTypes.RowGroupConfig<D>
   /**
-   * 当前行配置项
+   * 当前行配置信息
    */
   currentRowConfig?: VxeTablePropTypes.CurrentRowConfig<D>
   /**
-   * 当前列配置项
+   * 当前列配置信息
    */
   currentColumnConfig?: VxeTablePropTypes.CurrentColumnConfig<D>
   /**
-   * 已废弃，被 rowDragConfig 替换
-   * @deprecated
+   * 已废弃，被 row-drag-config 替换
    */
   dragConfig?: VxeTablePropTypes.DragConfig<D>
   /**
-   * 行拖拽排序配置项
+   * 行拖拽配置项
    */
   rowDragConfig?: VxeTablePropTypes.RowDragConfig<D>
   /**
-   * 列拖拽排序配置项
+   * 列拖拽配置项
    */
   columnDragConfig?: VxeTablePropTypes.ColumnDragConfig<D>
   /**
@@ -3327,11 +3855,11 @@ export interface VxeTableProps<D = any> {
    */
   customConfig?: VxeTablePropTypes.CustomConfig<D>
   /**
-   * 响应式布局配置项
+   * 不建议使用，响应式布局配置项
    */
   resizeConfig?: VxeTablePropTypes.ResizeConfig
   /**
-   * 调整列宽和行高整配置项
+   * 列宽拖动配置项
    */
   resizableConfig?: VxeTablePropTypes.ResizableConfig<D>
   /**
@@ -3360,15 +3888,15 @@ export interface VxeTableProps<D = any> {
    */
   checkboxConfig?: VxeTablePropTypes.CheckboxConfig<D>
   /**
-   * 表头工具提示配置项
+   * 表头提示信息配置项
    */
   headerTooltipConfig?: VxeTablePropTypes.HeaderTooltipConfig<D>
   /**
-   * 工具提示配置项
+   * tooltip 配置项
    */
   tooltipConfig?: VxeTablePropTypes.TooltipConfig<D>
   /**
-   * 表尾工具提示配置项
+   * 表尾提示信息配置项
    */
   footerTooltipConfig?: VxeTablePropTypes.FooterTooltipConfig<D>
   /**
@@ -3432,7 +3960,7 @@ export interface VxeTableProps<D = any> {
    */
   editRules?: VxeTablePropTypes.EditRules<D>
   /**
-   * 撤销/恢复历史配置项
+   * 撤销/恢重做历史配置项
    */
   undoRedoHistoryConfig?: VxeTablePropTypes.UndoRedoHistoryConfig
   /**
@@ -3448,25 +3976,23 @@ export interface VxeTableProps<D = any> {
    */
   loadingConfig?: VxeTablePropTypes.LoadingConfig
   /**
-   * 已废弃，不建议使用，被 virtual-x-config 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-x-config
    */
   scrollX?: VxeTablePropTypes.ScrollX
   /**
-   * 已废弃，不建议使用，被 virtual-y-config 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-y-config
    */
   scrollY?: VxeTablePropTypes.ScrollY
   /**
-   * 横向虚拟滚动配置
+   * 横向虚拟滚动配置项
    */
   virtualXConfig?: VxeTablePropTypes.VirtualXConfig
   /**
-   * 纵向虚拟滚动配置
+   * 纵向虚拟滚动配置项
    */
   virtualYConfig?: VxeTablePropTypes.VirtualYConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeTablePropTypes.UseScrollbar
   /**
@@ -3485,28 +4011,23 @@ export interface VxeTableProps<D = any> {
   zIndex?: VxeTablePropTypes.ZIndex
 
   /**
-   * 已废弃，不建议使用，被 column-config.resizable 替换
-   * @deprecated
+   * 已废弃，被 column-config.resizable 替换
    */
   resizable?: VxeTablePropTypes.Resizable
   /**
-   * 已废弃，不建议使用，被 row-config.isCurrent 替换
-   * @deprecated
+   * 已废弃，被 row-config.isCurrent 替换
    */
   highlightCurrentRow?: VxeTablePropTypes.HighlightCurrentRow
   /**
-   * 已废弃，不建议使用，被 row-config.isHover 替换
-   * @deprecated
+   * 已废弃，被 row-config.isHover 替换
    */
   highlightHoverRow?: VxeTablePropTypes.HighlightHoverRow
   /**
-   * 已废弃，不建议使用，被 column-config.isCurrent 替换
-   * @deprecated
+   * 已废弃，被 column-config.isCurrent 替换
    */
   highlightCurrentColumn?: VxeTablePropTypes.HighlightCurrentColumn
   /**
-   * 已废弃，不建议使用，被 column-config.isHover 替换
-   * @deprecated
+   * 已废弃，被 column-config.isHover 替换
    */
   highlightHoverColumn?: VxeTablePropTypes.HighlightHoverColumn
   /**
@@ -3515,18 +4036,15 @@ export interface VxeTableProps<D = any> {
    */
   highlightCell?: VxeTablePropTypes.HighlightCell
   /**
-   * 已废弃，请使用 column-config.useKey
-   * @deprecated
+   * 已废弃，被 column-config.useKey 替换
    */
   columnKey?: VxeTablePropTypes.ColumnKey
   /**
-   * 已废弃，请使用 row-config.useKey
-   * @deprecated
+   * 已废弃，被 row-config.useKey 替换
    */
   rowKey?: VxeTablePropTypes.RowKey
   /**
-   * 已废弃，请使用 row-config.keyField
-   * @deprecated
+   * 已废弃，被 row-config.keyField 替换
    */
   rowId?: VxeTablePropTypes.RowId
   /**
@@ -5222,12 +5740,14 @@ export interface VxeTableMethods<D = any> extends TableMethods<D>, VxeUseInitVSc
 
 export interface TablePrivateMethods<D = any> {
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getInternalData(): TableInternalData<D>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getReactData(): TableReactData<D>
@@ -5237,122 +5757,146 @@ export interface TablePrivateMethods<D = any> {
    */
   getSetupOptions(): Required<VxeGlobalConfig>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateAfterDataIndex(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   callSlot<T>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getParentElem(): HTMLElement | null
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getParentHeight(): number
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getExcludeHeight(): number
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getCustomSimpleMode(): 'inside' | 'outside' | ''
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   defineField(records: any[]): any[]
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTableData(force?: boolean): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   cacheRowMap(isReset: boolean, isReLoaded: boolean): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   cacheSourceMap(fullData: any[]): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   saveCustomStore(type: VxeTableDefines.CustomEventType): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   analyColumnWidth(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateCheckboxStatus(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateAllCheckboxStatus(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   checkSelectionStatus(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleBatchSelectRows(rows: any[], value: any, isForce?: boolean): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColResizeMousedownEvent(evnt: MouseEvent, fixedType: 'left' | 'right' | '', params: VxeTableDefines.CellRenderHeaderParams | VxeTableDefines.CellRenderBodyParams | VxeTableDefines.CellRenderFooterParams): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColResizeDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams | VxeTableDefines.CellRenderBodyParams | VxeTableDefines.CellRenderFooterParams): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowResizeMousedownEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowResizeDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateBodyMerge(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateHeaderMerge(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateFooterMerge(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleAggregateSummaryData(): void
@@ -5363,107 +5907,128 @@ export interface TablePrivateMethods<D = any> {
    */
   handleSelectRow(params: any, value: any, isForce?: boolean): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCustom(): Promise<void>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateDataQueue(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRefreshColumnQueue(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterOptions(column: VxeTableDefines.ColumnInfo): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   preventEvent(evnt: any, type: any, args?: any, next?: any, end?: any): any
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderTitleEvent(evnt: MouseEvent, iconParams: VxeColumnPropTypes.TitlePrefix | VxeColumnPropTypes.TitleSuffix, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderTooltipEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerBodyTooltipEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerFooterTooltipEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderFooterParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTargetLeaveEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderCellClickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderCellDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCellClickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCellDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerFooterCellClickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderFooterParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerFooterCellDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderFooterParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleToggleCheckRowEvent(evnt: Event | null, params: { row: any }): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCheckRowEvent(evnt: Event, params: { row: any }, value: boolean): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCheckAllEvent(evnt: MouseEvent | null, value: boolean): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerRadioRowEvent(evnt: Event, params: { row: any }): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCurrentColumnEvent(
@@ -5473,7 +6038,8 @@ export interface TablePrivateMethods<D = any> {
     }
   ): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCurrentRowEvent(
@@ -5486,92 +6052,110 @@ export interface TablePrivateMethods<D = any> {
     }
   ): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerRowExpandEvent(evnt: Event, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerRowGroupExpandEvent(evnt: Event, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerTreeExpandEvent(evnt: Event, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColumnSortEvent(evnt: Event, column: VxeTableDefines.ColumnInfo): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerSortEvent(evnt: Event, column: VxeTableDefines.ColumnInfo, order: VxeTablePropTypes.SortOrder): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderCellMousedownEvent(evnt: any, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCellMousedownEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCellMouseupEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowDragSwapEvent(evnt: DragEvent | null, isSyncRow: boolean | undefined, dragRow: any, prevDragRow: any, prevDragPos: '' | 'top' | 'bottom' | 'left' | 'right' | undefined, prevDragToChild: boolean | undefined): Promise<{ status: boolean }>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowDragDragstartEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowDragDragendEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowDragDragoverEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTableRowDragInsertEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTableRowDragCancelEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTableRowDragFinishEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTableRowDragoverEmptyEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   hideCrossTableRowDropClearStatus(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCellDragMousedownEvent(
@@ -5582,22 +6166,26 @@ export interface TablePrivateMethods<D = any> {
     }
   ): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCellDragMouseupEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleHeaderCellDragDragstartEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColDragSwapColumn(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColDragSwapEvent(
@@ -5609,17 +6197,20 @@ export interface TablePrivateMethods<D = any> {
     prevDragToChild: boolean | undefined
   ): Promise<{ status: boolean }>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleHeaderCellDragDragendEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleHeaderCellDragDragoverEvent(evnt: DragEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleHeaderCellDragMousedownEvent(
@@ -5629,12 +6220,14 @@ export interface TablePrivateMethods<D = any> {
     }
   ): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleHeaderCellDragMouseupEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleScrollEvent(
@@ -5649,7 +6242,8 @@ export interface TablePrivateMethods<D = any> {
     }
   ): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCellRuleUpdateStatus(
@@ -5661,142 +6255,170 @@ export interface TablePrivateMethods<D = any> {
     cellValue?: any
   ): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollbar(): Promise<void>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateThumbOffset(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handlePushStack(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUndoStackEvent(evnt: KeyboardEvent | null): Promise<{ status: boolean }>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRedoStackEvent(evnt: KeyboardEvent | null): Promise<{ status: boolean }>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleClearStack(): Promise<void>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerScrollXEvent(evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerScrollYEvent(evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderScrollEvent(evnt: Event, fixedType: 'right' | 'left' | ''): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerBodyScrollEvent(evnt: Event, fixedType: 'right' | 'left' | ''): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerFooterScrollEvent(evnt: Event, fixedType: 'right' | 'left' | ''): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerBodyWheelEvent(evnt: WheelEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerVirtualScrollXEvent(evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerVirtualScrollYEvent(evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   scrollToTreeRow(row: any): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollYStatus(fullData?: any[]): boolean
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollXSpace(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollYSpace(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollXData(): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollYData(): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleSyncScrollTop(params: { scrollTop: number }): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   checkScrolling(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateZindex(): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateAggData(): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCheckedCheckboxRow(rows: any, value: boolean, isForce?: boolean): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHoverEvent(evnt: any, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   setHoverRow(row: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   clearHoverRow(): void
@@ -5806,17 +6428,20 @@ export interface TablePrivateMethods<D = any> {
    */
   getCell(row: any, column: VxeTableDefines.ColumnInfo): HTMLTableCellElement | HTMLElement | null
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   findRowIndexOf(list: any[], row: any): number
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   eqRow(row1: any, row2: any): boolean
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleConnectGanttView($ganttView: VxeGanttViewConstructor | VxeGanttViewInstance): Promise<void>
@@ -6297,83 +6922,123 @@ export namespace VxeTableDefines {
      * 内部属性随时都会调整，不应该被使用
      */
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     id: string
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     parentId: string | null
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     level: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     rowSpan: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     colSpan: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultParentId: string | null
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     halfVisible: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultVisible: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultFixed: VxeColumnPropTypes.Fixed | undefined
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultAlign: VxeColumnPropTypes.Align | undefined
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultHeaderAlign: VxeColumnPropTypes.HeaderAlign | undefined
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultFooterAlign: VxeColumnPropTypes.FooterAlign | undefined
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultAggGroup: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     defaultAggFunc: VxeColumnPropTypes.AggFunc | undefined
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     checked: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     halfChecked: boolean
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     disabled: boolean
 
     // 数据排序
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     order: VxeTablePropTypes.SortOrder
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     sortTime: number
@@ -6381,66 +7046,96 @@ export namespace VxeTableDefines {
     // 列排序
     sortNumber: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderSortNumber: number
 
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderFixed: VxeColumnPropTypes.Fixed
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderVisible: VxeColumnPropTypes.Visible
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderAlign: VxeColumnPropTypes.Align
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderHeaderAlign: VxeColumnPropTypes.HeaderAlign
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderFooterAlign: VxeColumnPropTypes.FooterAlign
 
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderWidth: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderHeight: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderAutoWidth: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderResizeWidth: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     resizeWidth: number
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderAggFn: VxeColumnPropTypes.AggFunc
 
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderAggDigits: number | null
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderAggFormat: 'round' | 'ceil' | 'floor' | '' | null | ((params: { $table: VxeTableConstructor<D>; groupField: VxeColumnPropTypes.Field; groupColumn: VxeTableDefines.ColumnInfo; column: VxeTableDefines.ColumnInfo; groupValue: any; childCount: number; children: D[]; aggValue: number }) => number)
 
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     model: {
@@ -6451,18 +7146,26 @@ export namespace VxeTableDefines {
     children: ColumnInfo[]
 
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderHeader(params: CellRenderHeaderParams<D>): VNode[]
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderCell(params: CellRenderCellParams<D>): VNode[]
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderData(params: CellRenderDataParams<D>): VNode[]
     /**
+     * 内部属性，不能被使用
+     * @deprecated
      * @private
      */
     renderFooter(params: CellRenderFooterParams<D>): VNode[]
@@ -7281,92 +7984,317 @@ export namespace VxeTableDefines {
 }
 
 export interface VxeTableEventProps<D = any> {
+  /**
+   * 表格准备就绪事件
+   */
   onReady?: VxeTableEvents.Ready<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（首次有效）
+   */
   onInitRendered?: VxeTableEvents.InitRendered<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（非首次有效）
+   */
   onDataRendered?: VxeTableEvents.DataRendered<D>
+  /**
+   * 不建议使用，当表格被激活且键盘被按下开始时会触发的事件
+   */
   onKeydownStart?: VxeTableEvents.KeydownStart<D>
+  /**
+   * 当表格被激活且键盘被按下时会触发的事件
+   */
   onKeydown?: VxeTableEvents.Keydown<D>
+  /**
+   * 不建议使用，当表格被激活且键盘被按下结束时会触发的事件
+   */
   onKeydownEnd?: VxeTableEvents.KeydownEnd<D>
+  /**
+   * 表格粘贴时会触发该事件
+   */
   onPaste?: VxeTableEvents.Paste<D>
+  /**
+   * 表格复制时会触发该事件
+   */
   onCopy?: VxeTableEvents.Copy<D>
+  /**
+   * 表格剪切时会触发该事件
+   */
   onCut?: VxeTableEvents.Cut<D>
+  /**
+   * 表格撤销时会触发该事件
+   */
   onUndo?: VxeTableEvents.Undo<D>
+  /**
+   * 表格重做时会触发该事件
+   */
   onRedo?: VxeTableEvents.Redo<D>
+  /**
+   * 当右键单击上下文菜单时 contextmenu 会触发该事件
+   */
   onContextMenu?: VxeTableEvents.ContextMenu<D>
+  /**
+   * 当列被加载时会触发该事件（当需要重新计算合并规则、处理列权限等场景可能会用到）
+   */
   onColumnsChange?: VxeTableEvents.ColumnsChange<D>
+  /**
+   * 当数据被加载时会触发该事件（当需要重新计算表尾数据等场景可能会用到）
+   */
   onDataChange?: VxeTableEvents.DataChange<D>
+  /**
+   * 当表尾数据被加载时会触发该事件
+   */
   onFooterDataChange?: VxeTableEvents.FooterDataChange<D>
+  /**
+   * 只对 row-config.isCurrent 有效，当前行选中状态发生变化时触发的事件
+   */
   onCurrentRowChange?: VxeTableEvents.CurrentRowChange<D>
+  /**
+   * 只对 current-row-config.beforeSelectMethod 有效，当前列选中状态发生变化时触发的事件
+   */
   onCurrentRowDisabled?: VxeTableEvents.CurrentRowDisabled<D>
+  /**
+   * 只对 column-config.isCurrent 有效，当手动选中列并且值发生改变时触发的事件
+   */
   onCurrentColumnChange?: VxeTableEvents.CurrentColumnChange<D>
+  /**
+   * 只对 current-column-config.beforeSelectMethod 有效，当手动选中列并且被禁止选中时触发的事件
+   */
   onCurrentColumnDisabled?: VxeTableEvents.CurrentColumnDisabled<D>
+  /**
+   * 只对 type=radio 有效，当手动勾选并且值发生改变时触发的事件
+   */
   onRadioChange?: VxeTableEvents.RadioChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选并且值发生改变时触发的事件
+   */
   onCheckboxChange?: VxeTableEvents.CheckboxChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选全选时触发的事件
+   */
   onCheckboxAll?: VxeTableEvents.CheckboxAll<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择开始时会触发的事件
+   */
   onCheckboxRangeStart?: VxeTableEvents.CheckboxRangeStart<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择内的行数发生变化时会触发的事件
+   */
   onCheckboxRangeChange?: VxeTableEvents.CheckboxRangeChange<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择结束时会触发的事件
+   */
   onCheckboxRangeEnd?: VxeTableEvents.CheckboxRangeEnd<D>
+  /**
+   * 当同时按住 Shift 键勾选复选框转为范围选择时会触发的事件
+   */
   onCheckboxRangeSelect?: VxeTableEvents.CheckboxRangeSelect<D>
+  /**
+   * 单元格被点击时会触发该事件
+   */
   onCellClick?: VxeTableEvents.CellClick<D>
+  /**
+   * 单元格被双击时会触发该事件
+   */
   onCellDblclick?: VxeTableEvents.CellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，单元格被鼠标右键时触发该事件
+   */
   onCellMenu?: VxeTableEvents.CellMenu<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移动到单元格时会触发该事件
+   */
   onCellMouseenter?: VxeTableEvents.CellMouseenter<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移开单元格时会触发该事件
+   */
   onCellMouseleave?: VxeTableEvents.CellMouseleave<D>
+  /**
+   * 只对 keyboard-config.isDel 有效，当按下删除键指定清空单元格值时会触发该事件
+   */
   onCellDeleteValue?: VxeTableEvents.CellDeleteValue<D>
+  /**
+   * 表头单元格被点击时会触发该事件
+   */
   onHeaderCellClick?: VxeTableEvents.HeaderCellClick<D>
+  /**
+   * 表头单元格被双击时会触发该事件
+   */
   onHeaderCellDblclick?: VxeTableEvents.HeaderCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表头单元格被鼠标右键时触发该事件
+   */
   onHeaderCellMenu?: VxeTableEvents.HeaderCellMenu<D>
+  /**
+   * 表尾单元格被点击时会触发该事件
+   */
   onFooterCellClick?: VxeTableEvents.FooterCellClick<D>
+  /**
+   * 表尾单元格被双击时会触发该事件
+   */
   onFooterCellDblclick?: VxeTableEvents.FooterCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表尾单元格被鼠标右键时触发该事件
+   */
   onFooterCellMenu?: VxeTableEvents.FooterCellMenu<D>
+  /**
+   * 当排序条件发生变化时会触发该事件
+   */
   onSortChange?: VxeTableEvents.SortChange<D>
+  /**
+   * 当用户点击清除所有排序时会触发该事件
+   */
   onClearSort?: VxeTableEvents.ClearSort<D>
+  /**
+   * 当所有列排序条件都被清除空时会触发该事件
+   */
   onClearAllSort?: VxeTableEvents.ClearAllSort<D>
+  /**
+   * 当筛选条件发生变化时会触发该事件
+   */
   onFilterChange?: VxeTableEvents.FilterChange<D>
+  /**
+   * 当用户点击清除所有筛选条件时会触发该事件
+   */
   onClearFilter?: VxeTableEvents.ClearFilter<D>
+  /**
+   * 当所有列筛选条件都被清除空时会触发该事件
+   */
   onClearAllFilter?: VxeTableEvents.ClearAllFilter<D>
+  /**
+   * 当筛选面板被触发时会触发该事件
+   */
   onFilterVisible?: VxeTableEvents.FilterVisible<D>
+  /**
+   * 已废弃，使用 column-resizable-change
+   */
   onResizableChange?: VxeTableEvents.ResizableChange<D>
+  /**
+   * 当行分组展开或收起时会触发该事件
+   */
   onToggleRowGroupExpand?: VxeTableEvents.ToggleRowGroupExpand<D>
+  /**
+   * 当行展开或收起时会触发该事件
+   */
   onToggleRowExpand?: VxeTableEvents.ToggleRowExpand<D>
+  /**
+   * 当树节点展开或收起时会触发该事件
+   */
   onToggleTreeExpand?: VxeTableEvents.ToggleTreeExpand<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   onMenuClick?: VxeTableEvents.MenuClick<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格编辑状态下被关闭时会触发该事件
+   */
   onEditClosed?: VxeTableEvents.EditClosed<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格被激活编辑时会触发该事件
+   */
   onEditActivated?: VxeTableEvents.EditActivated<D>
+  /**
+   * 只对 edit-config 配置时有效，当单元格激活时如果是禁用状态时会触发该事件
+   */
   onEditDisabled?: VxeTableEvents.EditDisabled<D>
+  /**
+   * 只对 edit-rules 配置时有效，当数据校验不通过时会触发该事件
+   */
   onValidError?: VxeTableEvents.ValidError<D>
+  /**
+   * 表格滚动时会触发该事件
+   */
   onScroll?: VxeTableEvents.Scroll<D>
+  /**
+   * 当滚动条滚动到边界时会触发该事件
+   */
   onScrollBoundary?: VxeTableEvents.ScrollBoundary<D>
+  /**
+   * 在个性化列按钮被点击后会触发该事件
+   */
   onCustom?: VxeTableEvents.Custom<D>
+  /**
+   * 用于 custom-config，在个性化列面板被打开时会触发该事件
+   */
   onCustomOpen?: VxeTableEvents.CustomOpen<D>
+  /**
+   * 用于 custom-config，在个性化列面板被关闭时会触发该事件
+   */
   onCustomClose?: VxeTableEvents.CustomClose<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击取消按钮时会触发该事件
+   */
   onCustomCancel?: VxeTableEvents.CustomCancel<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击重置按钮时会触发该事件
+   */
   onCustomReset?: VxeTableEvents.CustomReset<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击确认按钮时会触发该事件
+   */
   onCustomConfirm?: VxeTableEvents.CustomConfirm<D>
+  /**
+   * 用于 row-config.drag，当行开始拖拽时会触发该事件
+   */
   onRowDragstart?: VxeTableEvents.RowDragstart<D>
+  /**
+   * 用于 row-config.drag，当行拖拽过程中会触发该事件
+   */
   onRowDragover?: VxeTableEvents.RowDragover<D>
+  /**
+   * 用于 row-config.drag，当行拖拽结束时会触发该事件
+   */
   onRowDragend?: VxeTableEvents.RowDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格被移除时会触发该事件
+   */
   onRowRemoveDragend?: VxeTableEvents.RowRemoveDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格插入时会触发该事件
+   */
   onRowInsertDragend?: VxeTableEvents.RowInsertDragend<D>
+  /**
+   * 用于 column-config.drag，当列开始拖拽时会触发该事件
+   */
   onColumnDragstart?: VxeTableEvents.ColumnDragstart<D>
+  /**
+   * 用于 column-config.drag，当列拖拽过程中会触发该事件
+   */
   onColumnDragover?: VxeTableEvents.ColumnDragover<D>
+  /**
+   * 用于 column-config.drag，当列拖拽结束时会触发该事件
+   */
   onColumnDragend?: VxeTableEvents.ColumnDragend<D>
+  /**
+   * 只对 isEnter=true 有效，当通过回车自动新增行之后触会发该事件
+   */
   onEnterAppendRow?: VxeTableEvents.EnterAppendRow<D>
+  /**
+   * 只对 isTab=true 有效，当通过Tab键自动新增行之后触会发该事件
+   */
   onTabAppendRow?: VxeTableEvents.TabAppendRow<D>
 
   /**
-   * 已废弃，请使用 onEditActivated
+   * 已废弃，使用 edit-activated
    * @deprecated
    */
   onEditActived?: VxeTableEvents.EditActivated<D>
 }
 
 export interface VxeTableListeners<D = any> {
+  /**
+   * 表格准备就绪事件
+   */
   ready?: VxeTableEvents.Ready<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（首次有效）
+   */
   initRendered?: VxeTableEvents.InitRendered<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（非首次有效）
+   */
   dataRendered?: VxeTableEvents.DataRendered<D>
   /**
-   * 当表格被激活且键盘被按下开始时会触发的事件
+   * 不建议使用，当表格被激活且键盘被按下开始时会触发的事件
    */
   keydownStart?: VxeTableEvents.KeydownStart<D>
   /**
@@ -7374,54 +8302,192 @@ export interface VxeTableListeners<D = any> {
    */
   keydown?: VxeTableEvents.Keydown<D>
   /**
-   * 当表格被激活且键盘被按下结束时会触发的事件
+   * 不建议使用，当表格被激活且键盘被按下结束时会触发的事件
    */
   keydownEnd?: VxeTableEvents.KeydownEnd<D>
+  /**
+   * 表格粘贴时会触发该事件
+   */
   paste?: VxeTableEvents.Paste<D>
+  /**
+   * 表格复制时会触发该事件
+   */
   copy?: VxeTableEvents.Copy<D>
+  /**
+   * 表格剪切时会触发该事件
+   */
   cut?: VxeTableEvents.Cut<D>
+  /**
+   * 表格撤销时会触发该事件
+   */
   undo?: VxeTableEvents.Undo<D>
+  /**
+   * 表格重做时会触发该事件
+   */
   redo?: VxeTableEvents.Redo<D>
+  /**
+   * 当右键单击上下文菜单时 contextmenu 会触发该事件
+   */
   contextMenu?: VxeTableEvents.ContextMenu<D>
+  /**
+   * 当列被加载时会触发该事件（当需要重新计算合并规则、处理列权限等场景可能会用到）
+   */
   columnsChange?: VxeTableEvents.ColumnsChange<D>
+  /**
+   * 当数据被加载时会触发该事件（当需要重新计算表尾数据等场景可能会用到）
+   */
   dataChange?: VxeTableEvents.DataChange<D>
+  /**
+   * 当表尾数据被加载时会触发该事件
+   */
   footerDataChange?: VxeTableEvents.FooterDataChange<D>
+  /**
+   * 只对 row-config.isCurrent 有效，当前行选中状态发生变化时触发的事件
+   */
   currentRowChange?: VxeTableEvents.CurrentRowChange<D>
+  /**
+   * 只对 current-row-config.beforeSelectMethod 有效，当前列选中状态发生变化时触发的事件
+   */
   currentRowDisabled?: VxeTableEvents.CurrentRowDisabled<D>
+  /**
+   * 只对 column-config.isCurrent 有效，当手动选中列并且值发生改变时触发的事件
+   */
   currentColumnChange?: VxeTableEvents.CurrentColumnChange<D>
+  /**
+   * 只对 current-column-config.beforeSelectMethod 有效，当手动选中列并且被禁止选中时触发的事件
+   */
   currentColumnDisabled?: VxeTableEvents.CurrentColumnDisabled<D>
+  /**
+   * 只对 type=radio 有效，当手动勾选并且值发生改变时触发的事件
+   */
   radioChange?: VxeTableEvents.RadioChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选并且值发生改变时触发的事件
+   */
   checkboxChange?: VxeTableEvents.CheckboxChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选全选时触发的事件
+   */
   checkboxAll?: VxeTableEvents.CheckboxAll<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择开始时会触发的事件
+   */
   checkboxRangeStart?: VxeTableEvents.CheckboxRangeStart<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择内的行数发生变化时会触发的事件
+   */
   checkboxRangeChange?: VxeTableEvents.CheckboxRangeChange<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择结束时会触发的事件
+   */
   checkboxRangeEnd?: VxeTableEvents.CheckboxRangeEnd<D>
+  /**
+   * 当同时按住 Shift 键勾选复选框转为范围选择时会触发的事件
+   */
   checkboxRangeSelect?: VxeTableEvents.CheckboxRangeSelect<D>
+  /**
+   * 单元格被点击时会触发该事件
+   */
   cellClick?: VxeTableEvents.CellClick<D>
+  /**
+   * 单元格被双击时会触发该事件
+   */
   cellDblclick?: VxeTableEvents.CellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，单元格被鼠标右键时触发该事件
+   */
   cellMenu?: VxeTableEvents.CellMenu<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移动到单元格时会触发该事件
+   */
   cellMouseenter?: VxeTableEvents.CellMouseenter<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移开单元格时会触发该事件
+   */
   cellMouseleave?: VxeTableEvents.CellMouseleave<D>
+  /**
+   * 只对 keyboard-config.isDel 有效，当按下删除键指定清空单元格值时会触发该事件
+   */
   cellDeleteValue?: VxeTableEvents.CellDeleteValue<D>
+  /**
+   * 表头单元格被点击时会触发该事件
+   */
   headerCellClick?: VxeTableEvents.HeaderCellClick<D>
+  /**
+   * 表头单元格被双击时会触发该事件
+   */
   headerCellDblclick?: VxeTableEvents.HeaderCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表头单元格被鼠标右键时触发该事件
+   */
   headerCellMenu?: VxeTableEvents.HeaderCellMenu<D>
+  /**
+   * 表尾单元格被点击时会触发该事件
+   */
   footerCellClick?: VxeTableEvents.FooterCellClick<D>
+  /**
+   * 表尾单元格被双击时会触发该事件
+   */
   footerCellDblclick?: VxeTableEvents.FooterCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表尾单元格被鼠标右键时触发该事件
+   */
   footerCellMenu?: VxeTableEvents.FooterCellMenu<D>
+  /**
+   * 当排序条件发生变化时会触发该事件
+   */
   sortChange?: VxeTableEvents.SortChange<D>
+  /**
+   * 当用户点击清除所有排序时会触发该事件
+   */
   clearSort?: VxeTableEvents.ClearSort<D>
+  /**
+   * 当所有列排序条件都被清除空时会触发该事件
+   */
   clearAllSort?: VxeTableEvents.ClearAllSort<D>
+  /**
+   * 当筛选条件发生变化时会触发该事件
+   */
   filterChange?: VxeTableEvents.FilterChange<D>
+  /**
+   * 当用户点击清除所有筛选条件时会触发该事件
+   */
   clearFilter?: VxeTableEvents.ClearFilter<D>
+  /**
+   * 当所有列筛选条件都被清除空时会触发该事件
+   */
   clearAllFilter?: VxeTableEvents.ClearAllFilter<D>
+  /**
+   * 已废弃，使用 column-resizable-change
+   */
   resizableChange?: VxeTableEvents.ResizableChange<D>
+  /**
+   * 当行分组展开或收起时会触发该事件
+   */
   toggleRowGroupExpand?: VxeTableEvents.ToggleRowGroupExpand<D>
+  /**
+   * 当行展开或收起时会触发该事件
+   */
   toggleRowExpand?: VxeTableEvents.ToggleRowExpand<D>
+  /**
+   * 当树节点展开或收起时会触发该事件
+   */
   toggleTreeExpand?: VxeTableEvents.ToggleTreeExpand<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   menuClick?: VxeTableEvents.MenuClick<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格编辑状态下被关闭时会触发该事件
+   */
   editClosed?: VxeTableEvents.EditClosed<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格被激活编辑时会触发该事件
+   */
   editActivated?: VxeTableEvents.EditActivated<D>
+  /**
+   * 只对 edit-config 配置时有效，当单元格激活时如果是禁用状态时会触发该事件
+   */
   editDisabled?: VxeTableEvents.EditDisabled<D>
   /**
    * 只对 edit-rules 配置时有效，当数据校验不通过时会触发该事件
@@ -7431,30 +8497,77 @@ export interface VxeTableListeners<D = any> {
    * 表格滚动时会触发该事件
    */
   scroll?: VxeTableEvents.Scroll<D>
+  /**
+   * 当滚动条滚动到边界时会触发该事件
+   */
   scrollBoundary?: VxeTableEvents.ScrollBoundary<D>
   /**
-   * 如果与工具栏关联，在个性化设置按钮被手动点击后会触发该事件
+   * 在个性化列按钮被点击后会触发该事件
    */
   custom?: VxeTableEvents.Custom<D>
+  /**
+   * 用于 custom-config，在个性化列面板被打开时会触发该事件
+   */
   customOpen?: VxeTableEvents.CustomOpen<D>
+  /**
+   * 用于 custom-config，在个性化列面板被关闭时会触发该事件
+   */
   customClose?: VxeTableEvents.CustomClose<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击取消按钮时会触发该事件
+   */
   customCancel?: VxeTableEvents.CustomCancel<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击重置按钮时会触发该事件
+   */
   customReset?: VxeTableEvents.CustomReset<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击确认按钮时会触发该事件
+   */
   customConfirm?: VxeTableEvents.CustomConfirm<D>
+  /**
+   * 用于 row-config.drag，当行开始拖拽时会触发该事件
+   */
   rowDragstart?: VxeTableEvents.RowDragstart<D>
+  /**
+   * 用于 row-config.drag，当行拖拽过程中会触发该事件
+   */
   rowDragover?: VxeTableEvents.RowDragover<D>
+  /**
+   * 用于 row-config.drag，当行拖拽结束时会触发该事件
+   */
   rowDragend?: VxeTableEvents.RowDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格被移除时会触发该事件
+   */
   rowRemoveDragend?: VxeTableEvents.RowRemoveDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格插入时会触发该事件
+   */
   rowInsertDragend?: VxeTableEvents.RowInsertDragend<D>
+  /**
+   * 用于 column-config.drag，当列开始拖拽时会触发该事件
+   */
   columnDragstart?: VxeTableEvents.ColumnDragstart<D>
+  /**
+   * 用于 column-config.drag，当列拖拽过程中会触发该事件
+   */
   columnDragover?: VxeTableEvents.ColumnDragover<D>
+  /**
+   * 用于 column-config.drag，当列拖拽结束时会触发该事件
+   */
   columnDragend?: VxeTableEvents.ColumnDragend<D>
+  /**
+   * 只对 isEnter=true 有效，当通过回车自动新增行之后触会发该事件
+   */
   enterAppendRow?: VxeTableEvents.EnterAppendRow<D>
+  /**
+   * 只对 isTab=true 有效，当通过Tab键自动新增行之后触会发该事件
+   */
   tabAppendRow?: VxeTableEvents.TabAppendRow<D>
 
   /**
-   * 已废弃，请使用 editActivated
-   * @deprecated
+   * 已废弃，使用 edit-activated
    */
   editActived?: VxeTableEvents.EditActivated<D>
 }
@@ -7626,25 +8739,46 @@ export interface VxeTableSlots<D = any> {
   loading?(params: VxeTableSlotTypes.LoadingSlotParams<D>): any
 
   /**
-   * 只对 row-config.drag 开启后有效，自定义行拖拽按钮图标
+   * 自定义行拖拽按钮插槽模板
    */
   rowDragIcon?: (params: VxeTableSlotTypes.RowDragIconSlotParams<D>) => any
+  /**
+   * 自定义行拖拽按钮插槽模板
+   */
   'row-drag-icon'?: (params: VxeTableSlotTypes.RowDragIconSlotParams<D>) => any
+  /**
+   * 自定义行拖拽提示插槽模板
+   */
   rowDragTip?: (params: VxeTableSlotTypes.RowDragTipSlotParams<D>) => any
+  /**
+   * 自定义行拖拽提示插槽模板
+   */
   'row-drag-tip'?: (params: VxeTableSlotTypes.RowDragTipSlotParams<D>) => any
 
   /**
-   * 只对 column-config.drag 开启后有效，自定义列拖拽按钮图标
+   * 自定义列拖拽按钮插槽模板
    */
   columnDragIcon?: (params: VxeTableSlotTypes.ColumnDragIconSlotParams<D>) => any
+  /**
+   * 自定义列拖拽按钮插槽模板
+   */
   'column-drag-icon'?: (params: VxeTableSlotTypes.ColumnDragIconSlotParams<D>) => any
+  /**
+   * 自定义列拖拽提示插槽模板
+   */
   columnDragTip?: (params: VxeTableSlotTypes.ColumnDragTipSlotParams<D>) => any
+  /**
+   * 自定义列拖拽提示插槽模板
+   */
   'column-drag-tip'?: (params: VxeTableSlotTypes.ColumnDragTipSlotParams<D>) => any
 
   /**
    * 用于 show-header-overflow=tooltip，自定义表头单元格提示内容模板
    */
   headerTooltip?: (params: VxeTableSlotTypes.HeaderTooltipSlotParams<D>) => any
+  /**
+   * 用于 show-header-overflow=tooltip，自定义表头单元格提示内容模板
+   */
   'header-tooltip'?: (params: VxeTableSlotTypes.HeaderTooltipSlotParams<D>) => any
   /**
    * 用于 show-overflow=tooltip，自定义单元格提示内容模板
@@ -7654,6 +8788,9 @@ export interface VxeTableSlots<D = any> {
    * 用于 show-footer-overflow=tooltip，自定义表尾单元格提示内容模板
    */
   footerTooltip?: (params: VxeTableSlotTypes.FooterTooltipSlotParams<D>) => any
+  /**
+   * 用于 show-footer-overflow=tooltip，自定义表尾单元格提示内容模板
+   */
   'footer-tooltip'?: (params: VxeTableSlotTypes.FooterTooltipSlotParams<D>) => any
 }
 

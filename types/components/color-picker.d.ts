@@ -23,46 +23,98 @@ export interface ColorPickerPrivateRef {
 export interface VxeColorPickerPrivateRef extends ColorPickerPrivateRef {}
 
 export namespace VxeColorPickerPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | null
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 颜色类型，支持 hex 和 rgb
+   */
   export type Type = 'rgb' | 'hex'
+  /**
+   * 给展示选择器附加 className
+   */
   export type ClassName = string | ((params: { $colorPicker: VxeColorPickerConstructor }) => string)
+  /**
+   * 请使用 popup-config.className
+   */
   export type PopupClassName = string | ((params: { $colorPicker: VxeColorPickerConstructor }) => string)
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 颜色列表
+   */
   export type Colors =
     | string[]
     | {
         label?: string
+        /**
+         * v-model 绑定值
+         */
         value: string
       }[]
+  /**
+   * 是否显示透明度设置面板
+   */
   export type ShowAlpha = boolean
+  /**
+   * 显示取色器
+   */
   export type ShowEyeDropper = boolean
+  /**
+   * 是否显示取色器面板
+   */
   export type ShowColorExtractor = boolean
+  /**
+   * 是否显示快捷选择颜色面板
+   */
   export type ShowQuick = boolean
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
   export type Placeholder = string
+  /**
+   * 是否允许点击当前颜色按钮，自动将色值复制到剪贴板
+   */
   export type ClickToCopy = boolean
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
+  /**
+   * 默认值
+   */
   export type DefaultColor = string
   /**
-   * 已废弃，请使用 PopupConfig.placement
-   * @deprecated
+   * 请使用 popup-config.placement
    */
   export type Placement = 'top' | 'bottom' | '' | null
   /**
-   * 已废弃，请使用 PopupConfig.transfer
-   * @deprecated
+   * 请使用 popup-config.transfer
    */
   export type Transfer = boolean
 
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -70,51 +122,109 @@ export namespace VxeColorPickerPropTypes {
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
     /**
-     * 是否启用元素挂载
+     * 请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
      * 挂载到指定元素下
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 宽度
+     */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 弹框容器附加 className
+     */
     className?: string | ((params: { $colorPicker: VxeColorPickerConstructor }) => string)
   }
 }
 
 export interface VxeColorPickerProps {
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   modelValue?: VxeColorPickerPropTypes.ModelValue
+  /**
+   * 尺寸大小
+   */
   size?: VxeColorPickerPropTypes.Size
+  /**
+   * 颜色类型，支持 hex 和 rgb
+   */
   type?: VxeColorPickerPropTypes.Type
+  /**
+   * 给展示选择器附加 className
+   */
   className?: VxeColorPickerPropTypes.ClassName
+  /**
+   * 请使用 popup-config.className
+   */
   popupClassName?: VxeColorPickerPropTypes.PopupClassName
+  /**
+   * 宽度
+   */
   width?: VxeColorPickerPropTypes.Width
+  /**
+   * 颜色列表
+   */
   colors?: VxeColorPickerPropTypes.Colors
+  /**
+   * 是否显示透明度设置面板
+   */
   showAlpha?: VxeColorPickerPropTypes.ShowAlpha
+  /**
+   * 显示取色器
+   */
   showEyeDropper?: VxeColorPickerPropTypes.ShowEyeDropper
+  /**
+   * 是否显示取色器面板
+   */
   showColorExtractor?: VxeColorPickerPropTypes.ShowColorExtractor
+  /**
+   * 是否显示快捷选择颜色面板
+   */
   showQuick?: VxeColorPickerPropTypes.ShowQuick
+  /**
+   * 是否只读
+   */
   readonly?: VxeColorPickerPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeColorPickerPropTypes.Disabled
   placeholder?: VxeColorPickerPropTypes.Placeholder
+  /**
+   * 是否允许点击当前颜色按钮，自动将色值复制到剪贴板
+   */
   clickToCopy?: VxeColorPickerPropTypes.ClickToCopy
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeColorPickerPropTypes.Clearable
+  /**
+   * 默认值
+   */
   defaultColor?: VxeColorPickerPropTypes.DefaultColor
   /**
-   * 已废弃，请使用 popupConfig.placement
-   * @deprecated
+   * 请使用 popup-config.placement
    */
   placement?: VxeColorPickerPropTypes.Placement
   /**
-   * 已废弃，请使用 popupConfig.transfer
-   * @deprecated
+   * 请使用 popup-config.transfer
    */
   transfer?: VxeColorPickerPropTypes.Transfer
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxeColorPickerPropTypes.PopupConfig
 }
 

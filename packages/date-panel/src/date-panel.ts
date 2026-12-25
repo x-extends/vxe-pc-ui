@@ -1,4 +1,4 @@
-import { h, ref, Ref, computed, reactive, nextTick, watch, PropType, VNode, onMounted } from 'vue'
+import { h, ref, Ref, computed, reactive, nextTick, watch, PropType, VNode, onMounted, onUnmounted } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
@@ -727,8 +727,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const hidePanel = () => {
       return new Promise<void>((resolve) => {
+        const { hpTimeout } = internalData
+        if (hpTimeout) {
+          clearTimeout(hpTimeout)
+        }
         reactData.visiblePanel = false
         internalData.hpTimeout = setTimeout(() => {
+          internalData.hpTimeout = undefined
           reactData.isAniVisible = false
           resolve()
         }, 350)
@@ -2201,6 +2206,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { type, multiple } = props
       if (multiple && type === 'time') {
         errLog('vxe.error.notSupportProp', [`type=${type}`, 'multiple=true', 'multiple=false'])
+      }
+    })
+
+    onUnmounted(() => {
+      const { hpTimeout } = internalData
+      if (hpTimeout) {
+        clearTimeout(hpTimeout)
       }
     })
 

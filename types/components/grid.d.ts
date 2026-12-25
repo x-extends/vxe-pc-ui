@@ -36,30 +36,93 @@ export interface GridPrivateRef<D = any> {
 export interface VxeGridPrivateRef<D = any> extends GridPrivateRef<D> {}
 
 export namespace VxeGridPropTypes {
+  /**
+   * 表格的尺寸
+   */
   export type Size = VxeComponentSizeType
 
+  /**
+   * 自定义布局
+   */
   export type Layouts = VxeGridDefines.LayoutKey[] | VxeGridDefines.LayoutKey[][]
 
   export type Column<D = any> = VxeTableDefines.ColumnOptions<D>
+  /**
+   * 列配置
+   */
   export type Columns<D = any> = Column<D>[]
 
+  /**
+   * 分页配置项
+   */
   export interface PagerConfig extends VxePagerProps {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
+    /**
+     * 插槽
+     */
     slots?: {
+      /**
+       * 自定义左侧模板
+       */
       left?: string | ((params: VxePagerSlotTypes.LeftSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义右侧模板
+       */
       right?: string | ((params: VxePagerSlotTypes.RightSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义首页按钮模板
+       */
       home?: string | ((params: VxePagerSlotTypes.HomeSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义上一页按钮模板
+       */
       prevPage?: string | ((params: VxePagerSlotTypes.PrevPageSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义向上跳页按钮模板
+       */
       prevJump?: string | ((params: VxePagerSlotTypes.PrevJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义向下跳页按钮模板
+       */
       nextJump?: string | ((params: VxePagerSlotTypes.NextJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义下一页按钮模板
+       */
       nextPage?: string | ((params: VxePagerSlotTypes.NextPageSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义末页按钮模板
+       */
       end?: string | ((params: VxePagerSlotTypes.EndSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义页数按钮模板
+       */
       number?: string | ((params: VxePagerSlotTypes.NumberJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义页数带跳页按钮模板
+       */
       numberJump?: string | ((params: VxePagerSlotTypes.NumberJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义页大小切换按钮模板
+       */
       sizes?: string | ((params: VxePagerSlotTypes.SizesSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义完整跳页按钮模板
+       */
       fullJump?: string | ((params: VxePagerSlotTypes.FullJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义跳页按钮模板
+       */
       jump?: string | ((params: VxePagerSlotTypes.FullJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义总页数按钮模板
+       */
       pageCount?: string | ((params: VxePagerSlotTypes.PageCountSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义总条数按钮模板
+       */
       total?: string | ((params: VxePagerSlotTypes.TotalSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
@@ -141,6 +204,9 @@ export namespace VxeGridPropTypes {
     response: T
   }
 
+  /**
+   * 数据代理配置项（基于 Promise API）
+   */
   export interface ProxyConfig<D = any> {
     /**
      * 是否启用
@@ -151,12 +217,11 @@ export namespace VxeGridPropTypes {
      */
     autoLoad?: boolean
     /**
-     * 已废弃，请使用 showResponseMsg
-     * @deprecated
+     * 已废弃，请使用 proxy-config.showResponseMsg
      */
     message?: boolean
     /**
-     * 是否自动显示加载中
+     * 是否显示加载中
      */
     showLoading?: boolean
     /**
@@ -165,7 +230,6 @@ export namespace VxeGridPropTypes {
     showResponseMsg?: boolean
     /**
      * 已废弃，请使用 showActionMsg
-     * @deprecated
      */
     showActiveMsg?: boolean
     /**
@@ -173,7 +237,7 @@ export namespace VxeGridPropTypes {
      */
     showActionMsg?: boolean
     /**
-     * 是否代理动态序号，自动根据分页来动态显示累计序号
+     * 存在 type=seq 列时有效，是否代理动态序号（根据分页动态变化）
      */
     seq?: boolean
     /**
@@ -206,11 +270,11 @@ export namespace VxeGridPropTypes {
      */
     footer?: boolean
     /**
-     * 获取请求响应的属性配置
+     * 获取响应的值配置
      */
     response?: VxeGridDefines.ProxyConfigResponseConfig<D>
     /**
-     * 异步请求配置
+     * 代理配置（任何使用 Promise API 的任何库都可以对接数据代理）
      */
     ajax?: {
       /**
@@ -226,11 +290,11 @@ export namespace VxeGridPropTypes {
        */
       afterQuery?(params: ProxyAjaxQueryParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): void
       /**
-       * 查询列表数据成功后的处理方法
+       * 自定义查询成功之后的方法
        */
       querySuccess?(params: ProxyAjaxQueryParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 查询列表数据失败后的处理方法
+       * 自定义查询失败之后的方法
        */
       queryError?(params: ProxyAjaxQueryParams<D> & ProxyAjaxResponseParams): void
 
@@ -239,7 +303,7 @@ export namespace VxeGridPropTypes {
        */
       beforeQueryAll?(params: ProxyAjaxQueryAllParams<D>): boolean | Promise<boolean>
       /**
-       * 查询全量数据的方法，执行顺序 beforeQueryAll > queryAll > afterQueryAll > queryAllSuccess|queryAllError
+       * 查询全量数据的方法，执行顺序 beforeQueryAll > queryAll > afterQueryAll > queryAllSuccess|queryAllError，区别是 queryAll 只会被特殊行为触发，例如导出模式 export-config.mode=all 时会触发该方法并将返回值进行导出
        */
       queryAll?(params: ProxyAjaxQueryAllParams<D>): Promise<any>
       /**
@@ -268,11 +332,11 @@ export namespace VxeGridPropTypes {
        */
       afterQueryFooter?(params: ProxyAjaxQueryFooterParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): Promise<any>
       /**
-       * 查询表尾数据成功后的处理方法
+       * 自定义查询表尾数据成功之后的方法
        */
       queryFooterSuccess?(params: ProxyAjaxQueryFooterParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 查询表尾数据失败后的处理方法
+       * 自定义查询表尾数据失败之后的方法
        */
       queryFooterError?(params: ProxyAjaxQueryFooterParams<D> & ProxyAjaxResponseParams): void
 
@@ -289,11 +353,11 @@ export namespace VxeGridPropTypes {
        */
       afterDelete?(params: ProxyAjaxDeleteParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): void
       /**
-       * 删除列表数据成功后的处理方法
+       * 自定义删除成功之后的方法
        */
       deleteSuccess?(params: ProxyAjaxDeleteParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 删除列表数据失败后的处理方法
+       * 自定义删除失败之后的方法
        */
       deleteError?(params: ProxyAjaxDeleteParams<D> & ProxyAjaxResponseParams): void
 
@@ -310,11 +374,11 @@ export namespace VxeGridPropTypes {
        */
       afterSave?(params: ProxyAjaxSaveParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): void
       /**
-       * 保存数据成功后的处理方法
+       * 自定义保存成功之后的方法
        */
       saveSuccess?(params: ProxyAjaxSaveParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 保存数据失败后的处理方法
+       * 自定义保存失败之后的方法
        */
       saveError?(params: ProxyAjaxSaveParams<D> & ProxyAjaxResponseParams): void
     }
@@ -373,27 +437,22 @@ export namespace VxeGridPropTypes {
 
     /**
      * 已废弃，请使用 proxy-config.response
-     * @deprecated
      */
     props?: {
       /**
        * 已废弃，请使用 proxy-config.response.list
-       * @deprecated
        */
       list?: string | null
       /**
        * 已废弃，请使用 proxy-config.response.result
-       * @deprecated
        */
       result?: string
       /**
        * 已废弃，请使用 proxy-config.response.total
-       * @deprecated
        */
       total?: string
       /**
        * 已废弃，请使用 proxy-config.response.message
-       * @deprecated
        */
       message?: string
     }
@@ -401,8 +460,17 @@ export namespace VxeGridPropTypes {
   export interface ProxyOpts<D = any> extends ProxyConfig<D> {}
 
   export interface ToolbarOpts extends ToolbarConfig {}
+  /**
+   * 工具栏配置
+   */
   export interface ToolbarConfig extends VxeToolbarProps {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
+    /**
+     * 是否允许最大化显示
+     */
     zoom?:
       | boolean
       | {
@@ -411,11 +479,11 @@ export namespace VxeGridPropTypes {
           iconOut?: string
         }
     /**
-     * 自定义插槽模板
+     * 插槽
      */
     slots?: {
       /**
-       * 自定义左侧按钮列表
+       * 按钮列表
        */
       buttons?: string | ((params: VxeToolbarSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
       /**
@@ -427,7 +495,7 @@ export namespace VxeGridPropTypes {
        */
       buttonSuffix?: string | ((params: VxeToolbarSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
       /**
-       * 自定义右侧工具列表
+       * 右侧工具列表
        */
       tools?: string | ((params: VxeToolbarSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
       /**
@@ -441,7 +509,13 @@ export namespace VxeGridPropTypes {
     }
   }
 
+  /**
+   * 表单配置项
+   */
   export interface FormConfig extends VxeFormProps {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
     items?: VxeFormItemProps[]
   }
@@ -449,19 +523,46 @@ export namespace VxeGridPropTypes {
     inited?: boolean
   }
 
+  /**
+   * 缩放配置项
+   */
   export interface ZoomConfig {
+    /**
+     * 是否允许通过按下 ESC 键还原
+     */
     escRestore?: boolean
   }
   export interface ZoomOpts extends ZoomConfig {}
 }
 
 export interface VxeGridProps<D = any> extends VxeTableProps<D> {
+  /**
+   * 自定义布局
+   */
   layouts?: VxeGridPropTypes.Layouts
+  /**
+   * 列配置
+   */
   columns?: VxeGridPropTypes.Columns<D>
+  /**
+   * 分页配置项
+   */
   pagerConfig?: VxeGridPropTypes.PagerConfig
+  /**
+   * 数据代理配置项（基于 Promise API）
+   */
   proxyConfig?: VxeGridPropTypes.ProxyConfig<D>
+  /**
+   * 工具栏配置
+   */
   toolbarConfig?: VxeGridPropTypes.ToolbarConfig
+  /**
+   * 表单配置项
+   */
   formConfig?: VxeGridPropTypes.FormConfig
+  /**
+   * 缩放配置项
+   */
   zoomConfig?: VxeGridPropTypes.ZoomConfig
 }
 
@@ -661,47 +762,56 @@ export interface VxeGridMethods<D = any> extends GridMethods<D>, Omit<TableMetho
 
 export interface GridPrivateMethods<D = any> {
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   callSlot<T = any>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   extendTableMethods<T>(methodKeys: T[]): any
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerToolbarCommitEvent(params: VxeToolbarPropTypes.ButtonConfig | VxeToolbarPropTypes.ToolConfig, evnt: Event): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerToolbarBtnEvent(button: VxeToolbarPropTypes.ButtonConfig, evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerToolbarTolEvent(button: VxeToolbarPropTypes.ToolConfig, evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerZoomEvent(evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getParentElem(): HTMLElement | null
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getParentHeight(): number
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getExcludeHeight(): number
@@ -850,186 +960,678 @@ export namespace VxeGridDefines {
 }
 
 export interface VxeGridEventProps<D = any> {
+  /**
+   * 表格准备就绪事件
+   */
   onReady?: VxeGridEvents.Ready<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（首次有效）
+   */
   onInitRendered?: VxeGridEvents.InitRendered<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（非首次有效）
+   */
   onDataRendered?: VxeGridEvents.DataRendered<D>
+  /**
+   * 不建议使用，当表格被激活且键盘被按下开始时会触发的事件
+   */
   onKeydownStart?: VxeGridEvents.KeydownStart<D>
+  /**
+   * 当表格被激活且键盘被按下时会触发的事件
+   */
   onKeydown?: VxeGridEvents.Keydown<D>
+  /**
+   * 不建议使用，当表格被激活且键盘被按下结束时会触发的事件
+   */
   onKeydownEnd?: VxeGridEvents.KeydownEnd<D>
+  /**
+   * 表格粘贴时会触发该事件
+   */
   onPaste?: VxeGridEvents.Paste<D>
+  /**
+   * 表格复制时会触发该事件
+   */
   onCopy?: VxeGridEvents.Copy<D>
+  /**
+   * 表格剪切时会触发该事件
+   */
   onCut?: VxeGridEvents.Cut<D>
+  /**
+   * 表格撤销时会触发该事件
+   */
   onUndo?: VxeGridEvents.Undo<D>
+  /**
+   * 表格重做时会触发该事件
+   */
   onRedo?: VxeGridEvents.Redo<D>
+  /**
+   * 当右键单击上下文菜单时 contextmenu 会触发该事件
+   */
   onContextMenu?: VxeGridEvents.ContextMenu<D>
+  /**
+   * 当列被加载时会触发该事件（当需要重新计算合并规则、处理列权限等场景可能会用到）
+   */
   onColumnsChange?: VxeGridEvents.ColumnsChange<D>
+  /**
+   * 当数据被加载时会触发该事件（当需要重新计算表尾数据等场景可能会用到）
+   */
   onDataChange?: VxeGridEvents.DataChange<D>
+  /**
+   * 当表尾数据被加载时会触发该事件
+   */
   onFooterDataChange?: VxeGridEvents.FooterDataChange<D>
+  /**
+   * 只对 row-config.isCurrent 有效，当前行选中状态发生变化时触发的事件
+   */
   onCurrentRowChange?: VxeGridEvents.CurrentRowChange<D>
+  /**
+   * 只对 current-row-config.beforeSelectMethod 有效，当前列选中状态发生变化时触发的事件
+   */
   onCurrentRowDisabled?: VxeGridEvents.CurrentRowDisabled<D>
+  /**
+   * 只对 column-config.isCurrent 有效，当手动选中列并且值发生改变时触发的事件
+   */
   onCurrentColumnChange?: VxeGridEvents.CurrentColumnChange<D>
+  /**
+   * 只对 current-column-config.beforeSelectMethod 有效，当手动选中列并且被禁止选中时触发的事件
+   */
   onCurrentColumnDisabled?: VxeGridEvents.CurrentColumnDisabled<D>
+  /**
+   * 只对 type=radio 有效，当手动勾选并且值发生改变时触发的事件
+   */
   onRadioChange?: VxeGridEvents.RadioChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选并且值发生改变时触发的事件
+   */
   onCheckboxChange?: VxeGridEvents.CheckboxChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选全选时触发的事件
+   */
   onCheckboxAll?: VxeGridEvents.CheckboxAll<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择开始时会触发的事件
+   */
   onCheckboxRangeStart?: VxeGridEvents.CheckboxRangeStart<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择内的行数发生变化时会触发的事件
+   */
   onCheckboxRangeChange?: VxeGridEvents.CheckboxRangeChange<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择结束时会触发的事件
+   */
   onCheckboxRangeEnd?: VxeGridEvents.CheckboxRangeEnd<D>
+  /**
+   * 当同时按住 Shift 键勾选复选框转为范围选择时会触发的事件
+   */
   onCheckboxRangeSelect?: VxeGridEvents.CheckboxRangeSelect<D>
+  /**
+   * 单元格被点击时会触发该事件
+   */
   onCellClick?: VxeGridEvents.CellClick<D>
+  /**
+   * 单元格被双击时会触发该事件
+   */
   onCellDblclick?: VxeGridEvents.CellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，单元格被鼠标右键时触发该事件
+   */
   onCellMenu?: VxeGridEvents.CellMenu<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移动到单元格时会触发该事件
+   */
   onCellMouseenter?: VxeGridEvents.CellMouseenter<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移开单元格时会触发该事件
+   */
   onCellMouseleave?: VxeGridEvents.CellMouseleave<D>
+  /**
+   * 表头单元格被点击时会触发该事件
+   */
   onHeaderCellClick?: VxeGridEvents.HeaderCellClick<D>
+  /**
+   * 表头单元格被双击时会触发该事件
+   */
   onHeaderCellDblclick?: VxeGridEvents.HeaderCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表头单元格被鼠标右键时触发该事件
+   */
   onHeaderCellMenu?: VxeGridEvents.HeaderCellMenu<D>
+  /**
+   * 表尾单元格被点击时会触发该事件
+   */
   onFooterCellClick?: VxeGridEvents.FooterCellClick<D>
+  /**
+   * 表尾单元格被双击时会触发该事件
+   */
   onFooterCellDblclick?: VxeGridEvents.FooterCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表尾单元格被鼠标右键时触发该事件
+   */
   onFooterCellMenu?: VxeGridEvents.FooterCellMenu<D>
+  /**
+   * 当排序条件发生变化时会触发该事件
+   */
   onSortChange?: VxeGridEvents.SortChange<D>
+  /**
+   * 当用户点击清除所有排序时会触发该事件
+   */
   onClearSort?: VxeGridEvents.ClearSort<D>
+  /**
+   * 当所有列排序条件都被清除空时会触发该事件
+   */
   onClearAllSort?: VxeGridEvents.ClearAllSort<D>
+  /**
+   * 当筛选条件发生变化时会触发该事件
+   */
   onFilterChange?: VxeGridEvents.FilterChange<D>
+  /**
+   * 当用户点击清除所有筛选条件时会触发该事件
+   */
   onClearFilter?: VxeGridEvents.ClearFilter<D>
+  /**
+   * 当所有列筛选条件都被清除空时会触发该事件
+   */
   onClearAllFilter?: VxeGridEvents.ClearAllFilter<D>
+  /**
+   * 当筛选面板被触发时会触发该事件
+   */
   onFilterVisible?: VxeGridEvents.FilterVisible<D>
+  /**
+   * 已废弃，使用 column-resizable-change
+   */
   onResizableChange?: VxeGridEvents.ResizableChange<D>
+  /**
+   * 当行分组展开或收起时会触发该事件
+   */
   onToggleRowGroupExpand?: VxeGridEvents.ToggleRowGroupExpand<D>
+  /**
+   * 当行展开或收起时会触发该事件
+   */
   onToggleRowExpand?: VxeGridEvents.ToggleRowExpand<D>
+  /**
+   * 当树节点展开或收起时会触发该事件
+   */
   onToggleTreeExpand?: VxeGridEvents.ToggleTreeExpand<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   onMenuClick?: VxeGridEvents.MenuClick<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格编辑状态下被关闭时会触发该事件
+   */
   onEditClosed?: VxeGridEvents.EditClosed<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格被激活编辑时会触发该事件
+   */
   onEditActivated?: VxeGridEvents.EditActivated<D>
+  /**
+   * 只对 edit-config 配置时有效，当单元格激活时如果是禁用状态时会触发该事件
+   */
   onEditDisabled?: VxeGridEvents.EditDisabled<D>
+  /**
+   * 只对 edit-rules 配置时有效，当数据校验不通过时会触发该事件
+   */
   onValidError?: VxeGridEvents.ValidError<D>
+  /**
+   * 表格滚动时会触发该事件
+   */
   onScroll?: VxeGridEvents.Scroll<D>
+  /**
+   * 当滚动条滚动到边界时会触发该事件
+   */
   onScrollBoundary?: VxeGridEvents.ScrollBoundary<D>
+  /**
+   * 在个性化列按钮被点击后会触发该事件
+   */
   onCustom?: VxeGridEvents.Custom<D>
+  /**
+   * 用于 custom-config，在个性化列面板被打开时会触发该事件
+   */
   onCustomOpen?: VxeGridEvents.CustomOpen<D>
+  /**
+   * 用于 custom-config，在个性化列面板被关闭时会触发该事件
+   */
   onCustomClose?: VxeGridEvents.CustomClose<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击取消按钮时会触发该事件
+   */
   onCustomCancel?: VxeGridEvents.CustomCancel<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击重置按钮时会触发该事件
+   */
   onCustomReset?: VxeGridEvents.CustomReset<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击确认按钮时会触发该事件
+   */
   onCustomConfirm?: VxeGridEvents.CustomConfirm<D>
+  /**
+   * 用于 row-config.drag，当行开始拖拽时会触发该事件
+   */
   onRowDragstart?: VxeGridEvents.RowDragstart<D>
+  /**
+   * 用于 row-config.drag，当行拖拽过程中会触发该事件
+   */
   onRowDragover?: VxeGridEvents.RowDragover<D>
+  /**
+   * 用于 row-config.drag，当行拖拽结束时会触发该事件
+   */
   onRowDragend?: VxeGridEvents.RowDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格被移除时会触发该事件
+   */
   onRowRemoveDragend?: VxeGridEvents.RowRemoveDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格插入时会触发该事件
+   */
   onRowInsertDragend?: VxeGridEvents.RowInsertDragend<D>
+  /**
+   * 用于 column-config.drag，当列开始拖拽时会触发该事件
+   */
   onColumnDragstart?: VxeGridEvents.ColumnDragstart<D>
+  /**
+   * 用于 column-config.drag，当列拖拽过程中会触发该事件
+   */
   onColumnDragover?: VxeGridEvents.ColumnDragover<D>
+  /**
+   * 用于 column-config.drag，当列拖拽结束时会触发该事件
+   */
   onColumnDragend?: VxeGridEvents.ColumnDragend<D>
+  /**
+   * 只对 isEnter=true 有效，当通过回车自动新增行之后触会发该事件
+   */
   onEnterAppendRow?: VxeGridEvents.EnterAppendRow<D>
+  /**
+   * 只对 isTab=true 有效，当通过Tab键自动新增行之后触会发该事件
+   */
   onTabAppendRow?: VxeGridEvents.TabAppendRow<D>
 
   // grid
+  /**
+   * 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
+   */
   onProxyQuery?: VxeGridEvents.ProxyQuery<D>
+  /**
+   * 只对 proxy-config.ajax.delete 配置时有效，当手动点击删除时会触发该事件
+   */
   onProxyDelete?: VxeGridEvents.ProxyDelete<D>
+  /**
+   * 只对 proxy-config.ajax.save 配置时有效，当手动点击保存时会触发该事件
+   */
   onProxySave?: VxeGridEvents.ProxySave<D>
+  /**
+   * 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+   */
   onPageChange?: VxeGridEvents.PageChange<D>
+  /**
+   * 只对 form-config 配置时有效，表单提交时会触发该事件
+   */
   onFormSubmit?: VxeGridEvents.FormSubmit<D>
+  /**
+   * 只对 form-config 配置时有效，表单提交时如果校验不通过会触发该事件
+   */
   onFormSubmitInvalid?: VxeGridEvents.FormSubmitInvalid<D>
+  /**
+   * 只对 form-config 配置时有效，表单重置时会触发该事件
+   */
   onFormReset?: VxeGridEvents.FormReset<D>
+  /**
+   * 只对 form-config 配置时有效，当折叠按钮被手动点击时会触发该事件
+   */
   onFormCollapse?: VxeGridEvents.FormCollapse<D>
+  /**
+   * 只对 toolbar.buttons 配置时有效，当左侧按钮被点击时会触发该事件
+   */
   onToolbarButtonClick?: VxeGridEvents.ToolbarButtonClick<D>
+  /**
+   * 只对 toolbar.tools 配置时有效，当右侧工具被点击时会触发该事件
+   */
   onToolbarToolClick?: VxeGridEvents.ToolbarToolClick<D>
+  /**
+   * 当最大化或还原操作被手动点击时会触发该事件
+   */
   onZoom?: VxeGridEvents.Zoom<D>
 
   /**
-   * 已废弃，请使用 onEditActivated
+   * 已废弃，使用 edit-activated
    * @deprecated
    */
   onEditActived?: VxeGridEvents.EditActivated<D>
 }
 
 export interface VxeGridListeners<D = any> {
+  /**
+   * 表格准备就绪事件
+   */
   ready?: VxeGridEvents.Ready<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（首次有效）
+   */
   initRendered?: VxeGridEvents.InitRendered<D>
+  /**
+   * 当表格渲染数据完成时会触发该事件（非首次有效）
+   */
   dataRendered?: VxeGridEvents.DataRendered<D>
+  /**
+   * 不建议使用，当表格被激活且键盘被按下开始时会触发的事件
+   */
   keydownStart?: VxeGridEvents.KeydownStart<D>
+  /**
+   * 当表格被激活且键盘被按下时会触发的事件
+   */
   keydown?: VxeGridEvents.Keydown<D>
+  /**
+   * 不建议使用，当表格被激活且键盘被按下结束时会触发的事件
+   */
   keydownEnd?: VxeGridEvents.KeydownEnd<D>
+  /**
+   * 表格粘贴时会触发该事件
+   */
   paste?: VxeGridEvents.Paste<D>
+  /**
+   * 表格复制时会触发该事件
+   */
   copy?: VxeGridEvents.Copy<D>
+  /**
+   * 表格剪切时会触发该事件
+   */
   cut?: VxeGridEvents.Cut<D>
+  /**
+   * 表格撤销时会触发该事件
+   */
   undo?: VxeGridEvents.Undo<D>
+  /**
+   * 表格重做时会触发该事件
+   */
   redo?: VxeGridEvents.Redo<D>
+  /**
+   * 当右键单击上下文菜单时 contextmenu 会触发该事件
+   */
   contextMenu?: VxeGridEvents.ContextMenu<D>
+  /**
+   * 当列被加载时会触发该事件（当需要重新计算合并规则、处理列权限等场景可能会用到）
+   */
   columnsChange?: VxeGridEvents.ColumnsChange<D>
+  /**
+   * 当数据被加载时会触发该事件（当需要重新计算表尾数据等场景可能会用到）
+   */
   dataChange?: VxeGridEvents.DataChange<D>
+  /**
+   * 当表尾数据被加载时会触发该事件
+   */
   footerDataChange?: VxeGridEvents.FooterDataChange<D>
+  /**
+   * 只对 row-config.isCurrent 有效，当前行选中状态发生变化时触发的事件
+   */
   currentRowChange?: VxeGridEvents.CurrentRowChange<D>
+  /**
+   * 只对 current-row-config.beforeSelectMethod 有效，当前列选中状态发生变化时触发的事件
+   */
   currentRowDisabled?: VxeGridEvents.CurrentRowDisabled<D>
+  /**
+   * 只对 column-config.isCurrent 有效，当手动选中列并且值发生改变时触发的事件
+   */
   currentColumnChange?: VxeGridEvents.CurrentColumnChange<D>
+  /**
+   * 只对 current-column-config.beforeSelectMethod 有效，当手动选中列并且被禁止选中时触发的事件
+   */
   currentColumnDisabled?: VxeGridEvents.CurrentColumnDisabled<D>
+  /**
+   * 只对 type=radio 有效，当手动勾选并且值发生改变时触发的事件
+   */
   radioChange?: VxeGridEvents.RadioChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选并且值发生改变时触发的事件
+   */
   checkboxChange?: VxeGridEvents.CheckboxChange<D>
+  /**
+   * 只对 type=checkbox 有效，当手动勾选全选时触发的事件
+   */
   checkboxAll?: VxeGridEvents.CheckboxAll<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择开始时会触发的事件
+   */
   checkboxRangeStart?: VxeGridEvents.CheckboxRangeStart<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择内的行数发生变化时会触发的事件
+   */
   checkboxRangeChange?: VxeGridEvents.CheckboxRangeChange<D>
+  /**
+   * 只对 checkbox-config.range 有效，当鼠标范围选择结束时会触发的事件
+   */
   checkboxRangeEnd?: VxeGridEvents.CheckboxRangeEnd<D>
+  /**
+   * 当同时按住 Shift 键勾选复选框转为范围选择时会触发的事件
+   */
   checkboxRangeSelect?: VxeGridEvents.CheckboxRangeSelect<D>
+  /**
+   * 单元格被点击时会触发该事件
+   */
   cellClick?: VxeGridEvents.CellClick<D>
+  /**
+   * 单元格被双击时会触发该事件
+   */
   cellDblclick?: VxeGridEvents.CellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，单元格被鼠标右键时触发该事件
+   */
   cellMenu?: VxeGridEvents.CellMenu<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移动到单元格时会触发该事件
+   */
   cellMouseenter?: VxeGridEvents.CellMouseenter<D>
+  /**
+   * 只对 tooltip-config 配置时有效，当鼠标移开单元格时会触发该事件
+   */
   cellMouseleave?: VxeGridEvents.CellMouseleave<D>
+  /**
+   * 表头单元格被点击时会触发该事件
+   */
   headerCellClick?: VxeGridEvents.HeaderCellClick<D>
+  /**
+   * 表头单元格被双击时会触发该事件
+   */
   headerCellDblclick?: VxeGridEvents.HeaderCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表头单元格被鼠标右键时触发该事件
+   */
   headerCellMenu?: VxeGridEvents.HeaderCellMenu<D>
+  /**
+   * 表尾单元格被点击时会触发该事件
+   */
   footerCellClick?: VxeGridEvents.FooterCellClick<D>
+  /**
+   * 表尾单元格被双击时会触发该事件
+   */
   footerCellDblclick?: VxeGridEvents.FooterCellDblclick<D>
+  /**
+   * 只对 menu-config 配置时有效，表尾单元格被鼠标右键时触发该事件
+   */
   footerCellMenu?: VxeGridEvents.FooterCellMenu<D>
+  /**
+   * 当排序条件发生变化时会触发该事件
+   */
   sortChange?: VxeGridEvents.SortChange<D>
+  /**
+   * 当用户点击清除所有排序时会触发该事件
+   */
   clearSort?: VxeGridEvents.ClearSort<D>
+  /**
+   * 当所有列排序条件都被清除空时会触发该事件
+   */
   clearAllSort?: VxeGridEvents.ClearAllSort<D>
+  /**
+   * 当筛选条件发生变化时会触发该事件
+   */
   filterChange?: VxeGridEvents.FilterChange<D>
+  /**
+   * 当用户点击清除所有筛选条件时会触发该事件
+   */
   clearFilter?: VxeGridEvents.ClearFilter<D>
+  /**
+   * 当所有列筛选条件都被清除空时会触发该事件
+   */
   clearAllFilter?: VxeGridEvents.ClearAllFilter<D>
+  /**
+   * 当筛选面板被触发时会触发该事件
+   */
   filterVisible?: VxeGridEvents.FilterVisible<D>
+  /**
+   * 已废弃，使用 column-resizable-change
+   */
   resizableChange?: VxeGridEvents.ResizableChange<D>
+  /**
+   * 当行分组展开或收起时会触发该事件
+   */
   toggleRowGroupExpand?: VxeGridEvents.ToggleRowGroupExpand<D>
+  /**
+   * 当行展开或收起时会触发该事件
+   */
   toggleRowExpand?: VxeGridEvents.ToggleRowExpand<D>
+  /**
+   * 当树节点展开或收起时会触发该事件
+   */
   toggleTreeExpand?: VxeGridEvents.ToggleTreeExpand<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   menuClick?: VxeGridEvents.MenuClick<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格编辑状态下被关闭时会触发该事件
+   */
   editClosed?: VxeGridEvents.EditClosed<D>
+  /**
+   * 只对 edit-config 配置时有效，单元格被激活编辑时会触发该事件
+   */
   editActivated?: VxeGridEvents.EditActivated<D>
+  /**
+   * 只对 edit-config 配置时有效，当单元格激活时如果是禁用状态时会触发该事件
+   */
   editDisabled?: VxeGridEvents.EditDisabled<D>
+  /**
+   * 只对 edit-rules 配置时有效，当数据校验不通过时会触发该事件
+   */
   validError?: VxeGridEvents.ValidError<D>
+  /**
+   * 表格滚动时会触发该事件
+   */
   scroll?: VxeGridEvents.Scroll<D>
+  /**
+   * 当滚动条滚动到边界时会触发该事件
+   */
   scrollBoundary?: VxeGridEvents.ScrollBoundary<D>
+  /**
+   * 在个性化列按钮被点击后会触发该事件
+   */
   custom?: VxeGridEvents.Custom<D>
+  /**
+   * 用于 custom-config，在个性化列面板被打开时会触发该事件
+   */
   customOpen?: VxeGridEvents.CustomOpen<D>
+  /**
+   * 用于 custom-config，在个性化列面板被关闭时会触发该事件
+   */
   customClose?: VxeGridEvents.CustomClose<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击取消按钮时会触发该事件
+   */
   customCancel?: VxeGridEvents.CustomCancel<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击重置按钮时会触发该事件
+   */
   customReset?: VxeGridEvents.CustomReset<D>
+  /**
+   * 用于 custom-config，在个性化列面板点击确认按钮时会触发该事件
+   */
   customConfirm?: VxeGridEvents.CustomConfirm<D>
+  /**
+   * 用于 row-config.drag，当行开始拖拽时会触发该事件
+   */
   rowDragstart?: VxeGridEvents.RowDragstart<D>
+  /**
+   * 用于 row-config.drag，当行拖拽过程中会触发该事件
+   */
   rowDragover?: VxeGridEvents.RowDragover<D>
+  /**
+   * 用于 row-config.drag，当行拖拽结束时会触发该事件
+   */
   rowDragend?: VxeGridEvents.RowDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格被移除时会触发该事件
+   */
   rowRemoveDragend?: VxeGridEvents.RowRemoveDragend<D>
+  /**
+   * 用于 row-drag-config.isCrossTableDrag，当行被跨表拖拽到新表格插入时会触发该事件
+   */
   rowInsertDragend?: VxeGridEvents.RowInsertDragend<D>
+  /**
+   * 用于 column-config.drag，当列开始拖拽时会触发该事件
+   */
   columnDragstart?: VxeGridEvents.ColumnDragstart<D>
+  /**
+   * 用于 column-config.drag，当列拖拽过程中会触发该事件
+   */
   columnDragover?: VxeGridEvents.ColumnDragover<D>
+  /**
+   * 用于 column-config.drag，当列拖拽结束时会触发该事件
+   */
   columnDragend?: VxeGridEvents.ColumnDragend<D>
+  /**
+   * 只对 isEnter=true 有效，当通过回车自动新增行之后触会发该事件
+   */
   enterAppendRow?: VxeGridEvents.EnterAppendRow<D>
+  /**
+   * 只对 isTab=true 有效，当通过Tab键自动新增行之后触会发该事件
+   */
   tabAppendRow?: VxeGridEvents.TabAppendRow<D>
 
   // grid
+  /**
+   * 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
+   */
   proxyQuery?: VxeGridEvents.ProxyQuery<D>
+  /**
+   * 只对 proxy-config.ajax.delete 配置时有效，当手动点击删除时会触发该事件
+   */
   proxyDelete?: VxeGridEvents.ProxyDelete<D>
+  /**
+   * 只对 proxy-config.ajax.save 配置时有效，当手动点击保存时会触发该事件
+   */
   proxySave?: VxeGridEvents.ProxySave<D>
+  /**
+   * 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+   */
   pageChange?: VxeGridEvents.PageChange<D>
+  /**
+   * 只对 form-config 配置时有效，表单提交时会触发该事件
+   */
   formSubmit?: VxeGridEvents.FormSubmit<D>
+  /**
+   * 只对 form-config 配置时有效，表单提交时如果校验不通过会触发该事件
+   */
   formSubmitInvalid?: VxeGridEvents.FormSubmitInvalid<D>
+  /**
+   * 只对 form-config 配置时有效，表单重置时会触发该事件
+   */
   formReset?: VxeGridEvents.FormReset<D>
+  /**
+   * 只对 form-config 配置时有效，当折叠按钮被手动点击时会触发该事件
+   */
   formCollapse?: VxeGridEvents.FormCollapse<D>
+  /**
+   * 只对 toolbar.buttons 配置时有效，当左侧按钮被点击时会后触发该事件
+   */
   toolbarButtonClick?: VxeGridEvents.ToolbarButtonClick<D>
+  /**
+   * 只对 toolbar.tools 配置时有效，当右侧工具被点击时会后触发该事件
+   */
   toolbarToolClick?: VxeGridEvents.ToolbarToolClick<D>
+  /**
+   * 当最大化或还原操作被手动点击时会后触发该事件
+   */
   zoom?: VxeGridEvents.Zoom<D>
 
   /**
-   * 已废弃，请使用 editActivated
+   * 已废弃，使用 edit-activated
    * @deprecated
    */
   editActived?: VxeGridEvents.EditActivated<D>
@@ -1189,6 +1791,7 @@ export namespace VxeGridSlotTypes {
     aggValue: number
 
     /**
+     * 内部属性，不能被使用
      * @deprecated
      * @private
      */
@@ -1234,52 +1837,52 @@ export interface VxeGridSlots<D = any> {
    */
   loading?(params: VxeGridSlotTypes.LoadingSlotParams<D>): any
   /**
-   * 自定义表单模板
+   * 表单模板
    */
   form?(params: VxeGridSlotTypes.FormSlotParams<D>): any
   /**
-   * 自定义工具栏模板
+   * 工具栏模板
    */
   toolbar?(params: VxeGridSlotTypes.ToolbarSlotParams<D>): any
   /**
-   * 自定义表格顶部模板
+   * 表格顶部模板
    */
   top?(params: VxeGridSlotTypes.TopSlotParams<D>): any
   /**
-   * 自定义表格底部模板
+   * 表格底部模板
    */
   bottom?(params: VxeGridSlotTypes.BottomSlotParams<D>): any
   /**
-   * 自定义表格左边模板
+   * 表格左边模板
    */
   left?(params: VxeGridSlotTypes.LeftSlotParams<D>): any
   /**
-   * 自定义表格边侧模板
+   * 表格右边模板
    */
   right?(params: VxeGridSlotTypes.RightSlotParams<D>): any
   /**
-   * 自定义左侧模板
+   * 左侧模板
    */
   asideLeft?(params: VxeGridSlotTypes.AsideLeftSlotParams<D>): any
   // 'aside-left'?(params: VxeGridSlotTypes.AsideLeftSlotParams<D>): any
   /**
-   * 自定义右侧模板
+   * 右侧模板
    */
   asideRight?(params: VxeGridSlotTypes.AsideRightSlotParams<D>): any
   // 'aside-right'?(params: VxeGridSlotTypes.AsideRightSlotParams<D>): any
   /**
-   * 自定义分页模板
+   * 分页模板
    */
   pager?(params: VxeGridSlotTypes.PagerSlotParams<D>): any
 
   /**
-   * 只对 row-config.drag 开启后有效，自定义行拖拽按钮图标
+   * 自定义行拖拽按钮插槽模板
    */
   rowDragIcon?(params: VxeGridSlotTypes.RowDragIconSlotParams<D>): any
   // 'row-drag-icon'?(params: VxeGridSlotTypes.RowDragIconSlotParams<D>): any
 
   /**
-   * 只对 column-config.drag 开启后有效，自定义列拖拽按钮图标
+   * 自定义列拖拽按钮插槽模板
    */
   columnDragIcon?(params: VxeGridSlotTypes.RowDragIconSlotParams<D> | VxeGridSlotTypes.ColumnDragIconSlotParams<D>): any
   // 'column-drag-icon'?(params: VxeGridSlotTypes.RowDragIconSlotParams<D> | VxeGridSlotTypes.ColumnDragIconSlotParams<D>): any

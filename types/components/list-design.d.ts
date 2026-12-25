@@ -26,15 +26,33 @@ export interface ListDesignPrivateRef {
 export interface VxeListDesignPrivateRef extends ListDesignPrivateRef {}
 
 export namespace VxeListDesignPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 设计器配置
+   */
   export type Config = null | VxeListDesignDefines.ListDesignConfig
+  /**
+   * 显示电脑端设计
+   */
   export type ShowPc = boolean
+  /**
+   * 显示移动端设计
+   */
   export type ShowMobile = boolean
   export interface ActionCodeItem {
     default?: boolean
     code: string
   }
+  /**
+   * 操作按钮列表
+   */
   export type ActionCodes = (ActionCodeItem | string)[]
   export interface FormRender {
     name?: string
@@ -42,11 +60,29 @@ export namespace VxeListDesignPropTypes {
 }
 
 export interface VxeListDesignProps {
+  /**
+   * 尺寸
+   */
   size?: VxeListDesignPropTypes.Size
+  /**
+   * 高度
+   */
   height?: VxeListDesignPropTypes.Height
+  /**
+   * 设计器配置
+   */
   config?: VxeListDesignPropTypes.Config
+  /**
+   * 显示电脑端设计
+   */
   showPc?: VxeListDesignPropTypes.ShowPc
+  /**
+   * 显示移动端设计
+   */
   showMobile?: VxeListDesignPropTypes.ShowMobile
+  /**
+   * 操作按钮列表
+   */
   actionCodes?: VxeListDesignPropTypes.ActionCodes
   formRender?: VxeListDesignPropTypes.FormRender
 }

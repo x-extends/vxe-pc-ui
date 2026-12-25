@@ -25,29 +25,65 @@ export interface VxeSplitterPrivateRef extends SplitterPrivateRef {}
 
 export namespace VxeSplitterPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 是否带有边框
+   */
   export type Border = boolean
+  /**
+   * 是否允许拖拽
+   */
   export type Resize = boolean
+  /**
+   * 面板列表
+   */
   export type Items = VxeSplitterPanelProps[]
+  /**
+   * 面板的配置项
+   */
   export interface ItemConfig {
     /**
-     * 用于左右布局，面板最小宽度
+     * 面板默认最小宽度
      */
     minWidth?: string | number
     /**
-     * 用于上下布局，面板最小高度
+     * 面板默认最小高度
      */
     minHeight?: string | number
     maxWidth?: string | number
     maxHeight?: string | number
   }
+  /**
+   * 拖动条配置项
+   */
   export interface BarConfig {
+    /**
+     * 宽度
+     */
     width?: string | number
+    /**
+     * 高度
+     */
     height?: string | number
   }
+  /**
+   * 拖拽可调整配置项
+   */
   export interface ResizeConfig {
     /**
      * 是否实时同步渲染
@@ -58,6 +94,9 @@ export namespace VxeSplitterPropTypes {
      */
     showTip?: boolean
   }
+  /**
+   * 折叠按钮配置项
+   */
   export interface ActionConfig {
     /**
      * 是否启用
@@ -80,18 +119,16 @@ export namespace VxeSplitterPropTypes {
      */
     showNextButton?: boolean
     /**
-     * 自定义展开图标
+     * 自定义展开时的按钮图标
      */
     openIcon?: string
     /**
-     * 自定义关闭图标
+     * 自定义关闭时的按钮图标
      */
     closeIcon?: string
 
     /**
      * 折叠方向
-     * 支持向前和向后折叠
-     * @deprecated
      */
     direction?: 'prev' | 'next' | '' | null
   }
@@ -136,7 +173,7 @@ export interface VxeSplitterProps {
    */
   barConfig?: VxeSplitterPropTypes.BarConfig
   /**
-   * 拖拽配置项
+   * 拖拽可调整配置项
    */
   resizeConfig?: VxeSplitterPropTypes.ResizeConfig
   /**
@@ -256,11 +293,29 @@ export type VxeSplitterEventProps = {
 }
 
 export interface VxeSplitterListeners {
+  /**
+   * 折叠按钮被双击点击时触发
+   */
   actionDblclick?: VxeSplitterEvents.ActionDblclick
+  /**
+   * 折叠按钮被点击时触发
+   */
   actionClick?: VxeSplitterEvents.ActionClick
+  /**
+   * 模板被展开或折叠时会触发该事件
+   */
   toggleExpand?: VxeSplitterEvents.ToggleExpand
+  /**
+   * 面板拖拽开始时会触发该事件
+   */
   resizeStart?: VxeSplitterEvents.ResizeStart
+  /**
+   * 面板拖拽过程中会触发该事件
+   */
   resizeDrag?: VxeSplitterEvents.ResizeDrag
+  /**
+   * 面板拖拽结束时会触发该事件
+   */
   resizeEnd?: VxeSplitterEvents.ResizeEnd
 }
 

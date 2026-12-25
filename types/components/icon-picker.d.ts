@@ -25,38 +25,79 @@ export interface IconPickerPrivateRef {
 export interface VxeIconPickerPrivateRef extends IconPickerPrivateRef {}
 
 export namespace VxeIconPickerPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | null
   export type Placeholder = string
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 附加 className
+   */
   export type ClassName = string | ((params: { $iconPicker: VxeIconPickerConstructor }) => string)
   /**
-   * 已废弃，请使用 PopupConfig.className
-   * @deprecated
+   * 不建议使用，请使用 popup-config.className
    */
   export type PopupClassName = string | ((params: { $iconPicker: VxeIconPickerConstructor }) => string)
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
   export type Option = {
     title?: string | number
     icon: string
     iconRender?: VxeIconPickerDefines.OptionIconRender
   }
+  /**
+   * 自定义图标列表
+   */
   export type Icons = VxeIconPropTypes.Name[] | Option[]
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
+  /**
+   * 是否显示图标的标题
+   */
   export type ShowIconTitle = boolean
+  /**
+   * 是否启用过滤功能
+   */
   export type Filterable = boolean
+  /**
+   * 搜索配置项
+   */
   export interface FilterConfig {
+    /**
+     * 自定义查找方法
+     */
     filterMethod?: (params: { $iconPicker: VxeIconPickerConstructor; option: VxeIconPickerDefines.IconItemObj; searchValue: string; value: ModelValue | undefined }) => boolean
   }
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   export type Placement = 'top' | 'bottom' | '' | null
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 不建议使用，请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -64,15 +105,15 @@ export namespace VxeIconPickerPropTypes {
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
     /**
-     * 是否启用元素挂载
+     * 不建议使用，请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
-     * 挂载到指定元素下
+     * 挂载到指定元素下，默认 body
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
     /**
-     * 每行显示出多少个图标，如果设置了 chunkWidth 则该参数无效
+     * 分块显示多少个图标
      */
     chunkSize?: number
     /**
@@ -83,16 +124,37 @@ export namespace VxeIconPickerPropTypes {
      * 宽度
      */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 最大高度
+     */
     maxHeight?: number | string
+    /**
+     * 不建议使用，请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 弹框容器附加 className
+     */
     className?: string | ((params: { $iconPicker: VxeIconPickerConstructor }) => string)
   }
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   export type Transfer = boolean
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
-     * 滚动条宽度
+     * 宽度
      */
     width?: number | string
     /**
@@ -104,30 +166,68 @@ export namespace VxeIconPickerPropTypes {
 
 export type VxeIconPickerProps = {
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   modelValue?: VxeIconPickerPropTypes.ModelValue
   placeholder?: VxeIconPickerPropTypes.Placeholder
+  /**
+   * 尺寸
+   */
   size?: VxeIconPickerPropTypes.Size
+  /**
+   * 附加 className
+   */
   className?: VxeIconPickerPropTypes.ClassName
   /**
-   * 已废弃，请使用 popup-config.className
-   * @deprecated
+   * 不建议使用，请使用 popup-config.className
    */
   popupClassName?: VxeIconPickerPropTypes.PopupClassName
+  /**
+   * 宽度
+   */
   width?: VxeIconPickerPropTypes.Width
+  /**
+   * 是否只读
+   */
   readonly?: VxeIconPickerPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeIconPickerPropTypes.Disabled
+  /**
+   * 自定义图标列表
+   */
   icons?: VxeIconPickerPropTypes.Icons
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeIconPickerPropTypes.Clearable
+  /**
+   * 是否显示图标的标题
+   */
   showIconTitle?: VxeIconPickerPropTypes.ShowIconTitle
+  /**
+   * 是否启用过滤功能
+   */
   filterable?: VxeIconPickerPropTypes.Filterable
+  /**
+   * 搜索配置项
+   */
   filterConfig?: VxeIconPickerPropTypes.FilterConfig
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   placement?: VxeIconPickerPropTypes.Placement
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxeIconPickerPropTypes.PopupConfig
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   transfer?: VxeIconPickerPropTypes.Transfer
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeIconPickerPropTypes.UseScrollbar
   /**

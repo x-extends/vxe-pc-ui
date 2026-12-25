@@ -23,22 +23,58 @@ export interface NoticeBarPrivateRef {
 export interface VxeNoticeBarPrivateRef extends NoticeBarPrivateRef {}
 
 export namespace VxeNoticeBarPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 自定义动画时间（例如：'15s'）
+   */
   export type Duration = string | number
+  /**
+   * 是否循环滚动
+   */
   export type Loop = boolean
   export type Content = string
+  /**
+   * 滚动速度
+   */
   export type Speed = '' | 'default' | 'fast' | 'slow'
+  /**
+   * 滚动方向
+   */
   export type Direction = '' | 'left' | 'right'
+  /**
+   * 是否垂直滚动
+   */
   export type Vertical = boolean
 }
 
 export type VxeNoticeBarProps = {
+  /**
+   * 尺寸大小
+   */
   size?: VxeNoticeBarPropTypes.Size
+  /**
+   * 自定义动画时间（例如：'15s'）
+   */
   duration?: VxeNoticeBarPropTypes.Duration
+  /**
+   * 是否循环滚动
+   */
   loop?: VxeNoticeBarPropTypes.Loop
   content?: VxeNoticeBarPropTypes.Content
+  /**
+   * 滚动速度
+   */
   speed?: VxeNoticeBarPropTypes.Speed
+  /**
+   * 滚动方向
+   */
   direction?: VxeNoticeBarPropTypes.Direction
+  /**
+   * 是否垂直滚动
+   */
   vertical?: VxeNoticeBarPropTypes.Vertical
 }
 
@@ -77,7 +113,13 @@ export type VxeNoticeBarEventProps = {
 }
 
 export interface VxeNoticeBarListeners {
+  /**
+   * 在动画滚动开始时会触发该事件
+   */
   start?: VxeNoticeBarEvents.Start
+  /**
+   * 在动画滚动结束时会触发该事件
+   */
   end?: VxeNoticeBarEvents.End
 }
 
@@ -93,8 +135,17 @@ export namespace VxeNoticeBarSlotTypes {
 }
 
 export interface VxeNoticeBarSlots {
+  /**
+   * 自定义内容插槽模板
+   */
   default?: (params: VxeNoticeBarSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义前缀模板
+   */
   prefix?: (params: VxeNoticeBarSlotTypes.PrefixSlotParams) => any
+  /**
+   * 自定义后缀模板
+   */
   suffix?: (params: VxeNoticeBarSlotTypes.SuffixSlotParams) => any
 }
 

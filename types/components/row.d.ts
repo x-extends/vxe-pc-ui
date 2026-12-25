@@ -23,17 +23,41 @@ export interface RowPrivateRef {
 export interface VxeRowPrivateRef extends RowPrivateRef {}
 
 export namespace VxeRowPropTypes {
+  /**
+   * 使用 Grid 样式布局
+   */
   export type GridLayout = boolean
+  /**
+   * 间距
+   */
   export type Gutter = string | number | (string | number)[]
+  /**
+   * 是否自动换行
+   */
   export type Wrap = boolean
+  /**
+   * 垂直布局
+   */
   export type Vertical = boolean
   export type Size = VxeComponentSizeType
 }
 
 export type VxeRowProps = {
+  /**
+   * 使用 Grid 样式布局
+   */
   gridLayout?: VxeRowPropTypes.GridLayout
+  /**
+   * 间距
+   */
   gutter?: VxeRowPropTypes.Gutter
+  /**
+   * 是否自动换行
+   */
   wrap?: VxeRowPropTypes.Wrap
+  /**
+   * 垂直布局
+   */
   vertical?: VxeRowPropTypes.Vertical
   size?: VxeRowPropTypes.Size
 }

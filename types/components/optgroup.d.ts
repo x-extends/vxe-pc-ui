@@ -24,9 +24,21 @@ export interface VxeOptgroupPrivateRef extends OptgroupPrivateRef {}
 
 export namespace VxeOptgroupPropTypes {
   export type Value = VxeOptionPropTypes.Value
+  /**
+   * 显示内容
+   */
   export type Label = VxeOptionPropTypes.Label
+  /**
+   * 是否显示
+   */
   export type Visible = VxeOptionPropTypes.Visible
+  /**
+   * 附加 className
+   */
   export type ClassName = VxeOptionPropTypes.ClassName
+  /**
+   * 是否禁用
+   */
   export type Disabled = VxeOptionPropTypes.Disabled
   export type Slots = VxeOptionPropTypes.Slots
 }
@@ -37,9 +49,12 @@ export interface VxeOptgroupProps {
    */
   label?: VxeOptgroupPropTypes.Label
   /**
-   * 是否禁用
+   * 是否显示
    */
   visible?: VxeOptgroupPropTypes.Visible
+  /**
+   * 附加 className
+   */
   className?: VxeOptgroupPropTypes.ClassName
   /**
    * 是否禁用
@@ -77,6 +92,9 @@ export namespace VxeOptgroupSlotTypes {
 }
 
 export interface VxeOptgroupSlots {
+  /**
+   * 自定义选项显示内容模板
+   */
   default?: (params: VxeOptgroupSlotTypes.DefaultSlotParams) => any
 }
 

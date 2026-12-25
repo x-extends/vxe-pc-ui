@@ -26,70 +26,148 @@ export interface ListPrivateRef {
 export interface VxeListPrivateRef extends ListPrivateRef {}
 
 export namespace VxeListPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 列表数据
+   */
   export type Data = any[]
+  /**
+   * 列表高度
+   */
   export type Height = number | string
   export type MaxHeight = number | string
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
+  /**
+   * 自动监听父元素的变化去重新计算列表（对于父元素可能存在动态变化的场景可能会用到）
+   */
   export type AutoResize = boolean
+  /**
+   * 附加 className
+   */
   export type ClassName = string | ((params: { $list: VxeListConstructor }) => string)
+  /**
+   * 自动跟随某个属性的变化去重新计算列表，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来控制显示/隐藏切换的场景可能会用到）
+   */
   export type SyncResize = boolean | string | number
 
   export type ShowSeq = boolean
+  /**
+   * 是否显示单选框
+   */
   export type ShowRadio = boolean
+  /**
+   * 绑定单选框值，支持双向同步
+   */
   export type CheckRowKey = string | number | null
+  /**
+   * 单选框配置项
+   */
   export interface RadioConfig<D = any> {
+    /**
+     * 严格模式，选中后不能取消
+     */
     strict?: boolean
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示
+     */
     visibleMethod?: (params: { $list: VxeListConstructor; row: D }) => boolean
+    /**
+     * 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中
+     */
     checkMethod?: (params: { $list: VxeListConstructor; row: D }) => boolean
+    /**
+     * 高亮选中行
+     */
     highlight?: boolean
+    /**
+     * 显示图标
+     */
     showIcon?: boolean
+    /**
+     * 触发方式
+     */
     trigger?: '' | 'default' | 'row'
   }
+  /**
+   * 绑定复选框值，支持双向同步
+   */
   export type CheckRowKeys = (string | number | null)[]
+  /**
+   * 是否显示复选框
+   */
   export type ShowCheckbox = boolean
+  /**
+   * 复选框配置项
+   */
   export interface CheckboxConfig<D = any> {
     showHeader?: boolean
     headerTitle?: string | number
+    /**
+     * 高亮勾选行
+     */
     highlight?: boolean
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示
+     */
     visibleMethod?: (params: { $list: VxeListConstructor; row: D }) => boolean
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选
+     */
     checkMethod?: (params: { $list: VxeListConstructor; row: D }) => boolean
+    /**
+     * 显示图标
+     */
     showIcon?: boolean
+    /**
+     * 触发方式
+     */
     trigger?: '' | 'default' | 'row'
   }
 
+  /**
+   * 行配置项
+   */
   export interface RowConfig<D = any> {
     /**
      * 是否需要为每一行的 VNode 设置 key 属性
      */
     useKey?: boolean
     /**
-     * 自定义行数据唯一主键的字段名（默认自动生成）
+     * 自定义行数据唯一主键的字段名
      */
     keyField?: string
     /**
-     * 显示字段
+     * 显示内容字段名
      */
     contentField?: string
     /**
-     * 每一行的高度
+     * 列表高度
      */
     height?: number | string
     /**
-     * 给每一行的附加 className
+     * 给每一行附加 className
      */
     className?: string | ((params: { row: D; $list: VxeListConstructor }) => string)
     /**
-     * 当鼠标移到每一行时，是否要高亮当前头
+     * 当鼠标移到行时，是否要高亮当前行
      */
     isHover?: boolean
     isCurrent?: boolean
+    /**
+     * 是否显示内边距
+     */
     padding?: boolean
     currentMethod?: (params: { row: D }) => boolean
   }
 
   /**
-   * 拖拽排序配置项
+   * 行拖拽配置项
    */
   export interface DragConfig<D = any> {
     /**
@@ -101,7 +179,7 @@ export namespace VxeListPropTypes {
      */
     icon?: string
     /**
-     * 是否显示拖拽按钮图标
+     * 显示触发按钮图标
      */
     showIcon?: boolean
     /**
@@ -109,7 +187,7 @@ export namespace VxeListPropTypes {
      */
     showDragTip?: boolean
     /**
-     * 触发拖拽方式
+     * 触发方式，支持默认default、行row
      */
     trigger?: 'default' | 'row' | '' | null
     /**
@@ -121,15 +199,15 @@ export namespace VxeListPropTypes {
      */
     isCrossListDrag?: boolean
     /**
-     * 是否显示拖拽动画，启用后由数据量的大小来影响渲染性能
+     * 是否显示拖拽动画
      */
     animation?: boolean
     /**
-     * 是否禁用拖拽按钮
+     * 是否禁用拖拽按钮，该返回值决定是否为拖拽按钮禁用状态
      */
     disabledMethod?(params: { $list: VxeListConstructor; row: D }): boolean
     /**
-     * 是否显示拖拽按钮
+     * 是否显示拖拽按钮，该返回值决定该行是否显示拖拽按钮
      */
     visibleMethod?(params: { $list: VxeListConstructor; row: D }): boolean
     /**
@@ -137,15 +215,18 @@ export namespace VxeListPropTypes {
      */
     tooltipMethod?(params: { $list: VxeListConstructor; row: D }): string | number | null
     /**
-     * 拖拽开始时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽
+     * 拖拽开始时，可以通过返回值是否允许拖拽
      */
     dragStartMethod?(params: VxeListDefines.RowDragstartEventParams<D>): boolean
     /**
-     * 拖拽结束时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽调整顺序
+     * 拖拽结束时，可以通过返回值是否插入目标位置
      */
     dragEndMethod?(params: Omit<VxeListDefines.RowDragendEventParams<D>, '_index'>): Promise<boolean> | boolean
   }
 
+  /**
+   * 右键菜单配置项
+   */
   export interface MenuConfig<D = any> {
     /**
      * 是否启用
@@ -161,9 +242,12 @@ export namespace VxeListPropTypes {
     visibleMethod?(params: { $list: VxeListConstructor; options: VxeContextMenuPropTypes.Options; row: D }): boolean
   }
 
+  /**
+   * 纵向滚动配置
+   */
   export interface VirtualYConfig {
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用，如果为 -1 则关闭
+     * 指定大于指定节点时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false
      */
     gt?: number
     /**
@@ -171,7 +255,7 @@ export namespace VxeListPropTypes {
      */
     oSize?: number
     /**
-     * 指定行的 className
+     * 指定行元素的选择器
      */
     sItem?: string
     /**
@@ -181,45 +265,56 @@ export namespace VxeListPropTypes {
   }
 
   /**
-   * 已被 VirtualYConfig 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-y-config
    */
   export interface ScrollY {
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用，如果为 -1 则关闭
+     * 已废弃，请使用 virtual-y-config.gt
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久
+     * 已废弃，请使用 virtual-y-config.oSize
      */
     oSize?: number
     /**
-     * 指定行的 className
+     * 已废弃，请使用 virtual-y-config.sItem
      */
     sItem?: string
     /**
-     * 是否启用
+     * 已废弃，请使用 virtual-y-config.enabled
      */
     enabled?: boolean
   }
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible'> {
     /**
      * 滚动条宽度
      */
     width?: number | string
     /**
-     * 滚动条高度
+     * 列表高度
      */
     height?: number | string
   }
 }
 
 export interface VxeListProps<D = any> {
+  /**
+   * 尺寸大小
+   */
   size?: VxeListPropTypes.Size
+  /**
+   * 列表数据
+   */
   data?: D[]
   /**
-   * 高度
+   * 列表高度
    */
   height?: VxeListPropTypes.Height
   /**
@@ -227,31 +322,64 @@ export interface VxeListProps<D = any> {
    */
   maxHeight?: VxeListPropTypes.MaxHeight
   /**
-   * 加载中
+   * 是否加载中
    */
   loading?: VxeListPropTypes.Loading
+  /**
+   * 自动监听父元素的变化去重新计算列表（对于父元素可能存在动态变化的场景可能会用到）
+   */
   autoResize?: VxeListPropTypes.AutoResize
+  /**
+   * 自动跟随某个属性的变化去重新计算列表，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来控制显示/隐藏切换的场景可能会用到）
+   */
   syncResize?: VxeListPropTypes.SyncResize
+  /**
+   * 附加 className
+   */
   className?: VxeListPropTypes.ClassName
   showSeq?: VxeListPropTypes.ShowSeq
+  /**
+   * 是否显示单选框
+   */
   showRadio?: VxeListPropTypes.ShowRadio
+  /**
+   * 绑定单选框值，支持双向同步
+   */
   checkRowKey?: VxeListPropTypes.CheckRowKey
+  /**
+   * 单选框配置项
+   */
   radioConfig?: VxeListPropTypes.RadioConfig
+  /**
+   * 是否显示复选框
+   */
   showCheckbox?: VxeListPropTypes.ShowCheckbox
+  /**
+   * 绑定复选框值，支持双向同步
+   */
   checkRowKeys?: VxeListPropTypes.CheckRowKeys
+  /**
+   * 复选框配置项
+   */
   checkboxConfig?: VxeListPropTypes.CheckboxConfig
+  /**
+   * 行配置项
+   */
   rowConfig?: VxeListPropTypes.RowConfig
+  /**
+   * 行拖拽配置项
+   */
   dragConfig?: VxeListPropTypes.DragConfig
   /**
    * 右键菜单配置项
    */
   menuConfig?: VxeListPropTypes.MenuConfig
   /**
-   * 纵向虚拟滚动配置
+   * 纵向滚动配置
    */
   virtualYConfig?: VxeListPropTypes.VirtualYConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeListPropTypes.UseScrollbar
   /**
@@ -260,8 +388,7 @@ export interface VxeListProps<D = any> {
   scrollbarConfig?: VxeListPropTypes.ScrollbarConfig
 
   /**
-   * 已废弃，被 virtual-y-config 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-y-config
    */
   scrollY?: VxeListPropTypes.ScrollY
 }
@@ -542,22 +669,32 @@ export interface VxeListMethods<D = any> extends ListMethods<D> {}
 
 export interface ListPrivateMethods<D = any> {
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossListRowDragInsertEvent(evnt: DragEvent): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossListRowDragCancelEvent(evnt: DragEvent): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossListRowDragFinishEvent(evnt: DragEvent): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossListRowDragoverEmptyEvent(evnt: DragEvent): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   hideCrossListRowDropClearStatus(): void
@@ -629,12 +766,33 @@ export type VxeListEventProps<D = any> = {
 }
 
 export interface VxeListListeners<D = any> {
+  /**
+   * 当点击行时会触发该事件
+   */
   rowClick?: VxeListEvents.RowClick<D>
+  /**
+   * 当双击行时会触发该事件
+   */
   rowDblclick?: VxeListEvents.RowDblclick<D>
+  /**
+   * 列表滚动时会触发该事件
+   */
   scroll?: VxeListEvents.Scroll
+  /**
+   * 用于 drag-config，当行开始拖拽时会触发该事件
+   */
   rowDragstart?: VxeListEvents.RowDragstart<D>
+  /**
+   * 用于 drag-config，当行拖拽过程中会触发该事件
+   */
   rowDragover?: VxeListEvents.RowDragover<D>
+  /**
+   * 用于 drag-config，当行拖拽结束时会触发该事件
+   */
   rowDragend?: VxeListEvents.RowDragend<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   menuClick?: VxeListEvents.MenuClick<D>
 }
 
@@ -667,11 +825,29 @@ export namespace VxeListSlotTypes {
 }
 
 export interface VxeListSlots {
+  /**
+   * 自定义列表内容插槽模板
+   */
   default?: (params: VxeListSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义顶部插槽模板
+   */
   header?: (params: VxeListSlotTypes.HeaderSlotParams) => any
+  /**
+   * 自定义底部插槽模板
+   */
   footer?: (params: VxeListSlotTypes.FooterSlotParams) => any
+  /**
+   * 自定义行内容插槽模板
+   */
   content?: (params: VxeListSlotTypes.ContentSlotParams) => any
+  /**
+   * 自定义内容右侧模板
+   */
   extra?: (params: VxeListSlotTypes.ExtraSlotParams) => any
+  /**
+   * 自定义拖拽提示模板
+   */
   dragTip?: (params: VxeListSlotTypes.DragTipSlotParams) => any
   'drag-tip'?: (params: VxeListSlotTypes.DragTipSlotParams) => any
 }

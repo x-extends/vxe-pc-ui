@@ -23,12 +23,24 @@ export interface LayoutFooterPrivateRef {
 export interface VxeLayoutFooterPrivateRef extends LayoutFooterPrivateRef {}
 
 export namespace VxeLayoutFooterPropTypes {
+  /**
+   * 固定在底部
+   */
   export type Fixed = boolean
+  /**
+   * 对齐方式
+   */
   export type Align = VxeComponentAlignType
 }
 
 export interface VxeLayoutFooterProps {
+  /**
+   * 固定在底部
+   */
   fixed?: VxeLayoutFooterPropTypes.Fixed
+  /**
+   * 对齐方式
+   */
   align?: VxeLayoutFooterPropTypes.Align
 }
 

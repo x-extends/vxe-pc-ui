@@ -22,12 +22,24 @@ export interface TimelineItemPrivateRef {
 export interface VxeTimelineItemPrivateRef extends TimelineItemPrivateRef {}
 
 export namespace VxeTimelineItemPropTypes {
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 内容
+   */
   export type Content = string | number
 }
 
 export interface VxeTimelineItemProps {
+  /**
+   * 标题
+   */
   title?: VxeTimelineItemPropTypes.Title
+  /**
+   * 内容
+   */
   content?: VxeTimelineItemPropTypes.Content
 }
 

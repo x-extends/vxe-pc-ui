@@ -4,7 +4,7 @@ import { VxeComponentSlotType } from '@vxe-ui/core'
 import type { VxeGlobalRendererHandles } from '../../../types'
 
 export function getOnName(type: string) {
-  return 'on' + type.substring(0, 1).toLocaleUpperCase() + type.substring(1)
+  return 'on' + type.substring(0, 1).toUpperCase() + type.substring(1)
 }
 
 export function getModelEvent(renderOpts: VxeGlobalRendererHandles.RenderOptions) {

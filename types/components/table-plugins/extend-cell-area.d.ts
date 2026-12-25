@@ -81,107 +81,128 @@ export interface VxeTableExtendCellAreaMethods<D = any> {
 
 export interface VxeTableExtendCellAreaPrivateMethods<D = any> {
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleKdClAreaEvent(evnt: KeyboardEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleHeadCellAreaMouseDnEvent(evnt: MouseEvent, params: VxeTableDefines.HeaderCellClickEventParams<D>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerClAaMnEvent(evnt: MouseEvent, params: VxeTableDefines.CellClickEventParams<D>): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterEvent(evnt: Event, params: VxeTableDefines.FilterChangeEventParams<D>): any
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleSortEvent(evnt: Event, params: VxeTableDefines.SortChangeEventParams<D>): any
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRecalculateCellAreaEvent(): any
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCyClAreaEvent(evnt: ClipboardEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handlePeClAreaEvent(evnt: ClipboardEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCutCellAreaEvent(evnt: ClipboardEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColResizeCellAreaEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColResizeDblclickCellAreaEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowResizeCellAreaEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleRowResizeDblclickCellAreaEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCellAreaExtendMousedownEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCellAreaExtendDblclickEvent(evnt: MouseEvent, params: any): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCopyCellAreaEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerCutCellAreaEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerPasteCellAreaEvent(evnt: MouseEvent): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerFnrOpenEvent(evnt: MouseEvent, tab: 'find' | 'replace'): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getCellAreaPushStackObj(stackObj: VxeTableDefines.HistoryStackObj): VxeTableDefines.HistoryStackObj
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCellAreaSnapshotStackData(stackObj: VxeTableDefines.HistoryStackObj): void

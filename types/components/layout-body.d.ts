@@ -26,12 +26,33 @@ export interface LayoutBodyPrivateRef {
 export interface VxeLayoutBodyPrivateRef extends LayoutBodyPrivateRef {}
 
 export namespace VxeLayoutBodyPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 加载中
+   */
   export type Loading = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
+  /**
+   * 是否显示回到顶部按钮
+   */
   export type ShowBacktop = boolean
+  /**
+   * 回到顶部配置项
+   */
   export interface BacktopConfig extends Omit<VxeBacktopProps, 'target'> {}
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
      * 滚动条宽度
@@ -44,16 +65,28 @@ export namespace VxeLayoutBodyPropTypes {
   }
 }
 export interface VxeLayoutBodyProps {
+  /**
+   * 尺寸
+   */
   size?: VxeLayoutBodyPropTypes.Size
   /**
    * 加载中
    */
   loading?: VxeLayoutBodyPropTypes.Loading
+  /**
+   * 显示边距
+   */
   padding?: VxeLayoutBodyPropTypes.Padding
+  /**
+   * 是否显示回到顶部按钮
+   */
   showBacktop?: VxeLayoutBodyPropTypes.ShowBacktop
+  /**
+   * 回到顶部配置项
+   */
   backtopConfig?: VxeLayoutBodyPropTypes.BacktopConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeLayoutBodyPropTypes.UseScrollbar
   /**
@@ -99,9 +132,18 @@ export namespace VxeLayoutBodySlotTypes {
 
 export interface VxeLayoutBodySlots {
   default: (params: VxeLayoutBodySlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义回到顶部内容模板
+   */
   backtop: (params: VxeLayoutBodySlotTypes.BacktopSlotParams) => any
+  /**
+   * 自定义回到顶部顶部模板
+   */
   backtopTop: (params: VxeLayoutBodySlotTypes.BacktopTopSlotParams) => any
   'backtop-top': (params: VxeLayoutBodySlotTypes.BacktopTopSlotParams) => any
+  /**
+   * 自定义回到顶部底部模板
+   */
   backtopBottom: (params: VxeLayoutBodySlotTypes.BacktopBottomSlotParams) => any
   'backtop-bottom': (params: VxeLayoutBodySlotTypes.BacktopBottomSlotParams) => any
 }

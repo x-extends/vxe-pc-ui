@@ -24,22 +24,52 @@ export interface TimelinePrivateRef {
 export interface VxeTimelinePrivateRef extends TimelinePrivateRef {}
 
 export namespace VxeTimelinePropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 是否逆序排序
+   */
   export type Reverse = boolean
+  /**
+   * 是否垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 选项属性参数配置
+   */
   export interface OptionProps {
     title?: string
     content?: string
   }
   type Option = Record<string, any>
+  /**
+   * 配置列表
+   */
   export type Options = Option[]
 }
 
 export interface VxeTimelineProps {
+  /**
+   * 尺寸大小
+   */
   size?: VxeTimelinePropTypes.Size
+  /**
+   * 配置列表
+   */
   options?: VxeTimelinePropTypes.Options
+  /**
+   * 是否逆序排序
+   */
   reverse?: VxeTimelinePropTypes.Reverse
+  /**
+   * 是否垂直布局
+   */
   vertical?: VxeTimelinePropTypes.Vertical
+  /**
+   * 选项属性参数配置
+   */
   optionProps?: VxeTimelinePropTypes.OptionProps
 }
 
@@ -95,7 +125,13 @@ export namespace VxeTimelineSlotTypes {
 
 export interface VxeTimelineSlots {
   default?: (params: Record<string, any>) => any
+  /**
+   * 自定义标题插槽模板
+   */
   title?: (params: VxeTimelineSlotTypes.TitleSlotParams) => any
+  /**
+   * 自定义内容插槽模板
+   */
   content?: (params: VxeTimelineSlotTypes.ContentSlotParams) => any
 }
 

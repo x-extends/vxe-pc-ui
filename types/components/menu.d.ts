@@ -27,15 +27,42 @@ export interface MenuPrivateRef {
 export interface VxeMenuPrivateRef extends MenuPrivateRef {}
 
 export namespace VxeMenuPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | null
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 加载中
+   */
   export type Loading = boolean
   export type Border = boolean | 'first' | 'first-group' | 'group' | 'all'
+  /**
+   * 手风琴效果，单一展开模式
+   */
   export type Accordion = boolean
+  /**
+   * 属性配置
+   */
   export interface OptionProps {
+    /**
+     * 自定义唯一标识字段名
+     */
     name?: string
+    /**
+     * 自定义标题字段名
+     */
     title?: string
+    /**
+     * 自定义图标字段名
+     */
     icon?: string
+    /**
+     * 自定义子菜单字段名
+     */
     children?: string
     linkUrl?: string
     linkTarget?: string
@@ -61,11 +88,26 @@ export namespace VxeMenuPropTypes {
     [key: string]: any
   }
 
+  /**
+   * 是否折叠
+   */
   export type Collapsed = boolean
   export type CollapseFixed = boolean
+  /**
+   * 默认展开全部
+   */
   export type ExpandAll = boolean
+  /**
+   * 默认展开指定菜单项（只会在初始化时被触发一次）
+   */
   export type ExpandKeys = (string | number)[]
+  /**
+   * 菜单配置
+   */
   export type Options = MenuOption[]
+  /**
+   * 右键菜单配置项
+   */
   export interface MenuConfig {
     /**
      * 是否启用
@@ -80,8 +122,17 @@ export namespace VxeMenuPropTypes {
      */
     visibleMethod?(params: { $menu: VxeMenuConstructor; options: VxeContextMenuPropTypes.Options; currentMenu: VxeMenuDefines.MenuItem; currentOption: VxeMenuPropTypes.MenuOption }): boolean
   }
+  /**
+   * 挂载到指定元素下，默认 body
+   */
   export type AppendTo = string | HTMLElement | ((params: {}) => string | HTMLElement)
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
      * 滚动条宽度
@@ -95,26 +146,50 @@ export namespace VxeMenuPropTypes {
 }
 
 export interface VxeMenuProps {
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeMenuPropTypes.ModelValue
+  /**
+   * 尺寸大小
+   */
   size?: VxeMenuPropTypes.Size
+  /**
+   * 加载中
+   */
   loading?: VxeMenuPropTypes.Loading
   border?: VxeMenuPropTypes.Border
+  /**
+   * 手风琴效果，单一展开模式
+   */
   accordion?: VxeMenuPropTypes.Accordion
+  /**
+   * 属性配置
+   */
   optionProps?: VxeMenuPropTypes.OptionProps
+  /**
+   * 是否折叠
+   */
   collapsed?: VxeMenuPropTypes.Collapsed
   collapseFixed?: VxeMenuPropTypes.CollapseFixed
   /**
-   * 默认展开所有菜单项（只会在初始化时被触发一次）
+   * 默认展开全部
    */
   expandAll?: VxeMenuPropTypes.ExpandAll
   /**
    * 默认展开指定菜单项（只会在初始化时被触发一次）
    */
   expandKeys?: VxeMenuPropTypes.ExpandKeys
+  /**
+   * 菜单配置
+   */
   options?: VxeMenuPropTypes.Options
+  /**
+   * 右键菜单配置项
+   */
   menuConfig?: VxeMenuPropTypes.MenuConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeMenuPropTypes.UseScrollbar
   /**
@@ -122,7 +197,7 @@ export interface VxeMenuProps {
    */
   scrollbarConfig?: VxeMenuPropTypes.ScrollbarConfig
   /**
-   * 挂载到指定元素下
+   * 挂载到指定元素下，默认 body
    */
   appendTo?: VxeMenuPropTypes.AppendTo
 }
@@ -226,8 +301,14 @@ export type VxeMenuEventProps = {
 
 export interface VxeMenuListeners {
   'update:modelValue'?: VxeMenuEvents.UpdateModelValue
+  /**
+   * 在单击菜单时触发该事件
+   */
   click?: VxeMenuEvents.Click
   optioMenu?: VxeMenuEvents.OptionMenu
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   menuClick?: VxeMenuEvents.MenuClick
 }
 
@@ -274,9 +355,18 @@ export interface VxeMenuSlots {
    */
   'option-title'?: (params: VxeMenuSlotTypes.TitleSlotParams) => any
 
+  /**
+   * 自定义菜单项模板
+   */
   option?: (params: VxeMenuSlotTypes.TitleSlotParams) => any
 
+  /**
+   * 自定义头部模板
+   */
   header?: (params: VxeMenuSlotTypes.HeaderSlotParams) => any
+  /**
+   * 窗口底部的模板
+   */
   footer?: (params: VxeMenuSlotTypes.FooterSlotParams) => any
 }
 

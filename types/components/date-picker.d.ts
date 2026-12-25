@@ -28,55 +28,123 @@ export interface VxeDatePickerPrivateRef extends DatePickerPrivateRef {}
 
 export namespace VxeDatePickerPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | Date | null
   export type ClassName = string
   export type InputClassName = string
+  /**
+   * 宽度
+   */
   export type Width = string | number
   export type Immediate = boolean
   export type Name = string
+  /**
+   * 类型
+   */
   export type Type = VxeDatePanelPropTypes.Type
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
   /**
-   * 已废弃，请使用 PopupConfig.zIndex
-   * @deprecated
+   * 请使用 popup-config.placement
    */
   export type ZIndex = number
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
+  /**
+   * 限制选择数量
+   */
   export type LimitCount = string | number
   export type AutoComplete = string
   export type Form = string
+  /**
+   * 限制起始日期
+   */
   export type StartDate = string | number | Date
+  /**
+   * 限制结束日期
+   */
   export type EndDate = string | number | Date
+  /**
+   * 设置日期面板的默认日期
+   */
   export type DefaultDate = string | number | Date
+  /**
+   * 设置日期面板的默认时间
+   */
   export type DefaultTime = string | number | Date
+  /**
+   * 设置日期面板的最小可选日期
+   */
   export type MinDate = string | number | Date
+  /**
+   * 设置日期面板的最大可选日期
+   */
   export type MaxDate = string | number | Date
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 自定义显示的日期格式
+   */
   export type LabelFormat = string
+  /**
+   * 自定义绑定值的返回格式
+   */
   export type ValueFormat = string
+  /**
+   * 只对 time,datetime 有效，自定义显示时间的格式
+   */
   export type TimeFormat = string
+  /**
+   * 自定义解析
+   */
   export type ParseInputMethod = (params: { $datePicker: VxeDatePickerConstructor; inputValue: string; type: VxeDatePanelPropTypes.Type; valueFormat: string }) => Date | null | undefined | void
+  /**
+   * 是否允许输入
+   */
   export type Editable = boolean
+  /**
+   * 节假日渲染，该方法用于返回对应日期显示的节日
+   */
   export type FestivalMethod = VxeDatePanelPropTypes.FestivalMethod
+  /**
+   * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
+   */
   export type DisabledMethod = VxeDatePanelPropTypes.DisabledMethod
   export type AutoClose = boolean
   export type PrefixIcon = string
   export type SuffixIcon = string
+  /**
+   * 掩码输入配置项
+   */
   export interface MaskedConfig {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 只对 enabled 启用后有效，是否启用方向键操作
+     * 是否启用方向键操作
      */
     isArrow?: boolean
     /**
-     * 只对 enabled 启用后有效，是否启用输入掩码
+     * 是否启用输入掩码
      */
     isMasked?: boolean
     /**
@@ -94,26 +162,34 @@ export namespace VxeDatePickerPropTypes {
    */
   export type Placement = 'top' | 'bottom' | '' | null
   /**
-   * 已废弃，请使用 PopupConfig.transfer
-   * @deprecated
+   * 不建议使用，请使用 popup-config.transfer
    */
   export type Transfer = boolean
+  /**
+   * 是否显示重置按钮
+   */
   export type ShowClearButton = boolean | null
+  /**
+   * 是否显示取消按钮
+   */
   export type ShowConfirmButton = boolean | null
 
   export interface TimeConfig extends VxeDatePanelPropTypes.TimeConfig {}
 
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 设置弹出面板方向
+     * 固定显示下拉面板的方向
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -121,81 +197,186 @@ export namespace VxeDatePickerPropTypes {
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
     /**
-     * 是否启用元素挂载
+     * 不建议使用，请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
-     * 挂载到指定元素下
+     * 挂载到指定元素下，默认 body
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 宽度
+     */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 弹框容器附加 className
+     */
     className?: string | ((params: { $datePicker: VxeDatePickerConstructor }) => string)
   }
+  /**
+   * 快捷按钮配置项
+   */
   export interface ShortcutConfig {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
+    /**
+     * 显示位置
+     */
     position?: 'top' | 'bottom' | 'left' | 'right' | 'header' | 'footer' | null
+    /**
+     * 按钮对齐方式
+     */
     align?: VxeButtonGroupPropTypes.Align
+    /**
+     * 按钮模式
+     */
     mode?: VxeButtonGroupPropTypes.Mode
+    /**
+     * 按钮列表
+     */
     options?: VxeDatePickerDefines.ShortcutOption[]
     /**
-     * 点击按钮后自动关闭弹窗面板
+     * 快捷按钮选择后是否关闭日期面板
      */
     autoClose?: boolean
+    /**
+     * 所有按钮点击的处理方法
+     */
     clickMethod?: (params: VxeDatePickerDefines.ShortcutClickParams) => void
   }
 }
 
 export interface VxeDatePickerProps {
   size?: VxeDatePickerPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeDatePickerPropTypes.ModelValue
   className?: VxeDatePickerPropTypes.ClassName
   inputClassName?: VxeDatePickerPropTypes.InputClassName
+  /**
+   * 宽度
+   */
   width?: VxeDatePickerPropTypes.Width
   immediate?: VxeDatePickerPropTypes.Immediate
   name?: VxeDatePickerPropTypes.Name
+  /**
+   * 类型
+   */
   type?: VxeDatePickerPropTypes.Type
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeDatePickerPropTypes.Clearable
+  /**
+   * 请使用 popup-config.placement
+   */
   zIndex?: VxeDatePickerPropTypes.ZIndex
+  /**
+   * 是否只读
+   */
   readonly?: VxeDatePickerPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeDatePickerPropTypes.Disabled
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeDatePickerPropTypes.Placeholder
+  /**
+   * 是否多选
+   */
   multiple?: VxeDatePickerPropTypes.Multiple
+  /**
+   * 限制选择数量
+   */
   limitCount?: VxeDatePickerPropTypes.LimitCount
   autoComplete?: VxeDatePickerPropTypes.AutoComplete
   form?: VxeDatePickerPropTypes.Form
 
   /**
-   * 日期面板的起始周为星期几
+   * 限制起始日期
    */
   startDate?: VxeDatePickerPropTypes.StartDate
+  /**
+   * 限制结束日期
+   */
   endDate?: VxeDatePickerPropTypes.EndDate
+  /**
+   * 设置日期面板的默认日期
+   */
   defaultDate?: VxeDatePickerPropTypes.DefaultDate
+  /**
+   * 设置日期面板的默认时间
+   */
   defaultTime?: VxeDatePickerPropTypes.DefaultTime
+  /**
+   * 设置日期面板的最小可选日期
+   */
   minDate?: VxeDatePickerPropTypes.MinDate
+  /**
+   * 设置日期面板的最大可选日期
+   */
   maxDate?: VxeDatePickerPropTypes.MaxDate
 
   startDay?: VxeDatePickerPropTypes.StartDay
+  /**
+   * 自定义显示的日期格式
+   */
   labelFormat?: VxeDatePickerPropTypes.LabelFormat
+  /**
+   * 自定义绑定值的返回格式
+   */
   valueFormat?: VxeDatePickerPropTypes.ValueFormat
+  /**
+   * 只对 time,datetime 有效，自定义显示时间的格式
+   */
   timeFormat?: VxeDatePickerPropTypes.TimeFormat
   /**
-   * 自定义解析方法，用于手动输入日期
+   * 自定义解析
    */
   parseInputMethod?: VxeDatePickerPropTypes.ParseInputMethod
+  /**
+   * 是否允许输入
+   */
   editable?: VxeDatePickerPropTypes.Editable
+  /**
+   * 节假日渲染，该方法用于返回对应日期显示的节日
+   */
   festivalMethod?: VxeDatePickerPropTypes.FestivalMethod
+  /**
+   * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
+   */
   disabledMethod?: VxeDatePickerPropTypes.DisabledMethod
 
   timeConfig?: VxeDatePickerPropTypes.TimeConfig
 
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxeDatePickerPropTypes.PopupConfig
+  /**
+   * 快捷按钮配置项
+   */
   shortcutConfig?: VxeDatePickerPropTypes.ShortcutConfig
   /**
    * 只对 type=date,week,month,quarter,year 有效，选择完日期后自动关闭
    */
   autoClose?: VxeDatePickerPropTypes.AutoClose
+  /**
+   * 掩码输入配置项
+   */
   maskedConfig?: VxeDatePickerPropTypes.MaskedConfig
 
   /**
@@ -211,12 +392,17 @@ export interface VxeDatePickerProps {
    */
   placement?: VxeDatePickerPropTypes.Placement
   /**
-   * 已废弃，请使用 popupConfig.transfer
-   * @deprecated
+   * 不建议使用，请使用 popup-config.transfer
    */
   transfer?: VxeDatePickerPropTypes.Transfer
 
+  /**
+   * 是否显示重置按钮
+   */
   showClearButton?: VxeDatePickerPropTypes.ShowClearButton
+  /**
+   * 是否显示取消按钮
+   */
   showConfirmButton?: VxeDatePickerPropTypes.ShowConfirmButton
 }
 
@@ -326,8 +512,17 @@ export type VxeDatePickerEventProps = {
 export interface VxeDatePickerListeners {
   'update:modelValue'?: VxeDatePickerEvents.UpdateModelValue
   input?: VxeDatePickerEvents.Input
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeDatePickerEvents.Change
+  /**
+   * 在点击清除按钮时触发该事件
+   */
   clear?: VxeDatePickerEvents.Clear
+  /**
+   * 点击确定按钮时会触发该事件
+   */
   confirm?: VxeDatePickerEvents.Confirm
   shortcutClick?: VxeDatePickerEvents.ShortcutClick
 }
@@ -347,13 +542,37 @@ export namespace VxeDatePickerSlotTypes {
 
 export interface VxeDatePickerSlots {
   default?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义前缀图标插槽模板
+   */
   prefix?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义后缀图标插槽模板
+   */
   suffix?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义头部插槽模板
+   */
   header?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义尾部插槽模板
+   */
   footer?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义顶部插槽模板
+   */
   top?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义底部插槽模板
+   */
   bottom?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义左侧插槽模板
+   */
   left?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义右侧插槽模板
+   */
   right?: (params: VxeDatePickerSlotTypes.DefaultSlotParams) => any
 }
 

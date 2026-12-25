@@ -23,38 +23,104 @@ export interface SegmentedPrivateRef {
 export interface VxeSegmentedPrivateRef extends SegmentedPrivateRef {}
 
 export namespace VxeSegmentedPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = undefined | null | string | number
   export type Size = VxeComponentSizeType
+  /**
+   * 渲染类型
+   */
   export type Type = null | '' | 'default' | 'round' | 'inside'
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
   export interface Option {
+    /**
+     * v-model 绑定值
+     */
     value: string | number
     label: string | number
+    /**
+     * 是否禁用
+     */
     disabled?: boolean
+    /**
+     * 宽度
+     */
     width?: string | number
     icon?: string
     [key: string]: any
   }
+  /**
+   * 配置列表
+   */
   export type Options = Option[]
+  /**
+   * 选项配置
+   */
   export interface OptionConfig {
+    /**
+     * 宽度
+     */
     width?: string | number
   }
 }
 
 export interface VxeSegmentedProps {
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeSegmentedPropTypes.ModelValue
   size?: VxeSegmentedPropTypes.Size
+  /**
+   * 渲染类型
+   */
   type?: VxeSegmentedPropTypes.Type
+  /**
+   * 是否禁用
+   */
   disabled?: VxeSegmentedPropTypes.Disabled
+  /**
+   * 原生 name 属性
+   */
   name?: VxeSegmentedPropTypes.Name
+  /**
+   * 宽度
+   */
   width?: VxeSegmentedPropTypes.Width
+  /**
+   * 高度
+   */
   height?: VxeSegmentedPropTypes.Height
+  /**
+   * 状态颜色
+   */
   status?: VxeSegmentedPropTypes.Status
+  /**
+   * 配置列表
+   */
   options?: VxeSegmentedPropTypes.Options
+  /**
+   * 选项配置
+   */
   optionConfig?: VxeSegmentedPropTypes.OptionConfig
 }
 
@@ -97,6 +163,9 @@ export type VxeSegmentedEventProps = {
 
 export interface VxeSegmentedListeners {
   'update:modelValue'?: VxeSegmentedEvents.UpdateModelValue
+  /**
+   * 值改变时触发该事件
+   */
   change?: VxeSegmentedEvents.Change
 }
 
@@ -112,6 +181,9 @@ export namespace VxeSegmentedSlotTypes {
 }
 
 export interface VxeSegmentedSlots {
+  /**
+   * 显示的内容
+   */
   default?: (params: VxeSegmentedSlotTypes.DefaultSlotParams) => any
 }
 

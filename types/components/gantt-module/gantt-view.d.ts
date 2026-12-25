@@ -125,58 +125,86 @@ export interface GanttViewPrivateComputed {
 
 export interface VxeGanttViewPrivateMethods {
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateStyle(): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateCurrentRow(row?: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateHoverRow(row?: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleLazyRecalculate(): Promise<void>
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleSyncScrollTop(params: { scrollTop: number }): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerHeaderScrollEvent(evnt: Event): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerBodyScrollEvent(evnt: Event): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   // triggerFooterScrollEvent(evnt: Event): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerVirtualScrollXEvent(evnt: Event): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerVirtualScrollYEvent(evnt: Event): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateSXSpace(): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateSYSpace(): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleUpdateSYStatus(scrollYLoad: boolean): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateScrollbar(): void

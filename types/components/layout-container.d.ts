@@ -23,14 +23,26 @@ export interface LayoutContainerPrivateRef {
 export interface VxeLayoutContainerPrivateRef extends LayoutContainerPrivateRef {}
 
 export namespace VxeLayoutContainerPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
 }
 
 export interface VxeLayoutContainerProps {
+  /**
+   * 尺寸
+   */
   size?: VxeLayoutContainerPropTypes.Size
   useScrollbar?: VxeLayoutContainerPropTypes.UseScrollbar
+  /**
+   * 使用垂直布局
+   */
   vertical?: VxeLayoutContainerPropTypes.Vertical
 }
 

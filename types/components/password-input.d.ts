@@ -24,23 +24,59 @@ export interface VxePasswordInputPrivateRef extends PasswordInputPrivateRef {}
 
 export namespace VxePasswordInputPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | null
   export type Immediate = boolean
   export type ClassName = string
   export type InputClassName = string
+  /**
+   * 宽度
+   */
   export type Width = string | number
   export type Name = string
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
   export type MaxLength = string | number
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
+  /**
+   * 在上方显示浮动标签
+   */
   export type FloatContent = string
+  /**
+   * 对齐方式
+   */
   export type FloatAlign = VxeComponentAlignType
   export type AutoComplete = string
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 后缀图标
+   */
   export type SuffixIcon = string
+  /**
+   * 是否显示控制按钮
+   */
   export type Controls = boolean
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   export type Editable = boolean
   /**
    * 请使用 AutoComplete
@@ -51,6 +87,9 @@ export namespace VxePasswordInputPropTypes {
 
 export interface VxePasswordInputProps {
   size?: VxePasswordInputPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxePasswordInputPropTypes.ModelValue
   immediate?: VxePasswordInputPropTypes.Immediate
   className?: VxePasswordInputPropTypes.ClassName
@@ -60,17 +99,47 @@ export interface VxePasswordInputProps {
    */
   width?: VxePasswordInputPropTypes.Width
   name?: VxePasswordInputPropTypes.Name
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxePasswordInputPropTypes.Clearable
+  /**
+   * 是否只读
+   */
   readonly?: VxePasswordInputPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxePasswordInputPropTypes.Disabled
   maxLength?: VxePasswordInputPropTypes.MaxLength
   autoComplete?: VxePasswordInputPropTypes.AutoComplete
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxePasswordInputPropTypes.Placeholder
+  /**
+   * 在上方显示浮动标签
+   */
   floatContent?: VxePasswordInputPropTypes.FloatContent
+  /**
+   * 对齐方式
+   */
   floatAlign?: VxePasswordInputPropTypes.FloatAlign
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxePasswordInputPropTypes.PrefixIcon
+  /**
+   * 后缀图标
+   */
   suffixIcon?: VxePasswordInputPropTypes.SuffixIcon
+  /**
+   * 是否显示控制按钮
+   */
   controls?: VxePasswordInputPropTypes.Controls
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   editable?: VxePasswordInputPropTypes.Editable
   /**
    * 请使用 AutoComplete
@@ -134,7 +203,13 @@ export namespace VxePasswordInputSlotTypes {
 
 export interface VxePasswordInputSlots {
   default?: (params: VxePasswordInputSlotTypes.DefaultSlotParams) => any
+  /**
+   * 前缀图标模板
+   */
   prefix: (params: VxePasswordInputSlotTypes.DefaultSlotParams) => any
+  /**
+   * 后缀图标模板
+   */
   suffix: (params: VxePasswordInputSlotTypes.DefaultSlotParams) => any
   float: (params: VxePasswordInputSlotTypes.DefaultSlotParams) => any
 }

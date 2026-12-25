@@ -212,6 +212,8 @@ export interface TableEditMethods<D = any> {
 
 export interface TableEditPrivateMethods<D = any> {
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleEdit(
@@ -232,10 +234,14 @@ export interface TableEditPrivateMethods<D = any> {
     }
   ): Promise<any>
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleClearEdit(evnt: Event | null, row?: any): Promise<any>
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCellFocus(
@@ -247,6 +253,8 @@ export interface TableEditPrivateMethods<D = any> {
     }
   ): HTMLInputElement | null
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFocus(
@@ -259,6 +267,8 @@ export interface TableEditPrivateMethods<D = any> {
     evnt?: Event | null
   ): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleSelected(
@@ -276,13 +286,16 @@ export interface TableEditPrivateMethods<D = any> {
     evnt: Event | null
   ): Promise<any>
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   addCellSelectedClass(): void
 
   /**
-   * @private
+   * 内部属性，不能被使用
    * @deprecated
+   * @private
    */
   handleActived(params: any, evnt?: any): Promise<any>
 }

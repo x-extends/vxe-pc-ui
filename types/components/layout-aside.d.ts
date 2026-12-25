@@ -24,22 +24,49 @@ export interface LayoutAsidePrivateRef {
 export interface VxeLayoutAsidePrivateRef extends LayoutAsidePrivateRef {}
 
 export namespace VxeLayoutAsidePropTypes {
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 是否折叠
+   */
   export type Collapsed = boolean
+  /**
+   * 折叠的宽度
+   */
   export type CollapseWidth = string | number
+  /**
+   * 加载中
+   */
   export type Loading = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 折叠配置项
+   */
   export interface CollapseConfig {
     /**
-     * 是否显示折叠动画
+     * 是否启用动画
      */
     animation?: boolean
   }
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
-     * 滚动条宽度
+     * 宽度
      */
     width?: number | string
     /**
@@ -59,7 +86,7 @@ export interface VxeLayoutAsideProps {
    */
   collapsed?: VxeLayoutAsidePropTypes.Collapsed
   /**
-   * 折叠后宽度
+   * 折叠的宽度
    */
   collapseWidth?: VxeLayoutAsidePropTypes.CollapseWidth
   /**
@@ -67,13 +94,19 @@ export interface VxeLayoutAsideProps {
    */
   loading?: VxeLayoutAsidePropTypes.Loading
   /**
-   * 显示内边距
+   * 显示边距
    */
   padding?: VxeLayoutAsidePropTypes.Padding
+  /**
+   * 尺寸
+   */
   size?: VxeLayoutAsidePropTypes.Size
+  /**
+   * 折叠配置项
+   */
   collapseConfig?: VxeLayoutAsidePropTypes.CollapseConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeLayoutAsidePropTypes.UseScrollbar
   /**

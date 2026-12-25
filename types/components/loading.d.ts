@@ -23,22 +23,52 @@ export interface LoadingPrivateRef {
 export interface VxeLoadingPrivateRef extends LoadingPrivateRef {}
 
 export namespace VxeLoadingPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = boolean
+  /**
+   * 图标
+   */
   export type Icon = string
   export type ShowIcon = boolean
+  /**
+   * 内容
+   */
   export type Text = string
   export type ShowText = boolean
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
 }
 
 export interface VxeLoadingProps {
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeLoadingPropTypes.ModelValue
+  /**
+   * 图标
+   */
   icon?: VxeLoadingPropTypes.Icon
   showIcon?: VxeLoadingPropTypes.ShowIcon
+  /**
+   * 内容
+   */
   text?: VxeLoadingPropTypes.Text
   showText?: VxeLoadingPropTypes.ShowText
+  /**
+   * 状态颜色
+   */
   status?: VxeLoadingPropTypes.Status
+  /**
+   * 尺寸大小
+   */
   size?: VxeLoadingPropTypes.Size
 }
 

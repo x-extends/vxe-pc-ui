@@ -31,32 +31,92 @@ export type PageSizeItemType =
     }
 
 export namespace VxePagerPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 自定义布局
+   */
   export type Layouts = Array<'Home' | 'PrevJump' | 'PrevPage' | 'Number' | 'JumpNumber' | 'NextPage' | 'NextJump' | 'End' | 'Sizes' | 'Jump' | 'FullJump' | 'PageCount' | 'Total'>
+  /**
+   * 当前页
+   */
   export type CurrentPage = number
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
+  /**
+   * 每页大小
+   */
   export type PageSize = number
+  /**
+   * 总条数
+   */
   export type Total = number
+  /**
+   * 显示页码按钮的数量
+   */
   export type PagerCount = number
+  /**
+   * 每页大小选项列表
+   */
   export type PageSizes = PageSizeItemType[]
+  /**
+   * 对齐方式
+   */
   export type Align = string
+  /**
+   * 带边框
+   */
   export type Border = boolean
+  /**
+   * 带背景颜色
+   */
   export type Background = boolean
   export type Perfect = boolean
+  /**
+   * 当只有一页时自动隐藏
+   */
   export type AutoHidden = boolean
   export type Transfer = boolean
+  /**
+   * 给分页附加 className
+   */
   export type ClassName = string | ((params: { $pager: VxePagerConstructor }) => string)
+  /**
+   * 自定义每页大小下拉框的方向
+   */
   export type PageSizePlacement = VxeSelectPropTypes.Placement
+  /**
+   * 自定义上一页图标
+   */
   export type IconPrevPage = string
+  /**
+   * 自定义向上跳页图标
+   */
   export type IconJumpPrev = string
+  /**
+   * 自定义向下跳页图标
+   */
   export type IconJumpNext = string
+  /**
+   * 自定义下一页图标
+   */
   export type IconNextPage = string
+  /**
+   * 自定义跳页显示图标
+   */
   export type IconJumpMore = string
   export type IconHomePage = string
   export type IconEndPage = string
 }
 
 export interface VxePagerProps {
+  /**
+   * 尺寸
+   */
   size?: VxePagerPropTypes.Size
   /**
    * 自定义布局
@@ -67,7 +127,7 @@ export interface VxePagerProps {
    */
   currentPage?: VxePagerPropTypes.CurrentPage
   /**
-   * 加载中
+   * 是否加载中
    */
   loading?: VxePagerPropTypes.Loading
   /**
@@ -87,7 +147,7 @@ export interface VxePagerProps {
    */
   pageSizes?: VxePagerPropTypes.PageSizes
   /**
-   * 列对齐方式
+   * 对齐方式
    */
   align?: VxePagerPropTypes.Align
   /**
@@ -103,19 +163,37 @@ export interface VxePagerProps {
    */
   perfect?: VxePagerPropTypes.Perfect
   /**
-   * 当只有一页时隐藏
+   * 当只有一页时自动隐藏
    */
   autoHidden?: VxePagerPropTypes.AutoHidden
   transfer?: VxePagerPropTypes.Transfer
+  /**
+   * 给分页附加 className
+   */
   className?: VxePagerPropTypes.ClassName
+  /**
+   * 自定义每页大小下拉框的方向
+   */
   pageSizePlacement?: VxePagerPropTypes.PageSizePlacement
   /**
-   * 自定义图标
+   * 自定义上一页图标
    */
   iconPrevPage?: VxePagerPropTypes.IconPrevPage
+  /**
+   * 自定义向上跳页图标
+   */
   iconJumpPrev?: VxePagerPropTypes.IconJumpPrev
+  /**
+   * 自定义向下跳页图标
+   */
   iconJumpNext?: VxePagerPropTypes.IconJumpNext
+  /**
+   * 自定义下一页图标
+   */
   iconNextPage?: VxePagerPropTypes.IconNextPage
+  /**
+   * 自定义跳页显示图标
+   */
   iconJumpMore?: VxePagerPropTypes.IconJumpMore
   iconHomePage?: VxePagerPropTypes.IconHomePage
   iconEndPage?: VxePagerPropTypes.IconEndPage
@@ -211,6 +289,9 @@ export type VxePagerEventProps = {
 export interface VxePagerListeners {
   'update:pageSize'?: VxePagerEvents.UpdatePageSizeValue
   'update:currentPage'?: VxePagerEvents.UpdateCurrentPageValue
+  /**
+   * 分页发生改变时会触发该事件
+   */
   pageChange?: VxePagerEvents.PageChange
 }
 
@@ -290,39 +371,84 @@ export namespace VxePagerSlotTypes {
 }
 
 export interface VxePagerSlots {
+  /**
+   * 自定义左侧模板
+   */
   left?: (params: VxePagerSlotTypes.LeftSlotParams) => any
 
+  /**
+   * 自定义右侧模板
+   */
   right?: (params: VxePagerSlotTypes.RightSlotParams) => any
 
+  /**
+   * 自定义首页按钮模板
+   */
   home?: (params: VxePagerSlotTypes.HomeSlotParams) => any
 
+  /**
+   * 自定义上一页按钮模板
+   */
   prevPage?: (params: VxePagerSlotTypes.PrevPageSlotParams) => any
   'prev-page'?: (params: VxePagerSlotTypes.PrevPageSlotParams) => any
 
+  /**
+   * 自定义向上跳页按钮模板
+   */
   prevJump?: (params: VxePagerSlotTypes.PrevJumpSlotParams) => any
   'prev-jump'?: (params: VxePagerSlotTypes.PrevJumpSlotParams) => any
 
+  /**
+   * 自定义向下跳页按钮模板
+   */
   nextJump?: (params: VxePagerSlotTypes.NextJumpSlotParams) => any
   'next-jump'?: (params: VxePagerSlotTypes.NextJumpSlotParams) => any
 
+  /**
+   * 自定义下一页按钮模板
+   */
   nextPage?: (params: VxePagerSlotTypes.NextPageSlotParams) => any
   'next-page'?: (params: VxePagerSlotTypes.NextPageSlotParams) => any
 
+  /**
+   * 自定义末页按钮模板
+   */
   end?: (params: VxePagerSlotTypes.EndSlotParams) => any
 
+  /**
+   * 自定义页数按钮模板
+   */
   number?: (params: VxePagerSlotTypes.NumberJumpSlotParams) => any
+  /**
+   * 自定义页数带跳页按钮模板
+   */
   numberJump?: (params: VxePagerSlotTypes.NumberJumpSlotParams) => any
   'number-jump'?: (params: VxePagerSlotTypes.NumberJumpSlotParams) => any
 
+  /**
+   * 自定义页大小切换按钮模板
+   */
   sizes?: (params: VxePagerSlotTypes.SizesSlotParams) => any
 
+  /**
+   * 自定义完整跳页按钮模板
+   */
   fullJump?: (params: VxePagerSlotTypes.FullJumpSlotParams) => any
   'full-jump'?: (params: VxePagerSlotTypes.FullJumpSlotParams) => any
+  /**
+   * 自定义跳页按钮模板
+   */
   jump?: (params: VxePagerSlotTypes.FullJumpSlotParams) => any
 
+  /**
+   * 自定义总页数按钮模板
+   */
   pageCount?: (params: VxePagerSlotTypes.PageCountSlotParams) => any
   'page-count'?: (params: VxePagerSlotTypes.PageCountSlotParams) => any
 
+  /**
+   * 自定义总条数按钮模板
+   */
   total?: (params: VxePagerSlotTypes.TotalSlotParams) => any
 }
 

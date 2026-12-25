@@ -25,25 +25,64 @@ export interface FormViewPrivateRef {
 export interface VxeFormViewPrivateRef extends FormViewPrivateRef {}
 
 export namespace VxeFormViewPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = VxeFormPropTypes.Data
+  /**
+   * 设计器配置
+   */
   export type Config = null | VxeFormDesignDefines.FormDesignConfig
+  /**
+   * 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能将被不会生效
+   */
   export type Readonly = boolean
+  /**
+   * 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的
+   */
   export type Disabled = boolean
+  /**
+   * 视图渲染
+   */
   export type ViewRender = {
+    /**
+     * 名称
+     */
     name?: string
   }
   export type FormOptions<D = any> = Omit<VxeFormProps<D>, 'data' | 'items'>
+  /**
+   * 自定义创建表单数据
+   */
   export type CreateFormConfig = (params: VxeFormViewDefines.CreateFormConfigParams) => VxeFormProps
   export type Size = VxeComponentSizeType
 }
 
 export type VxeFormViewProps = {
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeFormViewPropTypes.ModelValue
+  /**
+   * 设计器配置
+   */
   config?: VxeFormViewPropTypes.Config
+  /**
+   * 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能将被不会生效
+   */
   readonly?: VxeFormViewPropTypes.Readonly
+  /**
+   * 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的
+   */
   disabled?: VxeFormViewPropTypes.Disabled
+  /**
+   * 视图渲染
+   */
   viewRender?: VxeFormViewPropTypes.ViewRender
   formOptions?: VxeFormViewPropTypes.FormOptions
+  /**
+   * 自定义创建表单数据
+   */
   createFormConfig?: VxeFormViewPropTypes.CreateFormConfig
   size?: VxeFormViewPropTypes.Size
 }

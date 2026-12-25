@@ -24,42 +24,96 @@ export interface TreeSelectPrivateRef {
 export interface VxeTreeSelectPrivateRef extends TreeSelectPrivateRef {}
 
 export namespace VxeTreeSelectPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
   /**
-   * 已废弃，请使用 PopupConfig.zIndex
-   * @deprecated
+   * 不建议使用，请使用 popup-config.placement
    */
   export type ZIndex = number
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
   export type Readonly = boolean
   export type Loading = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 输入框中是否显示选中值的完整路径
+   */
   export type ShowFullLabel = boolean
+  /**
+   * 用于分隔选项的字符
+   */
   export type Separator = string
   /**
-   * 已废弃，被 CheckedClosable, ClearClosable 替换
-   * @deprecated
+   * 已废弃，被 checked-closable, clear-closable 替换
    */
   export type AutoClose = boolean
+  /**
+   * 点击全选按钮是否自动关闭下拉面板
+   */
   export type CheckedClosable = boolean
+  /**
+   * 点击清除按钮是否自动关闭下拉面板
+   */
   export type ClearClosable = boolean
   export type ShowCloseButton = boolean
+  /**
+   * 是否显示已选数量按钮
+   */
   export type ShowTotalButton = boolean
+  /**
+   * 是否显示全选按钮
+   */
   export type ShowCheckedButton = boolean
+  /**
+   * 是否显示展开与收起按钮
+   */
   export type ShowExpandButton = boolean
+  /**
+   * 是否显示清除按钮
+   */
   export type ShowClearButton = boolean
+  /**
+   * 附加 className
+   */
   export type ClassName = string | ((params: { $treeSelect: VxeTreeSelectConstructor }) => string)
   /**
-   * 已废弃，请使用 PopupConfig.className
-   * @deprecated
+   * 不建议使用，请使用 popup-config.className
    */
   export type PopupClassName = string | ((params: { $treeSelect: VxeTreeSelectConstructor }) => string)
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   export type Placement = 'top' | 'bottom'
+  /**
+   * 是否启用过滤功能
+   */
   export type Filterable = boolean
+  /**
+   * 搜索配置项
+   */
   export interface FilterConfig<D = any> extends VxeTreePropTypes.FilterConfig<D> {
     /**
      * 是否在关闭下拉面板时自动清空筛选条件
@@ -67,17 +121,35 @@ export namespace VxeTreeSelectPropTypes {
     clearOnClose?: boolean
   }
   export interface Option {
+    /**
+     * v-model 绑定值
+     */
     value?: string | number
     label?: string | number
     children?: Option[]
 
     [key: string]: any
   }
+  /**
+   * 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   export type LazyOptions<D = Option> = D[]
+  /**
+   * 下拉选项列表
+   */
   export type Options<D = Option> = D[]
+  /**
+   * 选项属性参数配置
+   */
   export interface OptionProps {
+    /**
+     * v-model 绑定值
+     */
     value?: string
     label?: string
+    /**
+     * 是否禁用
+     */
     disabled?: string
     children?: string
 
@@ -111,19 +183,37 @@ export namespace VxeTreeSelectPropTypes {
     queryMethod?(params: { $treeSelect: VxeTreeSelectConstructor; searchValue: string; value: ModelValue | undefined }): Promise<void> | void
   }
 
+  /**
+   * 是否显示单选框
+   */
   export type ShowRadio = boolean
+  /**
+   * 单选框配置项
+   */
   export interface RadioConfig<D = any> extends VxeTreePropTypes.RadioConfig<D> {}
+  /**
+   * 是否显示复选框
+   */
   export type ShowCheckbox = boolean
+  /**
+   * 复选框配置项
+   */
   export interface CheckboxConfig<D = any> extends VxeTreePropTypes.CheckboxConfig<D> {}
 
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   export type Transfer = boolean
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 不建议使用，请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -131,47 +221,75 @@ export namespace VxeTreeSelectPropTypes {
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
     /**
-     * 是否启用元素挂载
+     * 不建议使用，请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
-     * 挂载到指定元素下
+     * 挂载到指定元素下，默认 body
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 宽度
+     */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 不建议使用，请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 附加 className
+     */
     className?: string | ((params: { $treeSelect: VxeTreeSelectConstructor }) => string)
   }
+  /**
+   * 树形结构配置项
+   */
   export interface TreeConfig<D = any> extends Omit<VxeTreeProps<D>, 'data' | 'size' | 'menuConfig' | 'showRadio' | 'showCheckbox'> {
     /**
-     * 已废弃，请使用 showRadio
-     * @deprecated
+     * 是否显示单选框
      */
     showRadio?: boolean
     /**
-     * 已废弃，请使用 showCheckbox
-     * @deprecated
+     * 是否显示复选框
      */
     showCheckbox?: boolean
     /**
-     * 自定义插槽模板
+     * 自定义树节点插槽模板
      */
     slots?: {
+      /**
+       * 自定义树节点图标模板
+       */
       icon?: string | ((params: VxeTreeSlotTypes.IconSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义树节点标题的模板
+       */
       title?: string | ((params: VxeTreeSlotTypes.TitleSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义树节点右侧模板
+       */
       extra?: string | ((params: VxeTreeSlotTypes.ExtraSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
+  /**
+   * 右键菜单配置项
+   */
   export interface MenuConfig<D = any> extends VxeTreePropTypes.MenuConfig<D> {}
 
+  /**
+   * 纵向虚拟滚动配置项
+   */
   export interface VirtualYConfig {
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用，如果为 -1 则关闭
+     * 指定大于指定节点时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久
+     * 指定每次渲染更多的数据，值越大渲染耗时就越久
      */
     oSize?: number
     /**
@@ -182,51 +300,142 @@ export namespace VxeTreeSelectPropTypes {
 }
 
 export interface VxeTreeSelectProps<D = any> {
+  /**
+   * 尺寸
+   */
   size?: VxeTreeSelectPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeTreeSelectPropTypes.ModelValue
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeTreeSelectPropTypes.Clearable
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeTreeSelectPropTypes.Placeholder
   readonly?: VxeTreeSelectPropTypes.Readonly
   loading?: VxeTreeSelectPropTypes.Loading
+  /**
+   * 是否禁用
+   */
   disabled?: VxeTreeSelectPropTypes.Disabled
+  /**
+   * 输入框中是否显示选中值的完整路径
+   */
   showFullLabel?: VxeTreeSelectPropTypes.ShowFullLabel
+  /**
+   * 用于分隔选项的字符
+   */
   separator?: VxeTreeSelectPropTypes.Separator
   /**
    * 已废弃，被 checked-closable, clear-closable 替换
-   * @deprecated
    */
   autoClose?: VxeTreeSelectPropTypes.AutoClose
+  /**
+   * 点击全选按钮是否自动关闭下拉面板
+   */
   checkedClosable?: VxeTreeSelectPropTypes.CheckedClosable
+  /**
+   * 点击清除按钮是否自动关闭下拉面板
+   */
   clearClosable?: VxeTreeSelectPropTypes.ClearClosable
   showCloseButton?: VxeTreeSelectPropTypes.ShowCloseButton
+  /**
+   * 是否显示已选数量按钮
+   */
   showTotalButton?: VxeTreeSelectPropTypes.ShowTotalButton
+  /**
+   * 是否显示全选按钮
+   */
   showCheckedButton?: VxeTreeSelectPropTypes.ShowCheckedButton
+  /**
+   * 是否显示清除按钮
+   */
   showClearButton?: VxeTreeSelectPropTypes.ShowClearButton
+  /**
+   * 是否显示展开与收起按钮
+   */
   showExpandButton?: VxeTreeSelectPropTypes.ShowExpandButton
+  /**
+   * 附加 className
+   */
   className?: VxeTreeSelectPropTypes.ClassName
+  /**
+   * 是否多选
+   */
   multiple?: VxeTreeSelectPropTypes.Multiple
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxeTreeSelectPropTypes.PrefixIcon
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   placement?: VxeTreeSelectPropTypes.Placement
+  /**
+   * 是否启用过滤功能
+   */
   filterable?: VxeTreeSelectPropTypes.Filterable
+  /**
+   * 搜索配置项
+   */
   filterConfig?: VxeTreeSelectPropTypes.FilterConfig<D>
+  /**
+   * 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   lazyOptions?: VxeTreeSelectPropTypes.LazyOptions<D>
+  /**
+   * 下拉选项列表
+   */
   options?: VxeTreeSelectPropTypes.Options<D>
+  /**
+   * 选项属性参数配置
+   */
   optionProps?: VxeTreeSelectPropTypes.OptionProps
   remote?: VxeTreeSelectPropTypes.Remote
   remoteConfig?: VxeTreeSelectPropTypes.RemoteConfig
+  /**
+   * 是否显示单选框
+   */
   showRadio?: VxeTreeSelectPropTypes.ShowRadio
+  /**
+   * 单选框配置项
+   */
   radioConfig?: VxeTreeSelectPropTypes.RadioConfig<D>
+  /**
+   * 是否显示复选框
+   */
   showCheckbox?: VxeTreeSelectPropTypes.ShowCheckbox
+  /**
+   * 复选框配置项
+   */
   checkboxConfig?: VxeTreeSelectPropTypes.CheckboxConfig<D>
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   transfer?: VxeTreeSelectPropTypes.Transfer
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxeTreeSelectPropTypes.PopupConfig
+  /**
+   * 树形结构配置项
+   */
   treeConfig?: VxeTreeSelectPropTypes.TreeConfig<D>
+  /**
+   * 右键菜单配置项
+   */
   menuConfig?: VxeTreeSelectPropTypes.MenuConfig<D>
+  /**
+   * 纵向虚拟滚动配置项
+   */
   virtualYConfig?: VxeTreeSelectPropTypes.VirtualYConfig
 
   /**
-   * 已废弃，请使用 popup-config.zIndex
-   * @deprecated
+   * 不建议使用，请使用 popup-config.placement
    */
   zIndex?: VxeTreeSelectPropTypes.ZIndex
   /**
@@ -235,8 +444,7 @@ export interface VxeTreeSelectProps<D = any> {
    */
   remoteMethod?: VxeTreeSelectPropTypes.RemoteMethod
   /**
-   * 已废弃，请使用 popup-config.className
-   * @deprecated
+   * 不建议使用，请使用 popup-config.className
    */
   popupClassName?: VxeTreeSelectPropTypes.PopupClassName
 }
@@ -320,11 +528,17 @@ export interface VxeTreeSelectEventProps<D = any> {
 
 export interface VxeTreeSelectListeners<D = any> {
   'update:modelValue'?: VxeTreeSelectEvents.UpdateModelValue
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeTreeSelectEvents.Change<D>
   clear?: VxeTreeSelectEvents.Clear
   focus?: VxeTreeSelectEvents.Focus
   blur?: VxeTreeSelectEvents.Blur
   click?: VxeTreeSelectEvents.Click
+  /**
+   * 下拉面板显示或隐藏时会触发该事件
+   */
   visibleChange?: VxeTreeSelectEvents.VisibleChange
 }
 
@@ -353,7 +567,13 @@ export interface VxeTreeSelectSlots {
   [key: string]: ((params: VxeTreeSelectSlotTypes.DefaultSlotParams) => any) | undefined
 
   prefix?: (params: VxeTreeSelectSlotTypes.PrefixSlotParams) => any
+  /**
+   * 自定义头部模板
+   */
   header?: (params: VxeTreeSelectSlotTypes.HeaderSlotParams) => any
+  /**
+   * 自定义尾部模板
+   */
   footer?: (params: VxeTreeSelectSlotTypes.FooterSlotParams) => any
 }
 

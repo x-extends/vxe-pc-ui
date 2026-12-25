@@ -29,27 +29,75 @@ export interface ListViewPrivateRef<D = any> {
 export interface VxeListViewPrivateRef<D = any> extends ListViewPrivateRef<D> {}
 
 export namespace VxeListViewPropTypes {
+  /**
+   * 列表设计器配置
+   */
   export type Config = null | VxeListDesignDefines.ListDesignConfig
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 加载中
+   */
   export type Loading = boolean
+  /**
+   * 高度
+   */
   export type Height = string | number
   export type FormData = Record<string, any>
+  /**
+   * 操作按钮列表
+   */
   export type ActionButtons = VxeListDesignDefines.DefaultSettingFormActionButton[]
+  /**
+   * 表格配置项
+   */
   export type GridOptions<D = any> = Omit<VxeGridProps<D>, 'columns'>
+  /**
+   * 事件配置
+   */
   export type GridEvents<D = any> = VxeGridListeners<D>
+  /**
+   * 视图渲染
+   */
   export type ViewRender = {
+    /**
+     * 名称
+     */
     name?: string
   }
 }
 
 export interface VxeListViewProps<D = any> {
+  /**
+   * 列表设计器配置
+   */
   config?: VxeListViewPropTypes.Config
+  /**
+   * 尺寸大小
+   */
   size?: VxeListViewPropTypes.Size
+  /**
+   * 加载中
+   */
   loading?: VxeListViewPropTypes.Loading
+  /**
+   * 高度
+   */
   height?: VxeListViewPropTypes.Height
   formData?: VxeListViewPropTypes.FormData
+  /**
+   * 表格配置项
+   */
   gridOptions?: VxeListViewPropTypes.GridOptions<D>
+  /**
+   * 事件配置
+   */
   gridEvents?: VxeListViewPropTypes.GridEvents<D>
+  /**
+   * 视图渲染
+   */
   viewRender?: VxeListViewPropTypes.ViewRender
 }
 
@@ -186,6 +234,9 @@ export interface VxeListViewSlots<D = any> {
 
   default?: (params: VxeListViewSlotTypes.DefaultSlotParams) => any
   grid?: (params: VxeListViewSlotTypes.GridSlotParams) => any
+  /**
+   * 自定义单元格操作按钮插槽项目
+   */
   cellAction?: (params: VxeListViewSlotTypes.CellActionSlotParams) => any
 }
 

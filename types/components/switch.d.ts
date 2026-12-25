@@ -24,32 +24,104 @@ export interface SwitchPrivateRef {
 export interface VxeSwitchPrivateRef extends SwitchPrivateRef {}
 
 export namespace VxeSwitchPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | boolean | null
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 打开时显示的文字
+   */
   export type OpenLabel = string
+  /**
+   * 关闭时显示的文字
+   */
   export type CloseLabel = string
+  /**
+   * 打开时的值
+   */
   export type OpenValue = string | number | boolean
+  /**
+   * 关闭时的值
+   */
   export type CloseValue = string | number | boolean
+  /**
+   * 打开时的图标
+   */
   export type OpenIcon = string
+  /**
+   * 关闭时的图标
+   */
   export type CloseIcon = string
+  /**
+   * 自定义打开时动作图标
+   */
   export type OpenActiveIcon = string
+  /**
+   * 自定义关闭时动作图标
+   */
   export type CloseActiveIcon = string
 }
 
 export interface VxeSwitchProps {
+  /**
+   * 尺寸
+   */
   size?: VxeSwitchPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeSwitchPropTypes.ModelValue
+  /**
+   * 是否禁用
+   */
   disabled?: VxeSwitchPropTypes.Disabled
+  /**
+   * 是否只读
+   */
   readonly?: VxeSwitchPropTypes.Readonly
+  /**
+   * 打开时显示的文字
+   */
   openLabel?: VxeSwitchPropTypes.OpenLabel
+  /**
+   * 关闭时显示的文字
+   */
   closeLabel?: VxeSwitchPropTypes.CloseLabel
+  /**
+   * 打开时的值
+   */
   openValue?: VxeSwitchPropTypes.OpenValue
+  /**
+   * 关闭时的值
+   */
   closeValue?: VxeSwitchPropTypes.CloseValue
+  /**
+   * 打开时的图标
+   */
   openIcon?: VxeSwitchPropTypes.OpenIcon
+  /**
+   * 关闭时的图标
+   */
   closeIcon?: VxeSwitchPropTypes.CloseIcon
+  /**
+   * 自定义打开时动作图标
+   */
   openActiveIcon?: VxeSwitchPropTypes.OpenActiveIcon
+  /**
+   * 自定义关闭时动作图标
+   */
   closeActiveIcon?: VxeSwitchPropTypes.CloseActiveIcon
 }
 
@@ -103,6 +175,9 @@ export type VxeSwitchEventProps = {
 
 export interface VxeSwitchListeners {
   'update:modelValue'?: VxeSwitchEvents.UpdateModelValue
+  /**
+   * 值改变时触发该事件
+   */
   change?: VxeSwitchEvents.Change
   focus?: VxeSwitchEvents.Focus
   blur?: VxeSwitchEvents.Blur

@@ -66,6 +66,9 @@ export namespace VxeFormGroupSlotTypes {
 }
 
 export interface VxeFormGroupSlots {
+  /**
+   * 自定义表单项
+   */
   default: (params: VxeFormGroupSlotTypes.DefaultSlotParams) => any
 }
 

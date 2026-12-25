@@ -30,31 +30,61 @@ export interface GanttPrivateRef<D = any> extends GridPrivateRef<D> {
 export interface VxeGanttPrivateRef<D = any> extends GanttPrivateRef<D> {}
 
 export namespace VxeGanttPropTypes {
+  /**
+   * 表格的尺寸
+   */
   export type Size = VxeGridPropTypes.Size
+  /**
+   * 自定义布局
+   */
   export type Layouts = VxeGanttDefines.LayoutKey[] | VxeGanttDefines.LayoutKey[][]
   export type Column<D = any> = VxeGridPropTypes.Column<D>
+  /**
+   * 列配置
+   */
   export type Columns<D = any> = Column<D>[]
   export interface Link<D = any> extends VxeGanttDefines.LinkStyleConfig {
     /**
-     * 线类型 (0 = FinishToStart), (1 = StartToFinish), (2 = StartToStart), (3 = FinishToFinish)
+     * 线渲染类型
      */
     type: VxeGanttDependencyType
     /**
-     * 从指定行开始线连接
+     * 从指定行，指定线到哪一个任务开始
      */
     from: D | string | number
     /**
-     * 到目标行结束线连接
+     * 到目标行，指定线到哪一个任务结束
      */
     to: D | string | number
   }
+  /**
+   * 依赖线
+   */
   export type Links<D = any> = Link<D>[]
+  /**
+   * 分页配置项
+   */
   export interface PagerConfig extends VxeGridPropTypes.PagerConfig {}
+  /**
+   * 数据代理配置项（基于 Promise API）
+   */
   export interface ProxyConfig<D = any> extends VxeGridPropTypes.ProxyConfig<D> {}
+  /**
+   * 工具栏配置
+   */
   export interface ToolbarConfig extends VxeGridPropTypes.ToolbarConfig {}
+  /**
+   * 表单配置项
+   */
   export interface FormConfig extends VxeGridPropTypes.FormConfig {}
+  /**
+   * 缩放配置项
+   */
   export interface ZoomConfig extends VxeGridPropTypes.ZoomConfig {}
 
+  /**
+   * 任务信息配置项
+   */
   export interface TaskConfig {
     /**
      * 标题的字段名
@@ -77,11 +107,14 @@ export namespace VxeGanttPropTypes {
      */
     progressField?: string
     /**
-     * 自定义解析日期的格式 yyyy-MM-dd HH:mm:ss
+     * 自定义解析日期的格式
      */
     dateFormat?: string
   }
 
+  /**
+   * 日期轴参数配置项
+   */
   export interface TaskViewScaleConfig {
     /**
      * 年配置
@@ -96,7 +129,7 @@ export namespace VxeGanttPropTypes {
      */
     month?: VxeGanttDefines.ScaleDefaultOptions
     /**
-     * 周配置
+     * 周的配置项
      */
     week?: VxeGanttDefines.ScaleWeekOptions
     /**
@@ -121,17 +154,20 @@ export namespace VxeGanttPropTypes {
     second?: VxeGanttDefines.ScaleDefaultOptions
   }
 
+  /**
+   * 此刻线配置项
+   */
   export interface TaskNowLineConfig {
     /**
-     * 此刻线的显示方式：start（显示到左侧）,center（显示居中），end（显示到右侧），progress（显示实际进度）
+     * 此刻线的显示方式：start（显示到左侧），progress（显示实际进度）,end（显示到右侧）
      */
     mode?: 'start' | 'progress' | 'center' | 'end' | '' | null
     /**
-     * 字体颜色
+     * 列头字体颜色
      */
     fontColor?: string
     /**
-     * 线背景颜色
+     * 线的颜色
      */
     bgColor?: string
     /**
@@ -140,9 +176,12 @@ export namespace VxeGanttPropTypes {
     width?: number | string
   }
 
+  /**
+   * 任务视图配置项
+   */
   export interface TaskViewConfig<D = any> {
     /**
-     * 高亮此刻线
+     * 是否高亮此刻线
      */
     showNowLine?: boolean
     /**
@@ -161,7 +200,13 @@ export namespace VxeGanttPropTypes {
        * 宽度
        */
       width?: number | string
+      /**
+       * 最小宽度
+       */
       minWidth?: number | string
+      /**
+       * 最大宽度
+       */
       maxWidth?: number | string
     }
     /**
@@ -236,6 +281,9 @@ export namespace VxeGanttPropTypes {
     }
   }
 
+  /**
+   * 视图分割条配置项
+   */
   export interface TaskSplitConfig {
     /**
      * 是否启用
@@ -263,6 +311,9 @@ export namespace VxeGanttPropTypes {
     animation?: boolean
   }
 
+  /**
+   * 依赖线配置项
+   */
   export interface TaskLinkConfig<D = any> extends VxeGanttDefines.LinkStyleConfig {
     /**
      * 是否启用
@@ -281,7 +332,7 @@ export namespace VxeGanttPropTypes {
      */
     isDblclickToRemove?: boolean
     /**
-     * 依赖线被删除之前的方法，可以通过返回 false 阻止删除
+     * 依赖线被删除之前的方法，该方法的返回值用来决定是否允许被删除
      */
     beforeRemoveMethod?(params: { $gantt: VxeGanttConstructor<D>; linkItem: VxeGanttDefines.LinkConfObj; fromRow: D; toRow: D }): Promise<boolean> | boolean
     /**
@@ -313,6 +364,9 @@ export namespace VxeGanttPropTypes {
     }): void
   }
 
+  /**
+   * 任务条配置项
+   */
   export interface TaskBarConfig<D = any> {
     /**
      * 是否显示进度条
@@ -331,7 +385,7 @@ export namespace VxeGanttPropTypes {
      */
     showTooltip?: boolean
     /**
-     * 自定义任务条内容方法
+     * 自定义任务条内容方法，该方法的返回值用于自定义内容
      */
     contentMethod?(params: { scaleType: VxeGanttDefines.ColumnScaleType; title: string; progress?: string | number; row: D }): string | number
     /**
@@ -339,11 +393,11 @@ export namespace VxeGanttPropTypes {
      */
     barStyle?: VxeGanttDefines.DefaultBarStyleConfig | ((params: { source: string; type: string; scaleType: VxeGanttDefines.ColumnScaleType; $gantt: VxeGanttConstructor<D>; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number }) => void | null | undefined | VxeGanttDefines.DefaultBarStyleConfig)
     /**
-     * 是否启用拖拽移动日期
+     * 是否启用拖拽任务条移动日期
      */
     moveable?: boolean
     /**
-     * 是否启用拖拽调整日期
+     * 是否启用拖拽任务条调整日期
      */
     resizable?: boolean
     /**
@@ -352,9 +406,12 @@ export namespace VxeGanttPropTypes {
     linkCreatable?: boolean
   }
 
+  /**
+   * 关键路径配置项
+   */
   export interface TaskCriticalPathConfig {
     /**
-     * 线颜色
+     * 自定义线颜色
      */
     lineColor?: string
     /**
@@ -362,7 +419,7 @@ export namespace VxeGanttPropTypes {
      */
     lineWidth?: number | string
     /**
-     * 线类型
+     * 自定义线类型
      */
     lineType?: VxeGanttDefines.LineType
     /**
@@ -376,7 +433,7 @@ export namespace VxeGanttPropTypes {
   }
 
   /**
-   * 里程碑类型配置项
+   * 里程碑配置项
    */
   export interface TaskBarMilestoneConfig<D = any> {
     /**
@@ -396,7 +453,7 @@ export namespace VxeGanttPropTypes {
      */
     showIcon?: boolean
     /**
-     * 里程碑任务条样式
+     * 给任务条附加 style
      */
     barStyle?: VxeGanttDefines.MilestoneBarStyleConfig | ((params: { source: string; type: string; scaleType: VxeGanttDefines.ColumnScaleType; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number }) => void | null | undefined | VxeGanttDefines.MilestoneBarStyleConfig)
   }
@@ -414,23 +471,59 @@ export namespace VxeGanttPropTypes {
      */
     showOverview?: boolean
     /**
-     * 子视图任务条样式
+     * 给任务条附加 style
      */
     barStyle?: VxeGanttDefines.SubviewBarStyleConfig | ((params: { source: string; type: string; scaleType: VxeGanttDefines.ColumnScaleType; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number }) => void | null | undefined | VxeGanttDefines.SubviewBarStyleConfig)
   }
 
+  /**
+   * 任务条提示配置项
+   */
   export interface TaskBarTooltipConfig<D = any> {
+    /**
+     * 主题颜色
+     */
     theme?: VxeTooltipPropTypes.Theme
+    /**
+     * 鼠标是否可进入到工具提示中
+     */
     enterable?: VxeTooltipPropTypes.Enterable
+    /**
+     * 鼠标移入后延时多少才显示工具提示
+     */
     enterDelay?: VxeTooltipPropTypes.EnterDelay
+    /**
+     * 鼠标移出后延时多少才隐藏工具提示
+     */
     leaveDelay?: VxeTooltipPropTypes.LeaveDelay
+    /**
+     * 宽度
+     */
     width?: VxeTooltipPropTypes.Width
+    /**
+     * 高度
+     */
     height?: VxeTooltipPropTypes.Height
+    /**
+     * 最小宽度
+     */
     minWidth?: VxeTooltipPropTypes.MinWidth
+    /**
+     * 最小高度
+     */
     minHeight?: VxeTooltipPropTypes.MinHeight
+    /**
+     * 最大宽度
+     */
     maxWidth?: VxeTooltipPropTypes.MaxWidth
+    /**
+     * 最大高度
+     */
     maxHeight?: VxeTooltipPropTypes.MaxHeight
     useHtml?: VxeTooltipPropTypes.UseHtml
+    /**
+     * 该方法可以通过返回值来重写默认的提示内容，可以返回 null 使用默认的提示内容
+     */
     contentMethod?(params: { $gantt: VxeGanttConstructor<D>; scaleType: VxeGanttDefines.ColumnScaleType; row: D; rowIndex: number; $rowIndex: number; _rowIndex: number }): string | null | void
     /**
      * 已废弃，请使用 useHtml
@@ -439,9 +532,12 @@ export namespace VxeGanttPropTypes {
     useHTML?: VxeTooltipPropTypes.UseHTML
   }
 
+  /**
+   * 任务拖拽调整日期配置项
+   */
   export interface TaskBarResizeConfig<D = any> {
     /**
-     * 拖拽模式
+     * 拖拽模式，支持按最小刻度和按实际进度来显示
      */
     mode?: 'scale' | 'progress' | 'default' | '' | null
     /**
@@ -453,7 +549,7 @@ export namespace VxeGanttPropTypes {
      */
     allowEnd?: boolean
     /**
-     * 显示 Tooltip 提示
+     * 是否在拖拽调整任务条时显示工具提示
      */
     showTooltip?: boolean
     /**
@@ -482,16 +578,22 @@ export namespace VxeGanttPropTypes {
     resizeSetMethod?(params: { $gantt: VxeGanttConstructor<D>; resizeType: 'start' | 'end'; row: D; startDate: Date; endDate: Date; targetStartDate: Date; targetEndDate: Date; startValue: any; endValue: any; offsetSize: number; linkInfo: VxeGanttDefines.LinkInfoObj<D> }): void
   }
 
+  /**
+   * tooltip 配置项
+   */
   export interface TaskBarResizeTooltipConfig<D = any> extends Omit<VxeTooltipProps, 'content' | 'transfer' | 'appendTo'> {
     /**
-     * 自定义内容
+     * 该方法可以通过返回值来重写默认的提示内容
      */
     contentMethod?: (params: { $gantt: VxeGanttConstructor<D>; resizeType: 'start' | 'end'; row: D; startDate: Date; endDate: Date; targetStartDate: Date; targetEndDate: Date; offsetSize: number; linkInfo: VxeGanttDefines.LinkInfoObj<D> }) => string | number | null | undefined
   }
 
+  /**
+   * 任务拖拽配置项
+   */
   export interface TaskBarMoveConfig<D = any> {
     /**
-     * 拖拽模式
+     * 拖拽模式，支持按最小刻度和按实际进度来显示
      */
     mode?: 'scale' | 'progress' | 'default' | '' | null
     /**
@@ -503,26 +605,29 @@ export namespace VxeGanttPropTypes {
      */
     isLimitByLink?: boolean
     /**
-     * 显示 Tooltip 提示
+     * 是否在拖拽移动任务条时显示工具提示
      */
     showTooltip?: boolean
     /**
-     * 拖拽开始时是否允许行拖拽移动任务日期的方法，该方法的返回值用来决定是否允许被拖拽
+     * 拖拽开始时是否允许行拖拽移动任务条日期的方法，该方法的返回值用来决定是否允许被拖拽
      */
     moveStartMethod?(params: { $gantt: VxeGanttConstructor<D>; row: D; startDate: Date; endDate: Date; linkInfo: VxeGanttDefines.LinkInfoObj<D> }): boolean
     /**
-     * 拖拽移动任务日期结束时的方法，该方法的返回值用来决定是否允许被拖拽移动到指定日期
+     * 拖拽结束时是否允许行拖拽移动任务条日期的方法，该方法的返回值用来决定是否允许被拖拽移动到指定日期
      */
     moveEndMethod?(params: { $gantt: VxeGanttConstructor<D>; row: D; startDate: Date; endDate: Date; targetStartDate: Date; targetEndDate: Date; offsetSize: number; linkInfo: VxeGanttDefines.LinkInfoObj<D> }): Promise<boolean> | boolean
     /**
-     * 自定义拖拽结束时任务日期被赋值的方法
+     * 自定义拖拽结束时赋值的方法
      */
     moveSetMethod?(params: { $gantt: VxeGanttConstructor<D>; row: D; startDate: Date; endDate: Date; targetStartDate: Date; targetEndDate: Date; startValue: any; endValue: any; offsetSize: number; linkInfo: VxeGanttDefines.LinkInfoObj<D> }): void
   }
 
+  /**
+   * tooltip 配置项
+   */
   export interface TaskBarMoveTooltipConfig<D = any> extends Omit<VxeTooltipProps, 'content' | 'transfer' | 'appendTo'> {
     /**
-     * 自定义内容
+     * 该方法可以通过返回值来重写默认的提示内容
      */
     contentMethod?: (params: { $gantt: VxeGanttConstructor<D>; row: D; startDate: Date; endDate: Date; targetStartDate: Date; targetEndDate: Date; offsetSize: number; linkInfo: VxeGanttDefines.LinkInfoObj<D> }) => string | number | null | undefined
   }
@@ -533,21 +638,69 @@ export interface VxeGanttProps<D = any> extends Omit<VxeGridProps<D>, 'layouts'>
    * 依赖线
    */
   links?: VxeGanttPropTypes.Links<D>
+  /**
+   * 自定义布局
+   */
   layouts?: VxeGanttPropTypes.Layouts
+  /**
+   * 任务信息配置项
+   */
   taskConfig?: VxeGanttPropTypes.TaskConfig
+  /**
+   * 日期轴参数配置项
+   */
   taskViewScaleConfig?: VxeGanttPropTypes.TaskViewScaleConfig
+  /**
+   * 此刻线配置项
+   */
   taskNowLineConfig?: VxeGanttPropTypes.TaskNowLineConfig
+  /**
+   * 任务视图配置项
+   */
   taskViewConfig?: VxeGanttPropTypes.TaskViewConfig<D>
+  /**
+   * 视图分割条配置项
+   */
   taskSplitConfig?: VxeGanttPropTypes.TaskSplitConfig
+  /**
+   * 依赖线配置项
+   */
   taskLinkConfig?: VxeGanttPropTypes.TaskLinkConfig
+  /**
+   * 任务条配置项
+   */
   taskBarConfig?: VxeGanttPropTypes.TaskBarConfig<D>
+  /**
+   * 里程碑配置项
+   */
   taskBarMilestoneConfig?: VxeGanttPropTypes.TaskBarMilestoneConfig<D>
+  /**
+   * 关键路径配置项
+   */
   taskCriticalPathConfig?: VxeGanttPropTypes.TaskCriticalPathConfig
+  /**
+   * 子视图类型配置项
+   */
   taskBarSubviewConfig?: VxeGanttPropTypes.TaskBarSubviewConfig<D>
+  /**
+   * 任务条提示配置项
+   */
   taskBarTooltipConfig?: VxeGanttPropTypes.TaskBarTooltipConfig<D>
+  /**
+   * 任务拖拽调整日期配置项
+   */
   taskBarResizeConfig?: VxeGanttPropTypes.TaskBarResizeConfig<D>
+  /**
+   * tooltip 配置项
+   */
   taskBarResizeTooltipConfig?: VxeGanttPropTypes.TaskBarResizeTooltipConfig<D>
+  /**
+   * 任务拖拽配置项
+   */
   taskBarMoveConfig?: VxeGanttPropTypes.TaskBarMoveConfig<D>
+  /**
+   * tooltip 配置项
+   */
   taskBarMoveTooltipConfig?: VxeGanttPropTypes.TaskBarMoveTooltipConfig<D>
 }
 
@@ -715,43 +868,63 @@ export interface VxeGanttMethods<D = any> extends GanttMethods<D>, Omit<VxeGridM
 export interface GanttPrivateMethods<D = any> extends GridPrivateMethods<D> {
   callSlot<T = any>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
 
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskCellClickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskCellClickParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskCellDblclickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskCellClickParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskHeaderContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskHeaderContextmenuParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskBodyContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskBodyContextmenuParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskFooterContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskFooterContextmenuParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskBarContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskBarContextmenuParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskBarClickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarClickParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskBarDblclickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarClickParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerTaskBarTooltipEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarMouseoverParams): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTaskBarTooltipLeaveEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarMouseoverParams): void
@@ -1129,38 +1302,128 @@ export namespace VxeGanttDefines {
 }
 
 export interface VxeGanttEventProps<D = any> extends VxeGridEventProps<D> {
+  /**
+   * 当手动点击表格单元格时会触发该事件
+   */
   onTaskCellClick?: VxeGanttEvents.TaskCellClick<D>
+  /**
+   * 当手动双击表格单元格时会触发该事件
+   */
   onTaskCellDblclick?: VxeGanttEvents.TaskCellDblclick<D>
+  /**
+   * 当手动点击任务条时会触发该事件
+   */
   onTaskBarClick?: VxeGanttEvents.TaskBarClick<D>
+  /**
+   * 当手动双击任务条时会触发该事件
+   */
   onTaskBarDblclick?: VxeGanttEvents.TaskBarDblclick<D>
+  /**
+   * 当手动点击任务视图单元格时会触发该事件
+   */
   onTaskViewCellClick?: VxeGanttEvents.TaskViewCellClick<D>
+  /**
+   * 当手动双击任务视图单元格时会触发该事件
+   */
   onTaskViewCellDblclick?: VxeGanttEvents.TaskViewCellDblclick<D>
+  /**
+   * 拖拽任务条开始移动时会触发该事件
+   */
   onTaskMoveStart?: VxeGanttEvents.TaskMoveStart<D>
+  /**
+   * 拖拽任务条移动过程中会触发该事件
+   */
   onTaskMoveDrag?: VxeGanttEvents.TaskMoveDrag<D>
+  /**
+   * 拖拽任务条结束移动时会触发该事件
+   */
   onTaskMoveEnd?: VxeGanttEvents.TaskMoveEnd<D>
+  /**
+   * 拖拽任务条开始调整时会触发该事件
+   */
   onTaskResizeStart?: VxeGanttEvents.TaskResizeStart<D>
+  /**
+   * 拖拽任务条调整过程中会触发该事件
+   */
   onTaskResizeDrag?: VxeGanttEvents.TaskResizeDrag<D>
+  /**
+   * 拖拽任务条结束调整时会触发该事件
+   */
   onTaskResizeEnd?: VxeGanttEvents.TaskResizeEnd<D>
+  /**
+   * 依赖线被点击时会触发该事件
+   */
   onTaskLinkClick?: VxeGanttEvents.TaskLinkRemove<D>
+  /**
+   * 依赖线被双击时会触发该事件
+   */
   onTaskLinkDblclick?: VxeGanttEvents.TaskLinkDblclick<D>
+  /**
+   * 依赖线被双击删除时会触发该事件
+   */
   onTaskLinkRemove?: VxeGanttEvents.TaskLinkRemove<D>
 }
 
 export interface VxeGanttListeners<D = any> extends VxeGridListeners<D> {
+  /**
+   * 当手动点击表格单元格时会后触发该事件
+   */
   taskCellClick?: VxeGanttEvents.TaskCellClick<D>
+  /**
+   * 当手动双击表格单元格时会后触发该事件
+   */
   taskCellDblclick?: VxeGanttEvents.TaskCellDblclick<D>
+  /**
+   * 当手动点击任务条时会后触发该事件
+   */
   taskBarClick?: VxeGanttEvents.TaskBarClick<D>
+  /**
+   * 当手动双击任务条时会后触发该事件
+   */
   taskBarDblclick?: VxeGanttEvents.TaskBarDblclick<D>
+  /**
+   * 当手动点击任务视图单元格时会后触发该事件
+   */
   taskViewCellClick?: VxeGanttEvents.TaskViewCellClick<D>
+  /**
+   * 当手动双击任务视图单元格时会后触发该事件
+   */
   taskViewCellDblclick?: VxeGanttEvents.TaskViewCellDblclick<D>
+  /**
+   * 拖拽任务条开始移动时会触发该事件
+   */
   taskMoveStart?: VxeGanttEvents.TaskMoveStart<D>
+  /**
+   * 拖拽任务条移动过程中会触发该事件
+   */
   taskMoveDrag?: VxeGanttEvents.TaskMoveDrag<D>
+  /**
+   * 拖拽任务条结束移动时会触发该事件
+   */
   taskMoveEnd?: VxeGanttEvents.TaskMoveEnd<D>
+  /**
+   * 拖拽任务条开始调整时会触发该事件
+   */
   taskResizeStart?: VxeGanttEvents.TaskResizeStart<D>
+  /**
+   * 拖拽任务条调整过程中会触发该事件
+   */
   taskResizeDrag?: VxeGanttEvents.TaskResizeDrag<D>
+  /**
+   * 拖拽任务条结束调整时会触发该事件
+   */
   taskResizeEnd?: VxeGanttEvents.TaskResizeEnd<D>
+  /**
+   * 依赖线被点击时会触发该事件
+   */
   taskLinkClick?: VxeGanttEvents.TaskLinkClick<D>
+  /**
+   * 依赖线被双击时会触发该事件
+   */
   taskLinkDblclick?: VxeGanttEvents.TaskLinkDblclick<D>
+  /**
+   * 依赖线被双击删除时会触发该事件
+   */
   taskLinkRemove?: VxeGanttEvents.TaskLinkRemove<D>
 }
 
@@ -1218,19 +1481,28 @@ export namespace VxeGanttSlotTypes {
 
 export interface VxeGanttSlots<D = any> extends VxeGridSlots<D> {
   /**
-   * 自定义任务模板
+   * 自定义任务条插槽模板
    */
   taskBar?(params: VxeGanttSlotTypes.TaskBarSlotParams<D>): any
+  /**
+   * 自定义任务条插槽模板
+   */
   'task-bar'?(params: VxeGanttSlotTypes.TaskBarSlotParams<D>): any
   /**
-   * 自定义任务总览模板
+   * 自定义任务条总览插槽模板
    */
   taskBarOverview?(params: VxeGanttSlotTypes.TaskBarOverviewSlotParams<D>): any
+  /**
+   * 自定义任务条总览插槽模板
+   */
   'task-bar-overview'?(params: VxeGanttSlotTypes.TaskBarOverviewSlotParams<D>): any
   /**
-   * 自定义任务提示模板
+   * 自定义任务提示插槽模板
    */
   taskBarTooltip?(params: VxeGanttSlotTypes.TaskBarTooltipSlotParams<D>): any
+  /**
+   * 自定义任务提示插槽模板
+   */
   'task-bar-tooltip'?(params: VxeGanttSlotTypes.TaskBarTooltipSlotParams<D>): any
   /**
    * 自定义任务此刻线模板

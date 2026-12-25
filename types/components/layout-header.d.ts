@@ -21,10 +21,16 @@ export interface LayoutHeaderPrivateRef {
 export interface VxeLayoutHeaderPrivateRef extends LayoutHeaderPrivateRef {}
 
 export namespace VxeLayoutHeaderPropTypes {
+  /**
+   * 固定在顶部
+   */
   export type Fixed = boolean
 }
 
 export interface VxeLayoutHeaderProps {
+  /**
+   * 固定在顶部
+   */
   fixed?: VxeLayoutHeaderPropTypes.Fixed
 }
 

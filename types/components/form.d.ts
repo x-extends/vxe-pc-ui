@@ -28,34 +28,100 @@ export interface FormPrivateRef {
 export interface VxeFormPrivateRef extends FormPrivateRef {}
 
 export namespace VxeFormPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值，折叠状态
+   */
   export type CollapseStatus = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
+  /**
+   * 表单数据
+   */
   export type Data = any
+  /**
+   * 所有项的栅格占据的列数（共 24 分栏）
+   */
   export type Span = string | number
+  /**
+   * 所有项的内容对齐方式
+   */
   export type Align = VxeComponentAlignType
+  /**
+   * 所有项垂直的对齐方式
+   */
   export type VerticalAlign = 'center' | '' | null
+  /**
+   * 显示边框
+   */
   export type Border = boolean
+  /**
+   * 所有项显示标题背景
+   */
   export type TitleBackground = boolean
   export type TitleBold = boolean
+  /**
+   * 所有项的标题对齐方式
+   */
   export type TitleAlign = VxeComponentAlignType
+  /**
+   * 所有项的标题宽度
+   */
   export type TitleWidth = string | number
+  /**
+   * 是否显示标题冒号
+   */
   export type TitleColon = boolean
+  /**
+   * 是否显示必填字段的红色星号
+   */
   export type TitleAsterisk = boolean
+  /**
+   * 所有设置标题内容过长时显示为省略号
+   */
   export type TitleOverflow = boolean | 'ellipsis' | 'title' | 'tooltip' | '' | null
+  /**
+   * 所有项使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
 
   interface ClassNameParams {
     $form: VxeFormConstructor
+    /**
+     * 表单数据
+     */
     data: any
+    /**
+     * 项列表
+     */
     items: VxeFormDefines.ItemInfo[]
   }
+  /**
+   * 给表单附加 className
+   */
   export type ClassName = string | ((params: ClassNameParams) => string)
 
+  /**
+   * 项列表
+   */
   export type Items = VxeFormItemProps[]
 
+  /**
+   * 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能是无效的
+   */
   export type Readonly = boolean
+  /**
+   * 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的
+   */
   export type Disabled = boolean
 
   /**
@@ -65,15 +131,24 @@ export namespace VxeFormPropTypes {
     [field: string]: VxeFormDefines.FormRule<D>[]
   }
 
+  /**
+   * 是否禁用默认的回车提交方式，禁用后配合 validate() 方法可以更加自由的控制提交逻辑
+   */
   export type PreventSubmit = boolean
+  /**
+   * 检验配置项
+   */
   export type ValidConfig = {
+    /**
+     * 是否自动定位到校验不通过的项
+     */
     autoPos?: boolean
     /**
      * 当校验不通过时在对应项显示错误提示
      */
     showErrorMessage?: boolean
     /**
-     * 是否显示错误项背景色
+     * 当校验不通过时在对应项显示错误项背景色
      */
     showErrorBackground?: boolean
     /**
@@ -85,13 +160,12 @@ export namespace VxeFormPropTypes {
      */
     errorIcon?: boolean
     /**
-     * 提示消息主题样式
+     * 主题色，支持普通样式和高亮样式
      */
     theme?: 'normal' | 'beautify' | ''
 
     /**
      * 已废弃，被 showErrorMessage 替换
-     * @deprecated
      */
     showMessage?: boolean
   }
@@ -106,55 +180,145 @@ export namespace VxeFormPropTypes {
     leaveMethod?: (params: { $event: Event }) => boolean
   }
 
+  /**
+   * 可折叠配置项
+   */
   export interface CollapseConfig {
+    /**
+     * 展开图标
+     */
     foldIcon?: string
+    /**
+     * 收起图标
+     */
     unfoldIcon?: string
+    /**
+     * 展开文字
+     */
     foldButtonText?: string
+    /**
+     * 收起文字
+     */
     unfoldButtonText?: string
   }
 
+  /**
+   * 是否使用自定义布局
+   */
   export type CustomLayout = boolean
 
   /**
-   * 额外的参数
+   * 额外的参数（可以用来存放一些私有参数）
    */
   export type Params = any
 }
 
 export interface VxeFormProps<D = any> {
+  /**
+   * 尺寸
+   */
   size?: VxeFormPropTypes.Size
+  /**
+   * v-model 绑定值，折叠状态
+   */
   collapseStatus?: VxeFormPropTypes.CollapseStatus
+  /**
+   * 是否加载中
+   */
   loading?: VxeFormPropTypes.Loading
+  /**
+   * 表单数据
+   */
   data?: D
+  /**
+   * 所有项的栅格占据的列数（共 24 分栏）
+   */
   span?: VxeFormPropTypes.Span
+  /**
+   * 所有项的内容对齐方式
+   */
   align?: VxeFormPropTypes.Align
+  /**
+   * 所有项垂直的对齐方式
+   */
   verticalAlign?: VxeFormPropTypes.VerticalAlign
+  /**
+   * 显示边框
+   */
   border?: VxeFormPropTypes.Border
+  /**
+   * 所有项显示标题背景
+   */
   titleBackground?: VxeFormPropTypes.TitleBackground
   titleBold?: VxeFormPropTypes.TitleBold
+  /**
+   * 所有项的标题对齐方式
+   */
   titleAlign?: VxeFormPropTypes.TitleAlign
   /**
-   * 所有标题默认宽度，支持 px,auto
+   * 所有项的标题宽度
    */
   titleWidth?: VxeFormPropTypes.TitleWidth
+  /**
+   * 是否显示标题冒号
+   */
   titleColon?: VxeFormPropTypes.TitleColon
+  /**
+   * 是否显示必填字段的红色星号
+   */
   titleAsterisk?: VxeFormPropTypes.TitleAsterisk
+  /**
+   * 所有设置标题内容过长时显示为省略号
+   */
   titleOverflow?: VxeFormPropTypes.TitleOverflow
+  /**
+   * 所有项使用垂直布局
+   */
   vertical?: VxeFormPropTypes.Vertical
+  /**
+   * 显示边距
+   */
   padding?: VxeFormPropTypes.Padding
+  /**
+   * 给表单附加 className
+   */
   className?: VxeFormPropTypes.ClassName
+  /**
+   * 设置表单为只读状态，所有被支持的控件会默认继承该属性，在只读模式中，校验功能是无效的
+   */
   readonly?: VxeFormPropTypes.Readonly
+  /**
+   * 设置表单为禁用状态，所有被支持的控件会默认继承该属性，在禁用模式中，校验功能是有效的
+   */
   disabled?: VxeFormPropTypes.Disabled
+  /**
+   * 项列表
+   */
   items?: VxeFormPropTypes.Items
+  /**
+   * 校验规则配置项
+   */
   rules?: VxeFormPropTypes.Rules<D>
+  /**
+   * 是否禁用默认的回车提交方式，禁用后配合 validate() 方法可以更加自由的控制提交逻辑
+   */
   preventSubmit?: VxeFormPropTypes.PreventSubmit
+  /**
+   * 检验配置项
+   */
   validConfig?: VxeFormPropTypes.ValidConfig
   tooltipConfig?: VxeFormPropTypes.TooltipConfig
+  /**
+   * 可折叠配置项
+   */
   collapseConfig?: VxeFormPropTypes.CollapseConfig
+  /**
+   * 是否使用自定义布局
+   */
   customLayout?: VxeFormPropTypes.CustomLayout
 
   /**
-   * 额外的参数
+   * 额外的参数（可以用来存放一些私有参数）
    */
   params?: VxeFormPropTypes.Params
 }
@@ -274,19 +438,27 @@ export interface FormMethods<D = any> {
 export interface VxeFormMethods<D = any> extends FormMethods<D> {}
 
 export interface FormPrivateMethods {
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   callSlot<T = any>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerItemEvent(evnt: Event | { type: string }, field: string, itemValue?: any): Promise<any>
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   toggleCollapseEvent(evnt: Event): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerTitleTipEvent(
@@ -296,11 +468,15 @@ export interface FormPrivateMethods {
     }
   ): void
   handleSubmitEvent(evnt: Event): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleTitleTipLeaveEvent(): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleValidIconEvent(
@@ -457,16 +633,40 @@ export namespace VxeFormDefines {
 }
 
 export type VxeFormEventProps = {
+  /**
+   * 当折叠按钮被手动点击时会触发该事件
+   */
   onCollapse?: VxeFormEvents.Collapse
+  /**
+   * 只对 prevent-submit=false 有效，表单提交时会触发该事件
+   */
   onSubmit?: VxeFormEvents.Submit
+  /**
+   * 只对 prevent-submit=false 有效，表单提交时如果校验不通过会触发该事件
+   */
   onSubmitInvalid?: VxeFormEvents.SubmitInvalid
+  /**
+   * 表单重置时会触发该事件
+   */
   onReset?: VxeFormEvents.Reset
 }
 
 export interface VxeFormListeners<D = any> {
+  /**
+   * 当折叠按钮被手动点击时会触发该事件
+   */
   collapse?: VxeFormEvents.Collapse<D>
+  /**
+   * 只对 prevent-submit=false 有效，表单提交时会触发该事件
+   */
   submit?: VxeFormEvents.Submit<D>
+  /**
+   * 只对 prevent-submit=false 有效，表单提交时如果校验不通过会触发该事件
+   */
   submitInvalid?: VxeFormEvents.SubmitInvalid<D>
+  /**
+   * 表单重置时会触发该事件
+   */
   reset?: VxeFormEvents.Reset<D>
 }
 

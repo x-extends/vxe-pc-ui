@@ -1,7 +1,7 @@
 import { h, Teleport, ref, Ref, inject, computed, reactive, provide, nextTick, watch, PropType, VNode, onMounted, onUnmounted } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
-import { getEventTargetNode, isScale, toCssUnit } from '../../ui/src/dom'
+import { getEventTargetNode, isScale, toCssUnit, addClass, removeClass } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, getSubLastZIndex, nextSubZIndex, getFuncText, handleBooleanDefaultValue, getDefaultConfig } from '../../ui/src/utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getSlotVNs } from '../../ui/src/vn'
@@ -1118,7 +1118,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           }
           boxElem.style.left = `${left}px`
           boxElem.style.top = `${top}px`
-          boxElem.className = boxElem.className.replace(/\s?is--drag/, '') + ' is--drag'
+          addClass(boxElem, 'is--drag')
           dispatchEvent('move', { type: 'move' }, evnt)
           internalData.isMoveStatus = true
           reactData.resizeFlag++
@@ -1133,7 +1133,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           }
           reactData.resizeFlag++
           setTimeout(() => {
-            boxElem.className = boxElem.className.replace(/\s?is--drag/, '')
+            removeClass(boxElem, 'is--drag')
           }, 50)
         }
       }
@@ -1278,7 +1278,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
             break
         }
-        boxElem.className = boxElem.className.replace(/\s?is--drag/, '') + ' is--drag'
+        addClass(boxElem, 'is--drag')
         if (storage) {
           savePosStorage()
         }
@@ -1289,7 +1289,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         document.onmousemove = null
         document.onmouseup = null
         setTimeout(() => {
-          boxElem.className = boxElem.className.replace(/\s?is--drag/, '')
+          removeClass(boxElem, 'is--drag')
         }, 50)
       }
     }

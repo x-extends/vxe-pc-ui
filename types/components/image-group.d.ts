@@ -25,9 +25,21 @@ export interface ImageGroupPrivateRef {
 export interface VxeImageGroupPrivateRef extends ImageGroupPrivateRef {}
 
 export namespace VxeImageGroupPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 点击图片后打开预览
+   */
   export type ShowPreview = boolean
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = number
+  /**
+   * 链接列表
+   */
   export type UrlList =
     | string
     | string[]
@@ -35,24 +47,60 @@ export namespace VxeImageGroupPropTypes {
         url?: string
         alt?: string | number
       }[]
+  /**
+   * 图片样式
+   */
   export interface ImageStyle {
+    /**
+     * 图片宽度
+     */
     width?: number | string
+    /**
+     * 图片高度
+     */
     height?: number | string
   }
   export type ToolbarConfig = VxeImagePreviewPropTypes.ToolbarConfig
+  /**
+   * 显示打印按钮
+   */
   export type ShowPrintButton = boolean
+  /**
+   * 显示下载按钮
+   */
   export type ShowDownloadButton = boolean
   export type GetThumbnailUrlMethod = VxeImagePropTypes.GetThumbnailUrlMethod
 }
 
 export type VxeImageGroupProps = {
+  /**
+   * 尺寸
+   */
   size?: VxeImageGroupPropTypes.Size
+  /**
+   * 点击图片后打开预览
+   */
   showPreview?: VxeImageGroupPropTypes.ShowPreview
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeImageGroupPropTypes.ZIndex
+  /**
+   * 链接列表
+   */
   urlList?: VxeImageGroupPropTypes.UrlList
+  /**
+   * 图片样式
+   */
   imageStyle?: VxeImageGroupPropTypes.ImageStyle
   toolbarConfig?: VxeImageGroupPropTypes.ToolbarConfig
+  /**
+   * 显示打印按钮
+   */
   showPrintButton?: VxeImageGroupPropTypes.ShowPrintButton
+  /**
+   * 显示下载按钮
+   */
   showDownloadButton?: VxeImageGroupPropTypes.ShowDownloadButton
   getThumbnailUrlMethod?: VxeImageGroupPropTypes.GetThumbnailUrlMethod
 }
@@ -101,8 +149,17 @@ export type VxeImageGroupEventProps = {
 }
 
 export interface VxeImageGroupListeners {
+  /**
+   * 在单击图片时触发该事件
+   */
   click?: VxeImageGroupEvents.Click
+  /**
+   * 当有多种图片在切换图片时会触发该事件
+   */
   change?: VxeImageGroupEvents.Change
+  /**
+   * 在图片旋转时会触发该事件
+   */
   rotate?: VxeImageGroupEvents.Rotate
 }
 

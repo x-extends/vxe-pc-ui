@@ -23,18 +23,42 @@ export interface EmptyPrivateRef {
 export interface VxeEmptyPrivateRef extends EmptyPrivateRef {}
 
 export namespace VxeEmptyPropTypes {
+  /**
+   * 图片链接
+   */
   export type ImageUrl = string
+  /**
+   * 图片样式
+   */
   export type ImageStyle = VxeComponentStyleType
+  /**
+   * 图标
+   */
   export type Icon = string
   export type Status = VxeComponentStatusType
+  /**
+   * 内容
+   */
   export type Content = number | string
 }
 
 export interface VxeEmptyProps {
+  /**
+   * 图片链接
+   */
   imageUrl?: VxeEmptyPropTypes.ImageUrl
+  /**
+   * 图片样式
+   */
   imageStyle?: VxeEmptyPropTypes.ImageStyle
+  /**
+   * 图标
+   */
   icon?: VxeEmptyPropTypes.Icon
   status?: VxeEmptyPropTypes.Status
+  /**
+   * 内容
+   */
   content?: VxeEmptyPropTypes.Content
 }
 

@@ -1478,7 +1478,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const dispatchEvent = (type: ValueOf<VxeCalendarEmits>, params: Record<string, any>, evnt: Event | null) => {
-      emit(type, createEvent(evnt, { $input: $xeCalendar }, params))
+      emit(type, createEvent(evnt, { $calendar: $xeCalendar }, params))
     }
 
     const calendarMethods: CalendarMethods = {

@@ -25,14 +25,32 @@ export interface AnchorLinkPrivateRef {
 export interface VxeAnchorLinkPrivateRef extends AnchorLinkPrivateRef {}
 
 export namespace VxeAnchorLinkPropTypes {
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 链接
+   */
   export type Href = string
 }
 
 export type VxeAnchorLinkProps = {
+  /**
+   * 内容
+   */
   content?: VxeAnchorLinkPropTypes.Content
+  /**
+   * 标题
+   */
   title?: VxeAnchorLinkPropTypes.Title
+  /**
+   * 链接
+   */
   href?: VxeAnchorLinkPropTypes.Href
 
   children?: VxeAnchorLinkProps[]

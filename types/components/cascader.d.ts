@@ -24,27 +24,72 @@ export interface CascaderPrivateRef {
 export interface VxeCascaderPrivateRef extends CascaderPrivateRef {}
 
 export namespace VxeCascaderPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
   export type Readonly = boolean
   export type Loading = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 点击全选按钮是否自动关闭下拉面板
+   */
   export type CheckedClosable = boolean
+  /**
+   * 点击清除按钮是否自动关闭下拉面板
+   */
   export type ClearClosable = boolean
   export type ShowCloseButton = boolean
+  /**
+   * 是否显示已选数量按钮
+   */
   export type ShowTotalButton = boolean
+  /**
+   * 是否显示全选按钮
+   */
   export type ShowCheckedButton = boolean
+  /**
+   * 是否显示清除按钮
+   */
   export type ShowClearButton = boolean
+  /**
+   * 附加 className
+   */
   export type ClassName = string | ((params: { $cascader: VxeCascaderConstructor }) => string)
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 是否启用过滤功能
+   */
   export type Filterable = boolean
   /**
    * 根据指定值来筛选数据
    */
   type FilterValue = string | number | null | undefined
+  /**
+   * 搜索配置项
+   */
   export interface FilterConfig<D = any> {
     /**
      * 过滤后是否自动展开节点的方式
@@ -55,7 +100,7 @@ export namespace VxeCascaderPropTypes {
      */
     beforeFilterMethod?(params: { $cascader: VxeCascaderConstructor; filterValue: FilterValue }): void
     /**
-     * 自定义过滤数据方法
+     * 自定义查找方法，当触发过滤时会调用该函数，返回是否有效
      */
     filterMethod?: (params: { $cascader: VxeCascaderConstructor; node: D; filterValue: FilterValue }) => boolean
     /**
@@ -63,24 +108,51 @@ export namespace VxeCascaderPropTypes {
      */
     afterFilterMethod?(params: { $cascader: VxeCascaderConstructor; filterValue: FilterValue }): void
   }
+  /**
+   * 输入框中是否显示选中值的完整路径
+   */
   export type ShowFullLabel = boolean
+  /**
+   * 用于分隔选项的字符
+   */
   export type Separator = string
 
   export interface Option {
+    /**
+     * v-model 绑定值
+     */
     value?: string | number
     label?: string | number
     children?: Option[]
 
     [key: string]: any
   }
+  /**
+   * 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   export type LazyOptions<D = Option> = D[]
+  /**
+   * 下拉选项列表
+   */
   export type Options<D = Option> = D[]
+  /**
+   * 选项属性参数配置
+   */
   export interface OptionProps {
+    /**
+     * v-model 绑定值
+     */
     value?: string
     label?: string
+    /**
+     * 是否禁用
+     */
     disabled?: string
   }
   export type Remote = boolean
+  /**
+   * 是否显示单选框
+   */
   export type ShowRadio = boolean
   export interface RadioConfig<D = any> {
     strict?: boolean
@@ -90,6 +162,9 @@ export namespace VxeCascaderPropTypes {
     checkMethod?: (params: { $cascader: VxeCascaderConstructor; node: D }) => boolean
     trigger?: '' | 'default' | 'node'
   }
+  /**
+   * 是否显示复选框
+   */
   export type ShowCheckbox = boolean
   export interface CheckboxConfig<D = any> {
     checkStrictly?: boolean
@@ -114,30 +189,54 @@ export namespace VxeCascaderPropTypes {
     queryMethod?(params: { $cascader: VxeCascaderConstructor; searchValue: string; value: ModelValue | undefined }): Promise<void> | void
   }
 
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
      * 触发方式
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
+    /**
+     * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+     */
     transfer?: boolean
     /**
      * 挂载到指定元素下
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 节点宽度
+     */
     nodeWidth?: number | string
+    /**
+     * 节点高度
+     */
     nodeHeight?: number | string
+    /**
+     * 附加 className
+     */
     className?: string | ((params: { $cascader: VxeCascaderConstructor }) => string)
+    /**
+     * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+     */
     zIndex?: number
   }
+  /**
+   * 树形结构配置项
+   */
   export interface TreeConfig<D = any> {
     transform?: boolean
     lazy?: boolean
@@ -159,36 +258,108 @@ export namespace VxeCascaderPropTypes {
 }
 
 export interface VxeCascaderProps<D = any> {
+  /**
+   * 尺寸
+   */
   size?: VxeCascaderPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeCascaderPropTypes.ModelValue
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeCascaderPropTypes.Clearable
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeCascaderPropTypes.Placeholder
   readonly?: VxeCascaderPropTypes.Readonly
   loading?: VxeCascaderPropTypes.Loading
+  /**
+   * 是否禁用
+   */
   disabled?: VxeCascaderPropTypes.Disabled
+  /**
+   * 点击全选按钮是否自动关闭下拉面板
+   */
   checkedClosable?: VxeCascaderPropTypes.CheckedClosable
+  /**
+   * 点击清除按钮是否自动关闭下拉面板
+   */
   clearClosable?: VxeCascaderPropTypes.ClearClosable
   showCloseButton?: VxeCascaderPropTypes.ShowCloseButton
+  /**
+   * 是否显示已选数量按钮
+   */
   showTotalButton?: VxeCascaderPropTypes.ShowTotalButton
+  /**
+   * 是否显示全选按钮
+   */
   showCheckedButton?: VxeCascaderPropTypes.ShowCheckedButton
+  /**
+   * 是否显示清除按钮
+   */
   showClearButton?: VxeCascaderPropTypes.ShowClearButton
+  /**
+   * 附加 className
+   */
   className?: VxeCascaderPropTypes.ClassName
+  /**
+   * 是否多选
+   */
   multiple?: VxeCascaderPropTypes.Multiple
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxeCascaderPropTypes.PrefixIcon
+  /**
+   * 是否启用过滤功能
+   */
   filterable?: VxeCascaderPropTypes.Filterable
+  /**
+   * 搜索配置项
+   */
   filterConfig?: VxeCascaderPropTypes.FilterConfig
+  /**
+   * 输入框中是否显示选中值的完整路径
+   */
   showFullLabel?: VxeCascaderPropTypes.ShowFullLabel
+  /**
+   * 用于分隔选项的字符
+   */
   separator?: VxeCascaderPropTypes.Separator
+  /**
+   * 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   lazyOptions?: VxeCascaderPropTypes.LazyOptions<D>
+  /**
+   * 下拉选项列表
+   */
   options?: VxeCascaderPropTypes.Options<D>
+  /**
+   * 选项属性参数配置
+   */
   optionProps?: VxeCascaderPropTypes.OptionProps
   remote?: VxeCascaderPropTypes.Remote
+  /**
+   * 是否显示单选框
+   */
   showRadio?: VxeCascaderPropTypes.ShowRadio
   radioConfig?: VxeCascaderPropTypes.RadioConfig
+  /**
+   * 是否显示复选框
+   */
   showCheckbox?: VxeCascaderPropTypes.ShowCheckbox
   checkboxConfig?: VxeCascaderPropTypes.CheckboxConfig
   remoteConfig?: VxeCascaderPropTypes.RemoteConfig
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxeCascaderPropTypes.PopupConfig
+  /**
+   * 树形结构配置项
+   */
   treeConfig?: VxeCascaderPropTypes.TreeConfig<D>
 }
 
@@ -241,10 +412,14 @@ export interface VxeCascaderMethods extends CascaderMethods {}
 
 export interface CascaderPrivateMethods {
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   loadChildrenNode(node: any, childRecords: any[]): Promise<any>
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   isCheckedByCheckboxNodeId(nodeKey: string | number | null): boolean
@@ -303,11 +478,17 @@ export interface VxeCascaderEventProps<D = any> {
 
 export interface VxeCascaderListeners<D = any> {
   'update:modelValue'?: VxeCascaderEvents.UpdateModelValue
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeCascaderEvents.Change<D>
   clear?: VxeCascaderEvents.Clear
   focus?: VxeCascaderEvents.Focus
   blur?: VxeCascaderEvents.Blur
   click?: VxeCascaderEvents.Click
+  /**
+   * 下拉面板显示或隐藏时会触发该事件
+   */
   visibleChange?: VxeCascaderEvents.VisibleChange
 }
 
@@ -332,7 +513,13 @@ export interface VxeCascaderSlots {
   default?: (params: VxeCascaderSlotTypes.DefaultSlotParams) => any
 
   prefix?: (params: VxeCascaderSlotTypes.PrefixSlotParams) => any
+  /**
+   * 自定义头部模板
+   */
   header?: (params: VxeCascaderSlotTypes.HeaderSlotParams) => any
+  /**
+   * 自定义尾部模板
+   */
   footer?: (params: VxeCascaderSlotTypes.FooterSlotParams) => any
 }
 

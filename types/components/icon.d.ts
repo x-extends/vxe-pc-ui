@@ -23,6 +23,9 @@ export interface IconPrivateRef {
 export interface VxeIconPrivateRef extends IconPrivateRef {}
 
 export namespace VxeIconPropTypes {
+  /**
+   * 图标名称
+   */
   export type Name =
     | 'play'
     | 'pause'
@@ -275,16 +278,37 @@ export namespace VxeIconPropTypes {
     | 'radio-checked-fill'
     | 'radio-unchecked'
   export type ClassName = string
+  /**
+   * 旋转动画
+   */
   export type Roll = boolean
+  /**
+   * 状态颜色
+   */
   export type Status = string
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
 export type VxeIconProps = {
+  /**
+   * 图标名称
+   */
   name?: VxeIconPropTypes.Name | undefined | null
   className?: VxeIconPropTypes.Name
+  /**
+   * 旋转动画
+   */
   roll?: VxeIconPropTypes.Roll
+  /**
+   * 状态颜色
+   */
   status?: VxeIconPropTypes.Status
+  /**
+   * 尺寸
+   */
   size?: VxeIconPropTypes.Size
 }
 

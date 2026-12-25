@@ -24,30 +24,90 @@ export interface ContextMenuPrivateRef {
 export interface VxeContextMenuPrivateRef extends ContextMenuPrivateRef {}
 
 export namespace VxeContextMenuPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = boolean
+  /**
+   * X 坐标
+   */
   export type X = string | number
+  /**
+   * Y 坐标
+   */
   export type Y = string | number
+  /**
+   * 附加 className
+   */
   export type ClassName = string
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 右键菜单选项配置
+   */
   export type Options = VxeContextMenuDefines.MenuFirstOption[][]
+  /**
+   * 定位类型，支持设置 fixed 模式和 absolute 模式
+   */
   export type Position = null | '' | 'absolute' | 'fixed'
   export type AutoLocate = boolean
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = string | number
+  /**
+   * 在右键菜单关闭时销毁内容
+   */
   export type DestroyOnClose = boolean
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   export type Transfer = boolean
 }
 
 export type VxeContextMenuProps = {
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeContextMenuPropTypes.ModelValue
+  /**
+   * X 坐标
+   */
   x?: VxeContextMenuPropTypes.X
+  /**
+   * Y 坐标
+   */
   y?: VxeContextMenuPropTypes.Y
+  /**
+   * 附加 className
+   */
   className?: VxeContextMenuPropTypes.ClassName
+  /**
+   * 尺寸大小
+   */
   size?: VxeContextMenuPropTypes.Size
+  /**
+   * 右键菜单选项配置
+   */
   options?: VxeContextMenuPropTypes.Options
+  /**
+   * 定位类型，支持设置 fixed 模式和 absolute 模式
+   */
   position?: VxeContextMenuPropTypes.Position
   autoLocate?: VxeContextMenuPropTypes.AutoLocate
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeContextMenuPropTypes.ZIndex
+  /**
+   * 在右键菜单关闭时销毁内容
+   */
   destroyOnClose?: VxeContextMenuPropTypes.DestroyOnClose
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   transfer?: VxeContextMenuPropTypes.Transfer
 }
 
@@ -239,9 +299,21 @@ export type VxeContextMenuEventProps = {
 
 export interface VxeContextMenuListeners {
   'update:modelValue'?: VxeContextMenuEvents.UpdateModelValue
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeContextMenuEvents.Change
+  /**
+   * 在点击菜单选项时会触发该事件
+   */
   optionClick?: VxeContextMenuEvents.OptionClick
+  /**
+   * 在右键菜单显示时会触发该事件
+   */
   show?: VxeContextMenuEvents.Show
+  /**
+   * 在右键菜单隐藏时会触发该事件
+   */
   hide?: VxeContextMenuEvents.Hide
 }
 

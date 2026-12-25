@@ -85,50 +85,74 @@ export interface TableFilterMethods<D = any> {
 
 export interface TableFilterPrivateMethods<D = any> {
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   checkFilterOptions(): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleClearFilter(column: VxeTableDefines.ColumnInfo): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerFilterEvent(evnt: Event, column: VxeTableDefines.ColumnInfo, params: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleOpenFilterColumn(evnt: Event, btnEl: HTMLElement | null, cellEl: HTMLElement, column: VxeTableDefines.ColumnInfo, params: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleColumnConfirmFilter(column: VxeTableDefines.ColumnInfo, evnt: Event | null): Promise<any>
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   confirmFilterEvent(evnt: Event | null, column?: VxeTableDefines.ColumnInfo | null): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterChangeRadioOption(evnt: Event, checked: boolean, item: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterChangeMultipleOption(evnt: Event, checked: boolean, item: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterChangeOption(evnt: Event, checked: boolean, item: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterConfirmFilter(evnt: Event | null, column: VxeTableDefines.ColumnInfo | null): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterResetFilter(evnt: Event | null, column: VxeTableDefines.ColumnInfo | null): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleFilterStyle(): Promise<any>

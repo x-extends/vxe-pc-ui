@@ -100,7 +100,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     })
 
     const dispatchEvent = (type: ValueOf<VxeRadioButtonEmits>, params: Record<string, any>, evnt: Event | null) => {
-      emit(type, createEvent(evnt, { $radioGroup: $xeRadioGroup }, params))
+      emit(type, createEvent(evnt, { $radioButton: $xeRadioButton }, params))
     }
 
     const radioButtonMethods: RadioButtonMethods = {

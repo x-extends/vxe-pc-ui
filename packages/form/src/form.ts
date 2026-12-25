@@ -26,7 +26,7 @@ class Rule {
       $options: rule,
       required: rule.required,
       min: rule.min,
-      max: rule.min,
+      max: rule.max,
       type: rule.type,
       pattern: rule.pattern,
       validator: rule.validator,
@@ -48,8 +48,12 @@ class Rule {
 
 // 如果存在 pattern，判断正则
 function validREValue(pattern: string | RegExp | undefined, val: string) {
-  if (pattern && !(XEUtils.isRegExp(pattern) ? pattern : new RegExp(pattern)).test(val)) {
-    return false
+  if (pattern) {
+    if (XEUtils.isRegExp(pattern)) {
+      pattern.lastIndex = 0
+      return pattern.test(val)
+    }
+    return new RegExp(pattern).test(val)
   }
   return true
 }
@@ -509,13 +513,6 @@ export default /* define-vxe-component start */ defineVxeComponent({
               XEUtils.set(data, startField, getResetValue(item, data, XEUtils.get(data, startField), startField))
               XEUtils.set(data, endField, getResetValue(item, data, XEUtils.get(data, endField), endField))
             }
-
-            if (field === 'startxxxx') {
-              return ''
-            } else if (field === 'endxxx') {
-              return ''
-            }
-            return ''
           }
         })
       }

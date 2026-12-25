@@ -26,26 +26,53 @@ export interface FormDesignPrivateRef {
 export interface VxeFormDesignPrivateRef extends FormDesignPrivateRef {}
 
 export namespace VxeFormDesignPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 
   export type Config = null | VxeFormDesignDefines.FormDesignConfig
+  /**
+   * 高度
+   */
   export type Height = string | number
   export interface WidgetItem {
     customGroup?: string
     group?: VxeFormDesignDefines.WidgetGroup
     children: string[]
   }
+  /**
+   * 自定义控件分组列表
+   */
   export type Widgets = WidgetItem[]
 
   export type FormData = Record<string, any>
   export type ShowHeader = boolean
 
+  /**
+   * 显示电脑端设计
+   */
   export type ShowPc = boolean
+  /**
+   * 显示移动端设计
+   */
   export type ShowMobile = boolean
+  /**
+   * 是否显示样式设置面板
+   */
   export type ShowStyleSetting = boolean
+  /**
+   * 表单渲染
+   */
   export interface FormRender {
+    /**
+     * 名称
+     */
     name?: string
   }
+  /**
+   * 右键菜单配置项
+   */
   export interface MenuConfig<D = any> {
     /**
      * 是否启用
@@ -63,16 +90,40 @@ export namespace VxeFormDesignPropTypes {
 }
 
 export interface VxeFormDesignProps {
+  /**
+   * 尺寸
+   */
   size?: VxeFormDesignPropTypes.Size
   config?: VxeFormDesignPropTypes.Config
+  /**
+   * 高度
+   */
   height?: VxeFormDesignPropTypes.Height
+  /**
+   * 自定义控件分组列表
+   */
   widgets?: VxeFormDesignPropTypes.Widgets
   showHeader?: VxeFormDesignPropTypes.ShowHeader
+  /**
+   * 显示电脑端设计
+   */
   showPc?: VxeFormDesignPropTypes.ShowPc
+  /**
+   * 显示移动端设计
+   */
   showMobile?: VxeFormDesignPropTypes.ShowMobile
+  /**
+   * 是否显示样式设置面板
+   */
   showStyleSetting?: VxeFormDesignPropTypes.ShowStyleSetting
   formData?: VxeFormDesignPropTypes.FormData
+  /**
+   * 表单渲染
+   */
   formRender?: VxeFormDesignPropTypes.FormRender
+  /**
+   * 右键菜单配置项
+   */
   menuConfig?: VxeFormDesignPropTypes.MenuConfig
 }
 
@@ -304,32 +355,53 @@ export type VxeFormDesignEventProps = {
 }
 
 export interface VxeFormDesignListeners {
+  /**
+   * 点击选中控件设会触发该事件
+   */
   widgetClick?: VxeFormDesignEvents.WidgetClick
+  /**
+   * 点击新增控件设会触发该事件
+   */
   widgetAdd?: VxeFormDesignEvents.WidgetAdd
+  /**
+   * 点击复制控件设会触发该事件
+   */
   widgetCopy?: VxeFormDesignEvents.WidgetCopy
+  /**
+   * 点击删除控件设会触发该事件
+   */
   widgetRemove?: VxeFormDesignEvents.WidgetRemove
+  /**
+   * 拖拽控件设会触发该事件
+   */
   widgetDrag?: VxeFormDesignEvents.WidgetDrag
+  /**
+   * 只对 menu-config 配置时有效，控件被鼠标右键时触发该事件
+   */
   widgetMenu?: VxeFormDesignEvents.WidgetMenu
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   menuClick?: VxeFormDesignEvents.MenuClick
 
   /**
-   * @deprecated
+   * 点击选中控件设会触发该事件
    */
   clickWidget?: VxeFormDesignEvents.WidgetClick
   /**
-   * @deprecated
+   * 点击新增控件设会触发该事件
    */
   addWidget?: VxeFormDesignEvents.WidgetAdd
   /**
-   * @deprecated
+   * 点击复制控件设会触发该事件
    */
   copyWidget?: VxeFormDesignEvents.WidgetCopy
   /**
-   * @deprecated
+   * 点击删除控件设会触发该事件
    */
   removeWidget?: VxeFormDesignEvents.WidgetRemove
   /**
-   * @deprecated
+   * 拖拽控件设会触发该事件
    */
   dragWidget?: VxeFormDesignEvents.WidgetDrag
 }
@@ -352,10 +424,22 @@ export namespace VxeFormDesignSlotTypes {
 }
 export interface VxeFormDesignSlots {
   default: (params: VxeFormDesignSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义头部模板
+   */
   header: (params: VxeFormDesignSlotTypes.HeaderSlotParams) => any
+  /**
+   * 自定义标题的模板
+   */
   title: (params: VxeFormDesignSlotTypes.TitleSlotParams) => any
+  /**
+   * 自定义标题前缀模板
+   */
   titlePrefix: (params: VxeFormDesignSlotTypes.DefaultSlotParams) => any
   'title-prefix': (params: VxeFormDesignSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义标题后缀模板
+   */
   titleSuffix: (params: VxeFormDesignSlotTypes.DefaultSlotParams) => any
   'title-suffix': (params: VxeFormDesignSlotTypes.DefaultSlotParams) => any
 

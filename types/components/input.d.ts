@@ -24,78 +24,223 @@ export interface InputPrivateRef {
 export interface VxeInputPrivateRef extends InputPrivateRef {}
 
 export namespace VxeInputPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | Date | undefined | null
+  /**
+   * 附加 className
+   */
   export type ClassName = string
   export type InputClassName = string
+  /**
+   * 宽度
+   */
   export type Width = string | number
   export type Immediate = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
+  /**
+   * 标题提示
+   */
   export type Title = string
+  /**
+   * 渲染类型
+   */
   export type Type = 'text' | 'search' | 'number' | 'integer' | 'float' | 'password' | 'date' | 'time' | 'datetime' | 'week' | 'month' | 'quarter' | 'year'
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
   export type DelClearable = boolean
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   export type Editable = boolean
+  /**
+   * 只读查看模式，该模式下会渲染成文本
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
+  /**
+   * 在上方显示浮动标签
+   */
   export type FloatContent = string
+  /**
+   * 对齐方式
+   */
   export type FloatAlign = VxeComponentAlignType
+  /**
+   * 最大长度
+   */
   export type MaxLength = string | number | null
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 multiple
+   */
   export type Multiple = boolean
+  /**
+   * 只对 type=text,search 有效，是否显示字数统计
+   */
   export type ShowWordCount = boolean
+  /**
+   * 只对 showWordCount 有效，自定义字数计算方法
+   */
   export type CountMethod = (params: { value: string }) => number
   export type AutoComplete = string
   export type AutoFocus = boolean
+  /**
+   * 内容对齐方式
+   */
   export type Align = VxeComponentAlignType
+  /**
+   * 原生 form 属性
+   */
   export type Form = string
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 min
+   */
   export type Min = string | number | null
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 max
+   */
   export type Max = string | number | null
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 step
+   */
   export type Step = string | number | null
+  /**
+   * 自动去掉左右空格
+   */
   export type Trim = boolean
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 exponential
+   */
   export type Exponential = boolean
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 controls
+   */
   export type Controls = boolean
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 digits
+   */
   export type Digits = string | number | null
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 start-date
+   */
   export type StartDate = string | number | Date
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 end-date
+   */
   export type EndDate = string | number | Date
   export type MinDate = string | number | Date
   export type MaxDate = string | number | Date
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 start-day
+   */
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 select-day
+   */
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 label-format
+   */
   export type LabelFormat = string
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 value-format
+   */
   export type ValueFormat = string
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 festival-method
+   */
   export type FestivalMethod = (params: VxeInputDefines.DateFestivalParams) => VxeInputDefines.DateFestivalInfo | null | void
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 disabled-method
+   */
   export type DisabledMethod = (params: VxeInputDefines.DateDisabledParams) => boolean
+  /**
+   * 头部图标
+   */
   export type PrefixIcon = string
+  /**
+   * 前缀配置项
+   */
   export interface PrefixConfig {
+    /**
+     * 图标
+     */
     icon?: string
+    /**
+     * 文本
+     */
     content?: string
+    /**
+     * 状态颜色
+     */
     status?: VxeComponentSizeType
   }
+  /**
+   * 尾部图标
+   */
   export type SuffixIcon = string
+  /**
+   * 后缀配置项
+   */
   export interface SuffixConfig {
+    /**
+     * 图标
+     */
     icon?: string
+    /**
+     * 文本
+     */
     content?: string
+    /**
+     * 状态颜色
+     */
     status?: VxeComponentSizeType
   }
   export type Placement = 'top' | 'bottom' | '' | null
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   export type Transfer = boolean
 
   /**
-   * 请使用 AutoComplete
-   * @deprecated
+   * 已废弃，请使用 auto-complete
    */
   export type Autocomplete = string
   /**
-   * 请使用 MaxLength
-   * @deprecated
+   * 已废弃，请使用 max-length
    */
   export type Maxlength = string | number
 }
 
 export interface VxeInputProps {
+  /**
+   * 尺寸
+   */
   size?: VxeInputPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeInputPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
   className?: VxeInputPropTypes.ClassName
   inputClassName?: VxeInputPropTypes.InputClassName
   /**
@@ -103,82 +248,182 @@ export interface VxeInputProps {
    */
   width?: VxeInputPropTypes.Width
   immediate?: VxeInputPropTypes.Immediate
+  /**
+   * 原生 name 属性
+   */
   name?: VxeInputPropTypes.Name
+  /**
+   * 标题提示
+   */
   title?: VxeInputPropTypes.Title
+  /**
+   * 渲染类型
+   */
   type?: VxeInputPropTypes.Type
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeInputPropTypes.Clearable
   /**
    * 不建议使用
    * @deprecated
    */
   delClearable?: VxeInputPropTypes.DelClearable
+  /**
+   * 只读查看模式，该模式下会渲染成文本
+   */
   readonly?: VxeInputPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeInputPropTypes.Disabled
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeInputPropTypes.Placeholder
+  /**
+   * 在上方显示浮动标签
+   */
   floatContent?: VxeInputPropTypes.FloatContent
+  /**
+   * 对齐方式
+   */
   floatAlign?: VxeInputPropTypes.FloatAlign
+  /**
+   * 最大长度
+   */
   maxLength?: VxeInputPropTypes.MaxLength
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 multiple
+   */
   multiple?: VxeInputPropTypes.Multiple
   /**
-   * 是否显示字数统计
+   * 只对 type=text,search 有效，是否显示字数统计
    */
   showWordCount?: VxeInputPropTypes.ShowWordCount
   /**
-   * 自定义字数统计方法
+   * 只对 showWordCount 有效，自定义字数计算方法
    */
   countMethod?: VxeInputPropTypes.CountMethod
   autoComplete?: VxeInputPropTypes.AutoComplete
   autoFocus?: VxeInputPropTypes.AutoFocus
+  /**
+   * 内容对齐方式
+   */
   align?: VxeInputPropTypes.Align
+  /**
+   * 原生 form 属性
+   */
   form?: VxeInputPropTypes.Form
 
   // number、integer、float
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 min
+   */
   min?: VxeInputPropTypes.Min
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 max
+   */
   max?: VxeInputPropTypes.Max
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 step
+   */
   step?: VxeInputPropTypes.Step
+  /**
+   * 自动去掉左右空格
+   */
   trim?: VxeInputPropTypes.Trim
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 exponential
+   */
   exponential?: VxeInputPropTypes.Exponential
 
   // number、integer、float、password
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 controls
+   */
   controls?: VxeInputPropTypes.Controls
 
   // float
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 digits
+   */
   digits?: VxeInputPropTypes.Digits
 
   // date、week、month、quarter、year
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 start-date
+   */
   startDate?: VxeInputPropTypes.StartDate
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 end-date
+   */
   endDate?: VxeInputPropTypes.EndDate
   minDate?: VxeInputPropTypes.MinDate
   maxDate?: VxeInputPropTypes.MaxDate
   /**
-   * @deprecated
+   * 已废弃，请使用 start-day
    */
   startWeek?: VxeInputPropTypes.StartDay
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 start-day
+   */
   startDay?: VxeInputPropTypes.StartDay
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 label-format
+   */
   labelFormat?: VxeInputPropTypes.LabelFormat
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 value-format
+   */
   valueFormat?: VxeInputPropTypes.ValueFormat
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   editable?: VxeInputPropTypes.Editable
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 festival-method
+   */
   festivalMethod?: VxeInputPropTypes.FestivalMethod
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 disabled-method
+   */
   disabledMethod?: VxeInputPropTypes.DisabledMethod
 
   // week
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 select-day
+   */
   selectDay?: VxeInputPropTypes.SelectDay
 
+  /**
+   * 头部图标
+   */
   prefixIcon?: VxeInputPropTypes.PrefixIcon
+  /**
+   * 前缀配置项
+   */
   prefixConfig?: VxeInputPropTypes.PrefixConfig
+  /**
+   * 尾部图标
+   */
   suffixIcon?: VxeInputPropTypes.SuffixIcon
+  /**
+   * 后缀配置项
+   */
   suffixConfig?: VxeInputPropTypes.SuffixConfig
   placement?: VxeInputPropTypes.Placement
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   transfer?: VxeInputPropTypes.Transfer
 
   /**
-   * 请使用 maxLength
-   * @deprecated
+   * 已废弃，请使用 auto-complete
    */
   autocomplete?: VxeInputPropTypes.Autocomplete
   /**
-   * 请使用 maxLength
-   * @deprecated
+   * 已废弃，请使用 max-length
    */
   maxlength?: VxeInputPropTypes.Maxlength
 }
@@ -372,23 +617,77 @@ export type VxeInputEventProps = {
 
 export interface VxeInputListeners {
   'update:modelValue'?: VxeInputEvents.UpdateModelValue
+  /**
+   * 在键盘输入时触发该事件
+   */
   input?: VxeInputEvents.Input
+  /**
+   * 在键盘输入时值发生变化时触发该事件
+   */
   change?: VxeInputEvents.Change
+  /**
+   * 在键盘输入按下时触发该事件
+   */
   keydown?: VxeInputEvents.Keydown
+  /**
+   * 在键盘输入按下弹起时触发该事件
+   */
   keyup?: VxeInputEvents.Keyup
+  /**
+   * 在点击输入框时触发该事件
+   */
   click?: VxeInputEvents.Click
+  /**
+   * 在输入框聚焦时触发该事件
+   */
   focus?: VxeInputEvents.Focus
+  /**
+   * 在输入框失焦时触发该事件
+   */
   blur?: VxeInputEvents.Blur
+  /**
+   * 在点击右侧清除按钮时触发该事件
+   */
   clear?: VxeInputEvents.Clear
+  /**
+   * 与 change 的区别是不会实时触发，与原生输入框事件行为一致
+   */
   lazyChange?: VxeInputEvents.LazyChange
+  /**
+   * 只对 type=search 有效，在点击右侧搜索按钮时触发该事件
+   */
   searchClick?: VxeInputEvents.SearchClick
+  /**
+   * 已废弃，请使用组件 vxe-password-input 对应 toggle-visible
+   */
   toggleVisible?: VxeInputEvents.ToggleVisible
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 prev-number
+   */
   prevNumber?: VxeInputEvents.PrevNumber
+  /**
+   * 已废弃，请使用组件 vxe-number-input 对应 next-number
+   */
   nextNumber?: VxeInputEvents.NextNumber
+  /**
+   * 在点击头部图标时触发该事件
+   */
   prefixClick?: VxeInputEvents.PrefixClick
+  /**
+   * 在点击尾部图标时触发该事件
+   */
   suffixClick?: VxeInputEvents.SuffixClick
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 date-prev
+   */
   datePrev?: VxeInputEvents.DatePrev
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 date-today
+   */
   dateToday?: VxeInputEvents.DateToday
+  /**
+   * 已废弃，请使用组件 vxe-date-picker 对应 date-next
+   */
   dateNext?: VxeInputEvents.DateNext
 }
 
@@ -420,7 +719,13 @@ export namespace VxeInputSlotTypes {
 
 export interface VxeInputSlots {
   default: (params: VxeInputSlotTypes.DefaultSlotParams) => any
+  /**
+   * 前缀图标模板
+   */
   prefix: (params: VxeInputSlotTypes.DefaultSlotParams) => any
+  /**
+   * 后缀图标模板
+   */
   suffix: (params: VxeInputSlotTypes.DefaultSlotParams) => any
   float: (params: VxeInputSlotTypes.DefaultSlotParams) => any
 }

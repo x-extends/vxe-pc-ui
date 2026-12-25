@@ -24,12 +24,33 @@ export interface CalendarPrivateRef {
 export interface VxeCalendarPrivateRef extends CalendarPrivateRef {}
 
 export namespace VxeCalendarPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | Date | null
+  /**
+   * 附加 className
+   */
   export type ClassName = string
+  /**
+   * 类型
+   */
   export type Type = 'date' | 'week' | 'month' | 'quarter' | 'year'
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
   export type MinDate = string | number | Date
   export type MaxDate = string | number | Date
@@ -39,8 +60,14 @@ export namespace VxeCalendarPropTypes {
   export type ValueFormat = string
   export type FestivalMethod = (params: VxeCalendarDefines.DateFestivalParams) => VxeCalendarDefines.DateFestivalInfo | null | void
   export type DisabledMethod = (params: VxeCalendarDefines.DateDisabledParams) => boolean
+  /**
+   * 给日历单元格附加样式
+   */
   export type CellStyle = (params: VxeCalendarDefines.CellStyleParams) => void | null | Partial<CSSStyleDeclaration>
 
+  /**
+   * 右键菜单配置项
+   */
   export interface MenuConfig {
     /**
      * 是否启用
@@ -58,12 +85,33 @@ export namespace VxeCalendarPropTypes {
 }
 
 export type VxeCalendarProps = {
+  /**
+   * 尺寸
+   */
   size?: VxeCalendarPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeCalendarPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
   className?: VxeCalendarPropTypes.ClassName
+  /**
+   * 类型
+   */
   type?: VxeCalendarPropTypes.Type
+  /**
+   * 宽度
+   */
   width?: VxeCalendarPropTypes.Width
+  /**
+   * 高度
+   */
   height?: VxeCalendarPropTypes.Height
+  /**
+   * 是否多选
+   */
   multiple?: VxeCalendarPropTypes.Multiple
   minDate?: VxeCalendarPropTypes.MinDate
   maxDate?: VxeCalendarPropTypes.MaxDate
@@ -73,7 +121,13 @@ export type VxeCalendarProps = {
   valueFormat?: VxeCalendarPropTypes.ValueFormat
   festivalMethod?: VxeCalendarPropTypes.FestivalMethod
   disabledMethod?: VxeCalendarPropTypes.DisabledMethod
+  /**
+   * 给日历单元格附加样式
+   */
   cellStyle?: VxeCalendarPropTypes.CellStyle
+  /**
+   * 右键菜单配置项
+   */
   menuConfig?: VxeCalendarPropTypes.MenuConfig
 }
 
@@ -212,12 +266,21 @@ export type VxeCalendarEventProps = {
 export interface VxeCalendarListeners {
   'update:modelValue'?: VxeCalendarEvents.UpdateModelValue
   input?: VxeCalendarEvents.Input
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeCalendarEvents.Change
   click?: VxeCalendarEvents.Click
   datePrev?: VxeCalendarEvents.DatePrev
   dateToday?: VxeCalendarEvents.DateToday
   dateNext?: VxeCalendarEvents.DateNext
+  /**
+   * 在日历视图发生改变时触发该事件
+   */
   viewChange?: VxeCalendarEvents.ViewChange
+  /**
+   * 只对 menu-config 配置时有效，日历单元格被鼠标右键时触发该事件
+   */
   cellMenu?: VxeCalendarEvents.CellMemu
   memuClick?: VxeCalendarEvents.MenuClick
 }

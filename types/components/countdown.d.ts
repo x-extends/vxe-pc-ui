@@ -24,8 +24,17 @@ export interface CountdownPrivateRef {
 export interface VxeCountdownPrivateRef extends CountdownPrivateRef {}
 
 export namespace VxeCountdownPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = number | string
+  /**
+   * 显示格式
+   */
   export type Format = string
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
   export interface PrefixConfig {
     content?: string | number
@@ -36,8 +45,17 @@ export namespace VxeCountdownPropTypes {
 }
 
 export interface VxeCountdownProps {
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeCountdownPropTypes.ModelValue
+  /**
+   * 显示格式
+   */
   format?: VxeCountdownPropTypes.Format
+  /**
+   * 尺寸大小
+   */
   size?: VxeCountdownPropTypes.Size
   prefixConfig?: VxeCountdownPropTypes.PrefixConfig
   suffixConfig?: VxeCountdownPropTypes.SuffixConfig
@@ -99,6 +117,9 @@ export namespace VxeCountdownSlotTypes {
 }
 
 export interface VxeCountdownSlots {
+  /**
+   * 自定义内容插槽
+   */
   default?: (params: VxeCountdownSlotTypes.DefaultSlotParams) => any
   prefix?: (params: VxeCountdownSlotTypes.PrefixSlotParams) => any
   suffix?: (params: VxeCountdownSlotTypes.SuffixSlotParams) => any

@@ -23,30 +23,55 @@ export interface CheckboxPrivateRef {
 export interface VxeCheckboxPrivateRef extends CheckboxPrivateRef {}
 
 export namespace VxeCheckboxPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | boolean | null
   /**
-   * 已废弃，被 CheckedValue 替换
-   * @deprecated
+   * 已废弃，请使用 checked-value
    */
   export type Label = string | number
+  /**
+   * 是否不确定状态
+   */
   export type Indeterminate = boolean
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 选中时的值
+   */
   export type CheckedValue = string | number | boolean
+  /**
+   * 未选中时的值
+   */
   export type UncheckedValue = string | number | boolean
+  /**
+   * 内容（支持开启国际化）
+   */
   export type Content = string | number
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
 }
 
 export type VxeCheckboxProps = {
+  /**
+   * 尺寸
+   */
   size?: VxeCheckboxPropTypes.Size
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   modelValue?: VxeCheckboxPropTypes.ModelValue
   /**
-   * 已废弃，被 checked-value 替换
-   * @deprecated
+   * 已废弃，请使用 checked-value
    */
   label?: VxeCheckboxPropTypes.Label
   /**
@@ -54,13 +79,19 @@ export type VxeCheckboxProps = {
    */
   indeterminate?: VxeCheckboxPropTypes.Indeterminate
   /**
-   * 原生 title 属性
+   * 标题
    */
   title?: VxeCheckboxPropTypes.Title
+  /**
+   * 选中时的值
+   */
   checkedValue?: VxeCheckboxPropTypes.CheckedValue
+  /**
+   * 未选中时的值
+   */
   uncheckedValue?: VxeCheckboxPropTypes.UncheckedValue
   /**
-   * 内容
+   * 内容（支持开启国际化）
    */
   content?: VxeCheckboxPropTypes.Content
   /**
@@ -103,6 +134,9 @@ export type VxeCheckboxEventProps = {
 
 export interface VxeCheckboxListeners {
   'update:modelValue'?: VxeCheckboxEvents.UpdateModelValue
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeCheckboxEvents.Change
 }
 
@@ -116,6 +150,9 @@ export namespace VxeCheckboxSlotTypes {
 }
 
 export interface VxeCheckboxSlots {
+  /**
+   * 自定义内容模板
+   */
   default?: (params: VxeCheckboxSlotTypes.DefaultSlotParams) => any
 }
 

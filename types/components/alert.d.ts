@@ -23,22 +23,64 @@ export interface AlertPrivateRef {
 export interface VxeAlertPrivateRef extends AlertPrivateRef {}
 
 export namespace VxeAlertPropTypes {
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 是否显示图标
+   */
   export type ShowIcon = boolean
+  /**
+   * 是否显示关闭按钮
+   */
   export type ShowClose = boolean
+  /**
+   * 图标
+   */
   export type Icon = string
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
 }
 
 export type VxeAlertProps = {
+  /**
+   * 标题
+   */
   title?: VxeAlertPropTypes.Title
+  /**
+   * 内容
+   */
   content?: VxeAlertPropTypes.Content
+  /**
+   * 状态颜色
+   */
   status?: VxeAlertPropTypes.Status
+  /**
+   * 是否显示图标
+   */
   showIcon?: VxeAlertPropTypes.ShowIcon
+  /**
+   * 是否显示关闭按钮
+   */
   showClose?: VxeAlertPropTypes.ShowClose
+  /**
+   * 图标
+   */
   icon?: VxeAlertPropTypes.Icon
+  /**
+   * 尺寸大小
+   */
   size?: VxeAlertPropTypes.Size
 }
 

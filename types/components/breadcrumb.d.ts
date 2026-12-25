@@ -24,11 +24,20 @@ export interface BreadcrumbPrivateRef {
 export interface VxeBreadcrumbPrivateRef extends BreadcrumbPrivateRef {}
 
 export namespace VxeBreadcrumbPropTypes {
+  /**
+   * 分隔符
+   */
   export type Separator = string
+  /**
+   * 配置列表
+   */
   export type Options = VxeBreadcrumbItemProps[]
 }
 
 export type VxeBreadcrumbProps = {
+  /**
+   * 分隔符
+   */
   separator?: VxeBreadcrumbPropTypes.Separator
 }
 
@@ -64,6 +73,9 @@ export type VxeBreadcrumbEventProps = {
 }
 
 export interface VxeBreadcrumbListeners {
+  /**
+   * 在点击时触发该事件
+   */
   click?: VxeBreadcrumbEvents.Click
 }
 

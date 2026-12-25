@@ -23,39 +23,105 @@ export interface LinkPrivateRef {
 export interface VxeLinkPrivateRef extends LinkPrivateRef {}
 
 export namespace VxeLinkPropTypes {
+  /**
+   * 链接
+   */
   export type Href = null | string
+  /**
+   * 打开方式
+   */
   export type Target = null | '' | '_blank' | '_self' | '_parent' | '_top'
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 图标
+   */
   export type Icon = string
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 对应 vue-router 路由配置
+   */
   export type RouterLink = {
     path?: string
     name?: string | number | null
     query?: any
     params?: any
+    /**
+     * 打开方式
+     */
     target?: null | '' | '_blank' | '_self' | '_parent' | '_top'
   }
+  /**
+   * 下划线
+   */
   export type Underline = boolean
+  /**
+   * 权限码
+   */
   export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
 export interface VxeLinkProps {
+  /**
+   * 链接
+   */
   href?: VxeLinkPropTypes.Href
+  /**
+   * 打开方式
+   */
   target?: VxeLinkPropTypes.Target
+  /**
+   * 状态颜色
+   */
   status?: VxeLinkPropTypes.Status
+  /**
+   * 是否禁用
+   */
   disabled?: VxeLinkPropTypes.Disabled
+  /**
+   * 标题
+   */
   title?: VxeLinkPropTypes.Title
+  /**
+   * 图标
+   */
   icon?: VxeLinkPropTypes.Icon
+  /**
+   * 对应 vue-router 路由配置
+   */
   routerLink?: VxeLinkPropTypes.RouterLink
+  /**
+   * 下划线
+   */
   underline?: VxeLinkPropTypes.Underline
   /**
    * 权限码
    */
   permissionCode?: VxeLinkPropTypes.PermissionCode
+  /**
+   * 内容
+   */
   content?: VxeLinkPropTypes.Content
+  /**
+   * 尺寸
+   */
   size?: VxeLinkPropTypes.Size
 }
 
@@ -99,6 +165,9 @@ export namespace VxeLinkSlotTypes {
 }
 
 export interface VxeLinkSlots {
+  /**
+   * 自定义内容模板
+   */
   default?: (params: VxeLinkSlotTypes.DefaultSlotParams) => any
   icon?: (params: VxeLinkSlotTypes.DefaultSlotParams) => any
 }

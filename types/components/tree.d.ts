@@ -27,35 +27,77 @@ export interface TreePrivateRef {
 export interface VxeTreePrivateRef extends TreePrivateRef { }
 
 export namespace VxeTreePropTypes {
+  /**
+   * 数据
+   */
   export type Data<D = any> = D[]
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
+  /**
+   * 是否自动跟随父容器尺寸变化
+   */
   export type AutoResize = boolean
+  /**
+   * 当内容过长时显示为省略号，该功能目前只能是 true 不支持关闭
+   */
   export type ShowOverflow = boolean
+  /**
+   * 空数据时显示的内容
+   */
   export type EmptyText = string | number
   /**
-   * 提示信息配置项
+   * tooltip 配置项
    */
   export interface TooltipConfig<D = any> {
     /**
-     * 当 show-overflow=true 时，默认使用指定提示类型
+     * 当设置 show-overflow=true 的默认值
      */
     mode?: 'ellipsis' | 'title' | 'tooltip' | '' | null
     /**
-     * 所有节点开启工具提示
+     * 所有单元格开启工具提示
      */
     showAll?: boolean
+    /**
+     * 主题样式
+     */
     theme?: VxeTooltipPropTypes.Theme
     /**
-     * 鼠标是否可进入到工具提示中
+     * 鼠标是否可进入到 tooltip 中
      */
     enterable?: VxeTooltipPropTypes.Enterable
+    /**
+     * 鼠标移入后延时多少才显示 tooltip
+     */
     enterDelay?: VxeTooltipPropTypes.EnterDelay
+    /**
+     * 鼠标移出后延时多少才隐藏 tooltip
+     */
     leaveDelay?: VxeTooltipPropTypes.LeaveDelay
+    /**
+     * 宽度
+     */
     width?: VxeTooltipPropTypes.Width
+    /**
+     * 树的高度
+     */
     height?: VxeTooltipPropTypes.Height
+    /**
+     * 最小宽度
+     */
     minWidth?: VxeTooltipPropTypes.MinWidth
+    /**
+     * 树最小高度
+     */
     minHeight?: VxeTooltipPropTypes.MinHeight
+    /**
+     * 最大宽度
+     */
     maxWidth?: VxeTooltipPropTypes.MaxWidth
+    /**
+     * 树的最大高度
+     */
     maxHeight?: VxeTooltipPropTypes.MaxHeight
     /**
      * 显示为 HTML 标签
@@ -69,12 +111,18 @@ export namespace VxeTreePropTypes {
      * 默认方向
      */
     defaultPlacement?: VxeTooltipPropTypes.DefaultPlacement
+    /**
+     * 给下拉容器附加 className
+     */
     popupClassName?: VxeTooltipPropTypes.PopupClassName
     /**
-     * 该方法可以通过返回值来重写默认的提示内容，可以返回 null 使用默认的提示内容，可以返回空内容去掉指定单元格的提示内容
+     * 该方法可以通过返回值来重写默认的提示内容
      */
     contentMethod?(params: { $tree: VxeTreeConstructor<D>; node: D; $event: any }): string | boolean | null | void
   }
+  /**
+   * 加载中配置项
+   */
   export interface LoadingConfig {
     /**
      * 显示图标
@@ -85,102 +133,277 @@ export namespace VxeTreePropTypes {
      */
     text?: string
   }
+  /**
+   * 对于同一级的节点，每次只能展开一个
+   */
   export type Accordion = boolean
+  /**
+   * 树的高度
+   */
   export type Height = string | number
+  /**
+   * 树最小高度
+   */
   export type MinHeight = string | number
+  /**
+   * 树的最大高度
+   */
   export type MaxHeight = string | number
+  /**
+   * 用于 transform，父节点字段
+   */
   export type ParentField = string
+  /**
+   * 节点选定值字段
+   */
   export type ValueField = string
+  /**
+   * 节点主键字段
+   */
   export type KeyField = string
+  /**
+   * 节点标题字段
+   */
   export type TitleField = string
+  /**
+   * 子节点字段
+   */
   export type ChildrenField = string
+  /**
+   * 只对 lazy 有效，是否懒加载子节点字段
+   */
   export type HasChildField = string
+  /**
+   * 只对 lazy 有效，自定义子节点字段
+   */
   export type MapChildrenField = string
+  /**
+   * 自动将列表转为树结构
+   */
   export type Transform = boolean
+  /**
+   * 用于 transform 模式，指定根节点的父级节点值
+   */
   export type RootParentValue = string | number | null
+  /**
+   * 用于 transform 模式，指定根节点的值
+   */
   export type RootValues = (string | number)[]
+  /**
+   * 树节点触发方式
+   */
   export type Trigger = '' | 'default' | 'node'
   /**
-   * 已废弃，请使用 nodeConfig.isCurrent
-   * @deprecated
+   * 已废弃，请使用 node-config.isCurrent
    */
   export type IsCurrent = boolean
   /**
-   * 已废弃，请使用 nodeConfig.isHover
-   * @deprecated
+   * 已废弃，请使用 node-config.isHover
    */
   export type IsHover = boolean
+  /**
+   * 是否显示连接线
+   */
   export type ShowLine = boolean
 
+  /**
+   * 连接线配置项
+   */
   export interface LineConfig {
     /**
-     * 只对 showLine 有效，连接线的样式（实线、虚线、点线）
+     * 连接线的样式（实线、虚线、点线）
      */
     lineType?: 'solid' | 'dashed' | 'dotted' | '' | null
     /**
-     * 只对 showLine 有效，连接线的宽度（单位 px）
+     * 连接线的宽度（单位 px）
      */
     lineWidth?: number | string
     /**
-     * 只对 showLine 有效，连接线的颜色
+     * 连接线的颜色
      */
     lineColor?: string
     /**
-     * 只对 showLine 有效，显示树的根节点连接线
+     * 是否显示树的根节点连接线
      */
     showRootLine?: boolean
   }
 
+  /**
+   * 树节点的缩进
+   */
   export type Indent = number
+  /**
+   * 默认展开所有节点（只会在初始化时被触发一次）
+   */
   export type ExpandAll = boolean
+  /**
+   * 默认展开指定节点（只会在初始化时被触发一次）
+   */
   export type ExpandNodeKeys = string[] | number[]
+  /**
+   * 是否显示单选框
+   */
   export type ShowRadio = boolean
+  /**
+   * 双向绑定单选框值
+   */
   export type CheckNodeKey = string | number | null
+  /**
+   * 单选框配置项
+   */
   export interface RadioConfig<D = any> {
+    /**
+     * 严格模式，选中后不能取消
+     */
     strict?: boolean
+    /**
+     * 节点显示方式
+     */
     visibleMode?: 'all' | 'first' | 'last' | '' | null
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 radio 是否显示
+     */
     visibleMethod?: (params: { $tree: VxeTreeConstructor; node: D }) => boolean
+    /**
+     * 节点可选中方式
+     */
     checkMode?: 'all' | 'first' | 'last' | '' | null
+    /**
+     * 是否允许选中的方法，该方法的返回值用来决定这一行的 radio 是否可以选中
+     */
     checkMethod?: (params: { $tree: VxeTreeConstructor; node: D }) => boolean
+    /**
+     * 高亮选中行
+     */
     highlight?: boolean
+    /**
+     * 是否显示图标按钮
+     */
     showIcon?: boolean
+    /**
+     * 树节点触发方式
+     */
     trigger?: '' | 'default' | 'node'
   }
+  /**
+   * 双向绑定复选框值
+   */
   export type CheckNodeKeys = (string | number | null)[]
+  /**
+   * 是否显示复选框
+   */
   export type ShowCheckbox = boolean
+  /**
+   * 复选框配置项
+   */
   export interface CheckboxConfig<D = any> {
+    /**
+     * 是否严格的遵循父子不互相关联的做法
+     */
     checkStrictly?: boolean
+    /**
+     * 高亮勾选行
+     */
     highlight?: boolean
+    /**
+     * 节点显示方式
+     */
     visibleMode?: 'all' | 'first' | 'last' | '' | null
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否显示
+     */
     visibleMethod?: (params: { $tree: VxeTreeConstructor; node: D }) => boolean
+    /**
+     * 节点可选中方式
+     */
     checkMode?: 'all' | 'first' | 'last' | '' | null
+    /**
+     * 是否允许勾选的方法，该方法的返回值用来决定这一行的 checkbox 是否可以勾选
+     */
     checkMethod?: (params: { $tree: VxeTreeConstructor; node: D }) => boolean
+    /**
+     * 是否显示图标按钮
+     */
     showIcon?: boolean
+    /**
+     * 树节点触发方式
+     */
     trigger?: '' | 'default' | 'node'
+    /**
+     * 设置节点的样式
+     */
     nodeStyle?: {
+      /**
+       * 设置半选节点的字体颜色
+       */
       indeterminateColor?: string
+      /**
+       * 设置选中节点的字体颜色
+       */
       checkedColor?: string
     }
   }
+  /**
+   * 节点配置项
+   */
   export interface NodeConfig<D = any> {
+    /**
+     * 已废弃，请使用 node-config.isHover
+     */
     isHover?: boolean
+    /**
+     * 已废弃，请使用 node-config.isCurrent
+     */
     isCurrent?: boolean
+    /**
+     * 是否允许选中当前节点的方法，该方法的返回值用来决定这一节点是否可以选中
+     */
     currentMethod?: (params: { node: D }) => boolean
+    /**
+     * 树节点触发方式
+     */
     trigger?: '' | 'default' | 'all' | 'parent' | 'child'
   }
+  /**
+   * 是否使用懒加载（启用后只有指定 hasChildField 字段的节点才允许被点击）
+   */
   export type Lazy = boolean
+  /**
+   * 该方法的返回值用来决定该树节点图标是否显示
+   */
   export type VisibleMethod<D = any> = (params: { $tree: VxeTreeConstructor; node: D }) => boolean
+  /**
+   * 该方法在展开或关闭触发之前调用，可以通过返回值来决定是否允许继续执行
+   */
   export type ToggleMethod<D = any> = (params: { $tree: VxeTreeConstructor; expanded: boolean; node: D }) => boolean
+  /**
+   * 只对 lazy 有效，该方法用于异步加载子节点
+   */
   export type LoadMethod<D = any> = (params: { $tree: VxeTreeConstructor; node: D }) => Promise<any[]>
+  /**
+   * 是否显示图标按钮
+   */
   export type ShowIcon = boolean
+  /**
+   * 自定义展开后显示的图标
+   */
   export type IconOpen = string
+  /**
+   * 自定义收起后显示的图标
+   */
   export type IconClose = string
+  /**
+   * 只对 lazy 有效，自定义懒加载中显示的图标
+   */
   export type IconLoaded = string
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 
   interface SortConfigDefaultSort {
     /**
-     * 字段
+     * 列字段名
      */
     field: string
     /**
@@ -189,33 +412,44 @@ export namespace VxeTreePropTypes {
     order: 'asc' | 'desc' | null
   }
 
+  /**
+   * 排序配置项
+   */
   export interface SortConfig<D = any> {
     /**
      * 是否启用
      */
     enabled?: boolean
     /**
-     * 指定单字段或多字段组合排序
+     * 默认排序
      */
     defaultSort?: SortConfigDefaultSort | SortConfigDefaultSort[]
     /**
-     * 自定义排序方法，返回排序的列表
-     * @param params
+     * 自定义排序方法，当触发排序时会调用该函数，返回排序后的列表
      */
     sortMethod?(params: {
       $tree: VxeTreeConstructor<D>
+      /**
+       * 数据
+       */
       data: D[]
     }): any[]
   }
 
+  /**
+   * 行拖拽配置项
+   */
   export type Drag = boolean
+  /**
+   * 行拖拽配置项
+   */
   export interface DragConfig<D = any> {
     /**
      * 自定义图标
      */
     icon?: string
     /**
-     * 是否显示拖拽按钮图标
+     * 是否显示图标按钮
      */
     showIcon?: boolean
     /**
@@ -223,7 +457,7 @@ export namespace VxeTreePropTypes {
      */
     showDragTip?: boolean
     /**
-     * 触发拖拽方式
+     * 树节点触发方式
      */
     trigger?: 'default' | 'node' | '' | null
     /**
@@ -231,15 +465,15 @@ export namespace VxeTreePropTypes {
      */
     isPeerDrag?: boolean
     /**
-     * 是否允许同级/跨层行拖拽，用于树结构，启用后允许跨层级拖拽（除了上级拖到子级）
+     * 是否跨节点拖拽，用于树结构，启用后允许跨级拖拽到其他的节点的子节点，除自身相邻节点之外
      */
     isCrossDrag?: boolean
     /**
-     * 需要 isCrossDrag，是否允许拖拽成目标行的子级
+     * 是否允许拖拽成目标节点的子级
      */
     isToChildDrag?: boolean
     /**
-     * 需要 isCrossDrag，是否允许将自己拖拽到子级行中
+     * 是否允许将自己拖拽到子孙节点中
      */
     isSelfToChildDrag?: boolean
     /**
@@ -259,15 +493,15 @@ export namespace VxeTreePropTypes {
      */
     showGuidesStatus?: boolean
     /**
-     * 是否显示拖拽动画，启用后由数据量的大小来影响渲染性能
+     * 是否显示拖拽动画
      */
     animation?: boolean
     /**
-     * 是否禁用拖拽按钮
+     * 是否禁用拖拽按钮，该返回值决定是否为拖拽按钮禁用状态
      */
     disabledMethod?(params: { $tree: VxeTreeConstructor; node: D }): boolean
     /**
-     * 是否显示拖拽按钮
+     * 是否显示拖拽按钮，该返回值决定该行是否显示拖拽按钮
      */
     visibleMethod?(params: { $tree: VxeTreeConstructor; node: D }): boolean
     /**
@@ -275,11 +509,11 @@ export namespace VxeTreePropTypes {
      */
     tooltipMethod?(params: { $tree: VxeTreeConstructor; node: D }): string | number | null
     /**
-     * 拖拽开始时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽
+     * 拖拽开始时，可以通过返回值是否允许拖拽
      */
     dragStartMethod?(params: VxeTreeDefines.NodeDragstartEventParams<D>): boolean
     /**
-     * 拖拽结束时是否允许行拖拽调整顺序的方法，该方法的返回值用来决定是否允许被拖拽调整顺序
+     * 拖拽结束时，可以通过返回值是否插入目标位置
      */
     dragEndMethod?(params: Omit<VxeTreeDefines.NodeDragendEventParams<D>, '_index'>): Promise<boolean> | boolean
     /**
@@ -288,6 +522,9 @@ export namespace VxeTreePropTypes {
     dragToChildMethod?(params: Omit<VxeTreeDefines.NodeDragToChildMethod<D>, '_index'>): boolean
   }
 
+  /**
+   * 右键菜单配置项
+   */
   export interface MenuConfig<D = any> {
     /**
      * 是否启用
@@ -304,12 +541,15 @@ export namespace VxeTreePropTypes {
   }
 
   /**
-   * 根据指定值来筛选数据
+   * 根据指定值对树节点进行过滤
    */
   export type FilterValue = string | number | null | undefined
+  /**
+   * 搜索配置项
+   */
   export interface FilterConfig<D = any> {
     /**
-     * 过滤后是否自动展开与收起所有节点
+     * 触发过滤时是否自动展开与收起全部节点
      */
     autoExpandAll?: boolean
     /**
@@ -317,7 +557,7 @@ export namespace VxeTreePropTypes {
      */
     beforeFilterMethod?(params: { $tree: VxeTreeConstructor; filterValue: FilterValue }): void
     /**
-     * 自定义过滤数据方法
+     * 自定义查找方法，当触发过滤时会调用该函数，返回是否有效
      */
     filterMethod?: (params: { $tree: VxeTreeConstructor; node: D; filterValue: FilterValue }) => boolean
     /**
@@ -326,13 +566,16 @@ export namespace VxeTreePropTypes {
     afterFilterMethod?(params: { $tree: VxeTreeConstructor; filterValue: FilterValue }): void
   }
 
+  /**
+   * 纵向虚拟滚动配置项
+   */
   export interface VirtualYConfig {
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用，如果为 -1 则关闭
+     * 指定大于指定节点时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false
      */
     gt?: number
     /**
-     * 指定每次渲染的数据额外数据，额外数据越大渲染次数就越少，但每次渲染耗时就越久
+     * 指定每次渲染更多的数据，值越大渲染耗时就越久
      */
     oSize?: number
     /**
@@ -340,14 +583,20 @@ export namespace VxeTreePropTypes {
      */
     enabled?: boolean
   }
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible'> {
     /**
      * 滚动条宽度
      */
     width?: number | string
     /**
-     * 滚动条高度
+     * 树的高度
      */
     height?: number | string
   }
@@ -355,37 +604,76 @@ export namespace VxeTreePropTypes {
 
 export interface VxeTreeProps<D = any> {
   /**
-   * 数据源
+   * 数据
    */
   data?: VxeTreePropTypes.Data<D>
+  /**
+   * 是否自动跟随父容器尺寸变化
+   */
   autoResize?: VxeTreePropTypes.AutoResize
   /**
-   * 高度
+   * 树的高度
    */
   height?: VxeTreePropTypes.Height
   /**
-   * 最小高度
+   * 树最小高度
    */
   minHeight?: VxeTreePropTypes.MinHeight
   /**
-   * 最大高度
+   * 树的最大高度
    */
   maxHeight?: VxeTreePropTypes.MaxHeight
+  /**
+   * 是否加载中
+   */
   loading?: VxeTreePropTypes.Loading
+  /**
+   * 加载中配置项
+   */
   loadingConfig?: VxeTreePropTypes.LoadingConfig
   /**
    * 空数据时显示的内容
    */
   emptyText?: VxeTreePropTypes.EmptyText
+  /**
+   * 对于同一级的节点，每次只能展开一个
+   */
   accordion?: VxeTreePropTypes.Accordion
+  /**
+   * 用于 transform，父节点字段
+   */
   parentField?: VxeTreePropTypes.ParentField
+  /**
+   * 节点选定值字段
+   */
   valueField?: VxeTreePropTypes.ValueField
+  /**
+   * 节点主键字段
+   */
   keyField?: VxeTreePropTypes.KeyField
+  /**
+   * 节点标题字段
+   */
   titleField?: VxeTreePropTypes.TitleField
+  /**
+   * 子节点字段
+   */
   childrenField?: VxeTreePropTypes.ChildrenField
+  /**
+   * 只对 lazy 有效，是否懒加载子节点字段
+   */
   hasChildField?: VxeTreePropTypes.HasChildField
+  /**
+   * 只对 lazy 有效，自定义子节点字段
+   */
   mapChildrenField?: VxeTreePropTypes.MapChildrenField
+  /**
+   * 当内容过长时显示为省略号，该功能目前只能是 true 不支持关闭
+   */
   showOverflow?: VxeTreePropTypes.ShowOverflow
+  /**
+   * tooltip 配置项
+   */
   tooltipConfig?: VxeTreePropTypes.TooltipConfig
   /**
    * 默认展开所有节点（只会在初始化时被触发一次）
@@ -395,6 +683,9 @@ export interface VxeTreeProps<D = any> {
    * 默认展开指定节点（只会在初始化时被触发一次）
    */
   expandNodeKeys?: VxeTreePropTypes.ExpandNodeKeys
+  /**
+   * 自动将列表转为树结构
+   */
   transform?: VxeTreePropTypes.Transform
   /**
    * 用于 transform 模式，指定根节点的父级节点值
@@ -404,15 +695,16 @@ export interface VxeTreeProps<D = any> {
    * 用于 transform 模式，指定根节点的值
    */
   rootValues?: VxeTreePropTypes.RootValues
+  /**
+   * 树节点触发方式
+   */
   trigger?: VxeTreePropTypes.Trigger
   /**
-   * 已废弃，请使用 nodeConfig.isCurrent
-   * @deprecated
+   * 已废弃，请使用 node-config.isCurrent
    */
   isCurrent?: VxeTreePropTypes.IsCurrent
   /**
-   * 已废弃，请使用 nodeConfig.isHover
-   * @deprecated
+   * 已废弃，请使用 node-config.isHover
    */
   isHover?: VxeTreePropTypes.IsHover
   /**
@@ -423,35 +715,104 @@ export interface VxeTreeProps<D = any> {
    * 连接线配置项
    */
   lineConfig?: VxeTreePropTypes.LineConfig
+  /**
+   * 树节点的缩进
+   */
   indent?: VxeTreePropTypes.Indent
+  /**
+   * 是否显示单选框
+   */
   showRadio?: VxeTreePropTypes.ShowRadio
+  /**
+   * 双向绑定单选框值
+   */
   checkNodeKey?: VxeTreePropTypes.CheckNodeKey
+  /**
+   * 单选框配置项
+   */
   radioConfig?: VxeTreePropTypes.RadioConfig<D>
+  /**
+   * 是否显示复选框
+   */
   showCheckbox?: VxeTreePropTypes.ShowCheckbox
+  /**
+   * 双向绑定复选框值
+   */
   checkNodeKeys?: VxeTreePropTypes.CheckNodeKeys
+  /**
+   * 复选框配置项
+   */
   checkboxConfig?: VxeTreePropTypes.CheckboxConfig<D>
+  /**
+   * 节点配置项
+   */
   nodeConfig?: VxeTreePropTypes.NodeConfig<D>
+  /**
+   * 右键菜单配置项
+   */
   menuConfig?: VxeTreePropTypes.MenuConfig<D>
+  /**
+   * 根据指定值对树节点进行过滤
+   */
   filterValue?: VxeTreePropTypes.FilterValue
+  /**
+   * 搜索配置项
+   */
   filterConfig?: VxeTreePropTypes.FilterConfig
+  /**
+   * 是否使用懒加载（启用后只有指定 hasChildField 字段的节点才允许被点击）
+   */
   lazy?: VxeTreePropTypes.Lazy
+  /**
+   * 该方法的返回值用来决定该树节点图标是否显示
+   */
   visibleMethod?: VxeTreePropTypes.VisibleMethod<D>
+  /**
+   * 该方法在展开或关闭触发之前调用，可以通过返回值来决定是否允许继续执行
+   */
   toggleMethod?: VxeTreePropTypes.ToggleMethod<D>
   /**
-   * 该方法用于异步加载子节点
+   * 只对 lazy 有效，该方法用于异步加载子节点
    */
   loadMethod?: VxeTreePropTypes.LoadMethod<D>
+  /**
+   * 排序配置项
+   */
   sortConfig?: VxeTreePropTypes.SortConfig<D>
+  /**
+   * 行拖拽配置项
+   */
   drag?: VxeTreePropTypes.Drag
+  /**
+   * 行拖拽配置项
+   */
   dragConfig?: VxeTreePropTypes.DragConfig
+  /**
+   * 是否显示图标按钮
+   */
   showIcon?: VxeTreePropTypes.ShowIcon
+  /**
+   * 自定义展开后显示的图标
+   */
   iconOpen?: VxeTreePropTypes.IconOpen
+  /**
+   * 自定义收起后显示的图标
+   */
   iconClose?: VxeTreePropTypes.IconClose
+  /**
+   * 只对 lazy 有效，自定义懒加载中显示的图标
+   */
   iconLoaded?: VxeTreePropTypes.IconLoaded
+  /**
+   * 尺寸
+   */
   size?: VxeTreePropTypes.Size
+  /**
+   * 纵向虚拟滚动配置项
+   */
   virtualYConfig?: VxeTreePropTypes.VirtualYConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeTreePropTypes.UseScrollbar
   /**
@@ -810,51 +1171,75 @@ export interface TreeMethods<D = any> {
 export interface VxeTreeMethods<D = any> extends TreeMethods<D> { }
 
 export interface TreePrivateMethods {
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleData(force?: boolean): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   cacheNodeMap(isReset: boolean, isReLoaded: boolean): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateAfterDataIndex(): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateCheckboxStatus(): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   updateYSpace(): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   findNodeIndexOf(list: any[], node: any): number
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   eqNode(node1: any, node2: any): boolean
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragInsertEvent(evnt: DragEvent): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragCancelEvent(evnt: DragEvent): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragFinishEvent(evnt: DragEvent): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragoverEmptyEvent(evnt: DragEvent): void
-  /**
+    /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   hideCrossTreeNodeDropClearStatus(): void
@@ -986,34 +1371,112 @@ export namespace VxeTreeDefines {
 }
 
 export type VxeTreeEventProps<D = any> = {
+  /**
+   * 树节点被单击时会触发该事件
+   */
   onNodeClick?: VxeTreeEvents.NodeClick<D>
+  /**
+   * 树节点被双击时会触发该事件
+   */
   onNodeDblclick?: VxeTreeEvents.NodeDblclick<D>
+  /**
+   * 用于 node-config.isCurrent 树节点被选中时会触发该事件
+   */
   onCurrentChange?: VxeTreeEvents.CurrentChange<D>
+  /**
+   * 用于 show-radio 单选框值被改变时会触发该事件
+   */
   onRadioChange?: VxeTreeEvents.RadioChange<D>
+  /**
+   * 用于 show-checkbox 复选框值被改变时会触发该事件
+   */
   onCheckboxChange?: VxeTreeEvents.CheckboxChange<D>
+  /**
+   * 只对 lazy 有效，懒加载完成时会触发该事件
+   */
   onLoadSuccess?: VxeTreeEvents.LoadSuccess<D>
+  /**
+   * 只对 lazy 有效，懒加载失败时会触发该事件
+   */
   onLoadError?: VxeTreeEvents.LoadError<D>
+  /**
+   * 用于 drag-config，当节点拖拽开始时会触发该事件
+   */
   onNodeDragstart?: VxeTreeEvents.NodeDragstart<D>
+  /**
+   * 用于 drag-config，当节点拖拽过程中会触发该事件
+   */
   onNodeDragover?: VxeTreeEvents.NodeDragover<D>
+  /**
+   * 用于 drag-config，当节点拖拽结束时会触发该事件
+   */
   onNodeDragend?: VxeTreeEvents.NodeDragend<D>
+  /**
+   * 在节点展开或收起时会触发该事件
+   */
   onNodeExpand?: VxeTreeEvents.NodeExpand<D>
+  /**
+   * 在该节点中右键时会触发该事件
+   */
   onNodeMenu?: VxeTreeEvents.NodeMenu<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   onMenuClick?: VxeTreeEvents.MenuClick<D>
 }
 
 export interface VxeTreeListeners<D = any> {
+  /**
+   * 树节点被单击时会触发该事件
+   */
   nodeClick?: VxeTreeEvents.NodeClick<D>
+  /**
+   * 树节点被双击时会触发该事件
+   */
   nodeDblclick?: VxeTreeEvents.NodeDblclick<D>
+  /**
+   * 用于 node-config.isCurrent 树节点被选中时会触发该事件
+   */
   currentChange?: VxeTreeEvents.CurrentChange<D>
+  /**
+   * 用于 show-radio 单选框值被改变时会触发该事件
+   */
   radioChange?: VxeTreeEvents.RadioChange<D>
+  /**
+   * 用于 show-checkbox 复选框值被改变时会触发该事件
+   */
   checkboxChange?: VxeTreeEvents.CheckboxChange<D>
+  /**
+   * 只对 lazy 有效，懒加载完成时会触发该事件
+   */
   loadSuccess?: VxeTreeEvents.LoadSuccess<D>
+  /**
+   * 只对 lazy 有效，懒加载失败时会触发该事件
+   */
   loadError?: VxeTreeEvents.LoadError<D>
+  /**
+   * 用于 drag-config，当节点拖拽开始时会触发该事件
+   */
   nodeDragstart?: VxeTreeEvents.NodeDragstart<D>
+  /**
+   * 用于 drag-config，当节点拖拽过程中会触发该事件
+   */
   nodeDragover?: VxeTreeEvents.NodeDragover<D>
+  /**
+   * 用于 drag-config，当节点拖拽结束时会触发该事件
+   */
   nodeDragend?: VxeTreeEvents.NodeDragend<D>
+  /**
+   * 在节点展开活收起时会触发该事件
+   */
   nodeExpand?: VxeTreeEvents.NodeExpand<D>
+  /**
+   * 在该节点中右键时会触发该事件
+   */
   nodeMenu?: VxeTreeEvents.NodeMenu<D>
+  /**
+   * 只对 menu-config 配置时有效，当点击右键菜单时会触发该事件
+   */
   menuClick?: VxeTreeEvents.MenuClick<D>
 }
 
@@ -1060,15 +1523,45 @@ export namespace VxeTreeSlotTypes {
 }
 
 export interface VxeTreeSlots {
+  /**
+   * 自定义图标插槽
+   */
   icon?: (params: VxeTreeSlotTypes.IconSlotParams) => any
+  /**
+   * 自定义标题模板
+   */
   title?: (params: VxeTreeSlotTypes.TitleSlotParams) => any
+  /**
+   * 自定义标题右侧模板
+   */
   extra?: (params: VxeTreeSlotTypes.ExtraSlotParams) => any
+  /**
+   * 自定义头部模板
+   */
   header?: (params: VxeTreeSlotTypes.HeaderSlotParams) => any
+  /**
+   * 自定义尾部模板
+   */
   footer?: (params: VxeTreeSlotTypes.FooterSlotParams) => any
+  /**
+   * 自定义加载中模板
+   */
   loading?: (params: VxeTreeSlotTypes.LoadingSlotParams) => any
+  /**
+   * 用于 show-overflow=tooltip，自定义单元格提示内容模板
+   */
   tooltip?: (params: VxeTreeSlotTypes.TooltipSlotParams) => any
+  /**
+   * 自定义空数据时显示模板
+   */
   empty?: (params: VxeTreeSlotTypes.EmptySlotParams) => any
+  /**
+   * 自定义拖拽提示模板
+   */
   dragTip?: (params: VxeTreeSlotTypes.DragTipSlotParams) => any
+  /**
+   * 自定义拖拽提示模板
+   */
   'drag-tip'?: (params: VxeTreeSlotTypes.DragTipSlotParams) => any
 }
 
