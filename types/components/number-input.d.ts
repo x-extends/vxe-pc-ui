@@ -22,51 +22,99 @@ export interface VxeNumberInputPrivateRef extends NumberInputPrivateRef {}
 
 export namespace VxeNumberInputPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | null
   export type ClassName = string
   export type InputClassName = string
+  /**
+   * 宽度
+   */
   export type Width = string | number
   export type Immediate = boolean
   export type Name = string
+  /**
+   * 类型
+   */
   export type Type = 'number' | 'integer' | 'float' | 'amount'
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
+  /**
+   * 在上方显示浮动标签
+   */
   export type FloatContent = string
+  /**
+   * 对齐方式
+   */
   export type FloatAlign = VxeComponentAlignType
   export type MaxLength = string | number | null
   export type AutoComplete = string
+  /**
+   * 对齐方式
+   */
   export type Align = string
   export type Form = string
+  /**
+   * 最小值
+   */
   export type Min = string | number | null
+  /**
+   * 最大值
+   */
   export type Max = string | number | null
+  /**
+   * 数字间隔
+   */
   export type Step = string | number | null
+  /**
+   * 是否允许输入负数
+   */
   export type Negative = boolean
+  /**
+   * 是否允许输入科学计数
+   */
   export type Exponential = boolean
   /**
-   * @deprecated
+   * 已废弃，请使用 control-config
    */
   export type Controls = boolean
+  /**
+   * 控制按钮配置项
+   */
   export interface ControlConfig {
     /**
-     * 是否启用，支持局部/全局启用
+     * 是否启用
      */
     enabled?: boolean
     /**
-     * 只对 enabled 启用后有效，是否显示控制按钮
+     * 是否显示操作按钮
      */
     showButton?: boolean
     /**
-     * 只对 enabled 启用后有效，是否启用鼠标滚轮操作
+     * 是否启用鼠标滚轮操作
      */
     isWheel?: boolean
     /**
-     * 只对 enabled 启用后有效，是否启用方向键操作
+     * 是否启用方向键操作
      */
     isArrow?: boolean
     /**
-     * 按钮的布局方式
+     * 操作按钮布局方式
      */
     layout?: 'left' | 'right' | 'default' | ''
   }
@@ -75,32 +123,89 @@ export namespace VxeNumberInputPropTypes {
    */
   export type RoundingMode = 'round' | 'ceil' | 'floor' | 'default' | '' | null
   /**
-   * 保留小数位数
+   * 小数位数
    */
   export type Digits = string | number | null
+  /**
+   * 只对 type=float,amount 有效，当输入的小数位数不足时，自动给小数后面补 0
+   */
   export type AutoFill = boolean
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   export type Editable = boolean
+  /**
+   * 自定义增值法图标
+   */
   export type PlusIcon = string
+  /**
+   * 自定义减值图标
+   */
   export type MinusIcon = string
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 前缀配置项
+   */
   export interface PrefixConfig {
+    /**
+     * 图标
+     */
     icon?: string
+    /**
+     * 文本
+     */
     content?: string
+    /**
+     * 状态颜色
+     */
     status?: VxeComponentSizeType
   }
+  /**
+   * 后缀图标
+   */
   export type SuffixIcon = string
+  /**
+   * 后缀配置项
+   */
   export interface SuffixConfig {
+    /**
+     * 图标
+     */
     icon?: string
+    /**
+     * 文本
+     */
     content?: string
+    /**
+     * 状态颜色
+     */
     status?: VxeComponentSizeType
   }
 
+  /**
+   * 是否在输入时显示工具提示
+   */
   export type ShowTooltip = boolean
+  /**
+   * tooltip 配置项
+   */
   export interface TooltipConfig extends Omit<VxeTooltipProps, 'content' | 'transfer' | 'appendTo'> {
+    /**
+     * 该方法可以通过返回值来重写默认的提示内容
+     */
     contentMethod?: (params: { $numberInput: VxeNumberInputConstructor; type: VxeNumberInputPropTypes.Type; value: VxeNumberInputPropTypes.ModelValue; label: string; inputValue: string }) => string | number | null | undefined
   }
 
+  /**
+   * 只对 type=amount 有效，是否显示前缀货币符号
+   */
   export type ShowCurrency = boolean
+  /**
+   * 只对 type=amount 有效，自定义货币符号
+   */
   export type CurrencySymbol = string | null
 
   /**
@@ -120,6 +225,9 @@ export interface VxeNumberInputProps {
    * 尺寸大小
    */
   size?: VxeNumberInputPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   value?: VxeNumberInputPropTypes.ModelValue
   className?: VxeNumberInputPropTypes.ClassName
   inputClassName?: VxeNumberInputPropTypes.InputClassName
@@ -130,17 +238,32 @@ export interface VxeNumberInputProps {
   immediate?: VxeNumberInputPropTypes.Immediate
   name?: VxeNumberInputPropTypes.Name
   /**
-   * 控件类型
+   * 类型
    */
   type?: VxeNumberInputPropTypes.Type
   /**
-   * 显示清除按钮
+   * 当有值时，是否在右侧显示清除按钮
    */
   clearable?: VxeNumberInputPropTypes.Clearable
+  /**
+   * 是否只读
+   */
   readonly?: VxeNumberInputPropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeNumberInputPropTypes.Disabled
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeNumberInputPropTypes.Placeholder
+  /**
+   * 在上方显示浮动标签
+   */
   floatContent?: VxeNumberInputPropTypes.FloatContent
+  /**
+   * 对齐方式
+   */
   floatAlign?: VxeNumberInputPropTypes.FloatAlign
   maxLength?: VxeNumberInputPropTypes.MaxLength
   autoComplete?: VxeNumberInputPropTypes.AutoComplete
@@ -159,7 +282,7 @@ export interface VxeNumberInputProps {
    */
   max?: VxeNumberInputPropTypes.Max
   /**
-   * 数字间隔，当启用控制按钮时有效
+   * 数字间隔
    */
   step?: VxeNumberInputPropTypes.Step
   /**
@@ -172,8 +295,7 @@ export interface VxeNumberInputProps {
   negative?: VxeNumberInputPropTypes.Negative
 
   /**
-   * 已废弃，请使用 control-config.showButton
-   * @deprecated
+   * 已废弃，请使用 control-config
    */
   controls?: VxeNumberInputPropTypes.Controls
   /**
@@ -186,7 +308,7 @@ export interface VxeNumberInputProps {
    */
   roundingMode?: VxeNumberInputPropTypes.RoundingMode
   /**
-   * 保留小数位数
+   * 小数位数
    */
   digits?: VxeNumberInputPropTypes.Digits
   /**
@@ -195,28 +317,43 @@ export interface VxeNumberInputProps {
   autoFill?: VxeNumberInputPropTypes.AutoFill
 
   /**
-   * 文本框是否允许输入
+   * 是否允许编辑，该模式下会保持输入框样式
    */
   editable?: VxeNumberInputPropTypes.Editable
 
   /**
-   * 自定义增加按钮图标
+   * 自定义增值法图标
    */
   plusIcon?: VxeNumberInputPropTypes.PlusIcon
   /**
-   * 自定义减少按钮图标
+   * 自定义减值图标
    */
   minusIcon?: VxeNumberInputPropTypes.MinusIcon
 
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxeNumberInputPropTypes.PrefixIcon
+  /**
+   * 前缀配置项
+   */
   prefixConfig?: VxeNumberInputPropTypes.PrefixConfig
+  /**
+   * 后缀图标
+   */
   suffixIcon?: VxeNumberInputPropTypes.SuffixIcon
+  /**
+   * 后缀配置项
+   */
   suffixConfig?: VxeNumberInputPropTypes.SuffixConfig
 
   /**
    * 是否在输入时显示工具提示
    */
   showTooltip?: VxeNumberInputPropTypes.ShowTooltip
+  /**
+   * tooltip 配置项
+   */
   tooltipConfig?: VxeNumberInputPropTypes.TooltipConfig
 
   /**
@@ -326,9 +463,21 @@ export type VxeNumberInputEventProps = {
 }
 
 export interface VxeNumberInputListeners {
+  /**
+   * 在输入时触发该事件
+   */
   input?: VxeNumberInputEvents.Input
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeNumberInputEvents.Change
+  /**
+   * 在点击增值按钮时触发该事件
+   */
   plusNumber?: VxeNumberInputEvents.PlusNumber
+  /**
+   * 在点击减值按钮时触发该事件
+   */
   minusNumber?: VxeNumberInputEvents.MinusNumber
 }
 
@@ -345,7 +494,13 @@ export namespace VxeNumberInputSlotTypes {
 
 export interface VxeNumberInputSlots {
   default?: (params: VxeNumberInputSlotTypes.DefaultSlotParams) => any
+  /**
+   * 前缀图标模板
+   */
   prefix: (params: VxeNumberInputSlotTypes.DefaultSlotParams) => any
+  /**
+   * 后缀图标模板
+   */
   suffix: (params: VxeNumberInputSlotTypes.DefaultSlotParams) => any
   float: (params: VxeNumberInputSlotTypes.DefaultSlotParams) => any
 }

@@ -20,55 +20,165 @@ export interface PrintPrivateRef {}
 export interface VxePrintPrivateRef extends PrintPrivateRef {}
 
 export namespace VxePrintPropTypes {
+  /**
+   * 对齐方式
+   */
   export type Align = VxeComponentAlignType
+  /**
+   * 标题
+   */
   export type Title = string
+  /**
+   * 页眉对齐方式
+   */
   export type HeaderAlign = VxeComponentAlignType
   export type Content = string
+  /**
+   * 自定义内容 Html 代码
+   */
   export type Html = string
+  /**
+   * 是否使用自定义布局
+   */
   export type CustomLayout = boolean
+  /**
+   * 页尾对应方式
+   */
   export type FooterAlign = VxeComponentAlignType
+  /**
+   * 分页打印配置项
+   */
   export type PageBreaks = VxePrintDefines.PageBreakObj[]
+  /**
+   * 显示页码
+   */
   export type ShowPageNumber = boolean
+  /**
+   * 页面样式
+   */
   export interface PageStyle {
+    /**
+     * 边距
+     */
     margin?: number | string | null
+    /**
+     * 上边距
+     */
     marginTop?: number | string | null
+    /**
+     * 下边距
+     */
     marginBottom?: number | string | null
+    /**
+     * 左边距
+     */
     marginLeft?: number | string | null
+    /**
+     * 右边距
+     */
     marginRight?: number | string | null
     fontSize?: number | string | null
     color?: string | null
+    /**
+     * 对齐方式
+     */
     textAlign?: VxeComponentAlignType
+    /**
+     * 页眉样式
+     */
     header?: {
+      /**
+       * 高度
+       */
       height?: number | string | null
+      /**
+       * 对齐方式
+       */
       textAlign?: VxeComponentAlignType
     }
+    /**
+     * 标题样式
+     */
     title?: {
+      /**
+       * 字体大小
+       */
       fontSize?: number | string | null
+      /**
+       * 字体颜色
+       */
       color?: string | null
+      /**
+       * 对齐方式
+       */
       textAlign?: VxeComponentAlignType
     }
+    /**
+     * 页尾样式
+     */
     footer?: {
+      /**
+       * 高度
+       */
       height?: number | string | null
+      /**
+       * 对齐方式
+       */
       textAlign?: VxeComponentAlignType
     }
+    /**
+     * 分页样式
+     */
     pageNumber?: {
+      /**
+       * 字体大小
+       */
       fontSize?: number | string | null
+      /**
+       * 字体颜色
+       */
       color?: string | null
+      /**
+       * 对齐方式
+       */
       textAlign?: VxeComponentAlignType
     }
   }
+  /**
+   * 自定义样式
+   */
   export type CustomStyle = string
+  /**
+   * 引入样式文件
+   */
   export type StyleUrls = string[]
+  /**
+   * 每一页都显示页面标题
+   */
   export type ShowAllPageTitle = boolean
+  /**
+   * 自定义页眉 Html 代码
+   */
   export type HeaderHtml = string | ((params: VxePrintDefines.PageBreakParams) => string)
+  /**
+   * 自定义页尾 Html 代码
+   */
   export type FooterHtml = string | ((params: VxePrintDefines.PageBreakParams) => string)
+  /**
+   * 自定义左侧 Html 代码
+   */
   export type LeftHtml = string | ((params: VxePrintDefines.PageBreakParams) => string)
+  /**
+   * 自定义右侧 Html 代码
+   */
   export type RightHtml = string | ((params: VxePrintDefines.PageBreakParams) => string)
   /**
-   * 已废弃，请使用 BeforePrintMethod
-   * @deprecated
+   * 打印之前方法
    */
   export type BeforeMethod = (params: {
+    /**
+     * 自定义内容 Html 代码
+     */
     html: string
     options: VxePrintProps
 
@@ -78,7 +188,13 @@ export namespace VxePrintPropTypes {
      */
     content: string
   }) => string | boolean
+  /**
+   * 打印之前的方法，可以返回 false 阻止打印行为
+   */
   export type BeforePrintMethod = (params: {
+    /**
+     * 自定义内容 Html 代码
+     */
     html: string
     options: VxePrintProps
 
@@ -88,7 +204,13 @@ export namespace VxePrintPropTypes {
      */
     content: string
   }) => string | boolean
+  /**
+   * 自定义打印方法，可以通过返回自定义打印的内容
+   */
   export type PrintMethod = (params: {
+    /**
+     * 自定义内容 Html 代码
+     */
     html: string
     options: VxePrintProps
 
@@ -98,35 +220,79 @@ export namespace VxePrintPropTypes {
      */
     content: string
   }) => string
+  /**
+   * 打印之后的方法
+   */
   export type AfterPrintMethod = (params: { html: string; options: VxePrintProps }) => void
 }
 
 export interface VxePrintProps {
+  /**
+   * 对齐方式
+   */
   align?: VxePrintPropTypes.Align
+  /**
+   * 标题
+   */
   title?: VxePrintPropTypes.Title
+  /**
+   * 页眉对齐方式
+   */
   headerAlign?: VxePrintPropTypes.HeaderAlign
+  /**
+   * 自定义内容 Html 代码
+   */
   html?: VxePrintPropTypes.Html
+  /**
+   * 是否使用自定义布局
+   */
   customLayout?: VxePrintPropTypes.CustomLayout
+  /**
+   * 显示页码
+   */
   showPageNumber?: VxePrintPropTypes.ShowPageNumber
+  /**
+   * 页尾对应方式
+   */
   footerAlign?: VxePrintPropTypes.FooterAlign
+  /**
+   * 页面样式
+   */
   pageStyle?: VxePrintPropTypes.PageStyle
   /**
-   * 自定义 css 规则
+   * 自定义样式
    */
   customStyle?: VxePrintPropTypes.CustomStyle
   /**
-   * 引入 css 文件的 url
+   * 引入样式文件
    */
   styleUrls?: VxePrintPropTypes.StyleUrls
+  /**
+   * 自定义页眉 Html 代码
+   */
   headerHtml?: VxePrintPropTypes.HeaderHtml
+  /**
+   * 自定义页尾 Html 代码
+   */
   footerHtml?: VxePrintPropTypes.FooterHtml
+  /**
+   * 自定义左侧 Html 代码
+   */
   leftHtml?: VxePrintPropTypes.LeftHtml
+  /**
+   * 自定义右侧 Html 代码
+   */
   rightHtml?: VxePrintPropTypes.RightHtml
+  /**
+   * 分页打印配置项
+   */
   pageBreaks?: VxePrintPropTypes.PageBreaks
+  /**
+   * 每一页都显示页面标题
+   */
   showAllPageTitle?: VxePrintPropTypes.ShowAllPageTitle
   /**
-   * 已废弃，请使用 beforePrintMethod
-   * @deprecated
+   * 打印之前方法
    */
   beforeMethod?: VxePrintPropTypes.BeforeMethod
   /**

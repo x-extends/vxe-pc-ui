@@ -20,10 +20,25 @@ export interface OptionPrivateRef {}
 export interface VxeOptionPrivateRef extends OptionPrivateRef {}
 
 export namespace VxeOptionPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type Value = any
+  /**
+   * 显示内容
+   */
   export type Label = string | number | boolean
+  /**
+   * 是否显示
+   */
   export type Visible = boolean
+  /**
+   * 附加 className
+   */
   export type ClassName = string | ((params: { option: any; $select: VxeSelectConstructor }) => string)
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
   export type Slots = {
     default?:
@@ -41,7 +56,7 @@ export namespace VxeOptionPropTypes {
 
 export interface VxeOptionProps {
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   value?: VxeOptionPropTypes.Value
   /**
@@ -52,6 +67,9 @@ export interface VxeOptionProps {
    * 是否显示
    */
   visible?: VxeOptionPropTypes.Visible
+  /**
+   * 附加 className
+   */
   className?: VxeOptionPropTypes.ClassName
   /**
    * 是否禁用
@@ -90,6 +108,9 @@ export namespace VxeOptionSlotTypes {
 }
 
 export interface VxeOptionSlots {
+  /**
+   * 自定义选项显示内容模板
+   */
   default?: (params: VxeOptionSlotTypes.DefaultSlotParams) => any
 }
 

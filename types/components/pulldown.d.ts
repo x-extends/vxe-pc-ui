@@ -20,40 +20,64 @@ export interface PulldownPrivateRef {}
 export interface VxePulldownPrivateRef extends PulldownPrivateRef {}
 
 export namespace VxePulldownPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = boolean
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
   /**
-   * 已废弃，请使用 PopupConfig.zIndex
-   * @deprecated
+   * 请使用 popup-config.placement
    */
   export type ZIndex = number
+  /**
+   * 请使用 popup-config.placement
+   */
   export type Placement = '' | 'top' | 'bottom'
   /**
-   * 已废弃，请使用 PopupConfig.trigger
-   * @deprecated
+   * 触发方式
    */
   export type Trigger = '' | 'manual' | 'click'
   export interface Option {
     label?: string | number
+    /**
+     * v-model 绑定值
+     */
     value?: string | number
+    /**
+     * 是否禁用
+     */
     disabled?: string | number
     [key: string]: any
   }
+  /**
+   * 配置列表
+   */
   export type Options = Option[]
+  /**
+   * 给展示容器附加 className
+   */
   export type ClassName = string | ((params: { $pulldown: VxePulldownConstructor }) => string)
   /**
-   * 已废弃，请使用 PopupConfig.className
-   * @deprecated
+   * 请使用 popup-config.className
    */
   export type PopupClassName = string | ((params: { $pulldown: VxePulldownConstructor }) => string)
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -61,59 +85,95 @@ export namespace VxePulldownPropTypes {
      */
     trigger?: 'click' | 'manual' | 'default' | '' | null
     /**
-     * 是否启用元素挂载
+     * 请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
      * 挂载到指定元素下
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 宽度
+     */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 弹框容器附加 className
+     */
     className?: string | ((params: { $pulldown: VxePulldownConstructor }) => string)
   }
+  /**
+   * 显示阴影
+   */
   export type ShowPopupShadow = boolean
+  /**
+   * 在下拉容器关闭时销毁内容
+   */
   export type DestroyOnClose = boolean
+  /**
+   * 请使用 popup-config.transfer
+   */
   export type Transfer = boolean
 }
 
 export interface VxePulldownProps {
+  /**
+   * 尺寸
+   */
   size?: VxePulldownPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   value?: VxePulldownPropTypes.ModelValue
   /**
    * 是否禁用
    */
   disabled?: VxePulldownPropTypes.Disabled
   /**
-   * 已废弃，请使用 popup-config.zIndex
-   * @deprecated
+   * 请使用 popup-config.placement
    */
   zIndex?: VxePulldownPropTypes.ZIndex
+  /**
+   * 配置列表
+   */
   options?: VxePulldownPropTypes.Options
+  /**
+   * 给展示容器附加 className
+   */
   className?: VxePulldownPropTypes.ClassName
   /**
-   * 已废弃，请使用 popup-config.className
-   * @deprecated
+   * 请使用 popup-config.className
    */
   popupClassName?: VxePulldownPropTypes.PopupClassName
   /**
-   * 固定显示下拉面板的方向
+   * 请使用 popup-config.placement
    */
   placement?: VxePulldownPropTypes.Placement
   /**
-   * 已废弃，请使用 popup-config.trigger
-   * @deprecated
+   * 触发方式
    */
   trigger?: VxePulldownPropTypes.Trigger
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxePulldownPropTypes.PopupConfig
+  /**
+   * 显示阴影
+   */
   showPopupShadow?: VxePulldownPropTypes.ShowPopupShadow
   /**
    * 在下拉容器关闭时销毁内容
    */
   destroyOnClose?: VxePulldownPropTypes.DestroyOnClose
   /**
-   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   * 请使用 popup-config.transfer
    */
   transfer?: VxePulldownPropTypes.Transfer
 }
@@ -193,9 +253,21 @@ export type VxePulldownEventProps = {
 
 export interface VxePulldownListeners {
   click?: VxePulldownEvents.Click
+  /**
+   * 用于 options，在下拉选项被点击时触发该事件
+   */
   optionClick?: VxePulldownEvents.OptionClick
+  /**
+   * 在下拉面板被点击显示时触发该事件
+   */
   showPanel?: VxePulldownEvents.ShowPanel
+  /**
+   * 在下拉面板被点击隐藏时触发该事件
+   */
   hidePanel?: VxePulldownEvents.HidePanel
+  /**
+   * 下拉面板显示或隐藏时会触发该事件
+   */
   visibleChange?: VxePulldownEvents.VisibleChange
 }
 
@@ -217,10 +289,22 @@ export namespace VxePulldownSlotTypes {
 }
 
 export interface VxePulldownSlots {
+  /**
+   * 自定义弹窗容器头部模板
+   */
   header?: (params: VxePulldownSlotTypes.DefaultSlotParams) => any
+  /**
+   * 显示的内容
+   */
   default?: (params: VxePulldownSlotTypes.DefaultSlotParams) => any
   option?: (params: VxePulldownSlotTypes.OptionSlotParams) => any
+  /**
+   * 自定义弹窗容器底部模板
+   */
   footer?: (params: VxePulldownSlotTypes.DefaultSlotParams) => any
+  /**
+   * 下拉面板显示的内容
+   */
   dropdown?: (params: VxePulldownSlotTypes.DefaultSlotParams) => any
 }
 

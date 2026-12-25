@@ -19,14 +19,32 @@ export interface StepItemPrivateRef {
 export interface VxeStepItemPrivateRef extends StepItemPrivateRef {}
 
 export namespace VxeStepItemPropTypes {
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 状态颜色
+   */
   export type Status = 'default' | 'process' | 'finish' | 'error'
 }
 
 export interface VxeStepItemProps {
+  /**
+   * 标题
+   */
   title?: VxeStepItemPropTypes.Title
+  /**
+   * 内容
+   */
   content?: VxeStepItemPropTypes.Content
+  /**
+   * 状态颜色
+   */
   status?: VxeStepItemPropTypes.Status
 }
 

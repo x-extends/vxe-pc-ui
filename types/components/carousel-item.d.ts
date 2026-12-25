@@ -20,14 +20,32 @@ export interface CarouselItemPrivateRef {}
 export interface VxeCarouselItemPrivateRef extends CarouselItemPrivateRef {}
 
 export namespace VxeCarouselItemPropTypes {
+  /**
+   * 唯一 name
+   */
   export type Name = string | number | null | undefined
+  /**
+   * 自定义 class
+   */
   export type ClassName = string
+  /**
+   * 图片路径
+   */
   export type Url = string
 }
 
 export interface VxeCarouselItemProps {
+  /**
+   * 唯一 name
+   */
   name?: VxeCarouselItemPropTypes.Name
+  /**
+   * 自定义 class
+   */
   className?: VxeCarouselItemPropTypes.ClassName
+  /**
+   * 图片路径
+   */
   url?: VxeCarouselItemPropTypes.Url
 }
 
@@ -63,6 +81,9 @@ export namespace VxeCarouselItemSlotTypes {
 }
 
 export interface VxeCarouselItemSlots {
+  /**
+   * 自定义内容模板
+   */
   default?: (params: VxeCarouselItemSlotTypes.DefaultSlotParams) => any
 }
 

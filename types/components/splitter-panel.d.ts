@@ -20,40 +20,54 @@ export interface SplitterItemPrivateRef {}
 export interface VxeSplitterPanelPrivateRef extends SplitterItemPrivateRef {}
 
 export namespace VxeSplitterPanelPropTypes {
+  /**
+   * 面板唯一 Name
+   */
   export type Name = string | number
+  /**
+   * 面板的宽度
+   */
   export type Width = string | number
+  /**
+   * 面板的高度
+   */
   export type Height = string | number
+  /**
+   * 面板的最小宽度
+   */
   export type MinWidth = string | number
+  /**
+   * 面板的最小高度
+   */
   export type MinHeight = string | number
   export type MaxWidth = string | number
   export type MaxHeight = string | number
 
   /**
-   * 已废弃
-   * @deprecated
+   * 是否显示折叠按钮
    */
   export type ShowAction = boolean
 }
 
 export interface VxeSplitterPanelProps {
   /**
-   * 面板唯一标识
+   * 面板唯一 Name
    */
   name?: VxeSplitterPanelPropTypes.Name
   /**
-   * 用于左右布局，面板宽度
+   * 面板的宽度
    */
   width?: VxeSplitterPanelPropTypes.Width
   /**
-   * 用于上下布局，面板高度
+   * 面板的高度
    */
   height?: VxeSplitterPanelPropTypes.Height
   /**
-   * 用于左右布局，面板最小宽度
+   * 面板的最小宽度
    */
   minWidth?: VxeSplitterPanelPropTypes.MinWidth
   /**
-   * 用于上下布局，面板最小高度
+   * 面板的最小高度
    */
   minHeight?: VxeSplitterPanelPropTypes.MinHeight
   maxWidth?: VxeSplitterPanelPropTypes.MaxWidth
@@ -69,8 +83,7 @@ export interface VxeSplitterPanelProps {
   }
 
   /**
-   * 已废弃
-   * @deprecated
+   * 是否显示折叠按钮
    */
   showAction?: VxeSplitterPanelPropTypes.ShowAction
 }
@@ -113,6 +126,9 @@ export namespace VxeSplitterPanelSlotTypes {
 }
 
 export interface VxeSplitterPanelSlots {
+  /**
+   * 显示的内容
+   */
   default?: (params: VxeSplitterPanelSlotTypes.DefaultSlotParams) => any
 }
 

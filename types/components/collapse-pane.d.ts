@@ -20,21 +20,48 @@ export interface CollapsePanePrivateRef {}
 export interface VxeCollapsePanePrivateRef extends CollapsePanePrivateRef {}
 
 export namespace VxeCollapsePanePropTypes {
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 唯一 Name
+   */
   export type Name = string | number | boolean
+  /**
+   * 图标
+   */
   export type Icon = string
   export type Preload = boolean
+  /**
+   * 权限码
+   */
   export type PermissionCode = VxeComponentPermissionCodeType
 }
 
 export interface VxeCollapsePaneProps {
+  /**
+   * 标题
+   */
   title?: VxeCollapsePanePropTypes.Title
+  /**
+   * 唯一 Name
+   */
   name?: VxeCollapsePanePropTypes.Name
+  /**
+   * 图标
+   */
   icon?: VxeCollapsePanePropTypes.Icon
   preload?: VxeCollapsePanePropTypes.Preload
+  /**
+   * 权限码
+   */
   permissionCode?: VxeCollapsePanePropTypes.PermissionCode
 
   slots?: {
+    /**
+     * 标题
+     */
     title?: string | ((params: VxeCollapsePaneSlotTypes.TitleSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     default?: string | ((params: VxeCollapsePaneSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
   }

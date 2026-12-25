@@ -20,38 +20,107 @@ export interface TextEllipsisPrivateRef {}
 export interface VxeTextEllipsisPrivateRef extends TextEllipsisPrivateRef {}
 
 export namespace VxeTextEllipsisPropTypes {
+  /**
+   * 链接
+   */
   export type Href = null | string
+  /**
+   * 打开方式
+   */
   export type Target = null | '' | '_blank' | '_self' | '_parent' | '_top'
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 指定显示行数，当文字超出指定行数时自动截断省略
+   */
   export type LineClamp = string | number
   export type Loading = boolean
+  /**
+   * 省略字数偏移量，可用于给末端预留指定字数宽度
+   */
   export type OffsetLength = string | number
+  /**
+   * 对应 vue-router 路由配置
+   */
   export type RouterLink = {
     path?: string
     name?: string | number | null
     query?: any
     params?: any
+    /**
+     * 打开方式
+     */
     target?: null | '' | '_blank' | '_self' | '_parent' | '_top'
   }
+  /**
+   * 下划线
+   */
   export type Underline = boolean
+  /**
+   * 权限码
+   */
   export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
 export type VxeTextEllipsisProps = {
+  /**
+   * 链接
+   */
   href?: VxeTextEllipsisPropTypes.Href
+  /**
+   * 打开方式
+   */
   target?: VxeTextEllipsisPropTypes.Target
+  /**
+   * 状态颜色
+   */
   status?: VxeTextEllipsisPropTypes.Status
+  /**
+   * 标题
+   */
   title?: VxeTextEllipsisPropTypes.Title
+  /**
+   * 指定显示行数，当文字超出指定行数时自动截断省略
+   */
   lineClamp?: VxeTextEllipsisPropTypes.LineClamp
   loading?: VxeTextEllipsisPropTypes.Loading
+  /**
+   * 省略字数偏移量，可用于给末端预留指定字数宽度
+   */
   offsetLength?: VxeTextEllipsisPropTypes.OffsetLength
+  /**
+   * 下划线
+   */
   underline?: VxeTextEllipsisPropTypes.Underline
+  /**
+   * 对应 vue-router 路由配置
+   */
   routerLink?: VxeTextEllipsisPropTypes.RouterLink
+  /**
+   * 权限码
+   */
   permissionCode?: VxeTextEllipsisPropTypes.PermissionCode
+  /**
+   * 内容
+   */
   content?: VxeTextEllipsisPropTypes.Content
+  /**
+   * 尺寸
+   */
   size?: VxeTextEllipsisPropTypes.Size
 }
 

@@ -709,8 +709,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeDateRangePicker.internalData
 
       return new Promise<void>((resolve) => {
+        const { hpTimeout } = internalData
+        if (hpTimeout) {
+          clearTimeout(hpTimeout)
+        }
         reactData.visiblePanel = false
         internalData.hpTimeout = setTimeout(() => {
+          internalData.hpTimeout = undefined
           reactData.isAniVisible = false
           resolve()
         }, 350)
@@ -1932,6 +1937,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const panelElem = $xeDateRangePicker.$refs.refInputPanel as HTMLElement | undefined
     if (panelElem && panelElem.parentNode) {
       panelElem.parentNode.removeChild(panelElem)
+    }
+    const { hpTimeout } = internalData
+    if (hpTimeout) {
+      clearTimeout(hpTimeout)
     }
     $xeDateRangePicker.checkValue()
     globalEvents.off($xeDateRangePicker, 'mousedown')

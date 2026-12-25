@@ -22,35 +22,80 @@ export interface StepsPrivateRef {
 export interface VxeStepsPrivateRef extends StepsPrivateRef {}
 
 export namespace VxeStepsPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
   export type ModelValue = string | number | null
+  /**
+   * 渲染类型
+   */
   export type Type = '' | 'simple' | string
+  /**
+   * 是否垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 选项属性参数配置
+   */
   export interface OptionProps {
     title?: string
     content?: string
     status?: string
   }
   type Option = Record<string, any>
+  /**
+   * 配置列表
+   */
   export type Options = Option[]
 
+  /**
+   * 分隔符
+   */
   export type Separator = string | number
+  /**
+   * 是否显示步骤序号
+   */
   export type ShowNumber = boolean
+  /**
+   * 是否显示状态图标
+   */
   export type ShowIcon = boolean
 }
 
 export interface VxeStepsProps {
+  /**
+   * 尺寸大小
+   */
   size?: VxeStepsPropTypes.Size
   modelValue?: VxeStepsPropTypes.ModelValue
+  /**
+   * 配置列表
+   */
   options?: VxeStepsPropTypes.Options
+  /**
+   * 渲染类型
+   */
   type?: VxeStepsPropTypes.Type
+  /**
+   * 是否垂直布局
+   */
   vertical?: VxeStepsPropTypes.Vertical
+  /**
+   * 选项属性参数配置
+   */
   optionProps?: VxeStepsPropTypes.OptionProps
   /**
-   * 步骤条分割符
+   * 分隔符
    */
   separator?: VxeStepsPropTypes.Separator
+  /**
+   * 是否显示步骤序号
+   */
   showNumber?: VxeStepsPropTypes.ShowNumber
+  /**
+   * 是否显示状态图标
+   */
   showIcon?: VxeStepsPropTypes.ShowIcon
 }
 
@@ -108,8 +153,17 @@ export namespace VxeStepsSlotTypes {
 
 export interface VxeStepsSlots {
   default?: (params: Record<string, any>) => any
+  /**
+   * 自定义标题插槽模板
+   */
   title?: (params: VxeStepsSlotTypes.TitleSlotParams) => any
+  /**
+   * 自定义内容插槽模板
+   */
   content?: (params: VxeStepsSlotTypes.ContentSlotParams) => any
+  /**
+   * 自定义分隔符插槽模板
+   */
   separator?: (params: VxeStepsSlotTypes.SeparatorSlotParams) => any
 }
 

@@ -20,16 +20,40 @@ export interface DividerPrivateRef {}
 export interface VxeDividerPrivateRef extends DividerPrivateRef {}
 
 export namespace VxeDividerPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 垂直分割线
+   */
   export type Vertical = boolean
+  /**
+   * 标题
+   */
   export type TitleContent = string
+  /**
+   * 标题对齐方式
+   */
   export type TitleAlign = VxeComponentAlignType
 }
 
 export interface VxeDividerProps {
+  /**
+   * 尺寸大小
+   */
   size?: VxeDividerPropTypes.Size
+  /**
+   * 垂直分割线
+   */
   vertical?: VxeDividerPropTypes.Vertical
+  /**
+   * 标题
+   */
   titleContent?: VxeDividerPropTypes.TitleContent
+  /**
+   * 标题对齐方式
+   */
   titleAlign?: VxeDividerPropTypes.TitleAlign
 }
 
@@ -63,6 +87,9 @@ export namespace VxeDividerSlotTypes {
 }
 
 export interface VxeDividerSlots {
+  /**
+   * 自定义标题模板
+   */
   title?: (params: VxeDividerSlotTypes.TitleSlotParams) => any
 }
 

@@ -23,37 +23,88 @@ export interface FormItemPrivateRef {}
 export interface VxeFormItemPrivateRef extends FormItemPrivateRef {}
 
 export namespace VxeFormItemPropTypes {
+  /**
+   * 标题（支持开启国际化）
+   */
   export type Title = string
+  /**
+   * 字段名
+   */
   export type Field = string
+  /**
+   * 栅格占据的列数（共 24 分栏）
+   */
   export type Span = VxeFormPropTypes.Span
+  /**
+   * 内容对齐方式
+   */
   export type Align = VxeFormPropTypes.Align
+  /**
+   * 项垂直的对齐方式
+   */
   export type VerticalAlign = VxeFormPropTypes.VerticalAlign
+  /**
+   * 显示标题背景
+   */
   export type TitleBackground = boolean
   export type TitleBold = VxeFormPropTypes.TitleBold
+  /**
+   * 标题对齐方式
+   */
   export type TitleAlign = VxeFormPropTypes.TitleAlign
+  /**
+   * 标题宽度
+   */
   export type TitleWidth = VxeFormPropTypes.TitleWidth
+  /**
+   * 是否显示标题冒号
+   */
   export type TitleColon = VxeFormPropTypes.TitleColon
+  /**
+   * 是否显示必填字段的红色星号
+   */
   export type TitleAsterisk = VxeFormPropTypes.TitleAsterisk
+  /**
+   * 是否显示标题
+   */
   export type ShowTitle = boolean
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
 
   interface ClassNameParams {
     $form: VxeFormConstructor
     data: any
     item: VxeFormDefines.ItemInfo
+    /**
+     * 字段名
+     */
     field: string
     /**
      * @deprecated
      */
     property: string
   }
+  /**
+   * 给表单项附加 className
+   */
   export type ClassName = string | ((params: ClassNameParams) => string)
 
   interface ContentClassNameParams extends ClassNameParams {}
+  /**
+   * 给表单项内容附加 className
+   */
   export type ContentClassName = string | ((params: ContentClassNameParams) => string)
 
   interface ContentStyleParams extends ClassNameParams {}
+  /**
+   * 给表单项内容附加样式
+   */
   export type ContentStyle = VxeComponentStyleType | ((params: ContentStyleParams) => VxeComponentStyleType)
 
   interface TitleClassNameParams extends ClassNameParams {}
@@ -64,34 +115,73 @@ export namespace VxeFormItemPropTypes {
 
   export type Readonly = boolean
 
+  /**
+   * 前缀配置项
+   */
   export type TitlePrefix = VxeTooltipDefines.TooltipHelperOption
+  /**
+   * 后缀配置项
+   */
   export type TitleSuffix = VxeTooltipDefines.TooltipHelperOption
 
+  /**
+   * 标题内容过长时显示为省略号
+   */
   export type TitleOverflow = VxeFormPropTypes.TitleOverflow
 
+  /**
+   * 格式化显示内容
+   */
   export type Formatter<D = any> = string | ((params: { $grid: VxeGridConstructor | null | undefined; $form: VxeFormConstructor<D>; data: D; item: VxeFormDefines.ItemInfo; field: string; itemValue: any }) => string | number)
 
+  /**
+   * 重置时的默认值
+   */
   export type ResetValue = string | number | any[] | object | RegExp | null | undefined | ((params: { $grid: VxeGridConstructor | null | undefined; $form: VxeFormConstructor; data: any; item: VxeFormDefines.ItemInfo; field: string; currentField: string; currentValue: any }) => any)
+  /**
+   * 默认是否显示
+   */
   export type Visible = boolean
+  /**
+   * 该方法的返回值用来决定该项是否显示
+   */
   export type VisibleMethod = (params: FormItemVisibleParams) => boolean
   export type ShowContent = boolean
+  /**
+   * 默认收起
+   */
   export type Folding = boolean
+  /**
+   * 折叠节点
+   */
   export type CollapseNode = boolean
+  /**
+   * 项渲染器配置项
+   */
   export interface ItemRender<D = any, P = Record<string, any>> {
+    /**
+     * 渲染器名称
+     */
     name?: string
+    /**
+     * 渲染的参数（请查看对应组件的 Props）
+     */
     props?: P
     attrs?: Record<string, any>
+    /**
+     * 渲染组件的事件（请查看对应组件的 Events）
+     */
     events?: Record<string, (itemParams: VxeFormItemSlotTypes.DefaultSlotParams<D>, ...args: any[]) => any>
     /**
-     * 是否在 change 时触发提交
+     * 是否在 change 时自动触发提交
      */
     changeToSubmit?: boolean
     /**
-     * 下拉选项列表（需要渲染器支持）
+     * 下拉选项列表
      */
     options?: any[]
     /**
-     * 下拉选项属性参数配置（需要渲染器支持）
+     * 下拉选项属性参数配置
      */
     optionProps?: {
       value?: string
@@ -102,11 +192,11 @@ export namespace VxeFormItemPropTypes {
       parent?: string
     }
     /**
-     * 下拉分组选项列表（需要渲染器支持）
+     * 下拉分组选项列表
      */
     optionGroups?: any[]
     /**
-     * 下拉分组选项属性参数配置（需要渲染器支持）
+     * 下拉分组选项属性参数配置
      */
     optionGroupProps?: {
       options?: string
@@ -118,10 +208,13 @@ export namespace VxeFormItemPropTypes {
     startField?: string
     endField?: string
     /**
-     * 渲染组件的内容（需要渲染器支持）
+     * 渲染组件的内容（仅用于特殊组件）
      */
     content?: string
     autoFocus?: string | boolean
+    /**
+     * 项默认值（如果是对象类型，一个通过方法来返回值）
+     */
     defaultValue?: ((params: { item: VxeFormItemProps }) => any) | null | undefined | string | number | RegExp | object | any[] | Date
 
     /**
@@ -130,8 +223,14 @@ export namespace VxeFormItemPropTypes {
      */
     autofocus?: string | boolean
   }
+  /**
+   * 项的校验规则
+   */
   export type Rules<D = any> = VxeFormDefines.FormRule<D>[]
   export type Slots = {
+    /**
+     * 标题（支持开启国际化）
+     */
     title?: string | ((params: VxeFormItemSlotTypes.TitleSlotParams) => VxeComponentSlotType | VxeComponentSlotType[]) | null
     default?: string | ((params: VxeFormItemSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[]) | null
     valid?: string | ((params: VxeFormItemSlotTypes.ValidSlotParams) => VxeComponentSlotType | VxeComponentSlotType[]) | null
@@ -150,14 +249,14 @@ export namespace VxeFormItemPropTypes {
   export type PermissionCode = VxeComponentPermissionCodeType
 
   /**
-   * 额外的参数
+   * 额外的参数（可以用来存放一些私有参数）
    */
   export type Params = any
 }
 
 export interface VxeFormItemProps<D = any> {
   /**
-   * 标题
+   * 标题（支持开启国际化）
    */
   title?: VxeFormItemPropTypes.Title
   /**
@@ -172,9 +271,12 @@ export interface VxeFormItemProps<D = any> {
    * 内容对齐方式
    */
   align?: VxeFormItemPropTypes.Align
+  /**
+   * 项垂直的对齐方式
+   */
   verticalAlign?: VxeFormItemPropTypes.VerticalAlign
   /**
-   * 标题加背景
+   * 显示标题背景
    */
   titleBackground?: VxeFormItemPropTypes.TitleBackground
   /**
@@ -205,6 +307,9 @@ export interface VxeFormItemProps<D = any> {
    * 使用垂直布局
    */
   vertical?: VxeFormItemPropTypes.Vertical
+  /**
+   * 显示边距
+   */
   padding?: VxeFormItemPropTypes.Padding
   /**
    * 给表单项附加 className
@@ -234,6 +339,9 @@ export interface VxeFormItemProps<D = any> {
    * 后缀配置项
    */
   titleSuffix?: VxeFormItemPropTypes.TitleSuffix
+  /**
+   * 标题内容过长时显示为省略号
+   */
   titleOverflow?: VxeFormItemPropTypes.TitleOverflow
   /**
    * 格式化显示内容
@@ -244,7 +352,7 @@ export interface VxeFormItemProps<D = any> {
    */
   resetValue?: VxeFormItemPropTypes.ResetValue
   /**
-   * 是否显示
+   * 默认是否显示
    */
   visible?: VxeFormItemPropTypes.Visible
   /**
@@ -264,9 +372,12 @@ export interface VxeFormItemProps<D = any> {
    */
   collapseNode?: VxeFormItemPropTypes.CollapseNode
   /**
-   * 项渲染配置项
+   * 项渲染器配置项
    */
   itemRender?: VxeFormItemPropTypes.ItemRender
+  /**
+   * 项的校验规则
+   */
   rules?: VxeFormItemPropTypes.Rules<D>
   slots?: VxeFormItemPropTypes.Slots
   children?: VxeFormItemProps<D>[]
@@ -277,7 +388,7 @@ export interface VxeFormItemProps<D = any> {
   permissionCode?: VxeFormItemPropTypes.PermissionCode
 
   /**
-   * 额外的参数
+   * 额外的参数（可以用来存放一些私有参数）
    */
   params?: VxeFormItemPropTypes.Params
 }
@@ -381,20 +492,25 @@ export namespace VxeFormItemSlotTypes {
 
 export interface VxeFormItemSlots {
   /**
-   * 自定义内容模板
+   * 自定义表单项
    */
   default: (params: VxeFormItemSlotTypes.DefaultSlotParams) => any
   /**
-   * 自定义标题模板
+   * 自定义标题
    */
   title: (params: VxeFormItemSlotTypes.TitleSlotParams) => any
   valid: (params: VxeFormItemSlotTypes.ValidSlotParams) => any
+  /**
+   * 自定义标题前缀模板
+   */
   prefix: (params: VxeFormItemSlotTypes.PrefixSlotParams) => any
+  /**
+   * 自定义标题后缀模板
+   */
   suffix: (params: VxeFormItemSlotTypes.SuffixSlotParams) => any
 
   /**
-   * 已废弃，请使用 suffix
-   * @deprecated
+   * 已废弃，被 suffix 替换
    */
   extra: (params: VxeFormItemSlotTypes.SuffixSlotParams) => any
 }

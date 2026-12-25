@@ -20,22 +20,64 @@ export interface ResultPrivateRef {}
 export interface VxeResultPrivateRef extends ResultPrivateRef {}
 
 export namespace VxeResultPropTypes {
+  /**
+   * 图片链接
+   */
   export type ImageUrl = string
+  /**
+   * 图片样式
+   */
   export type ImageStyle = VxeComponentStyleType
+  /**
+   * 图标
+   */
   export type Icon = string
+  /**
+   * 类型
+   */
   export type Type = 'success' | 'error' | 'info' | 'warning' | 'question' | 'loading'
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 标题
+   */
   export type Title = number | string
+  /**
+   * 内容
+   */
   export type Content = number | string
 }
 
 export interface VxeResultProps {
+  /**
+   * 图片链接
+   */
   imageUrl?: VxeResultPropTypes.ImageUrl
+  /**
+   * 图片样式
+   */
   imageStyle?: VxeResultPropTypes.ImageStyle
+  /**
+   * 图标
+   */
   icon?: VxeResultPropTypes.Icon
+  /**
+   * 类型
+   */
   type?: VxeResultPropTypes.Type
+  /**
+   * 状态颜色
+   */
   status?: VxeResultPropTypes.Status
+  /**
+   * 标题
+   */
   title?: VxeResultPropTypes.Title
+  /**
+   * 内容
+   */
   content?: VxeResultPropTypes.Content
 }
 
@@ -71,6 +113,9 @@ export namespace VxeResultSlotTypes {
 
 export interface VxeResultSlots {
   default?: (params: VxeResultSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义额外模板模板
+   */
   extra?: (params: VxeResultSlotTypes.ExtraSlotParams) => any
 }
 

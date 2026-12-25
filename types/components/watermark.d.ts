@@ -20,33 +20,90 @@ export interface WatermarkPrivateRef {}
 export interface VxeWatermarkPrivateRef extends WatermarkPrivateRef {}
 
 export namespace VxeWatermarkPropTypes {
+  /**
+   * 宽度
+   */
   export type Width = number | string
+  /**
+   * 高度
+   */
   export type Height = number | string
   export type ImageUrl = string
+  /**
+   * 旋转角度
+   */
   export type Rotate = number | string
+  /**
+   * 间隔
+   */
   export type Gap = number | string | (number | string)[]
+  /**
+   * 内容
+   */
   export type Content = number | string | VxeWatermarkDefines.ContentConf | (number | string | VxeWatermarkDefines.ContentConf)[]
+  /**
+   * 字体配置
+   */
   export type Font = {
+    /**
+     * 字体大小
+     */
     fontSize?: number | string
+    /**
+     * 字体颜色
+     */
     color?: string
     align?: VxeComponentAlignType
+    /**
+     * 字体加粗
+     */
     fontWeight?: number | 'normal' | 'bolder' | 'bold' | 'lighter'
+    /**
+     * 字体类型
+     */
     fontFamily?: string
+    /**
+     * 字体样式
+     */
     fontStyle?: 'normal' | 'italic' | 'oblique'
   }
   export type Offset = number | string | (number | string)[]
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = number | string
 }
 
 export interface VxeWatermarkProps {
+  /**
+   * 宽度
+   */
   width?: VxeWatermarkPropTypes.Width
+  /**
+   * 高度
+   */
   height?: VxeWatermarkPropTypes.Height
   imageUrl?: VxeWatermarkPropTypes.ImageUrl
+  /**
+   * 旋转角度
+   */
   rotate?: VxeWatermarkPropTypes.Rotate
+  /**
+   * 间隔
+   */
   gap?: VxeWatermarkPropTypes.Gap
+  /**
+   * 内容
+   */
   content?: VxeWatermarkPropTypes.Content
+  /**
+   * 字体配置
+   */
   font?: VxeWatermarkPropTypes.Font
   offset?: VxeWatermarkPropTypes.Offset
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeWatermarkPropTypes.ZIndex
 }
 

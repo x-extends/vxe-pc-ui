@@ -22,13 +22,31 @@ export interface CollapsePrivateRef {}
 export interface VxeCollapsePrivateRef extends CollapsePrivateRef {}
 
 export namespace VxeCollapsePropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = VxeCollapsePanePropTypes.Name[]
+  /**
+   * 列表配置
+   */
   export type Options = VxeCollapsePaneProps[]
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
+  /**
+   * 显示边框
+   */
   export type Border = boolean
   export interface ExpandConfig {
     accordion?: boolean
+    /**
+     * 显示边距
+     */
     padding?: boolean
     showIcon?: boolean
     iconOpen?: string
@@ -37,10 +55,25 @@ export namespace VxeCollapsePropTypes {
 }
 
 export type VxeCollapseProps = {
+  /**
+   * 尺寸大小
+   */
   size?: VxeCollapsePropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   value?: VxeCollapsePropTypes.ModelValue
+  /**
+   * 列表配置
+   */
   options?: VxeCollapsePropTypes.Options
+  /**
+   * 显示边距
+   */
   padding?: VxeCollapsePropTypes.Padding
+  /**
+   * 显示边框
+   */
   border?: VxeCollapsePropTypes.Border
   expandConfig?: VxeCollapsePropTypes.ExpandConfig
 }
@@ -94,6 +127,9 @@ export type VxeCollapseEventProps = {
 }
 
 export interface VxeCollapseListeners {
+  /**
+   * 在展开关闭面板时会触发该事件
+   */
   change?: VxeCollapseEvents.Change
   onToggleExpand?: VxeCollapseEvents.ToggleExpand
 }

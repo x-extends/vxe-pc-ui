@@ -20,20 +20,50 @@ export interface BadgePrivateRef {}
 export interface VxeBadgePrivateRef extends BadgePrivateRef {}
 
 export namespace VxeBadgePropTypes {
+  /**
+   * 显示徽标数量
+   */
   export type Count = string | number
   export type Text = string | number
+  /**
+   * 显示小圆点
+   */
   export type Dot = boolean
+  /**
+   * 内容
+   */
   export type Content = string | number
+  /**
+   * 只对 count 有效，最大值，超过最大值会显示 {max}+
+   */
   export type Max = string | number
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
 }
 
 export interface VxeBadgeProps {
+  /**
+   * 显示徽标数量
+   */
   count?: VxeBadgePropTypes.Count
   text?: VxeBadgePropTypes.Text
+  /**
+   * 显示小圆点
+   */
   dot?: VxeBadgePropTypes.Dot
+  /**
+   * 内容
+   */
   content?: VxeBadgePropTypes.Content
+  /**
+   * 只对 count 有效，最大值，超过最大值会显示 {max}+
+   */
   max?: VxeBadgePropTypes.Max
+  /**
+   * 尺寸大小
+   */
   size?: VxeBadgePropTypes.Size
 }
 

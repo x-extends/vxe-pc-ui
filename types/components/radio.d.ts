@@ -20,29 +20,52 @@ export interface RadioPrivateRef {}
 export interface VxeRadioPrivateRef extends RadioPrivateRef {}
 
 export namespace VxeRadioPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 严格模式，选中后不能取消
+   */
   export type Strict = boolean
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
   /**
-   * 已废弃，被 CheckedValue 替换
-   * @deprecated
+   * 已废弃，被 checked-value 替换
    */
   export type Label = any
+  /**
+   * 值
+   */
   export type CheckedValue = any
   export type Title = string | number
+  /**
+   * 内容（支持开启国际化）
+   */
   export type Content = string | number
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
 }
 
 export interface VxeRadioProps {
+  /**
+   * 尺寸
+   */
   size?: VxeRadioPropTypes.Size
   /**
-   * 严格模式，不允许取消
+   * 严格模式，选中后不能取消
    */
   strict?: VxeRadioPropTypes.Strict
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   modelValue?: VxeRadioPropTypes.ModelValue
   /**
@@ -54,7 +77,7 @@ export interface VxeRadioProps {
    */
   title?: VxeRadioPropTypes.Title
   /**
-   * 内容
+   * 内容（支持开启国际化）
    */
   content?: VxeRadioPropTypes.Content
   /**
@@ -62,13 +85,12 @@ export interface VxeRadioProps {
    */
   disabled?: VxeRadioPropTypes.Disabled
   /**
-   * 原生 title 属性
+   * 原生 name 属性
    */
   name?: VxeRadioPropTypes.Name
 
   /**
    * 已废弃，被 checked-value 替换
-   * @deprecated
    */
   label?: VxeRadioPropTypes.Label
 }
@@ -104,6 +126,9 @@ export type VxeRadioEventProps = {
 }
 
 export interface VxeRadioListeners {
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeRadioEvents.Change
 }
 
@@ -116,6 +141,9 @@ export namespace VxeRadioSlotTypes {
 }
 
 export interface VxeRadioSlots {
+  /**
+   * 自定义内容模板
+   */
   default?: (params: VxeRadioSlotTypes.DefaultSlotParams) => any
 }
 

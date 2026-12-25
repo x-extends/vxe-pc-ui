@@ -89,7 +89,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     dispatchEvent(type: ValueOf<VxeTextEllipsisEmits>, params: Record<string, any>, evnt: Event | null) {
       const $xeTextEllipsis = this
-      $xeTextEllipsis.$emit(type, createEvent(evnt, { $text: $xeTextEllipsis }, params))
+      $xeTextEllipsis.$emit(type, createEvent(evnt, { $textEllipsis: $xeTextEllipsis }, params))
     },
     calculateFont(targetWidth: number) {
       const $xeTextEllipsis = this

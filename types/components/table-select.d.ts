@@ -21,43 +21,93 @@ export interface TableSelectPrivateRef {}
 export interface VxeTableSelectPrivateRef extends TableSelectPrivateRef {}
 
 export namespace VxeTableSelectPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
   /**
-   * 已废弃，请使用 PopupConfig.zIndex
-   * @deprecated
+   * 不建议使用，请使用 popup-config.placement
    */
   export type ZIndex = number
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
   export type Readonly = boolean
   export type Loading = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 附加 className
+   */
   export type ClassName = string | ((params: { $tableSelect: VxeTableSelectConstructor }) => string)
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   export type Placement = 'top' | 'bottom'
+  /**
+   * 列配置
+   */
   export type Columns<D = any> = VxeGridPropTypes.Columns<D>
+  /**
+   * 下拉选项列表
+   */
   export type Options<D = any> = D[]
+  /**
+   * 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   export type LazyOptions<D = any> = D[]
+  /**
+   * 下拉选项属性参数配置
+   */
   export interface OptionProps {
+    /**
+     * v-model 绑定值
+     */
     value?: string
     label?: string
+    /**
+     * 是否禁用
+     */
     disabled?: string
     children?: string
   }
+  /**
+   * 是否启用过滤功能
+   */
   export type Filterable = boolean
+  /**
+   * 搜索配置项
+   */
   export interface FilterConfig<D = any> {
     /**
      * 是否显示过滤结果条数
      */
     showResultCount?: boolean
     /**
-     * 是否在关闭下拉面板时自动清空过滤条件
+     * 是否在关闭下拉面板时自动清空筛选条件
      */
     clearOnClose?: boolean
     /**
-     * 自定义过滤方法
+     * 自定义查找方法，当触发过滤时会调用该函数，返回是否有效
      */
     filterMethod?: (params: { $tableSelect: VxeTableSelectConstructor; row: D; filterValue: string; value: ModelValue | undefined }) => boolean
   }
@@ -76,14 +126,20 @@ export namespace VxeTableSelectPropTypes {
      */
     queryMethod?(params: { $tableSelect: VxeTableSelectConstructor; searchValue: string; value: ModelValue | undefined }): Promise<void> | void
   }
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   export type Transfer = boolean
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 不建议使用，请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -91,48 +147,116 @@ export namespace VxeTableSelectPropTypes {
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
     /**
-     * 是否启用元素挂载
+     * 不建议使用，请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
-     * 挂载到指定元素下
+     * 挂载到指定元素下，默认 body
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 宽度
+     */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 不建议使用，请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 附加 className
+     */
     className?: string | ((params: { $tableSelect: VxeTableSelectConstructor }) => string)
   }
+  /**
+   * 表格配置项
+   */
   export type GridConfig<D = any> = Omit<VxeGridProps<D>, 'data' | 'height' | 'maxHeight' | 'minHeight' | 'size'>
 }
 
 export interface VxeTableSelectProps<D = any> {
+  /**
+   * 尺寸大小
+   */
   size?: VxeTableSelectPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   value?: VxeTableSelectPropTypes.ModelValue
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeTableSelectPropTypes.Clearable
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeTableSelectPropTypes.Placeholder
   readonly?: VxeTableSelectPropTypes.Readonly
   loading?: VxeTableSelectPropTypes.Loading
+  /**
+   * 是否禁用
+   */
   disabled?: VxeTableSelectPropTypes.Disabled
+  /**
+   * 附加 className
+   */
   className?: VxeTableSelectPropTypes.ClassName
+  /**
+   * 是否多选
+   */
   multiple?: VxeTableSelectPropTypes.Multiple
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxeTableSelectPropTypes.PrefixIcon
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   placement?: VxeTableSelectPropTypes.Placement
+  /**
+   * 列配置
+   */
   columns?: VxeTableSelectPropTypes.Columns
+  /**
+   * 下拉选项列表
+   */
   options?: VxeTableSelectPropTypes.Options<D>
+  /**
+   * 当使用懒加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   lazyOptions?: VxeTableSelectPropTypes.LazyOptions
+  /**
+   * 下拉选项属性参数配置
+   */
   optionProps?: VxeTableSelectPropTypes.OptionProps
+  /**
+   * 是否启用过滤功能
+   */
   filterable?: VxeTableSelectPropTypes.Filterable
+  /**
+   * 搜索配置项
+   */
   filterConfig?: VxeTableSelectPropTypes.FilterConfig<D>
   remote?: VxeTableSelectPropTypes.Remote
   remoteConfig?: VxeTableSelectPropTypes.RemoteConfig
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   transfer?: VxeTableSelectPropTypes.Transfer
+  /**
+   * 下拉面板配置项
+   */
   popupConfig?: VxeTableSelectPropTypes.PopupConfig
+  /**
+   * 表格配置项
+   */
   gridConfig?: VxeTableSelectPropTypes.GridConfig<D>
 
   /**
-   * 已废弃，请使用 popup-config.zIndex
-   * @deprecated
+   * 不建议使用，请使用 popup-config.placement
    */
   zIndex?: VxeTableSelectPropTypes.ZIndex
 }
@@ -230,15 +354,39 @@ export type VxeTableSelectEventProps<D = any> = {
 }
 
 export interface VxeTableSelectListeners<D = any> {
+  /**
+   * 值改变时触发该事件
+   */
   change?: VxeTableSelectEvents.Change<D>
+  /**
+   * 在点击右侧清除按钮时触发该事件
+   */
   clear?: VxeTableSelectEvents.Clear
+  /**
+   * 在聚焦时触发该事件
+   */
   focus?: VxeTableSelectEvents.Focus
+  /**
+   * 在失焦时触发该事件
+   */
   blur?: VxeTableSelectEvents.Blur
   click?: VxeTableSelectEvents.Click
 
+  /**
+   * 只对 grid-config.form-config 配置时有效，表单提交时会触发该事件
+   */
   formSubmit?: VxeTableSelectEvents.FormSubmit
+  /**
+   * 只对 grid-config.form-config 配置时有效，表单重置时会触发该事件
+   */
   formReset?: VxeTableSelectEvents.FormReset
+  /**
+   * 只对 grid-config.form-config 配置时有效，当折叠按钮被手动点击时会触发该事件
+   */
   formCollapse?: VxeTableSelectEvents.FormCollapse
+  /**
+   * 只对 grid-config.pager-config 配置时有效，分页发生改变时会触发该事件
+   */
   pageChange?: VxeTableSelectEvents.PageChange
 }
 

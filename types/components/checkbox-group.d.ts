@@ -21,9 +21,18 @@ export interface CheckboxGroupPrivateRef {}
 export interface VxeCheckboxGroupPrivateRef extends CheckboxGroupPrivateRef {}
 
 export namespace VxeCheckboxGroupPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any[] | null
   export type Option = {
+    /**
+     * v-model 绑定值
+     */
     value?: VxeCheckboxPropTypes.Label
     label?: VxeCheckboxPropTypes.Content
     icon?: string
@@ -31,20 +40,53 @@ export namespace VxeCheckboxGroupPropTypes {
 
     [key: string]: any
   }
+  /**
+   * 选项列表
+   */
   export type Options = Option[]
+  /**
+   * 选项属性参数配置
+   */
   export type OptionProps = {
+    /**
+     * v-model 绑定值
+     */
     value?: string
     label?: string
     icon?: string
     title?: string
+    /**
+     * 是否禁用
+     */
     disabled?: string
   }
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 限制最大可选数量，默认无限制
+   */
   export type Max = string | number
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 渲染类型
+   */
   export type Type = 'button' | 'default' | '' | null
+  /**
+   * 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为）
+   */
   export interface DefaultConfig {
     /**
      * 默认选择模式，默认选中行为只会在初始化时触发一次
@@ -54,22 +96,49 @@ export namespace VxeCheckboxGroupPropTypes {
 }
 
 export interface VxeCheckboxGroupProps {
+  /**
+   * 尺寸
+   */
   size?: VxeCheckboxGroupPropTypes.Size
+  /**
+   * 选项列表
+   */
   options?: VxeCheckboxGroupPropTypes.Options
+  /**
+   * 选项属性参数配置
+   */
   optionProps?: VxeCheckboxGroupPropTypes.OptionProps
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   value?: VxeCheckboxGroupPropTypes.ModelValue
+  /**
+   * 限制最大可选数量，默认无限制
+   */
   max?: VxeCheckboxGroupPropTypes.Max
+  /**
+   * 状态颜色
+   */
   status?: VxeCheckboxGroupPropTypes.Status
   /**
    * 是否禁用
    */
   disabled?: VxeCheckboxGroupPropTypes.Disabled
+  /**
+   * 是否只读
+   */
   readonly?: VxeCheckboxGroupPropTypes.Readonly
+  /**
+   * 使用垂直布局
+   */
   vertical?: VxeCheckboxGroupPropTypes.Vertical
+  /**
+   * 渲染类型
+   */
   type?: VxeCheckboxGroupPropTypes.Type
+  /**
+   * 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为）
+   */
   defaultConfig?: VxeCheckboxGroupPropTypes.DefaultConfig
 }
 
@@ -126,7 +195,13 @@ export type VxeCheckboxGroupEventProps = {
 }
 
 export interface VxeCheckboxGroupListeners {
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeCheckboxGroupEvents.Change
+  /**
+   * 用于 default-config，当触发默认值改变时会触发该事件
+   */
   defaultChange?: VxeCheckboxGroupEvents.DefaultChange
 }
 
@@ -145,6 +220,9 @@ export namespace VxeCheckboxGroupSlotTypes {
 
 export interface VxeCheckboxGroupSlots {
   default?: (params: VxeCheckboxGroupSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义每一项的内容模板
+   */
   option?: (params: VxeCheckboxGroupSlotTypes.OptionSlotParams) => any
 }
 

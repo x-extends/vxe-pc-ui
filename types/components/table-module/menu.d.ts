@@ -11,26 +11,38 @@ export interface TableMenuMethods<D = any> {
 
 export interface TableMenuPrivateMethods<D = any> {
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   moveCtxMenu(evnt: KeyboardEvent, ctxMenuStore: any, property: 'selectChild' | 'selected', hasOper: boolean, operRest: any, menuList: any[]): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleOpenMenuEvent(evnt: Event, type: 'header' | 'body' | 'footer', params: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   handleGlobalContextmenuEvent(evnt: Event): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   ctxMenuMouseoverEvent(evnt: Event, item: VxeTableDefines.MenuFirstOption | VxeTableDefines.MenuChildOption, child?: any): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   ctxMenuMouseoutEvent(evnt: Event, item: VxeTableDefines.MenuFirstOption | VxeTableDefines.MenuChildOption): void
   /**
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   ctxMenuLinkEvent(evnt: Event, menu: VxeTableDefines.MenuFirstOption | VxeTableDefines.MenuChildOption): void

@@ -7,6 +7,9 @@
   padding: 4px 0;
   color: var(--vxe-ui-font-color);
   text-align: left;
+  &.is--transfer {
+    top: 0;
+  }
   &:not(.is--transfer) {
     min-width: $minWidth;
   }

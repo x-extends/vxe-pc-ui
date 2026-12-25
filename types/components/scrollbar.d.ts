@@ -22,68 +22,144 @@ export interface VxeScrollbarPrivateRef extends ScrollbarPrivateRef {}
 
 export namespace VxeScrollbarPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * 容器ID
+   */
   export type Id = number | string
+  /**
+   * 容器视图ID
+   */
   export type ViewId = number | string
+  /**
+   * 主题色
+   */
   export type Theme = '' | 'light' | 'dark'
+  /**
+   * 容器宽度
+   */
   export type Width = number | string
+  /**
+   * 容器高度
+   */
   export type Height = number | string
+  /**
+   * 容器最小宽度
+   */
   export type MinWidth = number | string
+  /**
+   * 容器最小高度
+   */
   export type MinHeight = number | string
+  /**
+   * 容器最大宽度
+   */
   export type MaxWidth = number | string
+  /**
+   * 容器最大高度
+   */
   export type MaxHeight = number | string
+  /**
+   * 加载中
+   */
   export type Loading = boolean
+  /**
+   * 是否原生滚动条
+   */
   export type Native = boolean
+  /**
+   * 滚动条是否需要边距
+   */
   export type Padding = boolean
+  /**
+   * 是否自动隐藏
+   */
   export type AutoHide = boolean
+  /**
+   * 是否悬浮叠加滚动条，默认细线，鼠标悬浮上去滑块变宽
+   */
   export type FluentOverlay = boolean
+  /**
+   * 是否显示
+   */
   export type Visible = boolean
+  /**
+   * 横向滚动条配置项
+   */
   export interface XConfig {
+    /**
+     * 容器高度
+     */
     height?: number | string
     // showArrows?: boolean
     /**
-     * 是否自动隐藏滚动条
+     * 是否自动隐藏
      */
     autoHide?: boolean
     /**
-     * 滚动条显示位置
+     * 显示位置
      */
     position?: 'top' | 'bottom' | ''
+    /**
+     * 是否显示
+     */
     visible?: boolean
     /**
      * 滚动到边界触发的阈值会触发 scroll-boundary 事件
      */
     threshold?: string | number
   }
+  /**
+   * 纵向滚动条配置项
+   */
   export interface YConfig {
+    /**
+     * 容器宽度
+     */
     width?: number | string
     // showArrows?: boolean
     /**
-     * 是否自动隐藏滚动条
+     * 是否自动隐藏
      */
     autoHide?: boolean
     /**
-     * 滚动条显示位置
+     * 显示位置
      */
     position?: 'left' | 'right' | ''
+    /**
+     * 是否显示
+     */
     visible?: boolean
     /**
      * 滚动到边界触发的阈值会触发 scroll-boundary 事件
      */
     threshold?: string | number
   }
+  /**
+   * 给容器附加 className
+   */
   export type ClassName = string
+  /**
+   * 给视图元素附加属性
+   */
   export type ViewAttrs = Record<string, any>
+  /**
+   * 给视图元素附加样式
+   */
   export type ViewStyle = VxeComponentStyleType
+  /**
+   * 给视图附加 className
+   */
   export type ViewClassName = string
+  /**
+   * 给视图内元素附加 class
+   */
   export type ViewInnerClassName = string
   /**
-   * 已废弃
-   * @deprecated
+   * 自动监听元素的变化去重新计算样式
    */
   export type AutoResize = boolean
   /**
-   * 已废弃
-   * @deprecated
+   * 自动跟随某个属性的变化去重新计算表格，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来更新内容时可能会用到）
    */
   export type SyncResize = boolean
 }
@@ -91,11 +167,11 @@ export namespace VxeScrollbarPropTypes {
 export interface VxeScrollbarProps {
   size?: VxeScrollbarPropTypes.Size
   /**
-   * ID
+   * 容器ID
    */
   id?: VxeScrollbarPropTypes.Id
   /**
-   * View ID
+   * 容器视图ID
    */
   viewId?: VxeScrollbarPropTypes.ViewId
   /**
@@ -107,7 +183,7 @@ export interface VxeScrollbarProps {
    */
   width?: VxeScrollbarPropTypes.Width
   /**
-   * 容器最小高度
+   * 容器高度
    */
   height?: VxeScrollbarPropTypes.Height
   /**
@@ -115,7 +191,7 @@ export interface VxeScrollbarProps {
    */
   minWidth?: VxeScrollbarPropTypes.MinWidth
   /**
-   * 容器最大高度
+   * 容器最小高度
    */
   minHeight?: VxeScrollbarPropTypes.MinHeight
   /**
@@ -123,15 +199,15 @@ export interface VxeScrollbarProps {
    */
   maxWidth?: VxeScrollbarPropTypes.MaxWidth
   /**
-   * 容器高度
+   * 容器最大高度
    */
   maxHeight?: VxeScrollbarPropTypes.MaxHeight
   /**
-   * 是否加载中
+   * 加载中
    */
   loading?: VxeScrollbarPropTypes.Loading
   /**
-   * 是否使用原生滚动条
+   * 是否原生滚动条
    */
   native?: VxeScrollbarPropTypes.Native
   /**
@@ -151,15 +227,15 @@ export interface VxeScrollbarProps {
    */
   visible?: VxeScrollbarPropTypes.Visible
   /**
-   * 纵向滚动条宽度
+   * 横向滚动条配置项
    */
   xConfig?: VxeScrollbarPropTypes.XConfig
   /**
-   * 横向滚动条高度
+   * 纵向滚动条配置项
    */
   yConfig?: VxeScrollbarPropTypes.YConfig
   /**
-   * 给容器附加 class
+   * 给容器附加 className
    */
   className?: VxeScrollbarPropTypes.ClassName
   /**
@@ -171,7 +247,7 @@ export interface VxeScrollbarProps {
    */
   viewStyle?: VxeScrollbarPropTypes.ViewStyle
   /**
-   * 给视图元素附加 class
+   * 给视图附加 className
    */
   viewClassName?: VxeScrollbarPropTypes.ViewClassName
   /**
@@ -180,12 +256,10 @@ export interface VxeScrollbarProps {
   viewInnerClassName?: VxeScrollbarPropTypes.ViewInnerClassName
   /**
    * 自动监听元素的变化去重新计算样式
-   * @deprecated
    */
   autoResize?: VxeScrollbarPropTypes.AutoResize
   /**
    * 自动跟随某个属性的变化去重新计算表格，和手动调用 recalculate 方法是一样的效果（对于通过某个属性来更新内容时可能会用到）
-   * @deprecated
    */
   syncResize?: VxeScrollbarPropTypes.SyncResize
 }
@@ -275,6 +349,9 @@ export type VxeScrollbarEventProps = {
 }
 
 export interface VxeScrollbarListeners {
+  /**
+   * 滚动条滚动时会触发该事件
+   */
   scroll?: VxeScrollbarEvents.Scroll
   scrolllBoundary?: VxeScrollbarEvents.ScrollBoundary
 }
@@ -289,6 +366,9 @@ export namespace VxeScrollbarSlotTypes {
 }
 
 export interface VxeScrollbarSlots {
+  /**
+   * 自定义内容模板
+   */
   default?: (params: VxeScrollbarSlotTypes.DefaultSlotParams) => any
 }
 

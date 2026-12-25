@@ -34,28 +34,88 @@ export interface VxeGridPrivateRef<D = any> extends GridPrivateRef<D> {
 export namespace VxeGridPropTypes {
   export type Size = VxeComponentSizeType
 
+  /**
+   * 自定义布局
+   */
   export type Layouts = VxeGridDefines.LayoutKey[] | VxeGridDefines.LayoutKey[][]
 
   export type Column<D = any> = VxeTableDefines.ColumnOptions<D>
+  /**
+   * 列配置
+   */
   export type Columns<D = any> = Column<D>[]
 
+  /**
+   * 分页配置项
+   */
   export interface PagerConfig extends VxePagerProps {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
+    /**
+     * 插槽
+     */
     slots?: {
+      /**
+       * 自定义左侧模板
+       */
       left?: string | ((params: VxePagerSlotTypes.LeftSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义右侧模板
+       */
       right?: string | ((params: VxePagerSlotTypes.RightSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义首页按钮模板
+       */
       home?: string | ((params: VxePagerSlotTypes.HomeSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义上一页按钮模板
+       */
       prevPage?: string | ((params: VxePagerSlotTypes.PrevPageSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义向上跳页按钮模板
+       */
       prevJump?: string | ((params: VxePagerSlotTypes.PrevJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义向下跳页按钮模板
+       */
       nextJump?: string | ((params: VxePagerSlotTypes.NextJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义下一页按钮模板
+       */
       nextPage?: string | ((params: VxePagerSlotTypes.NextPageSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义末页按钮模板
+       */
       end?: string | ((params: VxePagerSlotTypes.EndSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义页数按钮模板
+       */
       number?: string | ((params: VxePagerSlotTypes.NumberJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义页数带跳页按钮模板
+       */
       numberJump?: string | ((params: VxePagerSlotTypes.NumberJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义页大小切换按钮模板
+       */
       sizes?: string | ((params: VxePagerSlotTypes.SizesSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义完整跳页按钮模板
+       */
       fullJump?: string | ((params: VxePagerSlotTypes.FullJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义跳页按钮模板
+       */
       jump?: string | ((params: VxePagerSlotTypes.FullJumpSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义总页数按钮模板
+       */
       pageCount?: string | ((params: VxePagerSlotTypes.PageCountSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义总条数按钮模板
+       */
       total?: string | ((params: VxePagerSlotTypes.TotalSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
@@ -137,6 +197,9 @@ export namespace VxeGridPropTypes {
     response: T
   }
 
+  /**
+   * 数据代理配置项（基于 Promise API）
+   */
   export interface ProxyConfig<D = any> {
     /**
      * 是否启用
@@ -147,12 +210,11 @@ export namespace VxeGridPropTypes {
      */
     autoLoad?: boolean
     /**
-     * 已废弃，请使用 showResponseMsg
-     * @deprecated
+     * 已废弃，请使用 proxy-config.showResponseMsg
      */
     message?: boolean
     /**
-     * 是否自动显示加载中
+     * 是否显示加载中
      */
     showLoading?: boolean
     /**
@@ -161,7 +223,6 @@ export namespace VxeGridPropTypes {
     showResponseMsg?: boolean
     /**
      * 已废弃，请使用 showActionMsg
-     * @deprecated
      */
     showActiveMsg?: boolean
     /**
@@ -169,7 +230,7 @@ export namespace VxeGridPropTypes {
      */
     showActionMsg?: boolean
     /**
-     * 是否代理动态序号，自动根据分页来动态显示累计序号
+     * 存在 type=seq 列时有效，是否代理动态序号（根据分页动态变化）
      */
     seq?: boolean
     /**
@@ -202,11 +263,11 @@ export namespace VxeGridPropTypes {
      */
     footer?: boolean
     /**
-     * 获取请求响应的属性配置
+     * 获取响应的值配置
      */
     response?: VxeGridDefines.ProxyConfigResponseConfig<D>
     /**
-     * 异步请求配置
+     * 代理配置（任何使用 Promise API 的任何库都可以对接数据代理）
      */
     ajax?: {
       /**
@@ -222,11 +283,11 @@ export namespace VxeGridPropTypes {
        */
       afterQuery?(params: ProxyAjaxQueryParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): void
       /**
-       * 查询列表数据成功后的处理方法
+       * 自定义查询成功之后的方法
        */
       querySuccess?(params: ProxyAjaxQueryParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 查询列表数据失败后的处理方法
+       * 自定义查询失败之后的方法
        */
       queryError?(params: ProxyAjaxQueryParams<D> & ProxyAjaxResponseParams): void
 
@@ -235,7 +296,7 @@ export namespace VxeGridPropTypes {
        */
       beforeQueryAll?(params: ProxyAjaxQueryAllParams<D>): boolean | Promise<boolean>
       /**
-       * 查询全量数据的方法，执行顺序 beforeQueryAll > queryAll > afterQueryAll > queryAllSuccess|queryAllError
+       * 查询全量数据的方法，执行顺序 beforeQueryAll > queryAll > afterQueryAll > queryAllSuccess|queryAllError，区别是 queryAll 只会被特殊行为触发，例如导出模式 export-config.mode=all 时会触发该方法并将返回值进行导出
        */
       queryAll?(params: ProxyAjaxQueryAllParams<D>): Promise<any>
       /**
@@ -264,11 +325,11 @@ export namespace VxeGridPropTypes {
        */
       afterQueryFooter?(params: ProxyAjaxQueryFooterParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): Promise<any>
       /**
-       * 查询表尾数据成功后的处理方法
+       * 自定义查询表尾数据成功之后的方法
        */
       queryFooterSuccess?(params: ProxyAjaxQueryFooterParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 查询表尾数据失败后的处理方法
+       * 自定义查询表尾数据失败之后的方法
        */
       queryFooterError?(params: ProxyAjaxQueryFooterParams<D> & ProxyAjaxResponseParams): void
 
@@ -285,11 +346,11 @@ export namespace VxeGridPropTypes {
        */
       afterDelete?(params: ProxyAjaxDeleteParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): void
       /**
-       * 删除列表数据成功后的处理方法
+       * 自定义删除成功之后的方法
        */
       deleteSuccess?(params: ProxyAjaxDeleteParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 删除列表数据失败后的处理方法
+       * 自定义删除失败之后的方法
        */
       deleteError?(params: ProxyAjaxDeleteParams<D> & ProxyAjaxResponseParams): void
 
@@ -306,11 +367,11 @@ export namespace VxeGridPropTypes {
        */
       afterSave?(params: ProxyAjaxSaveParams<D> & ProxyAjaxResponseParams & { status: 'success' | 'error' }, ...args: any[]): void
       /**
-       * 保存数据成功后的处理方法
+       * 自定义保存成功之后的方法
        */
       saveSuccess?(params: ProxyAjaxSaveParams<D> & ProxyAjaxResponseParams): void
       /**
-       * 保存数据失败后的处理方法
+       * 自定义保存失败之后的方法
        */
       saveError?(params: ProxyAjaxSaveParams<D> & ProxyAjaxResponseParams): void
     }
@@ -369,27 +430,22 @@ export namespace VxeGridPropTypes {
 
     /**
      * 已废弃，请使用 proxy-config.response
-     * @deprecated
      */
     props?: {
       /**
        * 已废弃，请使用 proxy-config.response.list
-       * @deprecated
        */
       list?: string | null
       /**
        * 已废弃，请使用 proxy-config.response.result
-       * @deprecated
        */
       result?: string
       /**
        * 已废弃，请使用 proxy-config.response.total
-       * @deprecated
        */
       total?: string
       /**
        * 已废弃，请使用 proxy-config.response.message
-       * @deprecated
        */
       message?: string
     }
@@ -397,8 +453,17 @@ export namespace VxeGridPropTypes {
   export interface ProxyOpts<D = any> extends ProxyConfig<D> {}
 
   export interface ToolbarOpts extends ToolbarConfig {}
+  /**
+   * 工具栏配置
+   */
   export interface ToolbarConfig extends VxeToolbarProps {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
+    /**
+     * 是否允许最大化显示
+     */
     zoom?:
       | boolean
       | {
@@ -407,11 +472,11 @@ export namespace VxeGridPropTypes {
           iconOut?: string
         }
     /**
-     * 自定义插槽模板
+     * 插槽
      */
     slots?: {
       /**
-       * 自定义左侧按钮列表
+       * 按钮列表
        */
       buttons?: string | ((params: VxeToolbarSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
       /**
@@ -423,7 +488,7 @@ export namespace VxeGridPropTypes {
        */
       buttonSuffix?: string | ((params: VxeToolbarSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
       /**
-       * 自定义右侧工具列表
+       * 右侧工具列表
        */
       tools?: string | ((params: VxeToolbarSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
       /**
@@ -437,7 +502,13 @@ export namespace VxeGridPropTypes {
     }
   }
 
+  /**
+   * 表单配置项
+   */
   export interface FormConfig extends VxeFormProps {
+    /**
+     * 是否启用
+     */
     enabled?: boolean
     items?: VxeFormItemProps[]
   }
@@ -445,19 +516,46 @@ export namespace VxeGridPropTypes {
     inited?: boolean
   }
 
+  /**
+   * 缩放配置项
+   */
   export interface ZoomConfig {
+    /**
+     * 是否允许通过按下 ESC 键还原
+     */
     escRestore?: boolean
   }
   export interface ZoomOpts extends ZoomConfig {}
 }
 
 export interface VxeGridProps<D = any> extends VxeTableProps<D> {
+  /**
+   * 自定义布局
+   */
   layouts?: VxeGridPropTypes.Layouts
+  /**
+   * 列配置
+   */
   columns?: VxeGridPropTypes.Columns<D>
+  /**
+   * 分页配置项
+   */
   pagerConfig?: VxeGridPropTypes.PagerConfig
+  /**
+   * 数据代理配置项（基于 Promise API）
+   */
   proxyConfig?: VxeGridPropTypes.ProxyConfig<D>
+  /**
+   * 工具栏配置
+   */
   toolbarConfig?: VxeGridPropTypes.ToolbarConfig
+  /**
+   * 表单配置项
+   */
   formConfig?: VxeGridPropTypes.FormConfig
+  /**
+   * 缩放配置项
+   */
   zoomConfig?: VxeGridPropTypes.ZoomConfig
 }
 
@@ -662,47 +760,56 @@ export interface VxeGridMethods<D = any> extends GridMethods<D>, Omit<TableMetho
 
 export interface GridPrivateMethods<D = any> {
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   callSlot<T = any>(slotFunc: NormalizedScopedSlot | ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T, h: CreateElement): VxeComponentSlotType[]
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   extendTableMethods<T>(methodKeys: T[]): any
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerToolbarCommitEvent(params: VxeToolbarPropTypes.ButtonConfig | VxeToolbarPropTypes.ToolConfig, evnt: Event): Promise<any>
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerToolbarBtnEvent(button: VxeToolbarPropTypes.ButtonConfig, evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerToolbarTolEvent(button: VxeToolbarPropTypes.ToolConfig, evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   triggerZoomEvent(evnt: Event): void
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getParentElem(): HTMLElement | null
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getParentHeight(): number
   /**
-   * 内部方法
+   * 内部属性，不能被使用
+   * @deprecated
    * @private
    */
   getExcludeHeight(): number
@@ -1017,16 +1124,49 @@ export interface VxeGridListeners<D = any> {
   tabAppendRow?: VxeGridEvents.TabAppendRow<D>
 
   // grid
+  /**
+   * 只对 proxy-config.ajax.query 配置时有效，当手动点击查询时会触发该事件
+   */
   proxyQuery?: VxeGridEvents.ProxyQuery<D>
+  /**
+   * 只对 proxy-config.ajax.delete 配置时有效，当手动点击删除时会触发该事件
+   */
   proxyDelete?: VxeGridEvents.ProxyDelete<D>
+  /**
+   * 只对 proxy-config.ajax.save 配置时有效，当手动点击保存时会触发该事件
+   */
   proxySave?: VxeGridEvents.ProxySave<D>
+  /**
+   * 只对 pager-config 配置时有效，分页发生改变时会触发该事件
+   */
   pageChange?: VxeGridEvents.PageChange<D>
+  /**
+   * 只对 form-config 配置时有效，表单提交时会触发该事件
+   */
   formSubmit?: VxeGridEvents.FormSubmit<D>
+  /**
+   * 只对 form-config 配置时有效，表单提交时如果校验不通过会触发该事件
+   */
   formSubmitInvalid?: VxeGridEvents.FormSubmitInvalid<D>
+  /**
+   * 只对 form-config 配置时有效，表单重置时会触发该事件
+   */
   formReset?: VxeGridEvents.FormReset<D>
+  /**
+   * 只对 form-config 配置时有效，当折叠按钮被手动点击时会触发该事件
+   */
   formCollapse?: VxeGridEvents.FormCollapse<D>
+  /**
+   * 只对 toolbar.buttons 配置时有效，当左侧按钮被点击时会后触发该事件
+   */
   toolbarButtonClick?: VxeGridEvents.ToolbarButtonClick<D>
+  /**
+   * 只对 toolbar.tools 配置时有效，当右侧工具被点击时会后触发该事件
+   */
   toolbarToolClick?: VxeGridEvents.ToolbarToolClick<D>
+  /**
+   * 当最大化或还原操作被手动点击时会后触发该事件
+   */
   zoom?: VxeGridEvents.Zoom<D>
 
   /**
@@ -1190,6 +1330,7 @@ export namespace VxeGridSlotTypes {
     aggValue: number
 
     /**
+     * 内部属性，不能被使用
      * @deprecated
      * @private
      */
@@ -1235,41 +1376,41 @@ export interface VxeGridSlots<D = any> {
    */
   loading?(params: VxeGridSlotTypes.LoadingSlotParams<D>): any
   /**
-   * 自定义表单模板
+   * 表单模板
    */
   form?(params: VxeGridSlotTypes.FormSlotParams<D>): any
   /**
-   * 自定义工具栏模板
+   * 工具栏模板
    */
   toolbar?(params: VxeGridSlotTypes.ToolbarSlotParams<D>): any
   /**
-   * 自定义表格顶部模板
+   * 表格顶部模板
    */
   top?(params: VxeGridSlotTypes.TopSlotParams<D>): any
   /**
-   * 自定义表格底部模板
+   * 表格底部模板
    */
   bottom?(params: VxeGridSlotTypes.BottomSlotParams<D>): any
   /**
-   * 自定义表格左边模板
+   * 表格左边模板
    */
   left?(params: VxeGridSlotTypes.LeftSlotParams<D>): any
   /**
-   * 自定义表格边侧模板
+   * 表格右边模板
    */
   right?(params: VxeGridSlotTypes.RightSlotParams<D>): any
   /**
-   * 自定义左侧模板
+   * 左侧模板
    */
   asideLeft?(params: VxeGridSlotTypes.AsideLeftSlotParams<D>): any
   // 'aside-left'?(params: VxeGridSlotTypes.AsideLeftSlotParams<D>): any
   /**
-   * 自定义右侧模板
+   * 右侧模板
    */
   asideRight?(params: VxeGridSlotTypes.AsideRightSlotParams<D>): any
   // 'aside-right'?(params: VxeGridSlotTypes.AsideRightSlotParams<D>): any
   /**
-   * 自定义分页模板
+   * 分页模板
    */
   pager?(params: VxeGridSlotTypes.PagerSlotParams<D>): any
 

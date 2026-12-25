@@ -22,33 +22,61 @@ export interface VxeCheckboxButtonPrivateRef extends CheckboxButtonPrivateRef {}
 
 export namespace VxeCheckboxButtonPropTypes {
   export type Size = VxeCheckboxPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
   /**
-   * 已废弃，被 CheckedValue 替换
-   * @deprecated
+   * 已废弃，请使用 checked-value
    */
   export type Label = VxeCheckboxPropTypes.Label
   export type Title = VxeCheckboxPropTypes.Title
+  /**
+   * 选中时的值
+   */
   export type CheckedValue = VxeCheckboxPropTypes.CheckedValue
+  /**
+   * 未选中时的值
+   */
   export type UncheckedValue = VxeCheckboxPropTypes.UncheckedValue
+  /**
+   * 显示内容
+   */
   export type Content = VxeCheckboxPropTypes.Content
   export type Icon = string
+  /**
+   * 是否禁用
+   */
   export type Disabled = VxeCheckboxPropTypes.Disabled
 }
 
 export interface VxeCheckboxButtonProps {
   size?: VxeCheckboxButtonPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeCheckboxButtonPropTypes.ModelValue
   /**
-   * 已废弃，被 checked-value 替换
-   * @deprecated
+   * 已废弃，请使用 checked-value
    */
   label?: VxeCheckboxButtonPropTypes.Label
   title?: VxeCheckboxButtonPropTypes.Title
+  /**
+   * 选中时的值
+   */
   checkedValue?: VxeCheckboxButtonPropTypes.CheckedValue
+  /**
+   * 未选中时的值
+   */
   uncheckedValue?: VxeCheckboxButtonPropTypes.UncheckedValue
+  /**
+   * 显示内容
+   */
   content?: VxeCheckboxButtonPropTypes.Content
   icon?: VxeCheckboxButtonPropTypes.Icon
+  /**
+   * 是否禁用
+   */
   disabled?: VxeCheckboxButtonPropTypes.Disabled
 }
 
@@ -84,6 +112,9 @@ export type VxeCheckboxButtonEventProps = {
 }
 
 export interface VxeCheckboxButtonListeners {
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeCheckboxButtonEvents.Change
 }
 

@@ -812,8 +812,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const internalData = $xeDatePanel.internalData
 
       return new Promise<void>((resolve) => {
+        const { hpTimeout } = internalData
+        if (hpTimeout) {
+          clearTimeout(hpTimeout)
+        }
         reactData.visiblePanel = false
         internalData.hpTimeout = setTimeout(() => {
+          internalData.hpTimeout = undefined
           reactData.isAniVisible = false
           resolve()
         }, 350)
@@ -2416,6 +2421,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
     $xeDatePanel.initValue()
     $xeDatePanel.dateOpenPanel()
+  },
+  beforeDestroy() {
+    const $xeDatePanel = this
+    const internalData = $xeDatePanel.internalData
+
+    const { hpTimeout } = internalData
+    if (hpTimeout) {
+      clearTimeout(hpTimeout)
+    }
   },
   render(this: any, h) {
     return this.renderVN(h)

@@ -25,72 +25,187 @@ export interface SelectPrivateRef {}
 export interface VxeSelectPrivateRef extends SelectPrivateRef {}
 
 export namespace VxeSelectPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | boolean | null | undefined | (string | number | boolean)[]
+  /**
+   * 当清空时的值，默认为 null，可以自定义设置
+   */
   export type EmptyValue = ModelValue
+  /**
+   * 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为）
+   */
   export interface DefaultConfig {
     /**
      * 默认选择模式，默认选中行为只会在初始化时触发一次
      */
     selectMode?: 'all' | 'first' | 'last'
   }
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
   /**
-   * 已废弃，请使用 PopupConfig.zIndex
-   * @deprecated
+   * 不建议使用，请使用 popup-config.placement
    */
   export type ZIndex = number
+  /**
+   * 空值显示的占位符
+   */
   export type Placeholder = string
   export type Readonly = boolean
   export type Loading = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 点击全选按钮是否自动关闭下拉面板
+   */
   export type CheckedClosable = boolean
+  /**
+   * 点击清除按钮是否自动关闭下拉面板
+   */
   export type ClearClosable = boolean
+  /**
+   * 是否显示关闭按钮
+   */
   export type ShowCloseButton = boolean
+  /**
+   * 是否显示已选数量按钮
+   */
   export type ShowTotalButton = boolean
+  /**
+   * 是否显示全选按钮
+   */
   export type ShowCheckedButton = boolean
+  /**
+   * 是否显示清除按钮
+   */
   export type ShowClearButton = boolean
+  /**
+   * 给选择器附加 className
+   */
   export type ClassName = string | ((params: { $select: VxeSelectConstructor }) => string)
+  /**
+   * 宽度
+   */
   export type Width = string | number
   /**
-   * 已废弃，请使用 PopupConfig.className
-   * @deprecated
+   * 不建议使用，请使用 popup-config.className
    */
   export type PopupClassName = string | ((params: { $select: VxeSelectConstructor }) => string)
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
+  /**
+   * 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭
+   */
   export type MultiCharOverflow = number | string
+  /**
+   * 头部图标
+   */
   export type PrefixIcon = string
+  /**
+   * 是否允许手动新增选项
+   */
   export type AllowCreate = boolean
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   export type Placement = 'top' | 'bottom' | ''
+  /**
+   * 当使用远程加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   export type LazyOptions = VxeSelectDefines.SelectOptions[]
+  /**
+   * 下拉选项列表
+   */
   export type Options = VxeSelectDefines.SelectOptions[]
+  /**
+   * 下拉选项属性参数配置
+   */
   export type OptionProps = {
+    /**
+     * v-model 绑定值
+     */
     value?: string
     label?: string
+    /**
+     * 是否禁用
+     */
     disabled?: string
   }
+  /**
+   * 下拉分组选项列表
+   */
   export type OptionGroups = VxeSelectDefines.SelectOptgroups[]
+  /**
+   * 下拉分组选项属性参数配置
+   */
   export type OptionGroupProps = {
+    /**
+     * 下拉选项列表
+     */
     options?: string
     label?: string
     key?: string
   }
+  /**
+   * 是否显示单选框
+   */
   export type ShowRadio = boolean
+  /**
+   * 单选框配置项
+   */
   export interface RadioConfig {
+    /**
+     * 显示图标
+     */
     showIcon?: boolean
+    /**
+     * 触发方式
+     */
     trigger?: '' | 'default' | 'icon' | 'option'
   }
+  /**
+   * 是否显示复选框
+   */
   export type ShowCheckbox = boolean
+  /**
+   * 复选框配置项
+   */
   export interface CheckboxConfig {
+    /**
+     * 显示图标
+     */
     showIcon?: boolean
+    /**
+     * 触发方式
+     */
     trigger?: '' | 'default' | 'icon' | 'option'
   }
+  /**
+   * 是否启用下拉过滤功能
+   */
   export type Filterable = boolean
+  /**
+   * 已废弃，被 filter-config.filterMethod 替换
+   */
   export type FilterMethod = (params: {
     $select: VxeSelectConstructor
     group: any
     option: any
     filterValue: string
+    /**
+     * v-model 绑定值
+     */
     value: ModelValue | undefined
     /**
      * 请使用 filterValue
@@ -98,21 +213,30 @@ export namespace VxeSelectPropTypes {
      */
     searchValue: string
   }) => boolean
+  /**
+   * 是否启用远程搜索
+   */
   export type Remote = boolean
 
+  /**
+   * 筛选配置项
+   */
   export interface FilterConfig {
     /**
      * 是否在关闭下拉面板时自动清空筛选条件
      */
     clearOnClose?: boolean
     /**
-     * 自定义筛选方法
+     * 自定义查找方法
      */
     filterMethod?: (params: {
       $select: VxeSelectConstructor
       group: any
       option: any
       filterValue: string
+      /**
+       * v-model 绑定值
+       */
       value: ModelValue | undefined
       /**
        * 请使用 filterValue
@@ -122,6 +246,9 @@ export namespace VxeSelectPropTypes {
     }) => boolean
   }
 
+  /**
+   * 远程配置项
+   */
   export interface RemoteConfig {
     /**
      * 是否启用
@@ -140,8 +267,14 @@ export namespace VxeSelectPropTypes {
      */
     queryMethod?(params: { $select: VxeSelectConstructor; searchValue: string; value: ModelValue | undefined }): Promise<void> | void
   }
+  /**
+   * 显示徽标
+   */
   export type ShowBadge = boolean
 
+  /**
+   * 徽标配置项
+   */
   export interface BadgeConfig {
     /**
      * 显示数量
@@ -155,29 +288,56 @@ export namespace VxeSelectPropTypes {
      * 显示小圆点
      */
     dot?: VxeBadgePropTypes.Dot
+    /**
+     * 限制最大可选数量，默认无限制
+     */
     max?: VxeBadgePropTypes.Max
   }
 
+  /**
+   * 限制最大可选数量，默认无限制
+   */
   export type Max = number | string
   /**
-   * 选项配置项
+   * 选项配置信息
    */
   export interface OptionConfig {
+    /**
+     * 是否需要为每一选项的 VNode 设置 key 属性
+     */
     useKey?: boolean
+    /**
+     * 自定义选项数据唯一主键的字段名（默认自动生成）
+     */
     keyField?: string
+    /**
+     * 自定义选项高度
+     */
     height?: number | string
   }
   export type EmptyText = string
+  /**
+   * 已废弃，被 option-config.keyField 替换
+   */
   export type OptionId = string
+  /**
+   * 已废弃，被 option-config.useKey 替换
+   */
   export type OptionKey = boolean
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   export type Transfer = boolean
+  /**
+   * 下拉面板配置项
+   */
   export interface PopupConfig {
     /**
-     * 设置弹出面板方向
+     * 不建议使用，请使用 popup-config.placement
      */
     placement?: 'top' | 'bottom' | '' | null
     /**
-     * 默认弹出面板方向
+     * 默认显示下拉面板的方向
      */
     defaultPlacement?: 'top' | 'bottom' | '' | null
     /**
@@ -185,22 +345,37 @@ export namespace VxeSelectPropTypes {
      */
     trigger?: 'default' | 'icon' | 'manual' | '' | null
     /**
-     * 是否启用元素挂载
+     * 不建议使用，请使用 popup-config.transfer
      */
     transfer?: boolean
     /**
-     * 挂载到指定元素下
+     * 挂载到指定元素下，默认 body
      */
     appendTo?: string | HTMLElement | ((params: {}) => string | HTMLElement)
+    /**
+     * 宽度
+     */
     width?: number | string
+    /**
+     * 高度
+     */
     height?: number | string
+    /**
+     * 不建议使用，请使用 popup-config.placement
+     */
     zIndex?: number | string
+    /**
+     * 附加 className
+     */
     className?: string | ((params: { $select: VxeSelectConstructor }) => string)
   }
 
+  /**
+   * 纵向滚动配置
+   */
   export interface VirtualYConfig {
     /**
-     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用，如果为 -1 则关闭
+     * 指定大于指定行时自动启动纵向虚拟滚动，如果为 0 则总是启用；如果需要关闭，可以设置 enabled 为 false（注：启用纵向虚拟滚动之后将不能支持动态行高）
      */
     gt?: number
     /**
@@ -208,25 +383,29 @@ export namespace VxeSelectPropTypes {
      */
     oSize?: number
     /**
-     * 是否启用
+     * 纵向滚动配置
      */
     enabled?: boolean
   }
 
   /**
    * 已废弃，被 remote-config.queryMethod 替换
-   * @deprecated
    */
   export type RemoteMethod = (params: { searchValue: string }) => Promise<void> | void
   /**
-   * 已被 VirtualYConfig 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-y-config
    */
   export interface ScrollY extends VirtualYConfig {}
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
-     * 滚动条宽度
+     * 宽度
      */
     width?: number | string
     /**
@@ -237,87 +416,183 @@ export namespace VxeSelectPropTypes {
 }
 
 export interface VxeSelectProps {
+  /**
+   * 尺寸
+   */
   size?: VxeSelectPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   value?: VxeSelectPropTypes.ModelValue
+  /**
+   * 当清空时的值，默认为 null，可以自定义设置
+   */
   emptyValue?: VxeSelectPropTypes.EmptyValue
+  /**
+   * 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为）
+   */
   defaultConfig?: VxeSelectPropTypes.DefaultConfig
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeSelectPropTypes.Clearable
   /**
-   * 已废弃，请使用 popup-config.zIndex
-   * @deprecated
+   * 不建议使用，请使用 popup-config.placement
    */
   zIndex?: VxeSelectPropTypes.ZIndex
+  /**
+   * 空值显示的占位符
+   */
   placeholder?: VxeSelectPropTypes.Placeholder
   readonly?: VxeSelectPropTypes.Readonly
   loading?: VxeSelectPropTypes.Loading
+  /**
+   * 是否禁用
+   */
   disabled?: VxeSelectPropTypes.Disabled
+  /**
+   * 点击全选按钮是否自动关闭下拉面板
+   */
   checkedClosable?: VxeSelectPropTypes.CheckedClosable
+  /**
+   * 点击清除按钮是否自动关闭下拉面板
+   */
   clearClosable?: VxeSelectPropTypes.ClearClosable
+  /**
+   * 是否显示关闭按钮
+   */
   showCloseButton?: VxeSelectPropTypes.ShowCloseButton
+  /**
+   * 是否显示已选数量按钮
+   */
   showTotalButton?: VxeSelectPropTypes.ShowTotalButton
+  /**
+   * 是否显示全选按钮
+   */
   showCheckedButton?: VxeSelectPropTypes.ShowCheckedButton
+  /**
+   * 是否显示清除按钮
+   */
   showClearButton?: VxeSelectPropTypes.ShowClearButton
+  /**
+   * 给选择器附加 className
+   */
   className?: VxeSelectPropTypes.ClassName
   /**
    * 宽度
    */
   width?: VxeSelectPropTypes.Width
   /**
-   * 已废弃，请使用 popup-config.className
-   * @deprecated
+   * 不建议使用，请使用 popup-config.className
    */
   popupClassName?: VxeSelectPropTypes.PopupClassName
+  /**
+   * 是否多选
+   */
   multiple?: VxeSelectPropTypes.Multiple
+  /**
+   * 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭
+   */
   multiCharOverflow?: VxeSelectPropTypes.MultiCharOverflow
+  /**
+   * 头部图标
+   */
   prefixIcon?: VxeSelectPropTypes.PrefixIcon
+  /**
+   * 是否允许手动新增选项
+   */
   allowCreate?: VxeSelectPropTypes.AllowCreate
+  /**
+   * 不建议使用，请使用 popup-config.placement
+   */
   placement?: VxeSelectPropTypes.Placement
+  /**
+   * 当使用远程加载或其他方式渲染绑定的值为不存在的数据，无法正确回显时可以使用该参数，允许使用额外的选项列表用来回显数据
+   */
   lazyOptions?: VxeSelectPropTypes.LazyOptions
+  /**
+   * 下拉选项列表
+   */
   options?: VxeSelectPropTypes.Options
+  /**
+   * 下拉选项属性参数配置
+   */
   optionProps?: VxeSelectPropTypes.OptionProps
+  /**
+   * 下拉分组选项列表
+   */
   optionGroups?: VxeSelectPropTypes.OptionGroups
+  /**
+   * 下拉分组选项属性参数配置
+   */
   optionGroupProps?: VxeSelectPropTypes.OptionGroupProps
+  /**
+   * 选项配置信息
+   */
   optionConfig?: VxeSelectPropTypes.OptionConfig
   emptyText?: VxeSelectPropTypes.EmptyText
+  /**
+   * 是否显示单选框
+   */
   showRadio?: VxeSelectPropTypes.ShowRadio
+  /**
+   * 单选框配置项
+   */
   radioConfig?: VxeSelectPropTypes.RadioConfig
+  /**
+   * 是否显示复选框
+   */
   showCheckbox?: VxeSelectPropTypes.ShowCheckbox
+  /**
+   * 复选框配置项
+   */
   checkboxConfig?: VxeSelectPropTypes.CheckboxConfig
   /**
-   * 是否启用本地筛选
+   * 是否启用下拉过滤功能
    */
   filterable?: VxeSelectPropTypes.Filterable
   /**
    * 已废弃，被 filter-config.filterMethod 替换
-   * @deprecated
    */
   filterMethod?: VxeSelectPropTypes.FilterMethod
   /**
-   * 本地筛选配置项
+   * 筛选配置项
    */
   filterConfig?: VxeSelectPropTypes.FilterConfig
   /**
-   * 是否启用远程筛选
+   * 是否启用远程搜索
    */
   remote?: VxeSelectPropTypes.Remote
   /**
-   * 远程筛选配置项
+   * 远程配置项
    */
   remoteConfig?: VxeSelectPropTypes.RemoteConfig
+  /**
+   * 限制最大可选数量，默认无限制
+   */
   max?: VxeSelectPropTypes.Max
+  /**
+   * 不建议使用，请使用 popup-config.transfer
+   */
   transfer?: VxeSelectPropTypes.Transfer
+  /**
+   * 显示徽标
+   */
   showBadge?: VxeSelectPropTypes.ShowBadge
+  /**
+   * 徽标配置项
+   */
   badgeConfig?: VxeSelectPropTypes.BadgeConfig
   /**
-   * 下拉面板弹出层配置项
+   * 下拉面板配置项
    */
   popupConfig?: VxeSelectPropTypes.PopupConfig
   /**
-   * 纵向虚拟滚动配置项
+   * 纵向滚动配置
    */
   virtualYConfig?: VxeSelectPropTypes.VirtualYConfig
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeSelectPropTypes.UseScrollbar
   /**
@@ -327,22 +602,18 @@ export interface VxeSelectProps {
 
   /**
    * 已废弃，被 remote-config.queryMethod 替换
-   * @deprecated
    */
   remoteMethod?: VxeSelectPropTypes.RemoteMethod
   /**
    * 已废弃，被 option-config.keyField 替换
-   * @deprecated
    */
   optionId?: VxeSelectPropTypes.OptionId
   /**
    * 已废弃，被 option-config.useKey 替换
-   * @deprecated
    */
   optionKey?: VxeSelectPropTypes.OptionKey
   /**
-   * 已废弃，被 virtual-y-config 替换
-   * @deprecated
+   * 已废弃，请使用 virtual-y-config
    */
   scrollY?: VxeSelectPropTypes.ScrollY
 }
@@ -525,14 +796,38 @@ export type VxeSelectEventProps = {
 }
 
 export interface VxeSelectListeners {
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeSelectEvents.Change
+  /**
+   * 用于 default-config，当触发默认值改变时会触发该事件
+   */
   defaultChange?: VxeSelectEvents.DefaultChange
+  /**
+   * 用于 show-checked-button 在点击全选时会触发该事件
+   */
   allChange?: VxeSelectEvents.AllChange
+  /**
+   * 在点击右侧清除按钮时触发该事件
+   */
   clear?: VxeSelectEvents.Clear
+  /**
+   * 在输入框聚焦时触发该事件
+   */
   focus?: VxeSelectEvents.Focus
+  /**
+   * 在输入框失焦时触发该事件
+   */
   blur?: VxeSelectEvents.Blur
+  /**
+   * 在点击时触发该事件
+   */
   click?: VxeSelectEvents.Click
   scroll?: VxeSelectEvents.Scroll
+  /**
+   * 下拉面板显示或隐藏时会触发该事件
+   */
   visibleChange?: VxeSelectEvents.VisibleChange
 }
 

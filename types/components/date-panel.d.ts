@@ -21,93 +21,234 @@ export interface VxeDatePanelPrivateRef extends DatePanelPrivateRef {}
 
 export namespace VxeDatePanelPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | Date | null | (string | number | Date | null)[]
   export type ClassName = string
+  /**
+   * 给日期面板的单元格附加 className
+   */
   export type CellClassName = string | ((params: { $datePanel: VxeDatePanelConstructor; type: string; viewType: VxeDatePanelDefines.DatePanelType; date: Date }) => string)
+  /**
+   * 类型
+   */
   export type Type = 'date' | 'time' | 'datetime' | 'week' | 'month' | 'quarter' | 'year'
+  /**
+   * 是否多选
+   */
   export type Multiple = boolean
+  /**
+   * 限制选择数量
+   */
   export type LimitCount = string | number
+  /**
+   * 限制起始日期
+   */
   export type StartDate = string | number | Date | null
+  /**
+   * 限制结束日期
+   */
   export type EndDate = string | number | Date | null
+  /**
+   * 用于 multiple 模式，当选中值时，视图的显示默认，默认以第一个值来展示视图，可以指定 first 或 last
+   */
   export type DefaultMode = 'first' | 'last' | ''
+  /**
+   * 设置日期面板的默认日期
+   */
   export type DefaultDate = string | number | Date | null
+  /**
+   * 设置日期面板的默认时间
+   */
   export type DefaultTime = string | number | Date | null
+  /**
+   * 设置日期面板的最小可选日期
+   */
   export type MinDate = string | number | Date | null
+  /**
+   * 设置日期面板的最大可选日期
+   */
   export type MaxDate = string | number | Date | null
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 自定义显示的日期格式
+   */
   export type LabelFormat = string
+  /**
+   * 自定义绑定值的返回格式
+   */
   export type ValueFormat = string
+  /**
+   * 只对 time,datetime 有效，自定义显示时间的格式
+   */
   export type TimeFormat = string
+  /**
+   * 用于 multiple 模式，自动将按小到大进行排序
+   */
   export type ValueSort = boolean
+  /**
+   * 节假日渲染，该方法用于返回对应日期显示的节日
+   */
   export type FestivalMethod = (params: VxeDatePanelDefines.DateFestivalParams) => VxeDatePanelDefines.DateFestivalInfo | null | void
+  /**
+   * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
+   */
   export type DisabledMethod = (params: VxeDatePanelDefines.DateDisabledParams) => boolean
 
+  /**
+   * 时间配置项
+   */
   export interface TimeConfig {
+    /**
+     * 自定义小时选项列表
+     */
     hours?:
       | number[]
       | string[]
       | {
           label?: string | number
+          /**
+           * v-model 绑定值
+           */
           value: string | number
+          /**
+           * 是否禁用
+           */
           disabled?: boolean
         }[]
+    /**
+     * 禁用小时选项，该方法的返回值用于决定该选项是否允许被选择
+     */
     hourDisabledMethod?(params: { hour: number }): boolean
+    /**
+     * 自定义分钟选项列表
+     */
     minutes?:
       | number[]
       | string[]
       | {
           label?: string | number
+          /**
+           * v-model 绑定值
+           */
           value: string | number
+          /**
+           * 是否禁用
+           */
           disabled?: boolean
         }[]
+    /**
+     * 禁用分钟选项，该方法的返回值用于决定该选项是否允许被选择
+     */
     minuteDisabledMethod?(params: { minute: number }): boolean
+    /**
+     * 自定义秒选项列表
+     */
     seconds?:
       | number[]
       | string[]
       | {
           label?: string | number
+          /**
+           * v-model 绑定值
+           */
           value: string | number
+          /**
+           * 是否禁用
+           */
           disabled?: boolean
         }[]
+    /**
+     * 禁用秒选项，该方法的返回值用于决定该选项是否允许被选择
+     */
     secondDisabledMethod?(params: { second: number }): boolean
   }
 }
 
 export interface VxeDatePanelProps {
   size?: VxeDatePanelPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeDatePanelPropTypes.ModelValue
   className?: VxeDatePanelPropTypes.ClassName
+  /**
+   * 给日期面板的单元格附加 className
+   */
   cellClassName?: VxeDatePanelPropTypes.CellClassName
+  /**
+   * 类型
+   */
   type?: VxeDatePanelPropTypes.Type
+  /**
+   * 是否多选
+   */
   multiple?: VxeDatePanelPropTypes.Multiple
+  /**
+   * 限制选择数量
+   */
   limitCount?: VxeDatePanelPropTypes.LimitCount
 
   /**
-   * 日期面板的起始周为星期几
+   * 限制起始日期
    */
   startDate?: VxeDatePanelPropTypes.StartDate
+  /**
+   * 限制结束日期
+   */
   endDate?: VxeDatePanelPropTypes.EndDate
   /**
    * 用于 multiple 模式，当选中值时，视图的显示默认，默认以第一个值来展示视图，可以指定 first 或 last
    */
   defaultMode?: VxeDatePanelPropTypes.DefaultMode
   /**
-   * 当未绑定值时，默认以当前日期来展示视图，可以指定日期
+   * 设置日期面板的默认日期
    */
   defaultDate?: VxeDatePanelPropTypes.DefaultDate
+  /**
+   * 设置日期面板的默认时间
+   */
   defaultTime?: VxeDatePanelPropTypes.DefaultTime
+  /**
+   * 设置日期面板的最小可选日期
+   */
   minDate?: VxeDatePanelPropTypes.MinDate
+  /**
+   * 设置日期面板的最大可选日期
+   */
   maxDate?: VxeDatePanelPropTypes.MaxDate
 
   startDay?: VxeDatePanelPropTypes.StartDay
+  /**
+   * 自定义显示的日期格式
+   */
   labelFormat?: VxeDatePanelPropTypes.LabelFormat
+  /**
+   * 自定义绑定值的返回格式
+   */
   valueFormat?: VxeDatePanelPropTypes.ValueFormat
+  /**
+   * 只对 time,datetime 有效，自定义显示时间的格式
+   */
   timeFormat?: VxeDatePanelPropTypes.TimeFormat
+  /**
+   * 用于 multiple 模式，自动将按小到大进行排序
+   */
   ValueSort?: VxeDatePanelPropTypes.ValueSort
+  /**
+   * 节假日渲染，该方法用于返回对应日期显示的节日
+   */
   festivalMethod?: VxeDatePanelPropTypes.FestivalMethod
+  /**
+   * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
+   */
   disabledMethod?: VxeDatePanelPropTypes.DisabledMethod
 
+  /**
+   * 时间配置项
+   */
   timeConfig?: VxeDatePanelPropTypes.TimeConfig
 
   /**

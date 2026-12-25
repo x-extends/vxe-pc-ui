@@ -20,7 +20,13 @@ export interface BreadcrumbItemPrivateRef {}
 export interface VxeBreadcrumbItemPrivateRef extends BreadcrumbItemPrivateRef {}
 
 export namespace VxeBreadcrumbItemPropTypes {
+  /**
+   * 标题
+   */
   export type Title = string
+  /**
+   * 对应 vue-router 路由配置
+   */
   export type RouterLink = {
     path?: string
     name?: string | number | null
@@ -30,7 +36,13 @@ export namespace VxeBreadcrumbItemPropTypes {
 }
 
 export interface VxeBreadcrumbItemProps {
+  /**
+   * 标题
+   */
   title?: VxeBreadcrumbItemPropTypes.Title
+  /**
+   * 对应 vue-router 路由配置
+   */
   routerLink?: VxeBreadcrumbItemPropTypes.RouterLink
 }
 

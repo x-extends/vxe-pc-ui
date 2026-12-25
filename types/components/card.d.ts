@@ -21,40 +21,94 @@ export interface CardPrivateRef {}
 export interface VxeCardPrivateRef extends CardPrivateRef {}
 
 export namespace VxeCardPropTypes {
+  /**
+   * 标题
+   */
   export type Title = string | number
+  /**
+   * 标题是否溢出隐藏
+   */
   export type ShowTitleOverflow = boolean
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 显示边框
+   */
   export type Border = boolean
   export type Loading = boolean
+  /**
+   * 显示阴影
+   */
   export type Shadow = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
-     * 滚动条宽度
+     * 宽度
      */
     width?: number | string
     /**
-     * 滚动条高度
+     * 高度
      */
     height?: number | string
   }
 }
 
 export type VxeCardProps = {
+  /**
+   * 标题
+   */
   title?: VxeCardPropTypes.Title
+  /**
+   * 标题是否溢出隐藏
+   */
   showTitleOverflow?: VxeCardPropTypes.ShowTitleOverflow
+  /**
+   * 高度
+   */
   height?: VxeCardPropTypes.Height
+  /**
+   * 宽度
+   */
   width?: VxeCardPropTypes.Width
+  /**
+   * 显示边框
+   */
   border?: VxeCardPropTypes.Border
   loading?: VxeCardPropTypes.Loading
+  /**
+   * 显示阴影
+   */
   shadow?: VxeCardPropTypes.Shadow
+  /**
+   * 显示边距
+   */
   padding?: VxeCardPropTypes.Padding
+  /**
+   * 尺寸大小
+   */
   size?: VxeCardPropTypes.Size
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeCardPropTypes.UseScrollbar
   /**
@@ -95,12 +149,33 @@ export namespace VxeCardSlotTypes {
 }
 
 export interface VxeCardSlots {
+  /**
+   * 自定义内容模板
+   */
   default?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义头部模板
+   */
   header?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义头部标题模板
+   */
   title?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义头部右上角模板
+   */
   extra?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义尾部模板
+   */
   footer?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义左侧模板
+   */
   left?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义右侧模板
+   */
   right?: (params: VxeCardSlotTypes.DefaultSlotParams) => any
 }
 

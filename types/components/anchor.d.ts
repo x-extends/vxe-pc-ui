@@ -21,16 +21,40 @@ export interface AnchorPrivateRef {}
 export interface VxeAnchorPrivateRef extends AnchorPrivateRef {}
 
 export namespace VxeAnchorPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | null
+  /**
+   * 配置列表
+   */
   export type Options = VxeAnchorLinkProps[]
+  /**
+   * 指定容器
+   */
   export type Container = string | HTMLElement | ((params: { $anchor: VxeAnchorConstructor }) => HTMLElement)
+  /**
+   * 是否显示锚点标记
+   */
   export type ShowMarker = boolean
 }
 
 export interface VxeAnchorProps {
+  /**
+   * v-model 绑定值
+   */
   value?: VxeAnchorPropTypes.ModelValue
+  /**
+   * 配置列表
+   */
   options?: VxeAnchorPropTypes.Options
+  /**
+   * 指定容器
+   */
   container?: VxeAnchorPropTypes.Container
+  /**
+   * 是否显示锚点标记
+   */
   showMarker?: VxeAnchorPropTypes.ShowMarker
 }
 

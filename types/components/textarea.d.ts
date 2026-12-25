@@ -20,38 +20,80 @@ export interface TextareaPrivateRef {}
 export interface VxeTextareaPrivateRef extends TextareaPrivateRef {}
 
 export namespace VxeTextareaPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | null
+  /**
+   * 附加 className
+   */
   export type ClassName = string
   export type InputClassName = string
   export type Immediate = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
+  /**
+   * 只读查看模式，该模式下会渲染成文本
+   */
   export type Readonly = boolean
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   export type Editable = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   export type Clearable = boolean
   export type AutoFocus = boolean
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
+  /**
+   * 最大长度
+   */
   export type MaxLength = string | number | null
+  /**
+   * 自动去掉左右空格
+   */
   export type Trim = boolean
+  /**
+   * 原生 rows 属性
+   */
   export type Rows = string | number | null
   export type Cols = string | number | null
+  /**
+   * 是否显示字数统计
+   */
   export type ShowWordCount = boolean
+  /**
+   * 只对 showWordCount 有效，字数统计的显示位置
+   */
   export type CountPosition = 'inside-top' | 'inside-bottom' | 'outside-top' | 'outside-bottom' | '' | null
+  /**
+   * 只对 showWordCount 有效，自定义字数计算方法
+   */
   export type CountMethod = (params: { value: string }) => number
   /**
-   * 已废弃，被 AutoSize 替换
-   * @deprecated
+   * 自适应文本高度
    */
   export type Autosize = {
     /**
-     * 已废弃，被 autoSize.minRows 替换
-     * @deprecated
+     * 最小行
      */
     minRows?: number | null
     /**
-     * 已废弃，被 autoSize.maxRows 替换
-     * @deprecated
+     * 最大行
      */
     maxRows?: number | null
   }
@@ -59,22 +101,33 @@ export namespace VxeTextareaPropTypes {
     minRows?: number | null
     maxRows?: number | null
   }
+  /**
+   * 原生 form 属性
+   */
   export type Form = string
+  /**
+   * 调整文本域大小的方式
+   */
   export type Resize = string
 
   /**
-   * 已废弃，请使用 MaxLength
-   * @deprecated
+   * 不建议使用，最大长度
    */
   export type Maxlength = string | number
 }
 
 export interface VxeTextareaProps {
+  /**
+   * 尺寸
+   */
   size?: VxeTextareaPropTypes.Size
   /**
-   * 绑定值
+   * v-model 绑定值
    */
   value?: VxeTextareaPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
   className?: VxeTextareaPropTypes.ClassName
   inputClassName?: VxeTextareaPropTypes.InputClassName
   immediate?: VxeTextareaPropTypes.Immediate
@@ -83,14 +136,20 @@ export interface VxeTextareaProps {
    */
   name?: VxeTextareaPropTypes.Name
   /**
-   * 是否只读
+   * 只读查看模式，该模式下会渲染成文本
    */
   readonly?: VxeTextareaPropTypes.Readonly
+  /**
+   * 是否允许编辑，该模式下会保持输入框样式
+   */
   editable?: VxeTextareaPropTypes.Editable
   /**
    * 是否禁用
    */
   disabled?: VxeTextareaPropTypes.Disabled
+  /**
+   * 当有值时，是否在右侧显示清除按钮
+   */
   clearable?: VxeTextareaPropTypes.Clearable
   autoFocus?: VxeTextareaPropTypes.AutoFocus
   /**
@@ -118,11 +177,11 @@ export interface VxeTextareaProps {
    */
   showWordCount?: VxeTextareaPropTypes.ShowWordCount
   /**
-   * 字数统计的显示位置
+   * 只对 showWordCount 有效，字数统计的显示位置
    */
   countPosition?: VxeTextareaPropTypes.CountPosition
   /**
-   * 自定义字数统计方法
+   * 只对 showWordCount 有效，自定义字数计算方法
    */
   countMethod?: VxeTextareaPropTypes.CountMethod
   /**
@@ -143,8 +202,7 @@ export interface VxeTextareaProps {
   resize?: VxeTextareaPropTypes.Resize
 
   /**
-   * 已废弃，请使用 MaxLength
-   * @deprecated
+   * 不建议使用，最大长度
    */
   maxlength?: VxeTextareaPropTypes.Maxlength
 }
@@ -223,13 +281,34 @@ export type VxeTextareaEventProps = {
 }
 
 export interface VxeTextareaListeners {
+  /**
+   * 在输入时触发该事件
+   */
   input?: VxeTextareaEvents.Input
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeTextareaEvents.Change
+  /**
+   * 在键盘输入按下时触发该事件
+   */
   keydown?: VxeTextareaEvents.Keydown
+  /**
+   * 在键盘输入按下弹起时触发该事件
+   */
   keyup?: VxeTextareaEvents.Keyup
   click?: VxeTextareaEvents.Click
+  /**
+   * 在聚焦时触发该事件
+   */
   focus?: VxeTextareaEvents.Focus
+  /**
+   * 在失焦时触发该事件
+   */
   blur?: VxeTextareaEvents.Blur
+  /**
+   * 与 change 的区别是不会实时触发，与原生输入框事件行为一致
+   */
   lazyChange?: VxeTextareaEvents.LazyChange
 }
 

@@ -21,13 +21,15 @@ export function getPropClass(property: any, params: any) {
   return property ? (XEUtils.isFunction(property) ? property(params) : property) || '' : ''
 }
 
-const reClsMap: { [key: string]: any } = {}
+const reClsMap: { [key: string]: any } = Object.create(null)
 
 function getClsRE(cls: any) {
-  if (!reClsMap[cls]) {
-    reClsMap[cls] = new RegExp(`(?:^|\\s)${cls}(?!\\S)`, 'g')
+  const key = `${cls}`
+  if (!reClsMap[key]) {
+    const escapeCls = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    reClsMap[key] = new RegExp(`(?:^|\\s)${escapeCls}(?!\\S)`)
   }
-  return reClsMap[cls]
+  return reClsMap[key]
 }
 
 function getNodeOffset(elem: any, container: any, rest: any): any {
@@ -72,7 +74,6 @@ export function removeClass(elem: any, cls: any) {
 
 export function addClass(elem: any, cls: string) {
   if (elem && !hasClass(elem, cls)) {
-    removeClass(elem, cls)
     elem.className = `${elem.className} ${cls}`
   }
 }

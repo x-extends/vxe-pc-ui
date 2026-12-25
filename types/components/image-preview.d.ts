@@ -20,14 +20,38 @@ export interface ImagePreviewPrivateRef {}
 export interface VxeImagePreviewPrivateRef extends ImagePreviewPrivateRef {}
 
 export namespace VxeImagePreviewPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = null | number
   export type Url = string
+  /**
+   * 链接列表
+   */
   export type UrlList = any[]
+  /**
+   * 路径取值字段
+   */
   export type UrlField = string
+  /**
+   * 是否允许点击遮罩层关闭预览
+   */
   export type MaskClosable = boolean
+  /**
+   * 用于设置图片可拖动界限范围
+   */
   export type MarginSize = string | number
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = number
+  /**
+   * 显示打印按钮
+   */
   export type ShowPrintButton = boolean
+  /**
+   * 显示下载按钮
+   */
   export type ShowDownloadButton = boolean
   export interface ToolbarConfig {
     layouts?: ('PageNumber' | 'ZoomOut' | 'ZoomIn' | 'PctFull' | 'Pct11' | 'RotateLeft' | 'RotateRight' | 'Print' | 'Download')[]
@@ -70,25 +94,67 @@ export namespace VxeImagePreviewPropTypes {
       | boolean
       | {
           icon?: string
+          /**
+           * 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载
+           */
           beforeDownloadMethod?: BeforeDownloadMethod
+          /**
+           * 自定义图片下载，用于重写默认的下载方法
+           */
           downloadMethod?: DownloadMethod
         }
   }
+  /**
+   * 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载
+   */
   export type BeforeDownloadMethod = undefined | ((params: { $imagePreview: VxeImagePreviewConstructor; url: any; index: number }) => boolean | Promise<boolean>)
+  /**
+   * 自定义图片下载，用于重写默认的下载方法
+   */
   export type DownloadMethod = undefined | ((params: { $imagePreview: VxeImagePreviewConstructor; url: any; index: number }) => Promise<any>)
 }
 
 export interface VxeImagePreviewProps {
+  /**
+   * v-model 绑定值
+   */
   value?: VxeImagePreviewPropTypes.ModelValue
+  /**
+   * 链接列表
+   */
   urlList?: VxeImagePreviewPropTypes.UrlList
+  /**
+   * 路径取值字段
+   */
   urlField?: VxeImagePreviewPropTypes.UrlField
+  /**
+   * 是否允许点击遮罩层关闭预览
+   */
   maskClosable?: VxeImagePreviewPropTypes.MaskClosable
+  /**
+   * 用于设置图片可拖动界限范围
+   */
   marginSize?: VxeImagePreviewPropTypes.MarginSize
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeImagePreviewPropTypes.ZIndex
   toolbarConfig?: VxeImagePreviewPropTypes.ToolbarConfig
+  /**
+   * 显示打印按钮
+   */
   showPrintButton?: VxeImagePreviewPropTypes.ShowPrintButton
+  /**
+   * 显示下载按钮
+   */
   showDownloadButton?: VxeImagePreviewPropTypes.ShowDownloadButton
+  /**
+   * 自定义图片下载，用于重写默认的下载方法
+   */
   downloadMethod?: VxeImagePreviewPropTypes.DownloadMethod
+  /**
+   * 用于 download-method ，图片下载之前方法，该方法的返回值用来决定文件是否可以被下载
+   */
   beforeDownloadMethod?: VxeImagePreviewPropTypes.BeforeDownloadMethod
 }
 
@@ -139,7 +205,13 @@ export type VxeImagePreviewEventProps = {
 }
 
 export interface VxeImagePreviewListeners {
+  /**
+   * 当有多种图片在切换图片时会触发该事件
+   */
   change?: VxeImagePreviewEvents.Change
+  /**
+   * 在图片旋转时会触发该事件
+   */
   rotate?: VxeImagePreviewEvents.Rotate
 }
 

@@ -20,17 +20,35 @@ export interface RatePrivateRef {}
 export interface VxeRatePrivateRef extends RatePrivateRef {}
 
 export namespace VxeRatePropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = undefined | null | number | string
   export type Readonly = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
   export type Status = VxeComponentStatusType
 }
 
 export interface VxeRateProps {
+  /**
+   * 尺寸大小
+   */
   size?: VxeRatePropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   value?: VxeRatePropTypes.ModelValue
   readonly?: VxeRatePropTypes.Readonly
+  /**
+   * 是否禁用
+   */
   disabled?: VxeRatePropTypes.Disabled
   status?: VxeRatePropTypes.Status
 }

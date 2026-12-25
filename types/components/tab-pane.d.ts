@@ -20,25 +20,70 @@ export interface TabPanePrivateRef {}
 export interface VxeTabPanePrivateRef extends TabPanePrivateRef {}
 
 export namespace VxeTabPanePropTypes {
+  /**
+   * 页签标题
+   */
   export type Title = string | number
+  /**
+   * 页签唯一 Name
+   */
   export type Name = string | number | boolean
+  /**
+   * 图标
+   */
   export type Icon = string
+  /**
+   * 标题宽度
+   */
   export type TitleWidth = string | number
+  /**
+   * 标题对齐方式
+   */
   export type TitleAlign = VxeComponentAlignType
+  /**
+   * 是否预加载
+   */
   export type Preload = boolean
+  /**
+   * 权限码
+   */
   export type PermissionCode = VxeComponentPermissionCodeType
 }
 
 export interface VxeTabPaneProps {
+  /**
+   * 页签标题
+   */
   title?: VxeTabPanePropTypes.Title
+  /**
+   * 页签唯一 Name
+   */
   name?: VxeTabPanePropTypes.Name
+  /**
+   * 图标
+   */
   icon?: VxeTabPanePropTypes.Icon
+  /**
+   * 标题宽度
+   */
   titleWidth?: VxeTabPanePropTypes.TitleWidth
+  /**
+   * 标题对齐方式
+   */
   titleAlign?: VxeTabPanePropTypes.TitleAlign
+  /**
+   * 是否预加载
+   */
   preload?: VxeTabPanePropTypes.Preload
+  /**
+   * 权限码
+   */
   permissionCode?: VxeTabPanePropTypes.PermissionCode
 
   slots?: {
+    /**
+     * 页签标题
+     */
     title?: string | ((params: VxeTabPaneSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     titlePrefix?: string | ((params: VxeTabPaneSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     titleSuffix?: string | ((params: VxeTabPaneSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
@@ -89,12 +134,24 @@ export namespace VxeTabPaneSlotTypes {
 }
 
 export interface VxeTabPaneSlots {
+  /**
+   * 自定义标题模板
+   */
   title?: (params: VxeTabPaneSlotTypes.DefaultSlotParams) => any
   'title-prefix'?: (params: VxeTabPaneSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义标题前缀模板
+   */
   titlePrefix?: (params: VxeTabPaneSlotTypes.DefaultSlotParams) => any
   'title-suffix'?: (params: VxeTabPaneSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义标题后缀模板
+   */
   titleSuffix?: (params: VxeTabPaneSlotTypes.DefaultSlotParams) => any
 
+  /**
+   * 显示的内容
+   */
   default?: (params: VxeTabPaneSlotTypes.DefaultSlotParams) => any
 
   /**

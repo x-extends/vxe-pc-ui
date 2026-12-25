@@ -22,37 +22,62 @@ export interface VxeRadioButtonPrivateRef extends RadioButtonPrivateRef {}
 
 export namespace VxeRadioButtonPropTypes {
   export type Size = VxeRadioPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
+  /**
+   * 严格模式，选中后不能取消
+   */
   export type Strict = boolean
+  /**
+   * 值
+   */
   export type CheckedValue = VxeRadioPropTypes.CheckedValue
   export type Title = string | number
+  /**
+   * 显示内容
+   */
   export type Content = string | number
   export type Icon = string
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
 
   /**
-   * 已废弃，被 CheckedValue 替换
-   * @deprecated
+   * 已废弃，被 checked-value 替换
    */
   export type Label = VxeRadioPropTypes.Label
 }
 
 export interface VxeRadioButtonProps {
   size?: VxeRadioButtonPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeRadioButtonPropTypes.ModelValue
   /**
-   * 严格模式，不允许取消
+   * 严格模式，选中后不能取消
    */
   strict?: VxeRadioButtonPropTypes.Strict
+  /**
+   * 值
+   */
   checkedValue?: VxeRadioButtonPropTypes.CheckedValue
   title?: VxeRadioButtonPropTypes.Title
+  /**
+   * 显示内容
+   */
   content?: VxeRadioButtonPropTypes.Content
   icon?: VxeRadioButtonPropTypes.Icon
+  /**
+   * 是否禁用
+   */
   disabled?: VxeRadioButtonPropTypes.Disabled
 
   /**
    * 已废弃，被 checked-value 替换
-   * @deprecated
    */
   label?: VxeRadioButtonPropTypes.Label
 }
@@ -88,6 +113,9 @@ export type VxeRadioButtonEventProps = {
 }
 
 export interface VxeRadioButtonListeners {
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeRadioButtonEvents.Change
 }
 

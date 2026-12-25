@@ -23,37 +23,106 @@ export interface VxeTooltipPrivateRef extends TooltipPrivateRef {}
 
 export namespace VxeTooltipPropTypes {
   export type Size = VxeComponentSizeType
+  /**
+   * 是否显示
+   */
   export type ModelValue = boolean
   export type Selector = string | HTMLElement
+  /**
+   * 触发方式
+   */
   export type Trigger = 'hover' | 'click' | 'manual' | '' | null
+  /**
+   * 主题样式
+   */
   export type Theme = '' | 'light' | 'dark'
+  /**
+   * 显示内容
+   */
   export type Content = string | number
+  /**
+   * 显示为 HTML 标签
+   */
   export type UseHtml = boolean
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = string | number
+  /**
+   * 给下拉容器附加 className
+   */
   export type PopupClassName = string | ((params: { $tooltip: VxeTooltipConstructor }) => string)
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 最小宽度
+   */
   export type MinWidth = string | number
+  /**
+   * 最小高度
+   */
   export type MinHeight = string | number
+  /**
+   * 最大宽度
+   */
   export type MaxWidth = string | number
+  /**
+   * 最大高度
+   */
   export type MaxHeight = string | number
+  /**
+   * 固定方向
+   */
   export type Placement = 'top' | 'bottom' | ''
+  /**
+   * 默认方向
+   */
   export type DefaultPlacement = 'top' | 'bottom' | ''
+  /**
+   * 是否显示箭头
+   */
   export type IsArrow = boolean
+  /**
+   * 鼠标是否可进入到 tooltip 中
+   */
   export type Enterable = boolean
+  /**
+   * 鼠标移入后延时多少才显示 tooltip
+   */
   export type EnterDelay = number
+  /**
+   * 鼠标移出后延时多少才隐藏 tooltip
+   */
   export type LeaveDelay = number
   export type LeaveMethod = (params: { $event: MouseEvent }) => boolean
+  /**
+   * 挂载到指定元素下，默认 body
+   */
   export type AppendTo = string | HTMLElement | ((params: {}) => string | HTMLElement)
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   export type Transfer = boolean
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
+  /**
+   * 滚动条配置项
+   */
   export interface ScrollbarConfig extends Pick<VxeScrollbarProps, 'xConfig' | 'yConfig' | 'padding' | 'autoHide' | 'fluentOverlay' | 'visible' | 'className' | 'viewAttrs' | 'viewClassName' | 'viewInnerClassName'> {
     /**
-     * 滚动条宽度
+     * 宽度
      */
     width?: number | string
     /**
-     * 滚动条高度
+     * 高度
      */
     height?: number | string
   }
@@ -69,8 +138,17 @@ export interface VxeTooltipProps {
   size?: VxeTooltipPropTypes.Size
   value?: VxeTooltipPropTypes.ModelValue
   selector?: VxeTooltipPropTypes.Selector
+  /**
+   * 触发方式
+   */
   trigger?: VxeTooltipPropTypes.Trigger
+  /**
+   * 主题样式
+   */
   theme?: VxeTooltipPropTypes.Theme
+  /**
+   * 显示内容
+   */
   content?: VxeTooltipPropTypes.Content
   /**
    * 显示为 HTML 标签
@@ -81,16 +159,49 @@ export interface VxeTooltipProps {
    * @deprecated
    */
   useHTML?: VxeTooltipPropTypes.UseHTML
+  /**
+   * 给下拉容器附加 className
+   */
   popupClassName?: VxeTooltipPropTypes.PopupClassName
+  /**
+   * 宽度
+   */
   Width?: VxeTooltipPropTypes.Width
+  /**
+   * 高度
+   */
   height?: VxeTooltipPropTypes.Height
+  /**
+   * 最小宽度
+   */
   minWidth?: VxeTooltipPropTypes.MinWidth
+  /**
+   * 最小高度
+   */
   minHeight?: VxeTooltipPropTypes.MinHeight
+  /**
+   * 最大宽度
+   */
   maxWidth?: VxeTooltipPropTypes.MaxWidth
+  /**
+   * 最大高度
+   */
   maxHeight?: VxeTooltipPropTypes.MaxHeight
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeTooltipPropTypes.ZIndex
+  /**
+   * 固定方向
+   */
   placement?: VxeTooltipPropTypes.Placement
+  /**
+   * 默认方向
+   */
   defaultPlacement?: VxeTooltipPropTypes.DefaultPlacement
+  /**
+   * 是否显示箭头
+   */
   isArrow?: VxeTooltipPropTypes.IsArrow
   /**
    * 鼠标是否可进入到 tooltip 中
@@ -105,10 +216,16 @@ export interface VxeTooltipProps {
    */
   leaveDelay?: VxeTooltipPropTypes.LeaveDelay
   leaveMethod?: VxeTooltipPropTypes.LeaveMethod
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   transfer?: VxeTooltipPropTypes.Transfer
+  /**
+   * 挂载到指定元素下，默认 body
+   */
   appendTo?: VxeTooltipPropTypes.AppendTo
   /**
-   * 使用虚拟滚动条
+   * 是否使用虚拟滚动条
    */
   useScrollbar?: VxeTooltipPropTypes.UseScrollbar
   /**
@@ -215,6 +332,9 @@ export namespace VxeTooltipSlotTypes {
 }
 
 export interface VxeTooltipSlots {
+  /**
+   * 自定义显示内容模板
+   */
   default?: (params: VxeTooltipSlotTypes.DefaultSlotParams) => any
   content?: (params: VxeTooltipSlotTypes.DefaultSlotParams) => any
 }

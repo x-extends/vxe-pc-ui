@@ -3,7 +3,7 @@ import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getLastZIndex, nextZIndex, getFuncText, getDefaultConfig } from '../../ui/src/utils'
-import { toCssUnit } from '../../ui/src/dom'
+import { toCssUnit, addClass, removeClass } from '../../ui/src/dom'
 import { allActiveDrawers } from './store'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeButtonComponent from '../../button'
@@ -573,7 +573,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
             break
         }
-        boxElem.className = boxElem.className.replace(/\s?is--drag/, '') + ' is--drag'
+        addClass(boxElem, 'is--drag')
         $xeDrawer.dispatchEvent('resize', params, evnt)
         reactData.resizeFlag++
       }
@@ -582,7 +582,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         document.onmouseup = null
         reactData.resizeFlag++
         setTimeout(() => {
-          boxElem.className = boxElem.className.replace(/\s?is--drag/, '')
+          removeClass(boxElem, 'is--drag')
         }, 50)
       }
     },

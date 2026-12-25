@@ -163,7 +163,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     dispatchEvent(type: ValueOf<VxeSliderEmits>, params: Record<string, any>, evnt: Event | null) {
       const $xeSlider = this
-      $xeSlider.$emit(type, createEvent(evnt, { $watermark: $xeSlider }, params))
+      $xeSlider.$emit(type, createEvent(evnt, { $slider: $xeSlider }, params))
     },
     emitModel(value: any) {
       const $xeSlider = this

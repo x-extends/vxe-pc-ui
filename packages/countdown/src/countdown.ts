@@ -9,6 +9,17 @@ import type { VxeCountdownPropTypes, CountdownReactData, CountdownInternalData, 
 
 const { getConfig, getI18n, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
+const formatRegExpMap: { [key: string]: RegExp } = Object.create(null)
+
+function getFormatRegExp(key: string) {
+  let regExp = formatRegExpMap[key]
+  if (!regExp) {
+    regExp = new RegExp(key, 'g')
+    formatRegExpMap[key] = regExp
+  }
+  return regExp
+}
+
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeCountdown',
   mixins: [globalMixins.sizeMixin],
@@ -68,7 +79,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeCountdown.reactData
 
       const { currNum } = reactData
-      const diffRest = XEUtils.getDateDiff(Date.now(), Date.now() + currNum)
+      const now = Date.now()
+      const diffRest = XEUtils.getDateDiff(now, now + currNum)
       return Object.assign(diffRest, { done: !(XEUtils.isBoolean(diffRest.status) ? diffRest.status : diffRest.done) })
     },
     computeFormatLabel() {
@@ -81,7 +93,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (format) {
         rest = `${format}`
         XEUtils.each(diffConf, (val, key) => {
-          rest = rest.replace(new RegExp(key, 'g'), XEUtils.padStart(val, key.length, '0'))
+          rest = rest.replace(getFormatRegExp(key), XEUtils.padStart(val, key.length, '0'))
         })
         return rest
       }
@@ -106,7 +118,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     dispatchEvent(type: ValueOf<VxeCountdownEmits>, params: Record<string, any>, evnt: Event | null) {
       const $xeCountdown = this
-      $xeCountdown.$emit(type, createEvent(evnt, { $carousel: $xeCountdown }, params))
+      $xeCountdown.$emit(type, createEvent(evnt, { $countdown: $xeCountdown }, params))
     },
     updateCount() {
       const $xeCountdown = this

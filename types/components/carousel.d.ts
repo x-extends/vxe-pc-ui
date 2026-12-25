@@ -21,37 +21,103 @@ export interface CarouselPrivateRef {}
 export interface VxeCarouselPrivateRef extends CarouselPrivateRef {}
 
 export namespace VxeCarouselPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = VxeCarouselItemPropTypes.Name
   export interface Option extends VxeCarouselItemProps {
     slots?: VxeCarouselItemSlots
   }
+  /**
+   * 图片列表配置
+   */
   export type Options = Option[]
   export type Loading = boolean
+  /**
+   * 高度
+   */
   export type Height = number | string
+  /**
+   * 宽度
+   */
   export type Width = number | string
+  /**
+   * 是否自动切换
+   */
   export type AutoPlay = boolean
   export type Interval = number | string
+  /**
+   * 是否循环切换
+   */
   export type Loop = boolean
+  /**
+   * 纵向滚动
+   */
   export type Vertical = boolean
+  /**
+   * 是否显示指示器
+   */
   export type ShowIndicators = boolean
+  /**
+   * 是否开启图片预览
+   */
   export type ShowPreview = boolean
+  /**
+   * 是否显示打印按钮
+   */
   export type ShowPrintButton = boolean
+  /**
+   * 是否显示下载按钮
+   */
   export type ShowDownloadButton = boolean
 }
 
 export interface VxeCarouselProps {
+  /**
+   * v-model 绑定值
+   */
   value?: VxeCarouselPropTypes.ModelValue
+  /**
+   * 图片列表配置
+   */
   options?: VxeCarouselPropTypes.Options
   loading?: VxeCarouselPropTypes.Loading
+  /**
+   * 高度
+   */
   height?: VxeCarouselPropTypes.Height
+  /**
+   * 宽度
+   */
   width?: VxeCarouselPropTypes.Width
+  /**
+   * 是否自动切换
+   */
   autoPlay?: VxeCarouselPropTypes.AutoPlay
+  /**
+   * 是否循环切换
+   */
   loop?: VxeCarouselPropTypes.Loop
   interval?: VxeCarouselPropTypes.Interval
+  /**
+   * 纵向滚动
+   */
   vertical?: VxeCarouselPropTypes.Vertical
+  /**
+   * 是否显示指示器
+   */
   showIndicators?: VxeCarouselPropTypes.ShowIndicators
+  /**
+   * 是否开启图片预览
+   */
   showPreview?: VxeCarouselPropTypes.ShowPreview
+  /**
+   * 是否显示打印按钮
+   */
   showPrintButton?: VxeCarouselPropTypes.ShowPrintButton
+  /**
+   * 是否显示下载按钮
+   */
   showDownloadButton?: VxeCarouselPropTypes.ShowDownloadButton
 }
 
@@ -123,6 +189,9 @@ export type VxeCarouselEventProps = {
 }
 
 export interface VxeCarouselListeners {
+  /**
+   * 值改变时触发该事件
+   */
   change?: VxeCarouselEvents.Change
 }
 

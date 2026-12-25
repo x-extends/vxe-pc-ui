@@ -22,9 +22,18 @@ export interface RadioGroupPrivateRef {}
 export interface VxeRadioGroupPrivateRef extends RadioGroupPrivateRef {}
 
 export namespace VxeRadioGroupPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 按钮类型
+   */
   export type Type = 'button' | 'default' | '' | null
   export interface Option {
+    /**
+     * v-model 绑定值
+     */
     value?: VxeRadioPropTypes.CheckedValue
     label?: VxeRadioPropTypes.Content
     icon?: string
@@ -32,20 +41,53 @@ export namespace VxeRadioGroupPropTypes {
 
     [key: string]: any
   }
+  /**
+   * 选项列表
+   */
   export type Options = Option[]
+  /**
+   * 选项属性参数配置
+   */
   export type OptionProps = {
+    /**
+     * v-model 绑定值
+     */
     value?: string
     label?: string
     icon?: string
     title?: string
+    /**
+     * 是否禁用
+     */
     disabled?: string
   }
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
+  /**
+   * 严格模式，选中后不能取消
+   */
   export type Strict = boolean
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为）
+   */
   export interface DefaultConfig {
     /**
      * 默认选择模式，默认选中行为只会在初始化时触发一次
@@ -55,19 +97,49 @@ export namespace VxeRadioGroupPropTypes {
 }
 
 export interface VxeRadioGroupProps {
+  /**
+   * 尺寸
+   */
   size?: VxeRadioGroupPropTypes.Size
+  /**
+   * 按钮类型
+   */
   type?: VxeRadioGroupPropTypes.Type
+  /**
+   * 选项列表
+   */
   options?: VxeRadioGroupPropTypes.Options
+  /**
+   * 选项属性参数配置
+   */
   optionProps?: VxeRadioGroupPropTypes.OptionProps
+  /**
+   * 状态颜色
+   */
   status?: VxeRadioGroupPropTypes.Status
   /**
-   * 严格模式，不允许取消
+   * 严格模式，选中后不能取消
    */
   strict?: VxeRadioGroupPropTypes.Strict
+  /**
+   * v-model 绑定值
+   */
   value?: VxeRadioGroupPropTypes.ModelValue
+  /**
+   * 是否禁用
+   */
   disabled?: VxeRadioGroupPropTypes.Disabled
+  /**
+   * 是否只读
+   */
   readonly?: VxeRadioGroupPropTypes.Readonly
+  /**
+   * 使用垂直布局
+   */
   vertical?: VxeRadioGroupPropTypes.Vertical
+  /**
+   * 默认值配置项（当值为 null 或 undefined 时且首次初始化时自动触发默认值行为）
+   */
   defaultConfig?: VxeRadioGroupPropTypes.DefaultConfig
 }
 
@@ -127,7 +199,13 @@ export type VxeRadioGroupEventProps = {
 }
 
 export interface VxeRadioGroupListeners {
+  /**
+   * 在值发生改变时触发该事件
+   */
   change?: VxeRadioGroupEvents.Change
+  /**
+   * 用于 default-config，当触发默认值改变时会触发该事件
+   */
   defaultChange?: VxeRadioGroupEvents.DefaultChange
 }
 
@@ -146,6 +224,9 @@ export namespace VxeRadioGroupSlotTypes {
 
 export interface VxeRadioGroupSlots {
   default?: (params: VxeRadioGroupSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义每一项的内容模板
+   */
   option?: (params: VxeRadioGroupSlotTypes.OptionSlotParams) => any
 }
 

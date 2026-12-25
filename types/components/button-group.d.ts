@@ -21,33 +21,90 @@ export interface ButtonGroupPrivateRef {}
 export interface VxeButtonGroupPrivateRef extends ButtonGroupPrivateRef {}
 
 export namespace VxeButtonGroupPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 权限码
+   */
   export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 按钮列表
+   */
   export type Options = VxeButtonProps[]
+  /**
+   * 圆角边框
+   */
   export type Round = boolean
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 圆角按钮
+   */
   export type Circle = boolean
   export type Align = VxeComponentAlignType
+  /**
+   * 是否禁用
+   */
   export type Disabled = boolean
+  /**
+   * 按钮模式，支持文本和按钮
+   */
   export type Mode = VxeButtonPropTypes.Mode
+  /**
+   * 按钮的状态
+   */
   export type Status = VxeButtonPropTypes.Status
+  /**
+   * 给展示容器附加 className
+   */
   export type ClassName = string | ((params: { $buttonGroup: VxeButtonGroupConstructor }) => string)
 }
 
 export interface VxeButtonGroupProps {
+  /**
+   * 尺寸
+   */
   size?: VxeButtonGroupPropTypes.Size
+  /**
+   * 权限码
+   */
   permissionCode?: VxeButtonGroupPropTypes.PermissionCode
+  /**
+   * 按钮列表
+   */
   options?: VxeButtonGroupPropTypes.Options
+  /**
+   * 按钮模式，支持文本和按钮
+   */
   mode?: VxeButtonGroupPropTypes.Mode
+  /**
+   * 按钮的状态
+   */
   status?: VxeButtonGroupPropTypes.Status
+  /**
+   * 圆角边框
+   */
   round?: VxeButtonGroupPropTypes.Round
   align?: VxeButtonGroupPropTypes.Align
+  /**
+   * 使用垂直布局
+   */
   vertical?: VxeButtonGroupPropTypes.Vertical
+  /**
+   * 圆角按钮
+   */
   circle?: VxeButtonGroupPropTypes.Circle
   /**
    * 是否禁用
    */
   disabled?: VxeButtonGroupPropTypes.Disabled
+  /**
+   * 给展示容器附加 className
+   */
   className?: VxeButtonGroupPropTypes.ClassName
 }
 
@@ -94,6 +151,9 @@ export type VxeButtonGroupEventProps = {
 }
 
 export interface VxeButtonGroupListeners {
+  /**
+   * 在单击按钮时触发该事件
+   */
   click?: VxeButtonGroupEvents.Click
   contextmenu?: VxeButtonGroupEvents.Contextmenu
 }

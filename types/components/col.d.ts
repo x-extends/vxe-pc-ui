@@ -20,19 +20,49 @@ export interface ColPrivateRef {}
 export interface VxeColPrivateRef extends ColPrivateRef {}
 
 export namespace VxeColPropTypes {
+  /**
+   * 对应 24 栅格的值
+   */
   export type Span = string | number
+  /**
+   * 对齐方式
+   */
   export type Align = VxeComponentAlignType
+  /**
+   * 指定宽度
+   */
   export type Width = string | number
+  /**
+   * 自适应剩余宽度
+   */
   export type Fill = boolean
+  /**
+   * 超出隐藏
+   */
   export type Ellipsis = boolean
   export type Size = VxeComponentSizeType
 }
 
 export interface VxeColProps {
+  /**
+   * 对应 24 栅格的值
+   */
   span?: VxeColPropTypes.Span
+  /**
+   * 对齐方式
+   */
   align?: VxeColPropTypes.Align
+  /**
+   * 指定宽度
+   */
   width?: VxeColPropTypes.Width
+  /**
+   * 自适应剩余宽度
+   */
   fill?: VxeColPropTypes.Fill
+  /**
+   * 超出隐藏
+   */
   ellipsis?: VxeColPropTypes.Ellipsis
   size?: VxeColPropTypes.Size
 }
