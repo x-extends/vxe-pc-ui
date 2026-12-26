@@ -30,6 +30,9 @@ export namespace VxeRadioGroupPropTypes {
    * 按钮类型
    */
   export type Type = 'button' | 'default' | '' | null
+  /**
+   * 选项配置项
+   */
   export interface Option {
     /**
      * v-model 绑定值

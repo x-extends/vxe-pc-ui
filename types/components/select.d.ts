@@ -58,7 +58,13 @@ export namespace VxeSelectPropTypes {
    * 空值显示的占位符
    */
   export type Placeholder = string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 是否禁用
@@ -315,6 +321,9 @@ export namespace VxeSelectPropTypes {
      */
     height?: number | string
   }
+  /**
+   * 当没有选项时，显示的文字
+   */
   export type EmptyText = string
   /**
    * 已废弃，被 option-config.keyField 替换
@@ -444,7 +453,13 @@ export interface VxeSelectProps {
    * 空值显示的占位符
    */
   placeholder?: VxeSelectPropTypes.Placeholder
+  /**
+   * 是否只读
+   */
   readonly?: VxeSelectPropTypes.Readonly
+  /**
+   * 是否加载中
+   */
   loading?: VxeSelectPropTypes.Loading
   /**
    * 是否禁用
@@ -530,6 +545,9 @@ export interface VxeSelectProps {
    * 选项配置信息
    */
   optionConfig?: VxeSelectPropTypes.OptionConfig
+  /**
+   * 当没有选项时，显示的文字
+   */
   emptyText?: VxeSelectPropTypes.EmptyText
   /**
    * 是否显示单选框

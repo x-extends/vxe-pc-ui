@@ -1,58 +1,67 @@
-$btnThemeList: (
+$themeColorList: (
   (
     name: "primary",
-    textColor: var(--vxe-ui-font-primary-color),
-    btnColor: #fff,
-    btnLightenColor: var(--vxe-ui-font-primary-lighten-color),
-    btnDarkenColor: var(--vxe-ui-font-primary-darken-color),
-    btnDisabledColor: var(--vxe-ui-font-primary-disabled-color)
+    currColor: var(--vxe-ui-font-primary-color),
+    fontColor: #fff,
+    tingeColor: var(--vxe-ui-font-primary-tinge-color),
+    lightenColor: var(--vxe-ui-font-primary-lighten-color),
+    darkenColor: var(--vxe-ui-font-primary-darken-color),
+    disabledColor: var(--vxe-ui-font-primary-disabled-color)
   ),
   (
     name: "success",
-    textColor: var(--vxe-ui-status-success-color),
-    btnColor: #fff,
-    btnLightenColor: var(--vxe-ui-status-success-lighten-color),
-    btnDarkenColor: var(--vxe-ui-status-success-darken-color),
-    btnDisabledColor: var(--vxe-ui-status-success-disabled-color)
+    currColor: var(--vxe-ui-status-success-color),
+    fontColor: #fff,
+    tingeColor: var(--vxe-ui-status-success-tinge-color),
+    lightenColor: var(--vxe-ui-status-success-lighten-color),
+    darkenColor: var(--vxe-ui-status-success-darken-color),
+    disabledColor: var(--vxe-ui-status-success-disabled-color)
   ),
   (
     name: "info",
-    textColor: var(--vxe-ui-status-info-color),
-    btnColor: #fff,
-    btnLightenColor: var(--vxe-ui-status-info-lighten-color),
-    btnDarkenColor: var(--vxe-ui-status-info-darken-color),
-    btnDisabledColor: var(--vxe-ui-status-info-disabled-color)
+    currColor: var(--vxe-ui-status-info-color),
+    fontColor: #fff,
+    tingeColor: var(--vxe-ui-status-info-tinge-color),
+    lightenColor: var(--vxe-ui-status-info-lighten-color),
+    darkenColor: var(--vxe-ui-status-info-darken-color),
+    disabledColor: var(--vxe-ui-status-info-disabled-color)
   ),
   (
     name: "warning",
-    textColor: var(--vxe-ui-status-warning-color),
-    btnColor: #fff,
-    btnLightenColor: var(--vxe-ui-status-warning-lighten-color),
-    btnDarkenColor: var(--vxe-ui-status-warning-darken-color),
-    btnDisabledColor: var(--vxe-ui-status-warning-disabled-color)
-  ),
-  (
-    name: "danger",
-    textColor: var(--vxe-ui-status-danger-color),
-    btnColor: #fff,
-    btnLightenColor: var(--vxe-ui-status-danger-lighten-color),
-    btnDarkenColor: var(--vxe-ui-status-danger-darken-color),
-    btnDisabledColor: var(--vxe-ui-status-danger-disabled-color)
+    currColor: var(--vxe-ui-status-warning-color),
+    fontColor: #fff,
+    tingeColor: var(--vxe-ui-status-warning-tinge-color),
+    lightenColor: var(--vxe-ui-status-warning-lighten-color),
+    darkenColor: var(--vxe-ui-status-warning-darken-color),
+    disabledColor: var(--vxe-ui-status-warning-disabled-color)
   ),
   (
     name: "error",
-    textColor: var(--vxe-ui-status-error-color),
-    btnColor: #fff,
-    btnLightenColor: var(--vxe-ui-status-error-lighten-color),
-    btnDarkenColor: var(--vxe-ui-status-error-darken-color),
-    btnDisabledColor: var(--vxe-ui-status-error-disabled-color)
+    currColor: var(--vxe-ui-status-error-color),
+    fontColor: #fff,
+    tingeColor: var(--vxe-ui-status-error-tinge-color),
+    lightenColor: var(--vxe-ui-status-error-lighten-color),
+    darkenColor: var(--vxe-ui-status-error-darken-color),
+    disabledColor: var(--vxe-ui-status-error-disabled-color)
   ),
+  // danger 被 error 取代
+  (
+    name: "danger",
+    currColor: var(--vxe-ui-status-danger-color),
+    fontColor: #fff,
+    tingeColor: var(--vxe-ui-status-danger-tinge-color),
+    lightenColor: var(--vxe-ui-status-danger-lighten-color),
+    darkenColor: var(--vxe-ui-status-danger-darken-color),
+    disabledColor: var(--vxe-ui-status-danger-disabled-color)
+  ),
+  // 不建议使用，后续可能废弃
   (
     name: "perfect",
-    textColor: var(--vxe-ui-table-header-background-color),
-    btnColor: var(--vxe-ui-font-color),
-    btnLightenColor: var(--vxe-ui-table-header-background-color),
-    btnDarkenColor: var(--vxe-ui-table-header-background-color),
-    btnDisabledColor: var(--vxe-ui-table-header-background-color)
+    currColor: var(--vxe-ui-table-header-background-color),
+    fontColor: var(--vxe-ui-font-color),
+    tingeColor: var(--vxe-ui-table-header-background-color),
+    lightenColor: var(--vxe-ui-table-header-background-color),
+    darkenColor: var(--vxe-ui-table-header-background-color),
+    disabledColor: var(--vxe-ui-table-header-background-color)
   )
 )

@@ -16,10 +16,12 @@ $scrollbarOffsetSize: 20px;
   }
   &.trigger--default {
     .vxe-tabs-header--item {
-      cursor: pointer;
-      &:hover {
-        .vxe-tabs-header--item-name {
-          color: var(--vxe-ui-font-primary-color);
+      &:not(.is--disabled) {
+        cursor: pointer;
+        &:hover {
+          .vxe-tabs-header--item-name {
+            color: var(--vxe-ui-font-primary-color);
+          }
         }
       }
     }
@@ -292,6 +294,12 @@ $scrollbarOffsetSize: 20px;
       color: var(--vxe-ui-font-primary-color);
     }
   }
+  &.is--disabled {
+    cursor: no-drop;
+    .vxe-tabs-header--item-content {
+      color: var(--vxe-ui-font-disabled-color);
+    }
+  }
   &.align--left {
     text-align: left;
   }
@@ -404,12 +412,14 @@ $scrollbarOffsetSize: 20px;
   height: 1.5em;
   line-height: 1.5em;
   text-align: center;
-  &:hover {
-    color: var(--vxe-ui-font-color);
-    background: var(--vxe-ui-tabs-close-hover-background-color);
-  }
-  &:active {
-    color: var(--vxe-ui-font-primary-color);
+  &:not(.is--disabled) {
+    &:hover {
+      color: var(--vxe-ui-font-color);
+      background: var(--vxe-ui-tabs-close-hover-background-color);
+    }
+    &:active {
+      color: var(--vxe-ui-font-primary-color);
+    }
   }
   & > i {
     font-size: 1em;
@@ -422,6 +432,12 @@ $scrollbarOffsetSize: 20px;
   &.is--loading {
     visibility: visible;
   }
+  &.is--disabled {
+    cursor: no-drop;
+    color: var(--vxe-ui-font-disabled-color);
+  }
+}
+.vxe-tabs-header--close-btn {
   &.is--disabled {
     cursor: no-drop;
     color: var(--vxe-ui-font-disabled-color);

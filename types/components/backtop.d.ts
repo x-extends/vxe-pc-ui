@@ -69,6 +69,9 @@ export namespace VxeBacktopPropTypes {
    * 显示阴影
    */
   export type Shadow = boolean
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
   /**
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
@@ -133,6 +136,9 @@ export interface VxeBacktopProps {
    * 显示阴影
    */
   shadow?: VxeBacktopPropTypes.Shadow
+  /**
+   * 状态颜色
+   */
   status?: VxeBacktopPropTypes.Status
   /**
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）

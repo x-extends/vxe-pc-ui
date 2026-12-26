@@ -47,11 +47,17 @@ export namespace VxeFormViewPropTypes {
      */
     name?: string
   }
+  /**
+   * 表单配置项
+   */
   export type FormOptions<D = any> = Omit<VxeFormProps<D>, 'data' | 'items'>
   /**
    * 自定义创建表单数据
    */
   export type CreateFormConfig = (params: VxeFormViewDefines.CreateFormConfigParams) => VxeFormProps
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
@@ -76,11 +82,17 @@ export interface VxeFormViewProps {
    * 视图渲染
    */
   viewRender?: VxeFormViewPropTypes.ViewRender
+  /**
+   * 表单配置项
+   */
   formOptions?: VxeFormViewPropTypes.FormOptions
   /**
    * 自定义创建表单数据
    */
   createFormConfig?: VxeFormViewPropTypes.CreateFormConfig
+  /**
+   * 尺寸
+   */
   size?: VxeFormViewPropTypes.Size
 }
 

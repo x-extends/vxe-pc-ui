@@ -32,7 +32,13 @@ export namespace VxeTextareaPropTypes {
    * 附加 className
    */
   export type ClassName = string
+  /**
+   * 输入框附加 className
+   */
   export type InputClassName = string
+  /**
+   * 是否立即更新绑定值
+   */
   export type Immediate = boolean
   /**
    * 原生 name 属性
@@ -54,6 +60,9 @@ export namespace VxeTextareaPropTypes {
    * 当有值时，是否在右侧显示清除按钮
    */
   export type Clearable = boolean
+  /**
+   * 是否自动聚焦
+   */
   export type AutoFocus = boolean
   /**
    * 当值为空时，显示的占位符
@@ -71,6 +80,9 @@ export namespace VxeTextareaPropTypes {
    * 原生 rows 属性
    */
   export type Rows = string | number | null
+  /**
+   * 原生 cols 属性
+   */
   export type Cols = string | number | null
   /**
    * 是否显示字数统计
@@ -97,6 +109,9 @@ export namespace VxeTextareaPropTypes {
      */
     maxRows?: number | null
   }
+  /**
+   * 自适应文本高度
+   */
   export type AutoSize = {
     minRows?: number | null
     maxRows?: number | null
@@ -129,7 +144,13 @@ export interface VxeTextareaProps {
    * 附加 className
    */
   className?: VxeTextareaPropTypes.ClassName
+  /**
+   * 输入框附加 className
+   */
   inputClassName?: VxeTextareaPropTypes.InputClassName
+  /**
+   * 是否立即更新绑定值
+   */
   immediate?: VxeTextareaPropTypes.Immediate
   /**
    * 原生 name 属性
@@ -151,6 +172,9 @@ export interface VxeTextareaProps {
    * 当有值时，是否在右侧显示清除按钮
    */
   clearable?: VxeTextareaPropTypes.Clearable
+  /**
+   * 是否自动聚焦
+   */
   autoFocus?: VxeTextareaPropTypes.AutoFocus
   /**
    * 当值为空时，显示的占位符

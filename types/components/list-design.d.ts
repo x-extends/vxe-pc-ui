@@ -43,6 +43,9 @@ export namespace VxeListDesignPropTypes {
    * 显示移动端设计
    */
   export type ShowMobile = boolean
+  /**
+   * 操作按钮配置项
+   */
   export interface ActionCodeItem {
     default?: boolean
     code: string
@@ -51,6 +54,9 @@ export namespace VxeListDesignPropTypes {
    * 操作按钮列表
    */
   export type ActionCodes = (ActionCodeItem | string)[]
+  /**
+   * 表单渲染
+   */
   export interface FormRender {
     name?: string
   }
@@ -81,6 +87,9 @@ export interface VxeListDesignProps {
    * 操作按钮列表
    */
   actionCodes?: VxeListDesignPropTypes.ActionCodes
+  /**
+   * 表单渲染
+   */
   formRender?: VxeListDesignPropTypes.FormRender
 }
 

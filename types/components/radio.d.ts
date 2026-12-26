@@ -40,6 +40,9 @@ export namespace VxeRadioPropTypes {
    * 值
    */
   export type CheckedValue = any
+  /**
+   * 原生 title 属性
+   */
   export type Title = string | number
   /**
    * 内容（支持开启国际化）

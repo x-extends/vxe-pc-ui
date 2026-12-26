@@ -57,6 +57,9 @@ export namespace VxeImageGroupPropTypes {
      */
     height?: number | string
   }
+  /**
+   * 工具栏配置项
+   */
   export type ToolbarConfig = VxeImagePreviewPropTypes.ToolbarConfig
   /**
    * 显示打印按钮
@@ -66,6 +69,9 @@ export namespace VxeImageGroupPropTypes {
    * 显示下载按钮
    */
   export type ShowDownloadButton = boolean
+  /**
+   * 自定义获取图片缩略图路径的方法
+   */
   export type GetThumbnailUrlMethod = VxeImagePropTypes.GetThumbnailUrlMethod
 }
 
@@ -90,6 +96,9 @@ export type VxeImageGroupProps = {
    * 图片样式
    */
   imageStyle?: VxeImageGroupPropTypes.ImageStyle
+  /**
+   * 工具栏配置项
+   */
   toolbarConfig?: VxeImageGroupPropTypes.ToolbarConfig
   /**
    * 显示打印按钮
@@ -99,6 +108,9 @@ export type VxeImageGroupProps = {
    * 显示下载按钮
    */
   showDownloadButton?: VxeImageGroupPropTypes.ShowDownloadButton
+  /**
+   * 自定义获取图片缩略图路径的方法
+   */
   getThumbnailUrlMethod?: VxeImageGroupPropTypes.GetThumbnailUrlMethod
 }
 

@@ -1,6 +1,7 @@
 @use "sass:map";
 @use "sass:list";
 @use './old-icon.scss';
+@use '../helpers/themeStatus.scss';
 
 @font-face {
   font-family: "vxeiconfont";
@@ -15,33 +16,6 @@
     transform: rotate(360deg);
   }
 }
-
-$btnThemeList: (
-  (
-    name: "primary",
-    textColor: var(--vxe-ui-font-primary-color),
-  ),
-  (
-    name: "success",
-    textColor: var(--vxe-ui-status-success-color),
-  ),
-  (
-    name: "info",
-    textColor: var(--vxe-ui-status-info-color),
-  ),
-  (
-    name: "warning",
-    textColor: var(--vxe-ui-status-warning-color),
-  ),
-  (
-    name: "danger",
-    textColor: var(--vxe-ui-status-danger-color),
-  ),
-  (
-    name: "error",
-    textColor: var(--vxe-ui-status-error-color),
-  )
-);
 
 [class*="vxe-icon-"] {
   font-family: "vxeiconfont" !important;
@@ -78,10 +52,10 @@ $btnThemeList: (
       font-size: #{$i}px;
     }
   }
-  @for $index from 0 to list.length($btnThemeList) {
-    $item: list.nth($btnThemeList, $index + 1);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
     &.theme--#{map.get($item, name)} {
-      color: map.get($item, textColor);
+      color: map.get($item, currColor);
     }
   }
 }

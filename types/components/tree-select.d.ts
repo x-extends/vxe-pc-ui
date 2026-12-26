@@ -41,7 +41,13 @@ export namespace VxeTreeSelectPropTypes {
    * 当值为空时，显示的占位符
    */
   export type Placeholder = string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 是否禁用
@@ -67,6 +73,9 @@ export namespace VxeTreeSelectPropTypes {
    * 点击清除按钮是否自动关闭下拉面板
    */
   export type ClearClosable = boolean
+  /**
+   * 是否显示关闭按钮
+   */
   export type ShowCloseButton = boolean
   /**
    * 是否显示已选数量按钮
@@ -118,12 +127,21 @@ export namespace VxeTreeSelectPropTypes {
      */
     clearOnClose?: boolean
   }
+  /**
+   * 选项列表配置项
+   */
   export interface Option {
     /**
      * v-model 绑定值
      */
     value?: string | number
+    /**
+     * 显示内容
+     */
     label?: string | number
+    /**
+     * 子选项
+     */
     children?: Option[]
 
     [key: string]: any
@@ -144,11 +162,17 @@ export namespace VxeTreeSelectPropTypes {
      * v-model 绑定值
      */
     value?: string
+    /**
+     * 自定义显示内容字段名
+     */
     label?: string
     /**
      * 是否禁用
      */
     disabled?: string
+    /**
+     * 自定义子节点字段名
+     */
     children?: string
 
     /**
@@ -160,12 +184,18 @@ export namespace VxeTreeSelectPropTypes {
      */
     parent?: string
   }
+  /**
+   * 是否启用远程搜索
+   */
   export type Remote = boolean
   /**
    * 已废弃，被 remote-config.queryMethod 替换
    * @deprecated
    */
   export type RemoteMethod = (params: { searchValue: string }) => Promise<void> | void
+  /**
+   * 远程配置项
+   */
   export interface RemoteConfig {
     /**
      * 是否启用
@@ -314,7 +344,13 @@ export interface VxeTreeSelectProps<D = any> {
    * 当值为空时，显示的占位符
    */
   placeholder?: VxeTreeSelectPropTypes.Placeholder
+  /**
+   * 是否只读
+   */
   readonly?: VxeTreeSelectPropTypes.Readonly
+  /**
+   * 是否加载中
+   */
   loading?: VxeTreeSelectPropTypes.Loading
   /**
    * 是否禁用
@@ -340,6 +376,9 @@ export interface VxeTreeSelectProps<D = any> {
    * 点击清除按钮是否自动关闭下拉面板
    */
   clearClosable?: VxeTreeSelectPropTypes.ClearClosable
+  /**
+   * 是否显示关闭按钮
+   */
   showCloseButton?: VxeTreeSelectPropTypes.ShowCloseButton
   /**
    * 是否显示已选数量按钮
@@ -393,7 +432,13 @@ export interface VxeTreeSelectProps<D = any> {
    * 选项属性参数配置
    */
   optionProps?: VxeTreeSelectPropTypes.OptionProps
+  /**
+   * 是否启用远程搜索
+   */
   remote?: VxeTreeSelectPropTypes.Remote
+  /**
+   * 远程配置项
+   */
   remoteConfig?: VxeTreeSelectPropTypes.RemoteConfig
   /**
    * 是否显示单选框

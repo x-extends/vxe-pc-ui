@@ -291,6 +291,17 @@
         </template>
       </vxe-tabs>
     </div>
+
+    <div style="margin: 10px 0;">
+      <vxe-tabs v-model="val6" padding>
+        <vxe-tab-pane title="标题1" name="1">内容1</vxe-tab-pane>
+        <vxe-tab-pane title="标题2（禁用）" name="2" disabled>内容2</vxe-tab-pane>
+        <vxe-tab-pane title="标题3" name="3">内容3</vxe-tab-pane>
+      </vxe-tabs>
+    </div>
+    <div style="margin: 10px 0;">
+      <vxe-tabs v-model="val7" :options="tabOptions" padding></vxe-tabs>
+    </div>
   </div>
 </template>
 
@@ -300,7 +311,14 @@ import Vue from 'vue'
 export default Vue.extend({
   data () {
     return {
-      val4: '3'
+      val4: '3',
+      val6: '1',
+      val7: '1',
+      tabOptions: [
+        { name: '1', title: '标题1' },
+        { name: '2', title: '标题2（禁用）', disabled: true },
+        { name: '3', title: '标题3' }
+      ]
     }
   },
   methods: {

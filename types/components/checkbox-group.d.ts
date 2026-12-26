@@ -29,6 +29,9 @@ export namespace VxeCheckboxGroupPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = any[] | null
+  /**
+   * 选项配置项
+   */
   export type Option = {
     /**
      * v-model 绑定值

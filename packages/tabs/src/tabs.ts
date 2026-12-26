@@ -253,9 +253,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     handleFilterTab(item: VxeTabPaneProps | VxeTabPaneDefines.TabConfig) {
       const { permissionCode } = item
       if (permissionCode) {
-        if (!permission.checkVisible(permissionCode)) {
-          return false
-        }
+        return permission.checkVisible(permissionCode)
       }
       return true
     },
@@ -425,9 +423,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
           }
         })
         if (!validVal) {
-          activeName = list[0].name
-          $xeTabs.addInitName(activeName, null)
-          $xeTabs.emitModel(activeName)
+          const activeTab = list.find((item) => !item.disabled)
+          if (activeTab) {
+            activeName = activeTab.name
+            $xeTabs.addInitName(activeName, null)
+            $xeTabs.emitModel(activeName)
+          }
         }
       }
       reactData.activeName = activeName
@@ -438,6 +439,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeTabs
       const reactData = $xeTabs.reactData
 
+      const { disabled } = item
+      if (disabled) {
+        return
+      }
       const { trigger } = props
       const beforeMethod = props.beforeChangeMethod || getConfig().tabs.beforeChangeMethod
       const { activeName } = reactData
@@ -470,6 +475,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeTabs.reactData
 
       evnt.stopPropagation()
+      if (item.disabled) {
+        return
+      }
       const { activeName, cacheTabMaps } = reactData
       const { name } = item
       const refreshOpts = $xeTabs.computeRefreshOpts
@@ -495,6 +503,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeTabs.reactData
 
       evnt.stopPropagation()
+      if (item.disabled) {
+        return
+      }
       const { activeName } = reactData
       const closeOpts = $xeTabs.computeCloseOpts
       const beforeMethod = closeOpts.beforeMethod || props.beforeCloseMethod || getConfig().tabs.beforeCloseMethod
@@ -502,7 +513,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const value = activeName
       let nextName = value
       if (activeName === name) {
-        const nextItem = index < list.length - 1 ? list[index + 1] : list[index - 1]
+        let nextItem: VxeTabPaneProps | VxeTabPaneDefines.TabConfig | null = null
+        for (let i = index + 1; i < list.length; i++) {
+          if (!list[i].disabled) {
+            nextItem = list[i]
+            break
+          }
+        }
+        if (!nextItem) {
+          for (let i = index - 1; i >= 0; i--) {
+            if (!list[i].disabled) {
+              nextItem = list[i]
+              break
+            }
+          }
+        }
         nextName = nextItem ? nextItem.name : null
       }
       Promise.resolve(!beforeMethod || beforeMethod({ $tabs: $xeTabs, value, name, nextName, option: item }))
@@ -652,12 +677,18 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (index > -1) {
         let item: VxeTabPaneProps | null = null
         if (isNext) {
-          if (index < list.length - 1) {
-            item = list[index + 1]
+          for (let i = index + 1; i < list.length; i++) {
+            if (!list[i].disabled) {
+              item = list[i]
+              break
+            }
           }
         } else {
-          if (index > 0) {
-            item = list[index - 1]
+          for (let i = index - 1; i >= 0; i--) {
+            if (!list[i].disabled) {
+              item = list[i]
+              break
+            }
           }
         }
         if (item) {
@@ -752,7 +783,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 },
                 tabList
                   .map((item, index) => {
-                    const { title, titleWidth, titleAlign, icon, name } = item
+                    const { title, titleWidth, titleAlign, icon, name, disabled } = item
                     const itemSlots = item.slots || {}
                     const titleSlot = itemSlots.title || itemSlots.tab
                     const titlePrefixSlot = itemSlots.titlePrefix || (itemSlots as any)['title-prefix']
@@ -773,7 +804,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
                           `pos--${tabPosition}`,
                           itemAlign ? `align--${itemAlign}` : '',
                           {
-                            'is--active': isActive
+                            'is--active': isActive,
+                            'is--disabled': disabled
                           }
                         ],
                         style: itemWidth
@@ -849,7 +881,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                                     {
                                       'is--active': isActive,
                                       'is--loading': isLoading,
-                                      'is--disabled': isLoading
+                                      'is--disabled': isLoading || disabled
                                     }
                                   ],
                                   on: {
@@ -872,7 +904,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
                                   class: [
                                     'vxe-tabs-header--close-btn',
                                     {
-                                      'is--active': isActive
+                                      'is--active': isActive,
+                                      'is--disabled': disabled
                                     }
                                   ],
                                   on: {

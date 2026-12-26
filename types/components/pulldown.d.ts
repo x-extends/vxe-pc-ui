@@ -44,6 +44,9 @@ export namespace VxePulldownPropTypes {
    * 触发方式
    */
   export type Trigger = '' | 'manual' | 'click'
+  /**
+   * 选项配置项
+   */
   export interface Option {
     label?: string | number
     /**

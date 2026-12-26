@@ -326,6 +326,14 @@ setConfig({
     controls: true
   },
   printPageBreak: {},
+  progress: {
+    showText: true
+    // textInside: false,
+    // vertical: false,
+    // striped: false,
+    // animated: false,
+    // indeterminate: false
+  },
   pulldown: {
     // destroyOnClose: false
   },
@@ -438,7 +446,9 @@ setConfig({
   },
   timeline: {},
   timelineItem: {},
-  tip: {},
+  tip: {
+    showIcon: true
+  },
   tooltip: {
     // size: null,
     // enterable: false,

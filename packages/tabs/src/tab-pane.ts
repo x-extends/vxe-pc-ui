@@ -17,7 +17,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     titleWidth: [String, Number] as PropType<VxeTabPanePropTypes.TitleWidth>,
     titleAlign: [String, Number] as PropType<VxeTabPanePropTypes.TitleAlign>,
     preload: Boolean as PropType<VxeTabPanePropTypes.Preload>,
-    permissionCode: [String, Number] as PropType<VxeTabPanePropTypes.PermissionCode>
+    permissionCode: [String, Number] as PropType<VxeTabPanePropTypes.PermissionCode>,
+    disabled: Boolean as PropType<VxeTabPanePropTypes.Disabled>
   },
   inject: {
     $xeTabs: {
@@ -36,6 +37,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       titleAlign: '',
       preload: false,
       permissionCode: '',
+      disabled: false,
       slots: {}
     }
     return {
@@ -95,6 +97,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const tabConfig = $xeTabPane.tabConfig
 
       tabConfig.permissionCode = val
+    },
+    disabled(val) {
+      const $xeTabPane = this
+      const tabConfig = $xeTabPane.tabConfig
+
+      tabConfig.disabled = val
     }
   },
   created() {
@@ -111,6 +119,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       titleAlign: props.titleAlign,
       preload: props.preload,
       permissionCode: props.permissionCode,
+      disabled: props.disabled,
       slots
     })
   },

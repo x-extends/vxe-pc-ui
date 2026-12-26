@@ -112,6 +112,7 @@ exports.componentList = [
   'password-input',
   'print-page-break',
   'print',
+  'progress',
   'pulldown',
   'radio',
   'radio-button',

@@ -40,7 +40,13 @@ export namespace VxeSplitterPanelPropTypes {
    * 面板的最小高度
    */
   export type MinHeight = string | number
+  /**
+   * 面板的最大宽度
+   */
   export type MaxWidth = string | number
+  /**
+   * 面板的最大高度
+   */
   export type MaxHeight = string | number
 
   /**
@@ -70,7 +76,13 @@ export interface VxeSplitterPanelProps {
    * 面板的最小高度
    */
   minHeight?: VxeSplitterPanelPropTypes.MinHeight
+  /**
+   * 面板的最大宽度
+   */
   maxWidth?: VxeSplitterPanelPropTypes.MaxWidth
+  /**
+   * 面板的最大高度
+   */
   maxHeight?: VxeSplitterPanelPropTypes.MaxHeight
   /**
    * 自定义插槽模板

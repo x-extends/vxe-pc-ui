@@ -347,4 +347,19 @@
   --vxe-ui-steps-status-process-color: var(--vxe-ui-font-primary-color);
   --vxe-ui-steps-status-finish-color: var(--vxe-ui-status-success-color);
   --vxe-ui-steps-status-error-color: var(--vxe-ui-status-error-color);
+
+  /*progress*/
+  --vxe-ui-progress-stroke-width-xlarge: 16px;
+  --vxe-ui-progress-stroke-width-large: 14px;
+  --vxe-ui-progress-stroke-width-default: 12px;
+  --vxe-ui-progress-stroke-width-medium: 10px;
+  --vxe-ui-progress-stroke-width-small: 8px;
+  --vxe-ui-progress-stroke-width-mini: 6px;
+  --vxe-ui-progress-rail-color: var(--vxe-ui-input-border-color);
+  --vxe-ui-progress-circle-width-xlarge: 160px;
+  --vxe-ui-progress-circle-width-large: 140px;
+  --vxe-ui-progress-circle-width-default: 120px;
+  --vxe-ui-progress-circle-width-medium: 100px;
+  --vxe-ui-progress-circle-width-small: 80px;
+  --vxe-ui-progress-circle-width-mini: 60px;
 }

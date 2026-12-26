@@ -33,11 +33,17 @@ export namespace VxeCountdownPropTypes {
    * 尺寸大小
    */
   export type Size = VxeComponentSizeType
+  /**
+   * 前缀配置项
+   */
   export interface PrefixConfig {
     content?: string | number
     icon?: string
     status?: VxeComponentStatusType
   }
+  /**
+   * 后缀配置项
+   */
   export interface SuffixConfig extends PrefixConfig {}
 }
 
@@ -54,7 +60,13 @@ export interface VxeCountdownProps {
    * 尺寸大小
    */
   size?: VxeCountdownPropTypes.Size
+  /**
+   * 前缀配置项
+   */
   prefixConfig?: VxeCountdownPropTypes.PrefixConfig
+  /**
+   * 后缀配置项
+   */
   suffixConfig?: VxeCountdownPropTypes.SuffixConfig
 }
 

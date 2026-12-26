@@ -21,21 +21,51 @@ export interface TransferPrivateRef {}
 export interface VxeTransferPrivateRef extends TransferPrivateRef {}
 
 export namespace VxeTransferPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any[]
+  /**
+   * 选项列表配置项
+   */
   export interface Option {
+    /**
+     * v-model 绑定值
+     */
     value?: string | number
+    /**
+     * 显示内容
+     */
     label?: string | number
+    /**
+     * 子选项
+     */
     children?: Option[]
 
     [key: string]: any
   }
+  /**
+   * 下拉选项列表
+   */
   export type Options<D = Option> = D[]
 }
 
 export interface VxeTransferProps {
+  /**
+   * 尺寸
+   */
   size?: VxeTransferPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeTransferPropTypes.ModelValue
+  /**
+   * 下拉选项列表
+   */
   options?: VxeTransferPropTypes.Options
 }
 

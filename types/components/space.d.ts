@@ -56,6 +56,9 @@ export namespace VxeSpacePropTypes {
    * 对齐方式
    */
   export type Align = 'stretch' | 'start' | 'end' | 'center' | 'baseline' | '' | null
+  /**
+   * 是否铺满容器
+   */
   export type Fill = boolean
   /**
    * 每一项的宽度
@@ -112,6 +115,9 @@ export interface VxeSpaceProps {
    * 对齐方式
    */
   align?: VxeSpacePropTypes.Align
+  /**
+   * 是否铺满容器
+   */
   fill?: VxeSpacePropTypes.Fill
   /**
    * 每一项的宽度

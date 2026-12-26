@@ -28,11 +28,17 @@ export namespace VxeRatePropTypes {
    * v-model 绑定值
    */
   export type ModelValue = undefined | null | number | string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
   /**
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
 }
 
@@ -45,11 +51,17 @@ export interface VxeRateProps {
    * v-model 绑定值
    */
   value?: VxeRatePropTypes.ModelValue
+  /**
+   * 是否只读
+   */
   readonly?: VxeRatePropTypes.Readonly
   /**
    * 是否禁用
    */
   disabled?: VxeRatePropTypes.Disabled
+  /**
+   * 状态颜色
+   */
   status?: VxeRatePropTypes.Status
 }
 

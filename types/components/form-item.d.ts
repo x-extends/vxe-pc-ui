@@ -47,6 +47,9 @@ export namespace VxeFormItemPropTypes {
    * 显示标题背景
    */
   export type TitleBackground = boolean
+  /**
+   * 标题加粗
+   */
   export type TitleBold = VxeFormPropTypes.TitleBold
   /**
    * 标题对齐方式
@@ -108,11 +111,20 @@ export namespace VxeFormItemPropTypes {
   export type ContentStyle = VxeComponentStyleType | ((params: ContentStyleParams) => VxeComponentStyleType)
 
   interface TitleClassNameParams extends ClassNameParams {}
+  /**
+   * 给表单项标题附加 className
+   */
   export type TitleClassName = string | ((params: TitleClassNameParams) => string)
 
   interface TitleStyleParams extends ClassNameParams {}
+  /**
+   * 给表单项标题附加样式
+   */
   export type TitleStyle = VxeComponentStyleType | ((params: TitleStyleParams) => VxeComponentStyleType)
 
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
 
   /**
@@ -146,6 +158,9 @@ export namespace VxeFormItemPropTypes {
    * 该方法的返回值用来决定该项是否显示
    */
   export type VisibleMethod = (params: FormItemVisibleParams) => boolean
+  /**
+   * 是否显示内容
+   */
   export type ShowContent = boolean
   /**
    * 默认收起
@@ -227,6 +242,9 @@ export namespace VxeFormItemPropTypes {
    * 项的校验规则
    */
   export type Rules<D = any> = VxeFormDefines.FormRule<D>[]
+  /**
+   * 自定义插槽模板
+   */
   export type Slots = {
     /**
      * 标题（支持开启国际化）
@@ -379,6 +397,9 @@ export interface VxeFormItemProps<D = any> {
    * 项的校验规则
    */
   rules?: VxeFormItemPropTypes.Rules<D>
+  /**
+   * 自定义插槽模板
+   */
   slots?: VxeFormItemPropTypes.Slots
   children?: VxeFormItemProps<D>[]
 

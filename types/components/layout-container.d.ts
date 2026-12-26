@@ -24,6 +24,9 @@ export namespace VxeLayoutContainerPropTypes {
    * 尺寸
    */
   export type Size = VxeComponentSizeType
+  /**
+   * 是否使用虚拟滚动条
+   */
   export type UseScrollbar = VxeComponentIsVScrollbar
   /**
    * 使用垂直布局
@@ -36,6 +39,9 @@ export interface VxeLayoutContainerProps {
    * 尺寸
    */
   size?: VxeLayoutContainerPropTypes.Size
+  /**
+   * 是否使用虚拟滚动条
+   */
   useScrollbar?: VxeLayoutContainerPropTypes.UseScrollbar
   /**
    * 使用垂直布局

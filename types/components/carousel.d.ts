@@ -25,6 +25,9 @@ export namespace VxeCarouselPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = VxeCarouselItemPropTypes.Name
+  /**
+   * 图片配置项
+   */
   export interface Option extends VxeCarouselItemProps {
     slots?: VxeCarouselItemSlots
   }
@@ -32,6 +35,9 @@ export namespace VxeCarouselPropTypes {
    * 图片列表配置
    */
   export type Options = Option[]
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 高度
@@ -45,6 +51,9 @@ export namespace VxeCarouselPropTypes {
    * 是否自动切换
    */
   export type AutoPlay = boolean
+  /**
+   * 自动切换间隔时间
+   */
   export type Interval = number | string
   /**
    * 是否循环切换
@@ -98,6 +107,9 @@ export interface VxeCarouselProps {
    * 是否循环切换
    */
   loop?: VxeCarouselPropTypes.Loop
+  /**
+   * 自动切换间隔时间
+   */
   interval?: VxeCarouselPropTypes.Interval
   /**
    * 纵向滚动

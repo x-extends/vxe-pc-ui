@@ -95,6 +95,9 @@ export namespace VxeTablePropTypes {
   export type Size = VxeComponentSizeType
   export type ID<D = any> = string | ((params: { $table: VxeTableConstructor<D>; $grid: VxeGridConstructor<D> | null | undefined; $gantt: VxeGanttConstructor | null | undefined }) => string | number | null)
 
+  /**
+   * 行数据
+   */
   export interface Row {
     [key: string]: any
   }
@@ -171,6 +174,10 @@ export namespace VxeTablePropTypes {
    * 已废弃，被 column-config.isHover 替换
    */
   export type HighlightHoverColumn = boolean
+  /**
+   * 已废弃，是否高亮当前单元格
+   * @deprecated
+   */
   export type HighlightCell = boolean
   /**
    * 是否显示表尾
@@ -354,6 +361,9 @@ export namespace VxeTablePropTypes {
      */
     refreshDelay?: number
   }
+  /**
+   * 响应式布局配置项
+   */
   export interface ResizeOpts extends ResizeConfig {}
 
   /**
@@ -430,6 +440,9 @@ export namespace VxeTablePropTypes {
      */
     footerExportMethod?: VxeColumnPropTypes.FooterExportMethod<any>
   }
+  /**
+   * 列配置项
+   */
   export interface ColumnOpts<D = any> extends ColumnConfig<D> {}
 
   /**
@@ -481,6 +494,9 @@ export namespace VxeTablePropTypes {
      */
     drag?: boolean
   }
+  /**
+   * 行配置项
+   */
   export interface RowOpts<D = any> extends RowConfig<D> {}
 
   /**
@@ -1262,6 +1278,9 @@ export namespace VxeTablePropTypes {
       footer?: string | ((params: VxeTableDefines.CustomSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
+  /**
+   * 个性化信息配置项
+   */
   export interface CustomOpts<D = VxeTablePropTypes.Row> extends CustomConfig<D> {}
 
   /**
@@ -1317,6 +1336,9 @@ export namespace VxeTablePropTypes {
      */
     maxWidth?: number | string | ((params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; rowIndex: number; _rowIndex: number; $rowIndex: number; cell?: HTMLElement }) => number | string)
   }
+  /**
+   * 列宽拖动配置项
+   */
   export interface ResizableOpts<D = VxeTablePropTypes.Row> extends ResizableConfig<D> {}
 
   /**
@@ -1332,6 +1354,9 @@ export namespace VxeTablePropTypes {
      */
     seqMethod?(params: { $table: VxeTableConstructor<D>; column: VxeTableDefines.ColumnInfo; columnIndex: number; _columnIndex: number; $columnIndex: number; row: D; rowIndex: number; _rowIndex: number; $rowIndex: number }): number | string
   }
+  /**
+   * 序号配置项
+   */
   export interface SeqOpts<D = VxeTablePropTypes.Row> extends SeqConfig<D> {}
 
   interface SortConfigDefaultSort {
@@ -1412,7 +1437,13 @@ export namespace VxeTablePropTypes {
      */
     iconDesc?: string
   }
+  /**
+   * 排序方式
+   */
   export type SortOrder = 'asc' | 'desc' | '' | null
+  /**
+   * 排序配置项
+   */
   export interface SortOpts<D = VxeTablePropTypes.Row> extends SortConfig<D> {
     orders: SortOrder[]
   }
@@ -1494,6 +1525,9 @@ export namespace VxeTablePropTypes {
      */
     useScrollbar?: VxeTooltipPropTypes.UseScrollbar
   }
+  /**
+   * 筛选配置项
+   */
   export interface FilterOpts<D = VxeTablePropTypes.Row> extends FilterConfig<D> {}
 
   /**
@@ -1559,6 +1593,9 @@ export namespace VxeTablePropTypes {
      */
     strict?: boolean
   }
+  /**
+   * 单选框配置项
+   */
   export interface RadioOpts<D = VxeTablePropTypes.Row> extends RadioConfig<D> {}
 
   /**
@@ -1640,6 +1677,9 @@ export namespace VxeTablePropTypes {
      */
     halfField?: string
   }
+  /**
+   * 复选框配置项
+   */
   export interface CheckboxOpts<D = VxeTablePropTypes.Row> extends CheckboxConfig<D> {}
 
   /**
@@ -1830,6 +1870,9 @@ export namespace VxeTablePropTypes {
      */
     iconLoaded?: string
   }
+  /**
+   * 展开行配置项
+   */
   export interface ExpandOpts<D = any> extends ExpandConfig<D> {}
 
   /**
@@ -1962,6 +2005,9 @@ export namespace VxeTablePropTypes {
      */
     children?: string
   }
+  /**
+   * 树形结构配置项
+   */
   export type TreeOpts<D = any> = Required<TreeConfig<D>>
 
   /**
@@ -2013,6 +2059,9 @@ export namespace VxeTablePropTypes {
      */
     visibleMethod?(params: { $table: VxeTableConstructor<D>; type: string; options: VxeTableDefines.MenuFirstOption[][]; columns: VxeTableDefines.ColumnInfo[]; row?: D; rowIndex?: number; column?: VxeTableDefines.ColumnInfo; columnIndex?: number }): boolean
   }
+  /**
+   * 右键菜单配置项
+   */
   export type MenuOpts<D = any> = Required<MenuConfig<D>>
 
   /**
@@ -2036,6 +2085,9 @@ export namespace VxeTablePropTypes {
      */
     extension?: boolean
   }
+  /**
+   * 鼠标配置项
+   */
   export interface MouseOpts extends MouseConfig {}
 
   /**
@@ -2176,6 +2228,9 @@ export namespace VxeTablePropTypes {
       } & VxeTableExtendCellAreaDefines.ExtendCellAreaCalcBaseParams<D>
     ): void
   }
+  /**
+   * 区域选取配置项
+   */
   export interface AreaOpts<D = any> extends AreaConfig<D> {}
 
   /**
@@ -2293,6 +2348,9 @@ export namespace VxeTablePropTypes {
      */
     editMethod?(params: { $table: VxeTableConstructor<D>; $grid: VxeGridConstructor<D> | null | undefined; row: D; rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number }): void
   }
+  /**
+   * 按键配置项
+   */
   export interface KeyboardOpts<D = any> extends KeyboardConfig<D> {}
 
   /**
@@ -2468,6 +2526,9 @@ export namespace VxeTablePropTypes {
      */
     copyToLabel?: boolean
   }
+  /**
+   * 复制/粘贴配置项
+   */
   export interface ClipOpts<D = any> extends ClipConfig<D> {}
 
   /**
@@ -2607,6 +2668,9 @@ export namespace VxeTablePropTypes {
       appendTo?: VxeModalPropTypes.AppendTo
     }
   }
+  /**
+   * 查找/替换配置项
+   */
   export interface FNROpts<DT = any> extends FnrConfig<DT> {}
 
   /**
@@ -2693,6 +2757,9 @@ export namespace VxeTablePropTypes {
      */
     activeMethod?(params: { $table: VxeTableConstructor<DT> & VxeTablePrivateMethods; $grid: VxeGridConstructor<DT> | null | undefined; $gantt: VxeGanttConstructor<DT> | null | undefined; row: DT; rowIndex: number; column: VxeTableDefines.ColumnInfo; columnIndex: number }): boolean
   }
+  /**
+   * 可编辑配置项
+   */
   export interface EditOpts<D = any> extends EditConfig<D> {}
 
   /**
@@ -2773,6 +2840,9 @@ export namespace VxeTablePropTypes {
      */
     message?: 'inline' | 'default' | 'tooltip' | '' | null
   }
+  /**
+   * 校验配置项
+   */
   export interface ValidOpts<D = any> extends ValidConfig<D> {}
 
   /**
@@ -2792,6 +2862,9 @@ export namespace VxeTablePropTypes {
     stackSize?: number
   }
 
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   export type ZIndex = number
   /**
    * 空数据时显示的内容
@@ -2811,6 +2884,9 @@ export namespace VxeTablePropTypes {
      */
     text?: string
   }
+  /**
+   * 加载中配置项
+   */
   export interface LoadingOpts extends LoadingConfig {}
 
   /**
@@ -2834,10 +2910,25 @@ export namespace VxeTablePropTypes {
      */
     events?: { [key: string]: (...args: any[]) => any }
   }
+  /**
+   * 空内容渲染配置项
+   */
   export interface EmptyOpts extends EmptyRender {}
 
+  /**
+   * 已废弃，是否自动铺满剩余宽度
+   * @deprecated
+   */
   export type Fit = boolean
+  /**
+   * 已废弃，是否开启动画效果
+   * @deprecated
+   */
   export type Animat = boolean
+  /**
+   * 已废弃，滚动过程中不触发 hover 高亮的延迟时间（单位毫秒）
+   * @deprecated
+   */
   export type DelayHover = number
 
   /**
@@ -2865,6 +2956,9 @@ export namespace VxeTablePropTypes {
      */
     threshold?: string | number
   }
+  /**
+   * 已废弃，横向滚动配置项，请使用 virtual-x-config
+   */
   export interface SXOpts extends ScrollX {
     gt: number
     oSize: number
@@ -2910,6 +3004,9 @@ export namespace VxeTablePropTypes {
      */
     adaptive?: boolean
   }
+  /**
+   * 已废弃，纵向滚动配置项，请使用 virtual-y-config
+   */
   export interface SYOpts extends ScrollY {
     gt: number
     oSize: number
@@ -2987,6 +3084,9 @@ export namespace VxeTablePropTypes {
     mode?: 'default' | 'scroll' | 'wheel' | ''
   }
 
+  /**
+   * 横向滚动条配置项
+   */
   export interface ScrollbarXConfig {
     /**
      * 表格的高度；支持铺满父容器或者固定高度
@@ -3010,6 +3110,9 @@ export namespace VxeTablePropTypes {
      */
     overscrollBehavior?: 'contain' | 'none' | ''
   }
+  /**
+   * 纵向滚动条配置项
+   */
   export interface ScrollbarYConfig {
     /**
      * 滚动条宽度
@@ -3267,7 +3370,13 @@ export namespace VxeTablePropTypes {
       footer?: string | ((params: VxeTableDefines.ImportSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
+  /**
+   * 导入配置项
+   */
   export interface ImportOpts extends ImportConfig {}
+  /**
+   * 导入处理参数
+   */
   export interface ImportHandleOptions extends ImportConfig {
     /**
      * 表格数据
@@ -3277,6 +3386,9 @@ export namespace VxeTablePropTypes {
     colgroups: VxeTableDefines.ColumnInfo[][]
   }
 
+  /**
+   * 导出/打印列选项
+   */
   export interface ExportOrPrintColumnOption {
     colid?: number
     type?: string
@@ -3515,8 +3627,14 @@ export namespace VxeTablePropTypes {
      */
     afterExportMethod?(params: { $table: VxeTableConstructor; $grid: VxeGridConstructor | null | undefined; $gantt: VxeGanttConstructor | null | undefined; status: boolean; options: ExportHandleOptions }): void
   }
+  /**
+   * 导出配置项
+   */
   export interface ExportOpts extends ExportConfig {}
 
+  /**
+   * 导出处理参数
+   */
   export interface ExportHandleOptions extends Exclude<ExportConfig, 'filename' | 'sheetName'>, PrintConfig {
     filename: string
     sheetName: string
@@ -3619,7 +3737,13 @@ export namespace VxeTablePropTypes {
      */
     content?: string
   }
+  /**
+   * 打印配置项
+   */
   export interface PrintOpts extends PrintConfig {}
+  /**
+   * 打印处理参数
+   */
   export interface PrintHandleOptions extends PrintConfig {}
 }
 
@@ -4005,6 +4129,9 @@ export interface VxeTableProps<D = any> {
    */
   params?: VxeTablePropTypes.Params
 
+  /**
+   * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
+   */
   zIndex?: VxeTablePropTypes.ZIndex
 
   /**
@@ -4513,7 +4640,7 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   afterTreeFullData: D[]
   afterGroupFullData: D[]
   // 列表条件处理后数据集合
-  afterFullRowMaps: Record<string, D>
+  afterFullRowMaps: Map<string | number, D>
   tableSynchData: D[]
   tableSourceData: D[]
   // 树的全量数据、条件处理后
@@ -4528,20 +4655,20 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   visibleColumn: VxeTableDefines.ColumnInfo[]
 
   // 全量数据集（包括当前和已删除）
-  fullAllDataRowIdData: Record<string, VxeTableDefines.RowCacheItem<D>>
+  fullAllDataRowIdData: Map<string | number, VxeTableDefines.RowCacheItem<D>>
   // 数据集（仅当前）
-  fullDataRowIdData: Record<string, VxeTableDefines.RowCacheItem<D>>
+  fullDataRowIdData: Map<string | number, VxeTableDefines.RowCacheItem<D>>
   // 数据集（仅可视）
-  visibleDataRowIdData: Record<string, D>
+  visibleDataRowIdData: Map<string | number, D>
+
+  headerFullDataColData: Map<string, VxeTableDefines.HeaderColCacheItem>
+  footerFullDataRowData: Map<number, VxeTableDefines.FooterRowCacheItem>
 
   keepUpdateFieldMaps: Set<string>
 
-  headerFullDataColData: Record<string, VxeTableDefines.HeaderColCacheItem>
-  footerFullDataRowData: Record<string, VxeTableDefines.FooterRowCacheItem>
-
   sourceDataRowIdData: Map<string | number, D>
-  fullColumnIdData: Record<string, VxeTableDefines.ColumnCacheItem<D>>
-  fullColumnFieldData: Record<string, VxeTableDefines.ColumnCacheItem<D>>
+  fullColumnIdData: Map<string, VxeTableDefines.ColumnCacheItem<D>>
+  fullColumnFieldData: Map<string, VxeTableDefines.ColumnCacheItem<D>>
   fullCellHeightMaps: Map<string | number, Record<string, number>>
 
   fullCellStoreMaps: Map<
@@ -4557,40 +4684,40 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
 
   // 合并表头单元格的数据
   mergeHeaderList: VxeTableDefines.MergeItem<D>[]
-  mergeHeaderMaps: Record<string, VxeTableDefines.MergeItem>
+  mergeHeaderMaps: Map<string, VxeTableDefines.MergeItem>
   // 已合并单元格数据集合
-  mergeHeaderCellMaps: Record<string, VxeTableDefines.MergeCacheItem>
-  mergeHeaderRowMaps: Record<string, VxeTableDefines.MergeCacheRow>
-  mergeHeaderColMaps: Record<string, VxeTableDefines.MergeCacheCol>
+  mergeHeaderCellMaps: Map<string, VxeTableDefines.MergeCacheItem>
+  mergeHeaderRowMaps: Map<string, VxeTableDefines.MergeCacheRow>
+  mergeHeaderColMaps: Map<string, VxeTableDefines.MergeCacheCol>
   // 合并单元格的数据
   mergeBodyList: VxeTableDefines.MergeItem<D>[]
-  mergeBodyMaps: Record<string, VxeTableDefines.MergeItem>
+  mergeBodyMaps: Map<string, VxeTableDefines.MergeItem>
   // 已合并单元格数据集合
-  mergeBodyCellMaps: Record<string, VxeTableDefines.MergeCacheItem>
-  mergeBodyRowMaps: Record<string, VxeTableDefines.MergeCacheRow>
-  mergeBodyColMaps: Record<string, VxeTableDefines.MergeCacheCol>
+  mergeBodyCellMaps: Map<string, VxeTableDefines.MergeCacheItem>
+  mergeBodyRowMaps: Map<string, VxeTableDefines.MergeCacheRow>
+  mergeBodyColMaps: Map<string, VxeTableDefines.MergeCacheCol>
   // 合并表尾单元格的数据
   mergeFooterList: VxeTableDefines.MergeItem<D>[]
-  mergeFooterMaps: Record<string, VxeTableDefines.MergeItem>
-  mergeFooterRowMaps: Record<string, VxeTableDefines.MergeCacheRow>
-  mergeFooterColMaps: Record<string, VxeTableDefines.MergeCacheCol>
+  mergeFooterMaps: Map<string, VxeTableDefines.MergeItem>
+  mergeFooterRowMaps: Map<string, VxeTableDefines.MergeCacheRow>
+  mergeFooterColMaps: Map<string, VxeTableDefines.MergeCacheCol>
   // 已合并表尾数据集合
-  mergeFooterCellMaps: Record<string, VxeTableDefines.MergeCacheItem>
+  mergeFooterCellMaps: Map<string, VxeTableDefines.MergeCacheItem>
 
   // 已展开的行
-  rowExpandedMaps: Record<string, D | null>
+  rowExpandedMaps: Map<string, D | null>
   // 懒加载中的展开行
-  rowExpandLazyLoadedMaps: Set<string>
+  rowExpandLazyLoadedMaps: Set<string | number>
   // 已展开的分组行
   rowGroupExpandedMaps: Map<string | number, D | null>
   // 已展开树节点
-  treeExpandedMaps: Record<string, D | null>
+  treeExpandedMaps: Map<string | number, D | null>
   // 懒加载中的树节点的集合
-  treeExpandLazyLoadedMaps: Set<string>
+  treeExpandLazyLoadedMaps: Set<string | number>
   // 复选框属性，已选中的行集合
   selectCheckboxMaps: Map<string | number, D>
   // 已标记的对象集
-  pendingRowMaps: Record<string, D | null>
+  pendingRowMaps: Map<string | number, D | null>
   // 已新增的临时行
   insertRowMaps: Map<string | number, D | null>
   // 已删除行
@@ -4684,6 +4811,7 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   lastSTime: number
 
   // 内部属性
+  _hasOjMp: boolean
   _sToTime?: any
   _updateStyleFlag?: boolean
   _lastResizeTime?: any

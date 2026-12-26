@@ -19,6 +19,9 @@ export interface OptgroupPrivateRef {}
 export interface VxeOptgroupPrivateRef extends OptgroupPrivateRef {}
 
 export namespace VxeOptgroupPropTypes {
+  /**
+   * v-model 绑定值
+   */
   export type Value = VxeOptionPropTypes.Value
   /**
    * 显示内容
@@ -36,6 +39,9 @@ export namespace VxeOptgroupPropTypes {
    * 是否禁用
    */
   export type Disabled = VxeOptionPropTypes.Disabled
+  /**
+   * 自定义插槽模板
+   */
   export type Slots = VxeOptionPropTypes.Slots
 }
 

@@ -28,8 +28,14 @@ export interface VxeGanttPrivateRef<D = any> extends GanttPrivateRef<D> {}
 export namespace VxeGanttPropTypes {
   export type Size = VxeGridPropTypes.Size
   export type Layouts = VxeGanttDefines.LayoutKey[] | VxeGanttDefines.LayoutKey[][]
+  /**
+   * 列配置项
+   */
   export type Column<D = any> = VxeGridPropTypes.Column<D>
   export type Columns<D = any> = Column<D>[]
+  /**
+   * 依赖线配置项
+   */
   export interface Link<D = any> extends VxeGanttDefines.LinkStyleConfig {
     /**
      * 线类型 (0 = FinishToStart), (1 = StartToFinish), (2 = StartToStart), (3 = FinishToFinish)

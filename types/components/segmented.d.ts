@@ -24,6 +24,9 @@ export namespace VxeSegmentedPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = undefined | null | string | number
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * 渲染类型
@@ -49,6 +52,9 @@ export namespace VxeSegmentedPropTypes {
    * 状态颜色
    */
   export type Status = VxeComponentStatusType
+  /**
+   * 选项配置项
+   */
   export interface Option {
     /**
      * v-model 绑定值
@@ -86,6 +92,9 @@ export interface VxeSegmentedProps {
    * v-model 绑定值
    */
   value?: VxeSegmentedPropTypes.ModelValue
+  /**
+   * 尺寸
+   */
   size?: VxeSegmentedPropTypes.Size
   /**
    * 渲染类型

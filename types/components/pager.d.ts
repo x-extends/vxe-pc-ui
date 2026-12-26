@@ -72,11 +72,17 @@ export namespace VxePagerPropTypes {
    * 带背景颜色
    */
   export type Background = boolean
+  /**
+   * 配套的样式
+   */
   export type Perfect = boolean
   /**
    * 当只有一页时自动隐藏
    */
   export type AutoHidden = boolean
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   export type Transfer = boolean
   /**
    * 给分页附加 className
@@ -106,7 +112,13 @@ export namespace VxePagerPropTypes {
    * 自定义跳页显示图标
    */
   export type IconJumpMore = string
+  /**
+   * 自定义首页图标
+   */
   export type IconHomePage = string
+  /**
+   * 自定义末页图标
+   */
   export type IconEndPage = string
 }
 
@@ -163,6 +175,9 @@ export interface VxePagerProps {
    * 当只有一页时自动隐藏
    */
   autoHidden?: VxePagerPropTypes.AutoHidden
+  /**
+   * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
+   */
   transfer?: VxePagerPropTypes.Transfer
   /**
    * 给分页附加 className
@@ -192,7 +207,13 @@ export interface VxePagerProps {
    * 自定义跳页显示图标
    */
   iconJumpMore?: VxePagerPropTypes.IconJumpMore
+  /**
+   * 自定义首页图标
+   */
   iconHomePage?: VxePagerPropTypes.IconHomePage
+  /**
+   * 自定义末页图标
+   */
   iconEndPage?: VxePagerPropTypes.IconEndPage
 }
 

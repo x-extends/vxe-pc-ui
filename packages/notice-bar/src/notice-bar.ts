@@ -80,16 +80,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeNoticeBar
       const reactData = $xeNoticeBar.reactData
 
-      const { speed } = props
+      const { speed, vertical } = props
       const contEl = this.$refs.refContentElem as HTMLDivElement
-      if (contEl) {
+      const wrapperEl = this.$refs.refWrapperElem as HTMLDivElement
+      if (contEl && wrapperEl) {
         let sRate = 46
         if (speed === 'fast') {
           sRate = 118
         } else if (speed === 'slow') {
           sRate = 18
         }
-        reactData.animationDuration = Math.ceil(contEl.scrollWidth / sRate)
+        const scrollSize = vertical
+          ? contEl.clientHeight + wrapperEl.scrollHeight
+          : contEl.scrollWidth
+        reactData.animationDuration = Math.ceil(scrollSize / sRate)
       }
     },
     animationStartEvent(evnt: AnimationEvent) {
@@ -117,6 +121,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeNoticeBar.reactData
 
       const { vertical, duration, direction, loop } = props
+      const dir = vertical
+        ? (direction === 'bottom' ? 'bottom' : 'top')
+        : (direction === 'right' ? 'right' : 'left')
       const { animationDuration, animationStatus } = reactData
       const vSize = $xeNoticeBar.computeSize
       const noticeText = $xeNoticeBar.computeNoticeText
@@ -130,7 +137,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           class: [
             'vxe-notice-bar',
             `is--${vertical ? 'vertical' : 'horizontal'}`,
-            `dir--${direction || 'left'}`,
+            `dir--${dir}`,
             {
               [`size--${vSize}`]: vSize,
               'is--loop': loop
@@ -163,6 +170,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                   h(
                     'div',
                     {
+                      ref: 'refWrapperElem',
                       class: ['vxe-notice-bar--wrapper', `is--${animationStatus ? 'progress' : 'end'}`],
                       style: {
                         animationDuration: duration ? toCssUnit(duration, 's') : `${animationDuration}s`
@@ -192,6 +200,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeNoticeBar = this
 
       $xeNoticeBar.updateAnimationStyle()
+    },
+    vertical() {
+      const $xeNoticeBar = this
+
+      $xeNoticeBar.$nextTick($xeNoticeBar.updateAnimationStyle)
+    },
+    speed() {
+      const $xeNoticeBar = this
+
+      $xeNoticeBar.$nextTick($xeNoticeBar.updateAnimationStyle)
+    },
+    computeNoticeText() {
+      const $xeNoticeBar = this
+
+      $xeNoticeBar.$nextTick($xeNoticeBar.updateAnimationStyle)
     }
   },
   mounted() {

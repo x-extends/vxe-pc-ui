@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "sass:list";
+@use '../helpers/themeStatus.scss';
 
 // 局部变量
 .vxe-tag {
@@ -20,51 +21,6 @@
     --vxe-ui-tag-current-font-size: var(--vxe-ui-font-size-mini);
   }
 }
-
-$tagThemeList: (
-  (
-    name: "primary",
-    textColor: var(--vxe-ui-font-primary-color),
-    bgColor: var(--vxe-ui-font-primary-tinge-color),
-    brColor: var(--vxe-ui-font-primary-lighten-color),
-    btnBgColor: var(--vxe-ui-font-primary-darken-color)
-  ),
-  (
-    name: "success",
-    textColor: var(--vxe-ui-status-success-color),
-    bgColor: var(--vxe-ui-status-success-tinge-color),
-    brColor: var(--vxe-ui-status-success-lighten-color),
-    btnBgColor: var(--vxe-ui-status-success-darken-color)
-  ),
-  (
-    name: "info",
-    textColor: var(--vxe-ui-status-info-color),
-    bgColor: var(--vxe-ui-status-info-tinge-color),
-    brColor: var(--vxe-ui-status-info-lighten-color),
-    btnBgColor: var(--vxe-ui-status-info-darken-color)
-  ),
-  (
-    name: "warning",
-    textColor: var(--vxe-ui-status-warning-color),
-    bgColor: var(--vxe-ui-status-warning-tinge-color),
-    brColor: var(--vxe-ui-status-warning-lighten-color),
-    btnBgColor: var(--vxe-ui-status-warning-darken-color)
-  ),
-  (
-    name: "danger",
-    textColor: var(--vxe-ui-status-danger-color),
-    bgColor: var(--vxe-ui-status-danger-tinge-color),
-    brColor: var(--vxe-ui-status-danger-lighten-color),
-    btnBgColor: var(--vxe-ui-status-danger-darken-color)
-  ),
-  (
-    name: "error",
-    textColor: var(--vxe-ui-status-error-color),
-    bgColor: var(--vxe-ui-status-error-tinge-color),
-    brColor: var(--vxe-ui-status-error-lighten-color),
-    btnBgColor: var(--vxe-ui-status-error-darken-color)
-  )
-);
 
 .vxe-tag {
   &.color--gray {
@@ -117,17 +73,17 @@ $tagThemeList: (
   font-size: var(--vxe-ui-tag-current-font-size);
   color: var(--vxe-ui-font-color);
   border-radius: var(--vxe-ui-base-border-radius);
-  @for $index from 0 to list.length($tagThemeList) {
-    $item: list.nth($tagThemeList, $index + 1);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
     &.theme--#{map.get($item, name)} {
-      color: map.get($item, textColor);
-      background-color: map.get($item, bgColor);
+      color: map.get($item, currColor);
+      background-color: map.get($item, tingeColor);
       &.is--border {
-        border-color: map.get($item, brColor);
+        border-color: map.get($item, lightenColor);
       }
       & > .vxe-tag--close {
         &:hover {
-          background-color: map.get($item, btnBgColor);
+          background-color: map.get($item, darkenColor);
         }
       }
     }

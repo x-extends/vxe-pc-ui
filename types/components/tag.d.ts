@@ -64,6 +64,9 @@ export namespace VxeTagPropTypes {
    * 自定义颜色
    */
   export type Color = 'gray' | 'orangered' | 'orange' | 'green' | 'blue' | 'purple' | 'pinkpurple' | 'magenta' | 'chocolate' | 'cyan'
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
 }
 
@@ -112,6 +115,9 @@ export type VxeTagProps = {
    * 自定义颜色
    */
   color?: VxeTagPropTypes.Color
+  /**
+   * 是否加载中
+   */
   loading?: VxeTagPropTypes.Loading
 }
 

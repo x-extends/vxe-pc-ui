@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use "sass:list";
+@use '../helpers/themeStatus.scss';
 
 // 局部变量
 .vxe-avatar {
@@ -26,39 +27,6 @@
     --vxe-ui-avatar-current-wh-default: var(--vxe-ui-input-height-mini);
   }
 }
-
-$avatarThemeList: (
-  (
-    name: "primary",
-    textColor: var(--vxe-ui-font-primary-color),
-    btnColor: #fff,
-  ),
-  (
-    name: "success",
-    textColor: var(--vxe-ui-status-success-color),
-    btnColor: #fff,
-  ),
-  (
-    name: "info",
-    textColor: var(--vxe-ui-status-info-color),
-    btnColor: #fff,
-  ),
-  (
-    name: "warning",
-    textColor: var(--vxe-ui-status-warning-color),
-    btnColor: #fff,
-  ),
-  (
-    name: "danger",
-    textColor: var(--vxe-ui-status-danger-color),
-    btnColor: #fff,
-  ),
-  (
-    name: "error",
-    textColor: var(--vxe-ui-status-error-color),
-    btnColor: #fff,
-  )
-);
 
 .vxe-avatar {
   position: relative;
@@ -91,10 +59,10 @@ $avatarThemeList: (
       z-index: 1;
     }
   }
-  @for $index from 0 to list.length($avatarThemeList) {
-    $item: list.nth($avatarThemeList, $index + 1);
-    $textColor: map.get($item, textColor);
-    $btnColor: map.get($item, btnColor);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
+    $textColor: map.get($item, currColor);
+    $btnColor: map.get($item, fontColor);
     &.theme--#{map.get($item, name)} {
       color: $btnColor;
       border-color: $textColor;

@@ -58,6 +58,9 @@ export namespace VxeSliderPropTypes {
    * 状态颜色
    */
   export type Status = VxeComponentStatusType
+  /**
+   * 步长
+   */
   export type Step = number | string
   /**
    * 是否只读
@@ -123,6 +126,9 @@ export interface VxeSliderProps {
    * 状态颜色
    */
   status?: VxeSliderPropTypes.Status
+  /**
+   * 步长
+   */
   step?: VxeSliderPropTypes.Step
   /**
    * 是否只读

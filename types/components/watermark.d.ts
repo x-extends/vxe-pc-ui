@@ -28,6 +28,9 @@ export namespace VxeWatermarkPropTypes {
    * 高度
    */
   export type Height = number | string
+  /**
+   * 水印图片地址
+   */
   export type ImageUrl = string
   /**
    * 旋转角度
@@ -67,6 +70,9 @@ export namespace VxeWatermarkPropTypes {
      */
     fontStyle?: 'normal' | 'italic' | 'oblique'
   }
+  /**
+   * 水印偏移量
+   */
   export type Offset = number | string | (number | string)[]
   /**
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
@@ -83,6 +89,9 @@ export interface VxeWatermarkProps {
    * 高度
    */
   height?: VxeWatermarkPropTypes.Height
+  /**
+   * 水印图片地址
+   */
   imageUrl?: VxeWatermarkPropTypes.ImageUrl
   /**
    * 旋转角度
@@ -100,6 +109,9 @@ export interface VxeWatermarkProps {
    * 字体配置
    */
   font?: VxeWatermarkPropTypes.Font
+  /**
+   * 水印偏移量
+   */
   offset?: VxeWatermarkPropTypes.Offset
   /**
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）

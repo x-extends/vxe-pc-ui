@@ -58,6 +58,7 @@ import { VxePagerProps } from '../components/pager'
 import { VxePasswordInputProps } from '../components/password-input'
 import { VxePrintProps } from '../components/print'
 import { VxePrintPageBreakProps } from '../components/print-page-break'
+import { VxeProgressProps } from '../components/progress'
 import { VxePulldownProps } from '../components/pulldown'
 import { VxeRadioProps } from '../components/radio'
 import { VxeRadioButtonProps } from '../components/radio-button'
@@ -175,6 +176,7 @@ declare module '@vxe-ui/core' {
     passwordInput?: VxePasswordInputProps
     print?: VxePrintProps
     printPageBreak?: VxePrintPageBreakProps
+    progress?: VxeProgressProps
     pulldown?: VxePulldownProps
     radio?: VxeRadioProps
     radioButton?: VxeRadioButtonProps

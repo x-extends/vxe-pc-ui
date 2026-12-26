@@ -40,6 +40,9 @@ export namespace VxeTextEllipsisPropTypes {
    * 指定显示行数，当文字超出指定行数时自动截断省略
    */
   export type LineClamp = string | number
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 省略字数偏移量，可用于给末端预留指定字数宽度
@@ -97,6 +100,9 @@ export type VxeTextEllipsisProps = {
    * 指定显示行数，当文字超出指定行数时自动截断省略
    */
   lineClamp?: VxeTextEllipsisPropTypes.LineClamp
+  /**
+   * 是否加载中
+   */
   loading?: VxeTextEllipsisPropTypes.Loading
   /**
    * 省略字数偏移量，可用于给末端预留指定字数宽度

@@ -20,10 +20,16 @@ export interface TourPrivateRef {}
 export interface VxeTourPrivateRef extends TourPrivateRef {}
 
 export namespace VxeTourPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
 export type VxeTourProps = {
+  /**
+   * 尺寸
+   */
   size?: VxeTourPropTypes.Size
 }
 

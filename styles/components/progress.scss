@@ -1,0 +1,242 @@
+@use "sass:map";
+@use "sass:list";
+@use '../helpers/themeStatus.scss';
+
+// 局部变量
+.vxe-progress {
+  --vxe-ui-progress-current-font-size: var(--vxe-ui-font-size-default);
+  --vxe-ui-progress-current-circle-width: var(--vxe-ui-progress-circle-width-default);
+  --vxe-ui-progress-current-circle-height: var(--vxe-ui-progress-current-circle-width);
+  --vxe-ui-progress-current-stroke-width: var(--vxe-ui-progress-stroke-width-default);
+  &.size--xlarge {
+    --vxe-ui-progress-current-font-size: var(--vxe-ui-font-size-xlarge);
+    --vxe-ui-progress-current-circle-width: var(--vxe-ui-progress-circle-width-xlarge);
+    --vxe-ui-progress-current-stroke-width: var(--vxe-ui-progress-stroke-width-xlarge);
+  }
+  &.size--large {
+    --vxe-ui-progress-current-font-size: var(--vxe-ui-font-size-large);
+    --vxe-ui-progress-current-circle-width: var(--vxe-ui-progress-circle-width-large);
+    --vxe-ui-progress-current-stroke-width: var(--vxe-ui-progress-stroke-width-large);
+  }
+  &.size--medium {
+    --vxe-ui-progress-current-font-size: var(--vxe-ui-font-size-medium);
+    --vxe-ui-progress-current-circle-width: var(--vxe-ui-progress-circle-width-medium);
+    --vxe-ui-progress-current-stroke-width: var(--vxe-ui-progress-stroke-width-medium);
+  }
+  &.size--small {
+    --vxe-ui-progress-current-font-size: var(--vxe-ui-font-size-small);
+    --vxe-ui-progress-current-circle-width: var(--vxe-ui-progress-circle-width-small);
+    --vxe-ui-progress-current-stroke-width: var(--vxe-ui-progress-stroke-width-small);
+  }
+  &.size--mini {
+    --vxe-ui-progress-current-font-size: var(--vxe-ui-font-size-mini);
+    --vxe-ui-progress-current-circle-width: var(--vxe-ui-progress-circle-width-mini);
+    --vxe-ui-progress-current-stroke-width: var(--vxe-ui-progress-stroke-width-mini);
+  }
+}
+
+.vxe-progress {
+  display: flex;
+  vertical-align: middle;
+  color: var(--vxe-ui-font-color);
+  font-family: var(--vxe-ui-font-family);
+  font-size: var(--vxe-ui-progress-current-font-size);
+  --vxe-ui-progress-color: var(--vxe-ui-font-primary-color);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
+    &.theme--#{map.get($item, name)} {
+      --vxe-ui-progress-color: #{map.get($item, currColor)};
+    }
+  }
+  &.type--line {
+    width: var(--vxe-ui-progress-current-width, auto);
+    &.is--vertical {
+      display: inline-flex;
+      width: auto;
+      height: var(--vxe-ui-progress-current-height, auto);
+    }
+  }
+  &.type--circle,
+  &.type--dashboard {
+    display: inline-flex;
+    width: var(--vxe-ui-progress-current-circle-width);
+    height: var(--vxe-ui-progress-current-circle-height);
+  }
+}
+.vxe-progress--wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.vxe-progress--wrapper.is--line.is--vertical {
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.vxe-progress--track {
+  position: relative;
+  flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--vxe-ui-progress-rail-color);
+  border-radius: 1em;
+}
+
+.vxe-progress--track > .vxe-progress--bar {
+  height: 100%;
+  background-color: var(--vxe-ui-progress-color);
+  border-radius: inherit;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.vxe-progress--wrapper.is--line:not(.is--vertical) > .vxe-progress--track {
+  height: var(--vxe-ui-progress-current-stroke-width);
+}
+
+.vxe-progress--wrapper.is--line.is--vertical > .vxe-progress--track {
+  width: var(--vxe-ui-progress-current-stroke-width);
+}
+
+.vxe-progress:not(.is--indeterminate) .vxe-progress--wrapper.is--line.is--vertical > .vxe-progress--track {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.vxe-progress--text {
+  flex-shrink: 0;
+  margin-left: 0.5em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.vxe-progress--wrapper.is--line.is--vertical > .vxe-progress--text {
+  margin-left: 0;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+.vxe-progress--track > .vxe-progress--text.is--inside {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  z-index: 1;
+}
+
+.vxe-progress--wrapper.is--circle,
+.vxe-progress--wrapper.is--dashboard {
+  position: relative;
+}
+
+.vxe-progress--circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.vxe-progress--svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: var(--vxe-ui-progress-current-stroke-width);
+}
+
+.vxe-progress--rail {
+  stroke: var(--vxe-ui-progress-rail-color);
+  transition: stroke 0.3s ease;
+}
+
+.vxe-progress--svg .vxe-progress--bar {
+  stroke: var(--vxe-ui-progress-color);
+  transition: stroke-dashoffset 0.3s ease, stroke-dasharray 0.3s ease, stroke 0.3s ease;
+}
+
+.vxe-progress--wrapper.is--circle > .vxe-progress--circle > .vxe-progress--text,
+.vxe-progress--wrapper.is--dashboard > .vxe-progress--circle > .vxe-progress--text {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.vxe-progress {
+  &.is--striped {
+    .vxe-progress--track > .vxe-progress--bar {
+      background-image: linear-gradient(45deg, var(--vxe-ui-layout-background-color) 25%, transparent 25%, transparent 50%, var(--vxe-ui-layout-background-color) 50%, var(--vxe-ui-layout-background-color) 75%, transparent 75%, transparent);
+      background-size: 1em 1em;
+    }
+  }
+  &.is--animated {
+    .vxe-progress--track > .vxe-progress--bar {
+      animation: vxe-progress-striped 1s linear infinite;
+    }
+  }
+  &.is--indeterminate {
+    .vxe-progress--track > .vxe-progress--bar {
+      width: 40%;
+      height: 100%;
+      animation: vxe-progress-indeterminate 1.5s ease-in-out infinite;
+    }
+    &.is--vertical {
+      .vxe-progress--track > .vxe-progress--bar {
+        width: 100%;
+        height: 40%;
+        animation-name: vxe-progress-indeterminate-vertical;
+      }
+    }
+    .vxe-progress--svg {
+      animation: vxe-progress-spin 1.2s linear infinite;
+    }
+  }
+}
+
+@keyframes vxe-progress-striped {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 1em 0;
+  }
+}
+
+@keyframes vxe-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes vxe-progress-indeterminate-vertical {
+  0% {
+    transform: translateY(250%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes vxe-progress-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

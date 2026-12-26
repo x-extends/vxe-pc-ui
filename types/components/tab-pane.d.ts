@@ -48,6 +48,10 @@ export namespace VxeTabPanePropTypes {
    * 权限码
    */
   export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 是否禁用
+   */
+  export type Disabled = boolean
 }
 
 export interface VxeTabPaneProps {
@@ -79,6 +83,10 @@ export interface VxeTabPaneProps {
    * 权限码
    */
   permissionCode?: VxeTabPanePropTypes.PermissionCode
+  /**
+   * 是否禁用
+   */
+  disabled?: VxeTabPanePropTypes.Disabled
 
   slots?: {
     /**

@@ -21,6 +21,9 @@ export interface RadioButtonPrivateRef {}
 export interface VxeRadioButtonPrivateRef extends RadioButtonPrivateRef {}
 
 export namespace VxeRadioButtonPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeRadioPropTypes.Size
   /**
    * v-model 绑定值
@@ -34,11 +37,17 @@ export namespace VxeRadioButtonPropTypes {
    * 值
    */
   export type CheckedValue = VxeRadioPropTypes.CheckedValue
+  /**
+   * 标题
+   */
   export type Title = string | number
   /**
    * 显示内容
    */
   export type Content = string | number
+  /**
+   * 图标
+   */
   export type Icon = string
   /**
    * 是否禁用
@@ -52,6 +61,9 @@ export namespace VxeRadioButtonPropTypes {
 }
 
 export interface VxeRadioButtonProps {
+  /**
+   * 尺寸
+   */
   size?: VxeRadioButtonPropTypes.Size
   /**
    * v-model 绑定值
@@ -65,11 +77,17 @@ export interface VxeRadioButtonProps {
    * 值
    */
   checkedValue?: VxeRadioButtonPropTypes.CheckedValue
+  /**
+   * 标题
+   */
   title?: VxeRadioButtonPropTypes.Title
   /**
    * 显示内容
    */
   content?: VxeRadioButtonPropTypes.Content
+  /**
+   * 图标
+   */
   icon?: VxeRadioButtonPropTypes.Icon
   /**
    * 是否禁用

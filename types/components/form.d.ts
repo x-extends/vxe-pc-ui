@@ -61,6 +61,9 @@ export namespace VxeFormPropTypes {
    * 所有项显示标题背景
    */
   export type TitleBackground = boolean
+  /**
+   * 所有项的标题是否加粗
+   */
   export type TitleBold = boolean
   /**
    * 所有项的标题对齐方式
@@ -247,6 +250,9 @@ export interface VxeFormProps<D = any> {
    * 所有项显示标题背景
    */
   titleBackground?: VxeFormPropTypes.TitleBackground
+  /**
+   * 所有项的标题是否加粗
+   */
   titleBold?: VxeFormPropTypes.TitleBold
   /**
    * 所有项的标题对齐方式

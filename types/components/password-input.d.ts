@@ -20,18 +20,33 @@ export interface PasswordInputPrivateRef {}
 export interface VxePasswordInputPrivateRef extends PasswordInputPrivateRef {}
 
 export namespace VxePasswordInputPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * v-model 绑定值
    */
   export type ModelValue = string | null
+  /**
+   * 是否立即更新绑定值
+   */
   export type Immediate = boolean
+  /**
+   * 输入框附加 className
+   */
   export type InputClassName = string
+  /**
+   * 附加 className
+   */
   export type ClassName = string
   /**
    * 宽度
    */
   export type Width = string | number
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
   /**
    * 当有值时，是否在右侧显示清除按钮
@@ -45,6 +60,9 @@ export namespace VxePasswordInputPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 最大长度
+   */
   export type MaxLength = string | number
   /**
    * 当值为空时，显示的占位符
@@ -58,6 +76,9 @@ export namespace VxePasswordInputPropTypes {
    * 对齐方式
    */
   export type FloatAlign = VxeComponentAlignType
+  /**
+   * 自动填充
+   */
   export type AutoComplete = string
   /**
    * 前缀图标
@@ -83,18 +104,33 @@ export namespace VxePasswordInputPropTypes {
 }
 
 export interface VxePasswordInputProps {
+  /**
+   * 尺寸
+   */
   size?: VxePasswordInputPropTypes.Size
   /**
    * v-model 绑定值
    */
   value?: VxePasswordInputPropTypes.ModelValue
+  /**
+   * 是否立即更新绑定值
+   */
   immediate?: VxePasswordInputPropTypes.Immediate
+  /**
+   * 附加 className
+   */
   className?: VxePasswordInputPropTypes.ClassName
+  /**
+   * 输入框附加 className
+   */
   inputClassName?: VxePasswordInputPropTypes.InputClassName
   /**
    * 宽度
    */
   width?: VxePasswordInputPropTypes.Width
+  /**
+   * 原生 name 属性
+   */
   name?: VxePasswordInputPropTypes.Name
   /**
    * 当有值时，是否在右侧显示清除按钮
@@ -108,7 +144,13 @@ export interface VxePasswordInputProps {
    * 是否禁用
    */
   disabled?: VxePasswordInputPropTypes.Disabled
+  /**
+   * 最大长度
+   */
   maxLength?: VxePasswordInputPropTypes.MaxLength
+  /**
+   * 自动填充
+   */
   autoComplete?: VxePasswordInputPropTypes.AutoComplete
   /**
    * 当值为空时，显示的占位符

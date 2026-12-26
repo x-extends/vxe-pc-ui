@@ -24,6 +24,9 @@ export namespace VxeImagePreviewPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = null | number
+  /**
+   * 图片路径
+   */
   export type Url = string
   /**
    * 链接列表
@@ -53,6 +56,9 @@ export namespace VxeImagePreviewPropTypes {
    * 显示下载按钮
    */
   export type ShowDownloadButton = boolean
+  /**
+   * 工具栏配置项
+   */
   export interface ToolbarConfig {
     layouts?: ('PageNumber' | 'ZoomOut' | 'ZoomIn' | 'PctFull' | 'Pct11' | 'RotateLeft' | 'RotateRight' | 'Print' | 'Download')[]
     zoomOut?:
@@ -139,6 +145,9 @@ export interface VxeImagePreviewProps {
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
    */
   zIndex?: VxeImagePreviewPropTypes.ZIndex
+  /**
+   * 工具栏配置项
+   */
   toolbarConfig?: VxeImagePreviewPropTypes.ToolbarConfig
   /**
    * 显示打印按钮

@@ -32,6 +32,10 @@ export namespace VxePrintPropTypes {
    * 页眉对齐方式
    */
   export type HeaderAlign = VxeComponentAlignType
+  /**
+   * 已废弃，请使用 html
+   * @deprecated
+   */
   export type Content = string
   /**
    * 自定义内容 Html 代码

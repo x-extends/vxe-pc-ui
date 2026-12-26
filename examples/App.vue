@@ -72,7 +72,7 @@ export default Vue.extend({
               children: [
                 { name: 'BreadcrumbTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'BreadcrumbTest' } },
                 { name: 'LinkTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'LinkTest' } },
-                { name: 'TipsTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'TipsTest' } }
+                { name: 'TipTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'TipTest' } }
               ]
             },
             {
@@ -157,6 +157,7 @@ export default Vue.extend({
         { name: 'SplitterTest', routerLink: { name: 'SplitterTest' } },
         { name: 'CascaderTest', routerLink: { name: 'CascaderTest' } },
         { name: 'SegmentedTest', routerLink: { name: 'SegmentedTest' } },
+        { name: 'ProgressTest', routerLink: { name: 'ProgressTest' } },
         { name: 'BacktopTest', routerLink: { name: 'BacktopTest' } },
         { name: 'ContextMenuTest', routerLink: { name: 'ContextMenuTest' } },
         { name: 'TransferTest', routerLink: { name: 'TransferTest' } },
