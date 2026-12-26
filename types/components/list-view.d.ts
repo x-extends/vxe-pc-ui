@@ -45,6 +45,9 @@ export namespace VxeListViewPropTypes {
    * 高度
    */
   export type Height = string | number
+  /**
+   * 搜索表单数据
+   */
   export type FormData = Record<string, any>
   /**
    * 操作按钮列表
@@ -86,6 +89,9 @@ export interface VxeListViewProps<D = any> {
    * 高度
    */
   height?: VxeListViewPropTypes.Height
+  /**
+   * 搜索表单数据
+   */
   formData?: VxeListViewPropTypes.FormData
   /**
    * 表格配置项

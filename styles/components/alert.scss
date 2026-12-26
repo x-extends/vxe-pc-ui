@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use "sass:list";
+@use '../helpers/themeStatus.scss';
 
 // 局部变量
 .vxe-alert {
@@ -21,45 +22,6 @@
   }
 }
 
-$btnThemeList: (
-  (
-    name: "primary",
-    ftColor: var(--vxe-ui-font-primary-color),
-    brColor: var(--vxe-ui-font-primary-lighten-color),
-    bgColor: var(--vxe-ui-font-primary-tinge-color)
-  ),
-  (
-    name: "success",
-    ftColor: var(--vxe-ui-status-success-color),
-    brColor: var(--vxe-ui-status-success-lighten-color),
-    bgColor: var(--vxe-ui-status-success-tinge-color)
-  ),
-  (
-    name: "info",
-    ftColor: var(--vxe-ui-status-info-color),
-    brColor: var(--vxe-ui-status-info-lighten-color),
-    bgColor: var(--vxe-ui-status-info-tinge-color)
-  ),
-  (
-    name: "warning",
-    ftColor: var(--vxe-ui-status-warning-color),
-    brColor: var(--vxe-ui-status-warning-lighten-color),
-    bgColor: var(--vxe-ui-status-warning-tinge-color)
-  ),
-  (
-    name: "danger",
-    ftColor: var(--vxe-ui-status-danger-color),
-    brColor: var(--vxe-ui-status-danger-lighten-color),
-    bgColor: var(--vxe-ui-status-danger-tinge-color)
-  ),
-  (
-    name: "error",
-    ftColor: var(--vxe-ui-status-error-color),
-    brColor: var(--vxe-ui-status-error-lighten-color),
-    bgColor: var(--vxe-ui-status-error-tinge-color)
-  )
-);
-
 .vxe-alert {
   position: relative;
   display: flex;
@@ -69,21 +31,21 @@ $btnThemeList: (
   margin-bottom: var(--vxe-ui-layout-padding-default);
   font-size: var(--vxe-ui-alert-current-font-size);
   border-radius: var(--vxe-ui-base-border-radius);
-  @for $index from 0 to list.length($btnThemeList) {
-    $item: list.nth($btnThemeList, $index + 1);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
     &.theme--#{map.get($item, name)} {
-      color: map.get($item, ftColor);
-      border: 1px solid map.get($item, brColor);
-      background-color: map.get($item, bgColor);
+      color: map.get($item, currColor);
+      border: 1px solid map.get($item, lightenColor);
+      background-color: map.get($item, tingeColor);
       &::after {
-        background-color: map.get($item, ftColor);
+        background-color: map.get($item, currColor);
       }
       .vxe-alert--icon {
-        color: map.get($item, ftColor);
+        color: map.get($item, currColor);
       }
       .vxe-alert--close-btn {
         &:hover {
-          color: map.get($item, brColor);
+          color: map.get($item, lightenColor);
         }
       }
     }

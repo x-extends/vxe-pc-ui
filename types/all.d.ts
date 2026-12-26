@@ -60,6 +60,7 @@ import VxePager from './components/pager'
 import VxePasswordInput from './components/password-input'
 import VxePrintPageBreak from './components/print-page-break'
 import VxePrint from './components/print'
+import VxeProgress from './components/progress'
 import VxePulldown from './components/pulldown'
 import VxeRadio from './components/radio'
 import VxeRadioButton from './components/radio-button'
@@ -338,6 +339,7 @@ interface UIComponents {
   VxePasswordInput: typeof VxePasswordInput
   VxePrintPageBreak: typeof VxePrintPageBreak
   VxePrint: typeof VxePrint
+  VxeProgress: typeof VxeProgress
   VxePulldown: typeof VxePulldown
   VxeRadio: typeof VxeRadio
   VxeRadioButton: typeof VxeRadioButton
@@ -516,6 +518,7 @@ export * from './components/pager'
 export * from './components/password-input'
 export * from './components/print-page-break'
 export * from './components/print'
+export * from './components/progress'
 export * from './components/pulldown'
 export * from './components/radio'
 export * from './components/radio-button'

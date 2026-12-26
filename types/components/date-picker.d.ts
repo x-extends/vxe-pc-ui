@@ -27,18 +27,33 @@ export interface DatePickerPrivateRef {
 export interface VxeDatePickerPrivateRef extends DatePickerPrivateRef {}
 
 export namespace VxeDatePickerPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * v-model 绑定值
    */
   export type ModelValue = string | number | Date | null
+  /**
+   * 附加 className
+   */
   export type ClassName = string
+  /**
+   * 输入框附加 className
+   */
   export type InputClassName = string
   /**
    * 宽度
    */
   export type Width = string | number
+  /**
+   * 是否立即更新绑定值
+   */
   export type Immediate = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
   /**
    * 类型
@@ -72,7 +87,13 @@ export namespace VxeDatePickerPropTypes {
    * 限制选择数量
    */
   export type LimitCount = string | number
+  /**
+   * 自动填充
+   */
   export type AutoComplete = string
+  /**
+   * 原生 form 属性
+   */
   export type Form = string
   /**
    * 限制起始日期
@@ -98,7 +119,13 @@ export namespace VxeDatePickerPropTypes {
    * 设置日期面板的最大可选日期
    */
   export type MaxDate = string | number | Date
+  /**
+   * 每周从星期几开始
+   */
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 只对 type=week 有效，选中日期后指定为一周的哪一天
+   */
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
   /**
    * 自定义显示的日期格式
@@ -128,8 +155,17 @@ export namespace VxeDatePickerPropTypes {
    * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
    */
   export type DisabledMethod = VxeDatePanelPropTypes.DisabledMethod
+  /**
+   * 只对 type=date,week,month,quarter,year 有效，选择完日期后自动关闭
+   */
   export type AutoClose = boolean
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 后缀图标
+   */
   export type SuffixIcon = string
   /**
    * 掩码输入配置项
@@ -174,6 +210,9 @@ export namespace VxeDatePickerPropTypes {
    */
   export type ShowConfirmButton = boolean | null
 
+  /**
+   * 时间配置项
+   */
   export interface TimeConfig extends VxeDatePanelPropTypes.TimeConfig {}
 
   /**
@@ -257,18 +296,33 @@ export namespace VxeDatePickerPropTypes {
 }
 
 export interface VxeDatePickerProps {
+  /**
+   * 尺寸
+   */
   size?: VxeDatePickerPropTypes.Size
   /**
    * v-model 绑定值
    */
   modelValue?: VxeDatePickerPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
   className?: VxeDatePickerPropTypes.ClassName
+  /**
+   * 输入框附加 className
+   */
   inputClassName?: VxeDatePickerPropTypes.InputClassName
   /**
    * 宽度
    */
   width?: VxeDatePickerPropTypes.Width
+  /**
+   * 是否立即更新绑定值
+   */
   immediate?: VxeDatePickerPropTypes.Immediate
+  /**
+   * 原生 name 属性
+   */
   name?: VxeDatePickerPropTypes.Name
   /**
    * 类型
@@ -302,7 +356,13 @@ export interface VxeDatePickerProps {
    * 限制选择数量
    */
   limitCount?: VxeDatePickerPropTypes.LimitCount
+  /**
+   * 自动填充
+   */
   autoComplete?: VxeDatePickerPropTypes.AutoComplete
+  /**
+   * 原生 form 属性
+   */
   form?: VxeDatePickerPropTypes.Form
 
   /**
@@ -330,6 +390,9 @@ export interface VxeDatePickerProps {
    */
   maxDate?: VxeDatePickerPropTypes.MaxDate
 
+  /**
+   * 每周从星期几开始
+   */
   startDay?: VxeDatePickerPropTypes.StartDay
   /**
    * 自定义显示的日期格式
@@ -360,6 +423,9 @@ export interface VxeDatePickerProps {
    */
   disabledMethod?: VxeDatePickerPropTypes.DisabledMethod
 
+  /**
+   * 时间配置项
+   */
   timeConfig?: VxeDatePickerPropTypes.TimeConfig
 
   /**
@@ -384,7 +450,13 @@ export interface VxeDatePickerProps {
    */
   selectDay?: VxeDatePickerPropTypes.SelectDay
 
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxeDatePickerPropTypes.PrefixIcon
+  /**
+   * 后缀图标
+   */
   suffixIcon?: VxeDatePickerPropTypes.SuffixIcon
   /**
    * 已废弃，请使用 popupConfig.placement

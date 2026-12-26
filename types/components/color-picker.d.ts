@@ -83,6 +83,9 @@ export namespace VxeColorPickerPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
   /**
    * 是否允许点击当前颜色按钮，自动将色值复制到剪贴板
@@ -201,6 +204,9 @@ export interface VxeColorPickerProps {
    * 是否禁用
    */
   disabled?: VxeColorPickerPropTypes.Disabled
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeColorPickerPropTypes.Placeholder
   /**
    * 是否允许点击当前颜色按钮，自动将色值复制到剪贴板

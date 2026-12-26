@@ -35,6 +35,9 @@ export namespace VxeEmptyPropTypes {
    * 图标
    */
   export type Icon = string
+  /**
+   * 状态颜色
+   */
   export type Status = VxeComponentStatusType
   /**
    * 内容
@@ -55,6 +58,9 @@ export interface VxeEmptyProps {
    * 图标
    */
   icon?: VxeEmptyPropTypes.Icon
+  /**
+   * 状态颜色
+   */
   status?: VxeEmptyPropTypes.Status
   /**
    * 内容

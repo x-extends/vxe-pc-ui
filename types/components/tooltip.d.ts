@@ -25,11 +25,17 @@ export interface TooltipPrivateRef {
 export interface VxeTooltipPrivateRef extends TooltipPrivateRef {}
 
 export namespace VxeTooltipPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * 是否显示
    */
   export type ModelValue = boolean
+  /**
+   * 触发显示的目标元素
+   */
   export type Selector = string | HTMLElement
   /**
    * 触发方式
@@ -103,6 +109,9 @@ export namespace VxeTooltipPropTypes {
    * 鼠标移出后延时多少才隐藏 tooltip
    */
   export type LeaveDelay = number
+  /**
+   * 鼠标移出时是否隐藏 tooltip 的自定义判断方法
+   */
   export type LeaveMethod = (params: { $event: MouseEvent }) => boolean
   /**
    * 挂载到指定元素下，默认 body
@@ -138,11 +147,17 @@ export namespace VxeTooltipPropTypes {
 }
 
 export interface VxeTooltipProps {
+  /**
+   * 尺寸
+   */
   size?: VxeTooltipPropTypes.Size
   /**
    * 是否显示
    */
   modelValue?: VxeTooltipPropTypes.ModelValue
+  /**
+   * 触发显示的目标元素
+   */
   selector?: VxeTooltipPropTypes.Selector
   /**
    * 触发方式
@@ -221,6 +236,9 @@ export interface VxeTooltipProps {
    * 鼠标移出后延时多少才隐藏 tooltip
    */
   leaveDelay?: VxeTooltipPropTypes.LeaveDelay
+  /**
+   * 鼠标移出时是否隐藏 tooltip 的自定义判断方法
+   */
   leaveMethod?: VxeTooltipPropTypes.LeaveMethod
   /**
    * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）

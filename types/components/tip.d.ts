@@ -36,6 +36,14 @@ export namespace VxeTipPropTypes {
    */
   export type Status = VxeComponentStatusType
   /**
+   * 是否显示图标
+   */
+  export type ShowIcon = boolean
+  /**
+   * 是否显示关闭按钮
+   */
+  export type ShowClose = boolean
+  /**
    * 图标
    */
   export type Icon = string
@@ -63,6 +71,14 @@ export interface VxeTipProps {
    */
   status?: VxeTipPropTypes.Status
   /**
+   * 是否显示图标
+   */
+  showIcon?: VxeTipPropTypes.ShowIcon
+  /**
+   * 是否显示关闭按钮
+   */
+  showClose?: VxeTipPropTypes.ShowClose
+  /**
    * 图标
    */
   icon?: VxeTipPropTypes.Icon
@@ -89,7 +105,7 @@ export interface VxeTipMethods extends TipMethods {}
 export interface TipPrivateMethods {}
 export interface VxeTipPrivateMethods extends TipPrivateMethods {}
 
-export type VxeTipEmits = []
+export type VxeTipEmits = ['close']
 
 export namespace VxeTipDefines {
   export interface TipEventParams extends VxeComponentEventParams {

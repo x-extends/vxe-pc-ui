@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "sass:list";
+@use '../helpers/themeStatus.scss';
 
 // 局部变量
 .vxe-loading {
@@ -21,39 +22,6 @@
   }
 }
 
-$loadingThemeList: (
-  (
-    name: "primary",
-    textColor: var(--vxe-ui-font-primary-color),
-    bgColor: var(--vxe-ui-font-primary-tinge-color)
-  ),
-  (
-    name: "success",
-    textColor: var(--vxe-ui-status-success-color),
-    bgColor: var(--vxe-ui-status-success-tinge-color)
-  ),
-  (
-    name: "info",
-    textColor: var(--vxe-ui-status-info-color),
-    bgColor: var(--vxe-ui-status-info-tinge-color)
-  ),
-  (
-    name: "warning",
-    textColor: var(--vxe-ui-status-warning-color),
-    bgColor: var(--vxe-ui-status-warning-tinge-color)
-  ),
-  (
-    name: "danger",
-    textColor: var(--vxe-ui-status-danger-color),
-    bgColor: var(--vxe-ui-status-danger-tinge-color)
-  ),
-  (
-    name: "error",
-    textColor: var(--vxe-ui-status-error-color),
-    bgColor: var(--vxe-ui-status-error-tinge-color)
-  )
-);
-
 .vxe-loading {
   display: none;
   position: absolute;
@@ -72,15 +40,15 @@ $loadingThemeList: (
       background-color: var(--vxe-ui-font-primary-color);
     }
   }
-  @for $index from 0 to list.length($loadingThemeList) {
-    $item: list.nth($loadingThemeList, $index + 1);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
     &.theme--#{map.get($item, name)} {
-      color: map.get($item, textColor);
-      background-color: map.get($item, bgColor);
+      color: map.get($item, currColor);
+      background-color: map.get($item, tingeColor);
       .vxe-loading--spinner {
         &:before,
         &:after {
-          background-color: map.get($item, bgColor);
+          background-color: map.get($item, tingeColor);
         }
       }
     }

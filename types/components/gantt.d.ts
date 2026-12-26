@@ -38,11 +38,17 @@ export namespace VxeGanttPropTypes {
    * 自定义布局
    */
   export type Layouts = VxeGanttDefines.LayoutKey[] | VxeGanttDefines.LayoutKey[][]
+  /**
+   * 列配置项
+   */
   export type Column<D = any> = VxeGridPropTypes.Column<D>
   /**
    * 列配置
    */
   export type Columns<D = any> = Column<D>[]
+  /**
+   * 依赖线配置项
+   */
   export interface Link<D = any> extends VxeGanttDefines.LinkStyleConfig {
     /**
      * 线渲染类型

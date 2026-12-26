@@ -29,6 +29,9 @@ export namespace VxeStepsPropTypes {
    * 尺寸大小
    */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = string | number | null
   /**
    * 渲染类型
@@ -71,6 +74,9 @@ export interface VxeStepsProps {
    * 尺寸大小
    */
   size?: VxeStepsPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeStepsPropTypes.ModelValue
   /**
    * 配置列表

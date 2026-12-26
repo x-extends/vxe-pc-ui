@@ -73,6 +73,63 @@
       }
     }
   }
+  &.is--vertical {
+    flex-direction: column;
+    .vxe-notice-bar--content {
+      display: flex;
+      flex-direction: column;
+      padding: 0.2em 0;
+      min-height: 0;
+    }
+    .vxe-notice-bar--inner {
+      position: relative;
+      flex-grow: 1;
+      min-height: 0;
+    }
+    .vxe-notice-bar--wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: block;
+      white-space: normal;
+      &:hover {
+        animation-play-state: paused;
+      }
+    }
+    &.dir--top {
+      .vxe-notice-bar--wrapper {
+        animation-name: scrollUpText;
+      }
+    }
+    &.dir--bottom {
+      .vxe-notice-bar--wrapper {
+        animation-name: scrollDownText;
+      }
+    }
+  }
+}
+
+@keyframes scrollUpText {
+  0% {
+    top: 100%;
+    transform: translateY(0);
+  }
+  100% {
+    top: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes scrollDownText {
+  0% {
+    top: 0;
+    transform: translateY(-100%);
+  }
+  100% {
+    top: 100%;
+    transform: translateY(0);
+  }
 }
 
 @keyframes scrollRightText {

@@ -45,6 +45,9 @@ export namespace VxeCollapsePropTypes {
    * 显示边框
    */
   export type Border = boolean
+  /**
+   * 展开配置项
+   */
   export interface ExpandConfig {
     accordion?: boolean
     /**
@@ -78,6 +81,9 @@ export type VxeCollapseProps = {
    * 显示边框
    */
   border?: VxeCollapsePropTypes.Border
+  /**
+   * 展开配置项
+   */
   expandConfig?: VxeCollapsePropTypes.ExpandConfig
 }
 

@@ -24,6 +24,9 @@ export interface SplitterPrivateRef {
 export interface VxeSplitterPrivateRef extends SplitterPrivateRef {}
 
 export namespace VxeSplitterPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * 高度
@@ -135,6 +138,9 @@ export namespace VxeSplitterPropTypes {
 }
 
 export interface VxeSplitterProps {
+  /**
+   * 尺寸
+   */
   size?: VxeSplitterPropTypes.Size
   /**
    * 高度

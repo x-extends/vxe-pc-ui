@@ -31,11 +31,17 @@ export namespace VxeLoadingPropTypes {
    * 图标
    */
   export type Icon = string
+  /**
+   * 是否显示图标
+   */
   export type ShowIcon = boolean
   /**
    * 内容
    */
   export type Text = string
+  /**
+   * 是否显示内容
+   */
   export type ShowText = boolean
   /**
    * 状态颜色
@@ -56,11 +62,17 @@ export interface VxeLoadingProps {
    * 图标
    */
   icon?: VxeLoadingPropTypes.Icon
+  /**
+   * 是否显示图标
+   */
   showIcon?: VxeLoadingPropTypes.ShowIcon
   /**
    * 内容
    */
   text?: VxeLoadingPropTypes.Text
+  /**
+   * 是否显示内容
+   */
   showText?: VxeLoadingPropTypes.ShowText
   /**
    * 状态颜色

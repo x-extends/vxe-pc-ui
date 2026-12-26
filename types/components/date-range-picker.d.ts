@@ -27,6 +27,9 @@ export interface DateRangePickerPrivateRef {
 export interface VxeDateRangePickerPrivateRef extends DateRangePickerPrivateRef {}
 
 export namespace VxeDateRangePickerPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * v-model 绑定值
@@ -40,13 +43,25 @@ export namespace VxeDateRangePickerPropTypes {
    * 双向绑定结束值
    */
   export type EndValue = string | number | Date | null
+  /**
+   * 附加 className
+   */
   export type ClassName = string
+  /**
+   * 输入框附加 className
+   */
   export type InputClassName = string
   /**
    * 宽度
    */
   export type Width = string | number
+  /**
+   * 是否立即更新绑定值
+   */
   export type Immediate = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
   /**
    * 类型
@@ -76,7 +91,13 @@ export namespace VxeDateRangePickerPropTypes {
    * 当值为空时，显示的占位符
    */
   export type Placeholder = string
+  /**
+   * 自动填充
+   */
   export type AutoComplete = string
+  /**
+   * 原生 form 属性
+   */
   export type Form = string
 
   // export type StartDate = string | number | Date
@@ -89,10 +110,22 @@ export namespace VxeDateRangePickerPropTypes {
    * 设置日期面板的默认时间
    */
   export type DefaultTime = string | number | Date | (string | number | Date)[]
+  /**
+   * 设置日期面板的最小可选日期
+   */
   export type MinDate = string | number | Date
+  /**
+   * 设置日期面板的最大可选日期
+   */
   export type MaxDate = string | number | Date
 
+  /**
+   * 每周从星期几开始
+   */
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 只对 type=week 有效，选中日期后指定为一周的哪一天
+   */
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
   /**
    * 自定义显示的日期格式
@@ -110,6 +143,9 @@ export namespace VxeDateRangePickerPropTypes {
    * 绑定值类型，支持字符串和数组，默认自动识别
    */
   export type ValueType = 'auto' | 'string' | 'array' | '' | null
+  /**
+   * 是否允许输入
+   */
   export type Editable = boolean
   /**
    * 节假日渲染，该方法用于返回对应日期显示的节日
@@ -119,12 +155,21 @@ export namespace VxeDateRangePickerPropTypes {
    * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
    */
   export type DisabledMethod = VxeDatePanelPropTypes.DisabledMethod
+  /**
+   * 分隔符
+   */
   export type Separator = string | number
   /**
    * 是否在选择完成后自动关闭日期面板
    */
   export type AutoClose = boolean
+  /**
+   * 前缀图标
+   */
   export type PrefixIcon = string
+  /**
+   * 后缀图标
+   */
   export type SuffixIcon = string
   /**
    * 已废弃，请使用 PopupConfig.placement
@@ -144,6 +189,9 @@ export namespace VxeDateRangePickerPropTypes {
    */
   export type ShowConfirmButton = boolean | null
 
+  /**
+   * 时间配置项
+   */
   export interface TimeConfig extends VxeDatePanelPropTypes.TimeConfig {}
 
   /**
@@ -227,6 +275,9 @@ export namespace VxeDateRangePickerPropTypes {
 }
 
 export interface VxeDateRangePickerProps {
+  /**
+   * 尺寸
+   */
   size?: VxeDateRangePickerPropTypes.Size
   /**
    * v-model 绑定值
@@ -240,13 +291,25 @@ export interface VxeDateRangePickerProps {
    * 双向绑定结束值
    */
   endValue?: VxeDateRangePickerPropTypes.EndValue
+  /**
+   * 附加 className
+   */
   className?: VxeDateRangePickerPropTypes.ClassName
+  /**
+   * 输入框附加 className
+   */
   inputClassName?: VxeDateRangePickerPropTypes.InputClassName
   /**
    * 宽度
    */
   width?: VxeDateRangePickerPropTypes.Width
+  /**
+   * 是否立即更新绑定值
+   */
   immediate?: VxeDateRangePickerPropTypes.Immediate
+  /**
+   * 原生 name 属性
+   */
   name?: VxeDateRangePickerPropTypes.Name
   /**
    * 类型
@@ -276,7 +339,13 @@ export interface VxeDateRangePickerProps {
    * 当值为空时，显示的占位符
    */
   placeholder?: VxeDateRangePickerPropTypes.Placeholder
+  /**
+   * 自动填充
+   */
   autoComplete?: VxeDateRangePickerPropTypes.AutoComplete
+  /**
+   * 原生 form 属性
+   */
   form?: VxeDateRangePickerPropTypes.Form
 
   // startDate?: VxeDateRangePickerPropTypes.StartDate
@@ -289,9 +358,18 @@ export interface VxeDateRangePickerProps {
    * 设置日期面板的默认时间
    */
   defaultTime?: VxeDateRangePickerPropTypes.DefaultTime
+  /**
+   * 设置日期面板的最小可选日期
+   */
   minDate?: VxeDateRangePickerPropTypes.MinDate
+  /**
+   * 设置日期面板的最大可选日期
+   */
   maxDate?: VxeDateRangePickerPropTypes.MaxDate
 
+  /**
+   * 每周从星期几开始
+   */
   startDay?: VxeDateRangePickerPropTypes.StartDay
   /**
    * 自定义显示的日期格式
@@ -309,6 +387,9 @@ export interface VxeDateRangePickerProps {
    * 只对 time,datetime 有效，自定义显示时间的格式
    */
   timeFormat?: VxeDateRangePickerPropTypes.TimeFormat
+  /**
+   * 是否允许输入
+   */
   editable?: VxeDateRangePickerPropTypes.Editable
   /**
    * 节假日渲染，该方法用于返回对应日期显示的节日
@@ -319,8 +400,14 @@ export interface VxeDateRangePickerProps {
    */
   disabledMethod?: VxeDateRangePickerPropTypes.DisabledMethod
 
+  /**
+   * 分隔符
+   */
   separator?: VxeDateRangePickerPropTypes.Separator
 
+  /**
+   * 时间配置项
+   */
   timeConfig?: VxeDateRangePickerPropTypes.TimeConfig
 
   /**
@@ -341,7 +428,13 @@ export interface VxeDateRangePickerProps {
    */
   selectDay?: VxeDateRangePickerPropTypes.SelectDay
 
+  /**
+   * 前缀图标
+   */
   prefixIcon?: VxeDateRangePickerPropTypes.PrefixIcon
+  /**
+   * 后缀图标
+   */
   suffixIcon?: VxeDateRangePickerPropTypes.SuffixIcon
   /**
    * 已废弃，请使用 popupConfig.placement

@@ -44,7 +44,13 @@ export namespace VxeTableSelectPropTypes {
    * 当值为空时，显示的占位符
    */
   export type Placeholder = string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 是否禁用
@@ -116,7 +122,13 @@ export namespace VxeTableSelectPropTypes {
     filterMethod?: (params: { $tableSelect: VxeTableSelectConstructor; row: D; filterValue: string; value: ModelValue | undefined }) => boolean
   }
 
+  /**
+   * 是否启用远程搜索
+   */
   export type Remote = boolean
+  /**
+   * 远程配置项
+   */
   export interface RemoteConfig {
     /**
      * 是否启用
@@ -199,7 +211,13 @@ export interface VxeTableSelectProps<D = any> {
    * 当值为空时，显示的占位符
    */
   placeholder?: VxeTableSelectPropTypes.Placeholder
+  /**
+   * 是否只读
+   */
   readonly?: VxeTableSelectPropTypes.Readonly
+  /**
+   * 是否加载中
+   */
   loading?: VxeTableSelectPropTypes.Loading
   /**
    * 是否禁用
@@ -245,7 +263,13 @@ export interface VxeTableSelectProps<D = any> {
    * 搜索配置项
    */
   filterConfig?: VxeTableSelectPropTypes.FilterConfig<D>
+  /**
+   * 是否启用远程搜索
+   */
   remote?: VxeTableSelectPropTypes.Remote
+  /**
+   * 远程配置项
+   */
   remoteConfig?: VxeTableSelectPropTypes.RemoteConfig
   /**
    * 不建议使用，请使用 popup-config.transfer

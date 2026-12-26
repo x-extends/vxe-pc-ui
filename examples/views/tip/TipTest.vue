@@ -27,5 +27,14 @@
     <vxe-tip title="标题sss" status="primary" icon="vxe-icon-info-circle">
       sadasdsadasdasddaddad
     </vxe-tip>
+    <vxe-tip v-if="isShowTip" title="标题sss" status="success" show-icon show-close @close="isShowTip = false">
+      点击右侧关闭按钮触发 close 事件
+    </vxe-tip>
   </div>
 </template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const isShowTip = ref(true)
+</script>

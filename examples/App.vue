@@ -66,7 +66,7 @@ const navList = ref<VxeMenuPropTypes.Options>([
         children: [
           { name: 'BreadcrumbTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'BreadcrumbTest' } },
           { name: 'LinkTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'LinkTest' } },
-          { name: 'TipsTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'TipsTest' } }
+          { name: 'TipTest', icon: 'vxe-icon-user-fill', routerLink: { name: 'TipTest' } }
         ]
       },
       {
@@ -151,6 +151,7 @@ const navList = ref<VxeMenuPropTypes.Options>([
   { name: 'SplitterTest', routerLink: { name: 'SplitterTest' } },
   { name: 'CascaderTest', routerLink: { name: 'CascaderTest' } },
   { name: 'SegmentedTest', routerLink: { name: 'SegmentedTest' } },
+  { name: 'ProgressTest', routerLink: { name: 'ProgressTest' } },
   { name: 'BacktopTest', routerLink: { name: 'BacktopTest' } },
   { name: 'ContextMenuTest', routerLink: { name: 'ContextMenuTest' } },
   { name: 'TransferTest', routerLink: { name: 'TransferTest' } },

@@ -62,6 +62,7 @@ import VxePager from './pager'
 import VxePasswordInput from './password-input'
 import VxePrintPageBreak from './print-page-break'
 import VxePrint from './print'
+import VxeProgress from './progress'
 import VxePulldown from './pulldown'
 import VxeRadio from './radio'
 import VxeRadioButton from './radio-button'
@@ -166,6 +167,7 @@ const components = [
   VxePasswordInput,
   VxePrintPageBreak,
   VxePrint,
+  VxeProgress,
   VxePulldown,
   VxeRadio,
   VxeRadioButton,
@@ -318,6 +320,7 @@ export * from './pager'
 export * from './password-input'
 export * from './print-page-break'
 export * from './print'
+export * from './progress'
 export * from './pulldown'
 export * from './radio'
 export * from './radio-button'

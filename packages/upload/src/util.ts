@@ -45,17 +45,19 @@ export const readLocalFile: VxeUploadDefines.ReadFileFunction = (options) => {
       const files = Array.from(eventTarget.files || [])
       const file = files[0]
       let errType = ''
+      let hasErrType = false
       // 校验类型
       if (!isAllType) {
         for (let fIndex = 0; fIndex < files.length; fIndex++) {
           const { type } = parseFile(files[fIndex])
           if (!XEUtils.includes(types, type)) {
-            errType = type
+            hasErrType = true
+            errType = type || files[fIndex].name
             break
           }
         }
       }
-      if (!errType) {
+      if (!hasErrType) {
         resolve({ status: true, files, file })
       } else {
         if (opts.message !== false) {

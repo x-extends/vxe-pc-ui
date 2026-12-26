@@ -24,18 +24,33 @@ export interface NumberInputPrivateRef {
 export interface VxeNumberInputPrivateRef extends NumberInputPrivateRef {}
 
 export namespace VxeNumberInputPropTypes {
+  /**
+   * 尺寸大小
+   */
   export type Size = VxeComponentSizeType
   /**
    * v-model 绑定值
    */
   export type ModelValue = string | number | null
+  /**
+   * 附加 className
+   */
   export type ClassName = string
+  /**
+   * 输入框附加 className
+   */
   export type InputClassName = string
   /**
    * 宽度
    */
   export type Width = string | number
+  /**
+   * 是否立即更新绑定值
+   */
   export type Immediate = boolean
+  /**
+   * 原生 name 属性
+   */
   export type Name = string
   /**
    * 类型
@@ -65,12 +80,21 @@ export namespace VxeNumberInputPropTypes {
    * 对齐方式
    */
   export type FloatAlign = VxeComponentAlignType
+  /**
+   * 最大长度
+   */
   export type MaxLength = string | number | null
+  /**
+   * 自动填充
+   */
   export type AutoComplete = string
   /**
    * 对齐方式
    */
   export type Align = VxeComponentAlignType
+  /**
+   * 原生 form 属性
+   */
   export type Form = string
   /**
    * 最小值
@@ -232,13 +256,25 @@ export interface VxeNumberInputProps {
    * v-model 绑定值
    */
   modelValue?: VxeNumberInputPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
   className?: VxeNumberInputPropTypes.ClassName
+  /**
+   * 输入框附加 className
+   */
   inputClassName?: VxeNumberInputPropTypes.InputClassName
   /**
    * 宽度
    */
   width?: VxeNumberInputPropTypes.Width
+  /**
+   * 是否立即更新绑定值
+   */
   immediate?: VxeNumberInputPropTypes.Immediate
+  /**
+   * 原生 name 属性
+   */
   name?: VxeNumberInputPropTypes.Name
   /**
    * 类型
@@ -268,12 +304,21 @@ export interface VxeNumberInputProps {
    * 对齐方式
    */
   floatAlign?: VxeNumberInputPropTypes.FloatAlign
+  /**
+   * 最大长度
+   */
   maxLength?: VxeNumberInputPropTypes.MaxLength
+  /**
+   * 自动填充
+   */
   autoComplete?: VxeNumberInputPropTypes.AutoComplete
   /**
    * 对齐方式
    */
   align?: VxeNumberInputPropTypes.Align
+  /**
+   * 原生 form 属性
+   */
   form?: VxeNumberInputPropTypes.Form
 
   /**

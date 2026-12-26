@@ -23,10 +23,16 @@ export interface MentionPrivateRef {
 export interface VxeMentionPrivateRef extends MentionPrivateRef {}
 
 export namespace VxeMentionPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
 export type VxeMentionProps = {
+  /**
+   * 尺寸
+   */
   size?: VxeMentionPropTypes.Size
 }
 

@@ -35,6 +35,9 @@ export namespace VxeCollapsePanePropTypes {
    * 图标
    */
   export type Icon = string
+  /**
+   * 是否未展开时预加载内容
+   */
   export type Preload = boolean
   /**
    * 权限码
@@ -55,6 +58,9 @@ export interface VxeCollapsePaneProps {
    * 图标
    */
   icon?: VxeCollapsePanePropTypes.Icon
+  /**
+   * 是否未展开时预加载内容
+   */
   preload?: VxeCollapsePanePropTypes.Preload
   /**
    * 权限码

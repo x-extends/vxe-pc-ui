@@ -346,6 +346,17 @@
         </template>
       </vxe-tab-pane>
     </vxe-tabs>
+
+    <div style="margin: 10px 0;">
+      <vxe-tabs v-model="val6" padding>
+        <vxe-tab-pane title="标题1" name="1">内容1</vxe-tab-pane>
+        <vxe-tab-pane title="标题2（禁用）" name="2" disabled>内容2</vxe-tab-pane>
+        <vxe-tab-pane title="标题3" name="3">内容3</vxe-tab-pane>
+      </vxe-tabs>
+    </div>
+    <div style="margin: 10px 0;">
+      <vxe-tabs v-model="val7" :options="tabOptions" padding></vxe-tabs>
+    </div>
   </div>
 </template>
 
@@ -353,6 +364,14 @@
 import { ref } from 'vue'
 
 const selectTab = ref('1')
+
+const val6 = ref('1')
+const val7 = ref('1')
+const tabOptions = [
+  { name: '1', title: '标题1' },
+  { name: '2', title: '标题2（禁用）', disabled: true },
+  { name: '3', title: '标题3' }
+]
 
 const val4 = ref('3')
 const tabToadEvent = (p: any) => {

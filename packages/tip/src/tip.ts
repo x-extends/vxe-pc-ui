@@ -6,7 +6,7 @@ import { getSlotVNs } from '../../ui/src/vn'
 
 import type { VxeTipPropTypes, TipReactData, VxeTipEmits, TipMethods, TipPrivateMethods, TipPrivateRef, VxeTipPrivateComputed, VxeTipConstructor, VxeTipPrivateMethods, ValueOf } from '../../../types'
 
-const { getConfig, useFns, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, useFns, createEvent, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeTip',
@@ -17,6 +17,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     content: [String, Number] as PropType<VxeTipPropTypes.Content>,
     status: String as PropType<VxeTipPropTypes.Status>,
+    showIcon: {
+      type: Boolean as PropType<VxeTipPropTypes.ShowIcon>,
+      default: () => getConfig().tip.showIcon
+    },
+    showClose: {
+      type: Boolean as PropType<VxeTipPropTypes.ShowClose>,
+      default: () => getConfig().tip.showClose
+    },
     icon: {
       type: String as PropType<VxeTipPropTypes.Icon>,
       default: () => getConfig().tip.icon
@@ -30,7 +38,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       default: () => getConfig().tip.size || getConfig().size
     }
   },
-  emits: [] as VxeTipEmits,
+  emits: ['close'] as VxeTipEmits,
   setup(props, context) {
     const { slots, emit } = context
 
@@ -72,8 +80,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     Object.assign($xeTip, tipMethods, tipPrivateMethods)
 
+    const closeEvent = (evnt: MouseEvent) => {
+      tipMethods.dispatchEvent('close', {}, evnt)
+    }
+
     const renderVN = () => {
-      const { status, content, icon, title } = props
+      const { status, content, icon, title, showIcon, showClose } = props
       const defaultSlot = slots.default
       const titleSlot = slots.title
       const iconSlot = slots.icon
@@ -97,7 +109,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           ]
         },
         [
-          iconSlot || icon
+          showIcon && (iconSlot || status || icon)
             ? h(
               'div',
               {
@@ -107,7 +119,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 ? getSlotVNs(iconSlot({}))
                 : [
                     h('i', {
-                      class: icon
+                      class: icon || getIcon()[`ALERT_${status?.toUpperCase()}` as 'ALERT_INFO'] || getIcon().ALERT_INFO
                     })
                   ]
             )
@@ -135,7 +147,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 defaultSlot ? getSlotVNs(defaultSlot({})) : XEUtils.toValueString(content)
               )
             ]
-          )
+          ),
+          showClose
+            ? h(
+              'div',
+              {
+                class: 'vxe-tip--close-btn',
+                onClick: closeEvent
+              },
+              [
+                h('i', {
+                  class: getIcon().ALERT_CLOSE
+                })
+              ]
+            )
+            : renderEmptyElement($xeTip)
         ]
       )
     }

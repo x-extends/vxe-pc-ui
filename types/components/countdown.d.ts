@@ -36,11 +36,17 @@ export namespace VxeCountdownPropTypes {
    * 尺寸大小
    */
   export type Size = VxeComponentSizeType
+  /**
+   * 前缀配置项
+   */
   export interface PrefixConfig {
     content?: string | number
     icon?: string
     status?: VxeComponentStatusType
   }
+  /**
+   * 后缀配置项
+   */
   export interface SuffixConfig extends PrefixConfig {}
 }
 
@@ -57,7 +63,13 @@ export interface VxeCountdownProps {
    * 尺寸大小
    */
   size?: VxeCountdownPropTypes.Size
+  /**
+   * 前缀配置项
+   */
   prefixConfig?: VxeCountdownPropTypes.PrefixConfig
+  /**
+   * 后缀配置项
+   */
   suffixConfig?: VxeCountdownPropTypes.SuffixConfig
 }
 
@@ -89,18 +101,32 @@ export namespace VxeCountdownDefines {
   export interface CountdownEventParams extends VxeComponentEventParams {
     $countdown: VxeCountdownConstructor
   }
+  export interface StartEventParams extends CountdownEventParams {}
+  export interface EndEventParams extends CountdownEventParams {}
 }
 
 export type VxeCountdownEventProps = {
   'onUpdate:modelValue'?: VxeCountdownEvents.UpdateModelValue
+  onStart?: VxeCountdownEvents.Start
+  onEnd?: VxeCountdownEvents.End
 }
 
 export interface VxeCountdownListeners {
   'update:modelValue'?: VxeCountdownEvents.UpdateModelValue
+  /**
+   * 在倒计时开始时触发该事件
+   */
+  start?: VxeCountdownEvents.Start
+  /**
+   * 在倒计时结束时触发该事件
+   */
+  end?: VxeCountdownEvents.End
 }
 
 export namespace VxeCountdownEvents {
   export type UpdateModelValue = (modelValue: VxeCountdownPropTypes.ModelValue) => void
+  export type Start = (params: VxeCountdownDefines.StartEventParams) => void
+  export type End = (params: VxeCountdownDefines.EndEventParams) => void
 }
 
 export namespace VxeCountdownSlotTypes {

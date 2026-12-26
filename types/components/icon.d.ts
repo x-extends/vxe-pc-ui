@@ -277,6 +277,9 @@ export namespace VxeIconPropTypes {
     | 'success-circle-fill'
     | 'radio-checked-fill'
     | 'radio-unchecked'
+  /**
+   * 附加 className
+   */
   export type ClassName = string
   /**
    * 旋转动画
@@ -297,6 +300,9 @@ export type VxeIconProps = {
    * 图标名称
    */
   name?: VxeIconPropTypes.Name | undefined | null
+  /**
+   * 附加 className
+   */
   className?: VxeIconPropTypes.Name
   /**
    * 旋转动画

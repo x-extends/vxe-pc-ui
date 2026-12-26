@@ -1,4 +1,4 @@
-import { ref, h, reactive, PropType, computed, onMounted, watch, onBeforeUnmount, inject } from 'vue'
+import { ref, h, reactive, PropType, computed, onMounted, watch, onBeforeUnmount, inject, nextTick } from 'vue'
 import { defineVxeComponent } from '../../ui/src/comp'
 import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
@@ -42,6 +42,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const refElem = ref<HTMLDivElement>()
     const refContentElem = ref<HTMLDivElement>()
+    const refWrapperElem = ref<HTMLDivElement>()
 
     const reactData = reactive<NoticeBarReactData>({
       animationStatus: false,
@@ -84,16 +85,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const noticeBarPrivateMethods: NoticeBarPrivateMethods = {}
 
     const updateAnimationStyle = () => {
-      const { speed } = props
+      const { speed, vertical } = props
       const contEl = refContentElem.value
-      if (contEl) {
+      const wrapperEl = refWrapperElem.value
+      if (contEl && wrapperEl) {
         let sRate = 46
         if (speed === 'fast') {
           sRate = 118
         } else if (speed === 'slow') {
           sRate = 18
         }
-        reactData.animationDuration = Math.ceil(contEl.scrollWidth / sRate)
+        const scrollSize = vertical
+          ? contEl.clientHeight + wrapperEl.scrollHeight
+          : contEl.scrollWidth
+        reactData.animationDuration = Math.ceil(scrollSize / sRate)
       }
     }
 
@@ -111,6 +116,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const renderVN = () => {
       const { vertical, duration, direction, loop } = props
+      const dir = vertical
+        ? (direction === 'bottom' ? 'bottom' : 'top')
+        : (direction === 'right' ? 'right' : 'left')
       const { animationDuration, animationStatus } = reactData
       const vSize = computeSize.value
       const noticeText = computeNoticeText.value
@@ -125,7 +133,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           class: [
             'vxe-notice-bar',
             `is--${vertical ? 'vertical' : 'horizontal'}`,
-            `dir--${direction || 'left'}`,
+            `dir--${dir}`,
             {
               [`size--${vSize}`]: vSize,
               'is--loop': loop
@@ -158,6 +166,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                   h(
                     'div',
                     {
+                      ref: refWrapperElem,
                       class: ['vxe-notice-bar--wrapper', `is--${animationStatus ? 'progress' : 'end'}`],
                       style: {
                         animationDuration: duration ? toCssUnit(duration, 's') : `${animationDuration}s`
@@ -186,6 +195,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     watch(computeTabsResizeFlag, () => {
       updateAnimationStyle()
+    })
+
+    watch([() => props.vertical, () => props.speed, computeNoticeText], () => {
+      nextTick(updateAnimationStyle)
     })
 
     onMounted(() => {

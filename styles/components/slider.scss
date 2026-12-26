@@ -1,70 +1,26 @@
 @use "sass:map";
 @use "sass:list";
 @use '../helpers/baseMixin.scss';
-
-$sliderThemeList: (
-  (
-    name: "primary",
-    textColor: var(--vxe-ui-font-primary-color),
-    hoverColor: var(--vxe-ui-font-primary-lighten-color),
-    activeColor: var(--vxe-ui-font-primary-darken-color),
-    disabledColor: var(--vxe-ui-font-primary-disabled-color)
-  ),
-  (
-    name: "success",
-    textColor: var(--vxe-ui-status-success-color),
-    hoverColor: var(--vxe-ui-status-success-lighten-color),
-    activeColor: var(--vxe-ui-status-success-darken-color),
-    disabledColor: var(--vxe-ui-status-success-disabled-color)
-  ),
-  (
-    name: "info",
-    textColor: var(--vxe-ui-status-info-color),
-    hoverColor: var(--vxe-ui-status-info-lighten-color),
-    activeColor: var(--vxe-ui-status-info-darken-color),
-    disabledColor: var(--vxe-ui-status-info-disabled-color)
-  ),
-  (
-    name: "warning",
-    textColor: var(--vxe-ui-status-warning-color),
-    hoverColor: var(--vxe-ui-status-warning-lighten-color),
-    activeColor: var(--vxe-ui-status-warning-darken-color),
-    disabledColor: var(--vxe-ui-status-warning-disabled-color)
-  ),
-  (
-    name: "danger",
-    textColor: var(--vxe-ui-status-danger-color),
-    hoverColor: var(--vxe-ui-status-danger-lighten-color),
-    activeColor: var(--vxe-ui-status-danger-darken-color),
-    disabledColor: var(--vxe-ui-status-danger-disabled-color)
-  ),
-  (
-    name: "error",
-    textColor: var(--vxe-ui-status-error-color),
-    hoverColor: var(--vxe-ui-status-error-lighten-color),
-    activeColor: var(--vxe-ui-status-error-darken-color),
-    disabledColor: var(--vxe-ui-status-error-disabled-color)
-  )
-);
+@use '../helpers/themeStatus.scss';
 
 .vxe-slider {
   position: relative;
   display: block;
   padding: 0.8em;
-  @for $index from 0 to list.length($sliderThemeList) {
-    $item: list.nth($sliderThemeList, $index + 1);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
     &.theme--#{map.get($item, name)} {
       .vxe-slider--bar-track {
-        background-color: map.get($item, textColor);
+        background-color: map.get($item, currColor);
         &:hover {
-          background-color: map.get($item, hoverColor);
+          background-color: map.get($item, lightenColor);
         }
         &:hover {
-          background-color: map.get($item, activeColor);
+          background-color: map.get($item, darkenColor);
         }
       }
       .vxe-slider--bar-btn {
-        border-color: map.get($item, textColor);
+        border-color: map.get($item, currColor);
       }
       &.is--disabled {
         .vxe-slider--bar-track {

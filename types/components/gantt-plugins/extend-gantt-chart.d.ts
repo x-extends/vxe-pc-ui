@@ -35,10 +35,9 @@ export interface VxeGanttExtendChartMethods<D = any> {
 export interface VxeGanttExtendChartPrivateMethods<D = any> {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
-  handleTaskBarModnEvent(
+  handleTkBrMousedownEvent(
     evnt: MouseEvent,
     params: {
       $gantt: VxeGanttConstructor<D> & VxeGanttPrivateMethods<D>
@@ -48,7 +47,6 @@ export interface VxeGanttExtendChartPrivateMethods<D = any> {
   ): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   renderGanttTkBarCont(
@@ -70,73 +68,61 @@ export interface VxeGanttExtendChartPrivateMethods<D = any> {
   ): VNode[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBarResizeStartMousedownEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBarResizeEndMousedownEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCreateLinkStartMousedownEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCreateLinkEndMousedownEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCreateLinkPointMouseoverEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCreateLinkPointMouseoutEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
-  renderGanttTaskChartBefores(): VNode[]
+  renderGtTaskChartBefores(): VNode[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   renderGanttTaskChartAfters(): VNode[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpTaskLinkData(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpTaskLinkStyle($xeGanttView: VxeGanttViewConstructor & VxeGanttViewPrivateMethods): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTableLinks(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskLoadLinks(links: VxeGanttPropTypes.Links): Promise<void>

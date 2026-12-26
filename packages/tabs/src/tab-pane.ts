@@ -17,7 +17,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     titleWidth: [String, Number] as PropType<VxeTabPanePropTypes.TitleWidth>,
     titleAlign: [String, Number] as PropType<VxeTabPanePropTypes.TitleAlign>,
     preload: Boolean as PropType<VxeTabPanePropTypes.Preload>,
-    permissionCode: [String, Number] as PropType<VxeTabPanePropTypes.PermissionCode>
+    permissionCode: [String, Number] as PropType<VxeTabPanePropTypes.PermissionCode>,
+    disabled: Boolean as PropType<VxeTabPanePropTypes.Disabled>
   },
   emits: [] as VxeTabPaneEmits,
   setup(props, context) {
@@ -40,6 +41,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       titleAlign: props.titleAlign,
       preload: props.preload,
       permissionCode: props.permissionCode,
+      disabled: props.disabled,
       slots: slots
     })
 
@@ -96,6 +98,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       () => props.permissionCode,
       (val) => {
         tabConfig.permissionCode = val
+      }
+    )
+
+    watch(
+      () => props.disabled,
+      (val) => {
+        tabConfig.disabled = val
       }
     )
 

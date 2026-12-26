@@ -33,10 +33,25 @@ export interface VxeSplitPanePrivateRef extends SplitItemPrivateRef {}
  * @deprecated
  */
 export namespace VxeSplitPanePropTypes {
+  /**
+   * 面板唯一 Name
+   */
   export type Name = string | number
+  /**
+   * 面板的宽度
+   */
   export type Width = string | number
+  /**
+   * 面板的高度
+   */
   export type Height = string | number
+  /**
+   * 面板的最小宽度
+   */
   export type MinWidth = string | number
+  /**
+   * 面板的最小高度
+   */
   export type MinHeight = string | number
 
   /**
@@ -49,10 +64,25 @@ export namespace VxeSplitPanePropTypes {
  * @deprecated
  */
 export interface VxeSplitPaneProps {
+  /**
+   * 面板唯一 Name
+   */
   name?: VxeSplitPanePropTypes.Name
+  /**
+   * 面板的宽度
+   */
   width?: VxeSplitPanePropTypes.Width
+  /**
+   * 面板的高度
+   */
   height?: VxeSplitPanePropTypes.Height
+  /**
+   * 面板的最小宽度
+   */
   minWidth?: VxeSplitPanePropTypes.MinWidth
+  /**
+   * 面板的最小高度
+   */
   minHeight?: VxeSplitPanePropTypes.MinHeight
   slots?: {
     default?: string | ((params: VxeSplitPaneSlotTypes.DefaultSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])

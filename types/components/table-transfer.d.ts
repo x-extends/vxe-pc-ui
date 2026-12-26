@@ -24,21 +24,51 @@ export interface TableTransferPrivateRef {
 export interface VxeTableTransferPrivateRef extends TableTransferPrivateRef {}
 
 export namespace VxeTableTransferPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * v-model 绑定值
+   */
   export type ModelValue = any[]
+  /**
+   * 选项列表配置项
+   */
   export interface Option {
+    /**
+     * v-model 绑定值
+     */
     value?: string | number
+    /**
+     * 显示内容
+     */
     label?: string | number
+    /**
+     * 子选项
+     */
     children?: Option[]
 
     [key: string]: any
   }
+  /**
+   * 下拉选项列表
+   */
   export type Options<D = Option> = D[]
 }
 
 export interface VxeTableTransferProps {
+  /**
+   * 尺寸
+   */
   size?: VxeTableTransferPropTypes.Size
+  /**
+   * v-model 绑定值
+   */
   modelValue?: VxeTableTransferPropTypes.ModelValue
+  /**
+   * 下拉选项列表
+   */
   options?: VxeTableTransferPropTypes.Options
 }
 

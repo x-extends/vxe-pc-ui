@@ -40,7 +40,13 @@ export namespace VxeCascaderPropTypes {
    * 当值为空时，显示的占位符
    */
   export type Placeholder = string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 是否禁用
@@ -54,6 +60,9 @@ export namespace VxeCascaderPropTypes {
    * 点击清除按钮是否自动关闭下拉面板
    */
   export type ClearClosable = boolean
+  /**
+   * 是否显示关闭按钮
+   */
   export type ShowCloseButton = boolean
   /**
    * 是否显示已选数量按钮
@@ -117,12 +126,21 @@ export namespace VxeCascaderPropTypes {
    */
   export type Separator = string
 
+  /**
+   * 选项列表配置项
+   */
   export interface Option {
     /**
      * v-model 绑定值
      */
     value?: string | number
+    /**
+     * 显示内容
+     */
     label?: string | number
+    /**
+     * 子选项
+     */
     children?: Option[]
 
     [key: string]: any
@@ -143,17 +161,26 @@ export namespace VxeCascaderPropTypes {
      * v-model 绑定值
      */
     value?: string
+    /**
+     * 自定义显示内容字段名
+     */
     label?: string
     /**
      * 是否禁用
      */
     disabled?: string
   }
+  /**
+   * 是否启用远程搜索
+   */
   export type Remote = boolean
   /**
    * 是否显示单选框
    */
   export type ShowRadio = boolean
+  /**
+   * 单选框配置项
+   */
   export interface RadioConfig<D = any> {
     strict?: boolean
     visibleMode?: 'all' | 'first' | 'last' | '' | null
@@ -166,6 +193,9 @@ export namespace VxeCascaderPropTypes {
    * 是否显示复选框
    */
   export type ShowCheckbox = boolean
+  /**
+   * 复选框配置项
+   */
   export interface CheckboxConfig<D = any> {
     checkStrictly?: boolean
     visibleMode?: 'all' | 'first' | 'last' | '' | null
@@ -174,6 +204,9 @@ export namespace VxeCascaderPropTypes {
     checkMethod?: (params: { $cascader: VxeCascaderConstructor; node: D }) => boolean
     trigger?: '' | 'default' | 'node'
   }
+  /**
+   * 远程配置项
+   */
   export interface RemoteConfig {
     /**
      * 是否启用
@@ -274,7 +307,13 @@ export interface VxeCascaderProps<D = any> {
    * 当值为空时，显示的占位符
    */
   placeholder?: VxeCascaderPropTypes.Placeholder
+  /**
+   * 是否只读
+   */
   readonly?: VxeCascaderPropTypes.Readonly
+  /**
+   * 是否加载中
+   */
   loading?: VxeCascaderPropTypes.Loading
   /**
    * 是否禁用
@@ -288,6 +327,9 @@ export interface VxeCascaderProps<D = any> {
    * 点击清除按钮是否自动关闭下拉面板
    */
   clearClosable?: VxeCascaderPropTypes.ClearClosable
+  /**
+   * 是否显示关闭按钮
+   */
   showCloseButton?: VxeCascaderPropTypes.ShowCloseButton
   /**
    * 是否显示已选数量按钮
@@ -341,6 +383,9 @@ export interface VxeCascaderProps<D = any> {
    * 选项属性参数配置
    */
   optionProps?: VxeCascaderPropTypes.OptionProps
+  /**
+   * 是否启用远程搜索
+   */
   remote?: VxeCascaderPropTypes.Remote
   /**
    * 是否显示单选框
@@ -352,6 +397,9 @@ export interface VxeCascaderProps<D = any> {
    */
   showCheckbox?: VxeCascaderPropTypes.ShowCheckbox
   checkboxConfig?: VxeCascaderPropTypes.CheckboxConfig
+  /**
+   * 远程配置项
+   */
   remoteConfig?: VxeCascaderPropTypes.RemoteConfig
   /**
    * 下拉面板配置项
@@ -507,12 +555,24 @@ export namespace VxeCascaderSlotTypes {
   export interface PrefixSlotParams {}
   export interface HeaderSlotParams {}
   export interface FooterSlotParams {}
+  export interface IconSlotParams {
+    node: any
+  }
+  export interface TitleSlotParams extends IconSlotParams {}
 }
 
 export interface VxeCascaderSlots {
   default?: (params: VxeCascaderSlotTypes.DefaultSlotParams) => any
 
   prefix?: (params: VxeCascaderSlotTypes.PrefixSlotParams) => any
+  /**
+   * 自定义图标插槽
+   */
+  icon?: (params: VxeCascaderSlotTypes.IconSlotParams) => any
+  /**
+   * 自定义标题模板
+   */
+  title?: (params: VxeCascaderSlotTypes.TitleSlotParams) => any
   /**
    * 自定义头部模板
    */

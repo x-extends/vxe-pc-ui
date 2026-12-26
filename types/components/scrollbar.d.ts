@@ -24,6 +24,9 @@ export interface ScrollbarPrivateRef {
 export interface VxeScrollbarPrivateRef extends ScrollbarPrivateRef {}
 
 export namespace VxeScrollbarPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * 容器ID
@@ -168,6 +171,9 @@ export namespace VxeScrollbarPropTypes {
 }
 
 export interface VxeScrollbarProps {
+  /**
+   * 尺寸
+   */
   size?: VxeScrollbarPropTypes.Size
   /**
    * 容器ID

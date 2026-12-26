@@ -9,25 +9,21 @@ export interface VxeTableExtendPivotTableMethods<D = any> {}
 export interface VxeTableExtendPivotTablePrivateMethods<D = any> {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
-  getPivotTableAggregateRenderColTitles(column: VxeTableDefines.ColumnInfo, titleVN: VNode): VNode[]
+  getPivotTableAggRrColTitles(column: VxeTableDefines.ColumnInfo, titleVN: VNode): VNode[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
-  handlePivotTableAggData(aggList: VxeTableDefines.AggregateRowInfo[]): void
+  handlePtTableAggData(aggList: VxeTableDefines.AggregateRowInfo[]): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getPivotTableAggregateCellAggValue(params: { $table: VxeTableConstructor<D> & VxeTablePrivateMethods<D>; row: any; column: VxeTableDefines.ColumnInfo }): string
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getPivotTableAggregateSimplePanel(): DefineVxeComponentOptions<
@@ -38,7 +34,6 @@ export interface VxeTableExtendPivotTablePrivateMethods<D = any> {
   >
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getPivotTableAggregatePopupPanel(): DefineVxeComponentOptions<
@@ -49,7 +44,6 @@ export interface VxeTableExtendPivotTablePrivateMethods<D = any> {
   >
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handlePivotTableAggPanelDgedEvent(evnt: DragEvent): void

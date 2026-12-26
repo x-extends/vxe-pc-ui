@@ -86,6 +86,9 @@ export namespace VxeButtonPropTypes {
    * 标题
    */
   export type Title = string
+  /**
+   * 是否显示阴影
+   */
   export type Shadow = boolean
 
   /**
@@ -146,6 +149,9 @@ export namespace VxeButtonPropTypes {
    * 触发方式
    */
   export type Trigger = 'manual' | 'hover' | 'click' | '' | null
+  /**
+   * 对齐方式
+   */
   export type Align = VxeComponentAlignType
   /**
    * 下拉按钮列表
@@ -254,6 +260,9 @@ export interface VxeButtonProps {
    * 标题
    */
   title?: VxeButtonPropTypes.Title
+  /**
+   * 是否显示阴影
+   */
   shadow?: VxeButtonPropTypes.Shadow
   /**
    * 内容（支持开启国际化）

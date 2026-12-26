@@ -52,6 +52,9 @@ export namespace VxeModalPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = boolean
+  /**
+   * 窗口唯一标识
+   */
   export type ID = string | null
   /**
    * 窗口类型
@@ -90,7 +93,7 @@ export namespace VxeModalPropTypes {
    */
   export type Title = string | number
   /**
-   * 只对 type=message 有效，自动关闭的延时，如果为 -1 禁用自动关闭
+   * 只对 type=message、notification 有效，自动关闭的延时，如果为 -1 禁用自动关闭
    */
   export type Duration = number | string
   /**
@@ -296,13 +299,25 @@ export namespace VxeModalPropTypes {
    * 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式
    */
   export type StoreDriver = 'indexedDB' | 'localStorage'
+  /**
+   * 窗口位置的本地存储键名
+   */
   export type StorageKey = string
+  /**
+   * 是否开启动画效果
+   */
   export type Animat = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
   /**
    * 在窗口隐藏之前执行，可以返回 Error 阻止关闭，支持异步
    */
   export type BeforeHideMethod = (params: { type: ModalEventTypes }) => Promise<any>
+  /**
+   * 自定义插槽模板
+   */
   export type Slots = VxeModalSlots
   /**
    * 是否使用虚拟滚动条
@@ -373,7 +388,7 @@ export interface VxeModalProps {
    */
   title?: VxeModalPropTypes.Title
   /**
-   * 只对 type=message 有效，自动关闭的延时，如果为 -1 禁用自动关闭
+   * 只对 type=message、notification 有效，自动关闭的延时，如果为 -1 禁用自动关闭
    */
   duration?: VxeModalPropTypes.Duration
   /**
@@ -536,8 +551,17 @@ export interface VxeModalProps {
    * 只对 storage 有效，本地保存支持 indexedDB 和 localStorage，如果设置为 indexedDB，当运行环境不支持 indexedDB 时会自动降为 localStorage 模式
    */
   storeDriver?: VxeModalPropTypes.StoreDriver
+  /**
+   * 窗口位置的本地存储键名
+   */
   storageKey?: VxeModalPropTypes.StorageKey
+  /**
+   * 是否开启动画效果
+   */
   animat?: VxeModalPropTypes.Animat
+  /**
+   * 显示边距
+   */
   padding?: VxeModalPropTypes.Padding
   /**
    * 在窗口隐藏之前执行，可以返回 Error 阻止关闭，支持异步
@@ -551,6 +575,9 @@ export interface VxeModalProps {
    * 滚动条配置项
    */
   scrollbarConfig?: VxeModalPropTypes.ScrollbarConfig
+  /**
+   * 自定义插槽模板
+   */
   slots?: VxeModalPropTypes.Slots
   /**
    * 已废弃，请使用 content

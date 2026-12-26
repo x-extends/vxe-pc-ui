@@ -36,11 +36,17 @@ export namespace VxeInputPropTypes {
    * 附加 className
    */
   export type ClassName = string
+  /**
+   * 输入框附加 className
+   */
   export type InputClassName = string
   /**
    * 宽度
    */
   export type Width = string | number
+  /**
+   * 是否立即更新绑定值
+   */
   export type Immediate = boolean
   /**
    * 原生 name 属性
@@ -58,6 +64,9 @@ export namespace VxeInputPropTypes {
    * 当有值时，是否在右侧显示清除按钮
    */
   export type Clearable = boolean
+  /**
+   * 已废弃，是否允许按 Delete 键清空值，需配合 clearable 使用
+   */
   export type DelClearable = boolean
   /**
    * 是否允许编辑，该模式下会保持输入框样式
@@ -99,7 +108,13 @@ export namespace VxeInputPropTypes {
    * 只对 showWordCount 有效，自定义字数计算方法
    */
   export type CountMethod = (params: { value: string }) => number
+  /**
+   * 自动填充
+   */
   export type AutoComplete = string
+  /**
+   * 是否自动聚焦
+   */
   export type AutoFocus = boolean
   /**
    * 内容对齐方式
@@ -145,7 +160,13 @@ export namespace VxeInputPropTypes {
    * 已废弃，请使用组件 vxe-date-picker 对应 end-date
    */
   export type EndDate = string | number | Date
+  /**
+   * 设置日期面板的最小可选日期
+   */
   export type MinDate = string | number | Date
+  /**
+   * 设置日期面板的最大可选日期
+   */
   export type MaxDate = string | number | Date
   /**
    * 已废弃，请使用组件 vxe-date-picker 对应 start-day
@@ -213,6 +234,9 @@ export namespace VxeInputPropTypes {
      */
     status?: VxeComponentSizeType
   }
+  /**
+   * 日期面板显示方向
+   */
   export type Placement = 'top' | 'bottom' | '' | null
   /**
    * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）
@@ -242,11 +266,17 @@ export interface VxeInputProps {
    * 附加 className
    */
   className?: VxeInputPropTypes.ClassName
+  /**
+   * 输入框附加 className
+   */
   inputClassName?: VxeInputPropTypes.InputClassName
   /**
    * 宽度
    */
   width?: VxeInputPropTypes.Width
+  /**
+   * 是否立即更新绑定值
+   */
   immediate?: VxeInputPropTypes.Immediate
   /**
    * 原生 name 属性
@@ -305,7 +335,13 @@ export interface VxeInputProps {
    * 只对 showWordCount 有效，自定义字数计算方法
    */
   countMethod?: VxeInputPropTypes.CountMethod
+  /**
+   * 自动填充
+   */
   autoComplete?: VxeInputPropTypes.AutoComplete
+  /**
+   * 是否自动聚焦
+   */
   autoFocus?: VxeInputPropTypes.AutoFocus
   /**
    * 内容对齐方式
@@ -359,7 +395,13 @@ export interface VxeInputProps {
    * 已废弃，请使用组件 vxe-date-picker 对应 end-date
    */
   endDate?: VxeInputPropTypes.EndDate
+  /**
+   * 设置日期面板的最小可选日期
+   */
   minDate?: VxeInputPropTypes.MinDate
+  /**
+   * 设置日期面板的最大可选日期
+   */
   maxDate?: VxeInputPropTypes.MaxDate
   /**
    * 已废弃，请使用 start-day
@@ -412,6 +454,9 @@ export interface VxeInputProps {
    * 后缀配置项
    */
   suffixConfig?: VxeInputPropTypes.SuffixConfig
+  /**
+   * 日期面板显示方向
+   */
   placement?: VxeInputPropTypes.Placement
   /**
    * 是否将弹框容器插入于 body 内（对于嵌入到表格或者弹窗中被遮挡时需要设置为 true）

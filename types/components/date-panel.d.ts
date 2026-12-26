@@ -24,11 +24,17 @@ export interface DatePanelPrivateRef {
 export interface VxeDatePanelPrivateRef extends DatePanelPrivateRef {}
 
 export namespace VxeDatePanelPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
   /**
    * v-model 绑定值
    */
   export type ModelValue = string | number | Date | null | (string | number | Date | null)[]
+  /**
+   * 附加 className
+   */
   export type ClassName = string
   /**
    * 给日期面板的单元格附加 className
@@ -74,7 +80,13 @@ export namespace VxeDatePanelPropTypes {
    * 设置日期面板的最大可选日期
    */
   export type MaxDate = string | number | Date | null
+  /**
+   * 每周从星期几开始
+   */
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 只对 type=week 有效，选中日期后指定为一周的哪一天
+   */
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
   /**
    * 自定义显示的日期格式
@@ -172,11 +184,17 @@ export namespace VxeDatePanelPropTypes {
 }
 
 export interface VxeDatePanelProps {
+  /**
+   * 尺寸
+   */
   size?: VxeDatePanelPropTypes.Size
   /**
    * v-model 绑定值
    */
   modelValue?: VxeDatePanelPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
   className?: VxeDatePanelPropTypes.ClassName
   /**
    * 给日期面板的单元格附加 className
@@ -224,6 +242,9 @@ export interface VxeDatePanelProps {
    */
   maxDate?: VxeDatePanelPropTypes.MaxDate
 
+  /**
+   * 每周从星期几开始
+   */
   startDay?: VxeDatePanelPropTypes.StartDay
   /**
    * 自定义显示的日期格式

@@ -78,10 +78,10 @@
 }
 
 .vxe-radio-group {
-  @for $index from 0 to list.length(themeStatus.$btnThemeList) {
-    $item: list.nth(themeStatus.$btnThemeList, $index + 1);
-    $textColor: map.get($item, textColor);
-    $btnColor: map.get($item, btnColor);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
+    $textColor: map.get($item, currColor);
+    $btnColor: map.get($item, fontColor);
     &.theme--#{map.get($item, name)} {
       .vxe-radio--button {
         & > input {
@@ -92,18 +92,18 @@
             &:not(.is--disabled) {
               &:hover {
                 color: $btnColor;
-                background-color: map.get($item, btnLightenColor);
-                border-color: map.get($item, btnLightenColor);
+                background-color: map.get($item, lightenColor);
+                border-color: map.get($item, lightenColor);
               }
               &:active {
                 color: $btnColor;
-                background-color: map.get($item, btnDarkenColor);
-                border-color: map.get($item, btnDarkenColor);
+                background-color: map.get($item, darkenColor);
+                border-color: map.get($item, darkenColor);
               }
             }
             &.is--disabled {
-              border-color: map.get($item, btnDisabledColor);
-              background-color: map.get($item, btnDisabledColor);
+              border-color: map.get($item, disabledColor);
+              background-color: map.get($item, disabledColor);
             }
           }
         }

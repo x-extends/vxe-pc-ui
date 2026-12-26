@@ -61,7 +61,13 @@ export namespace VxeSelectPropTypes {
    * 空值显示的占位符
    */
   export type Placeholder = string
+  /**
+   * 是否只读
+   */
   export type Readonly = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 是否禁用
@@ -108,7 +114,7 @@ export namespace VxeSelectPropTypes {
    */
   export type Multiple = boolean
   /**
-   * 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭
+   * 只对 multiple 有效，设置多选中显示选中项的最大个数，如果超出显示省略号；如果为 -1 则关闭
    */
   export type MultiCharOverflow = number | string
   /**
@@ -318,6 +324,9 @@ export namespace VxeSelectPropTypes {
      */
     height?: number | string
   }
+  /**
+   * 当没有选项时，显示的文字
+   */
   export type EmptyText = string
   /**
    * 已废弃，被 option-config.keyField 替换
@@ -447,7 +456,13 @@ export interface VxeSelectProps {
    * 空值显示的占位符
    */
   placeholder?: VxeSelectPropTypes.Placeholder
+  /**
+   * 是否只读
+   */
   readonly?: VxeSelectPropTypes.Readonly
+  /**
+   * 是否加载中
+   */
   loading?: VxeSelectPropTypes.Loading
   /**
    * 是否禁用
@@ -494,7 +509,7 @@ export interface VxeSelectProps {
    */
   multiple?: VxeSelectPropTypes.Multiple
   /**
-   * 只对 multiple 有效，设置多选中每个选项显示值的最大字符数，如果超出显示省略号；如果为 -1 则关闭
+   * 只对 multiple 有效，设置多选中显示选中项的最大个数，如果超出显示省略号；如果为 -1 则关闭
    */
   multiCharOverflow?: VxeSelectPropTypes.MultiCharOverflow
   /**
@@ -533,6 +548,9 @@ export interface VxeSelectProps {
    * 选项配置信息
    */
   optionConfig?: VxeSelectPropTypes.OptionConfig
+  /**
+   * 当没有选项时，显示的文字
+   */
   emptyText?: VxeSelectPropTypes.EmptyText
   /**
    * 是否显示单选框

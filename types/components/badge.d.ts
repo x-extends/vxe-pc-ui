@@ -27,6 +27,9 @@ export namespace VxeBadgePropTypes {
    * 显示徽标数量
    */
   export type Count = string | number
+  /**
+   * 徽标文本
+   */
   export type Text = string | number
   /**
    * 显示小圆点
@@ -51,6 +54,9 @@ export interface VxeBadgeProps {
    * 显示徽标数量
    */
   count?: VxeBadgePropTypes.Count
+  /**
+   * 徽标文本
+   */
   text?: VxeBadgePropTypes.Text
   /**
    * 显示小圆点

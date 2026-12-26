@@ -141,6 +141,9 @@ export namespace VxeColumnPropTypes {
    */
   export type SortType = 'auto' | 'string' | 'number' | null
 
+  /**
+   * 筛选项
+   */
   export interface FilterItem<OD = any> {
     /**
      * 显示的值
@@ -520,6 +523,9 @@ export namespace VxeColumnPropTypes {
     optionGroupProps?: VxeGlobalRendererHandles.RenderOptionGroupProps
   }
 
+  /**
+   * 控件渲染器配置项
+   */
   export interface WidgetRender<D = any, P = Record<string, any>> {
     /**
      * 渲染器名称
@@ -556,6 +562,9 @@ export namespace VxeColumnPropTypes {
    */
   export type Params = any
 
+  /**
+   * 自定义插槽模板
+   */
   export type Slots<D = any> = {
     /**
      * 列标题（支持开启国际化）

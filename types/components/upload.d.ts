@@ -58,6 +58,9 @@ export namespace VxeUploadPropTypes {
      */
     moreButtonText?: string | ((params: { $upload: VxeUploadConstructor; options: VxeUploadDefines.FileObjItem[] }) => string | number)
   }
+  /**
+   * 上传模式
+   */
   export type Mode = null | '' | 'all' | 'image'
   /**
    * 是否只读
@@ -113,6 +116,9 @@ export namespace VxeUploadPropTypes {
    * 用于 multiple=false，设置为单一模式后，绑定值由原先对象数组转为单个对象
    */
   export type SingleMode = boolean
+  /**
+   * 是否允许拖拽排序
+   */
   export type DragSort = boolean
   /**
    * 启用拖拽上传功能
@@ -138,6 +144,9 @@ export namespace VxeUploadPropTypes {
    * 设置绑定值为字符串模式，直接将值由原先对象数组转为字符数组
    */
   export type UrlMode = boolean
+  /**
+   * url-mode 开启时，是否将文件名附加到 URL 参数
+   */
   export type UrlArgs = boolean
   /**
    * 是否多选
@@ -235,6 +244,9 @@ export namespace VxeUploadPropTypes {
    * 上传进度中显示的内容
    */
   export type ProgressText = number | string | ((params: {}) => number | string)
+  /**
+   * 关闭自动上传时，是否显示手动上传按钮
+   */
   export type ShowSubmitButton = boolean
   /**
    * 当上传数量超过指定数量时，是否自动隐藏上传按钮
@@ -309,6 +321,9 @@ export interface VxeUploadProps {
    * 显示更多的配置项，当文件超过指定数量时，自动收起，显示更多按钮，点击后可以显示全部
    */
   moreConfig?: VxeUploadPropTypes.MoreConfig
+  /**
+   * 上传模式
+   */
   mode?: VxeUploadPropTypes.Mode
   /**
    * 是否只读
@@ -346,6 +361,9 @@ export interface VxeUploadProps {
    * 用于 multiple=false，设置为单一模式后，绑定值由原先对象数组转为单个对象
    */
   singleMode?: VxeUploadPropTypes.SingleMode
+  /**
+   * 是否允许拖拽排序
+   */
   dragSort?: VxeUploadPropTypes.DragSort
   /**
    * 启用拖拽上传功能
@@ -371,6 +389,9 @@ export interface VxeUploadProps {
    * 设置绑定值为字符串模式，直接将值由原先对象数组转为字符数组
    */
   urlMode?: VxeUploadPropTypes.UrlMode
+  /**
+   * url-mode 开启时，是否将文件名附加到 URL 参数
+   */
   urlArgs?: VxeUploadPropTypes.UrlArgs
   /**
    * 限制上传文件大小
@@ -460,6 +481,9 @@ export interface VxeUploadProps {
    * 上传进度中显示的内容
    */
   progressText?: VxeUploadPropTypes.ProgressText
+  /**
+   * 关闭自动上传时，是否显示手动上传按钮
+   */
   showSubmitButton?: VxeUploadPropTypes.ShowSubmitButton
   /**
    * 当上传数量超过指定数量时，是否自动隐藏上传按钮

@@ -42,6 +42,9 @@ export namespace VxeDrawerPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = boolean
+  /**
+   * 窗口唯一标识
+   */
   export type ID = string | null
   /**
    * 是否加载中
@@ -179,11 +182,17 @@ export namespace VxeDrawerPropTypes {
    * 是否在指定元素 append-to 的范围内显示
    */
   export type IsWithinAppendTo = boolean
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
   /**
    * 在抽屉隐藏之前执行，可以返回 Error 阻止关闭，支持异步
    */
   export type BeforeHideMethod = (params: VxeDrawerDefines.DrawerVisibleParams) => Promise<any>
+  /**
+   * 自定义插槽模板
+   */
   export type Slots = VxeDrawerSlots
   /**
    * 是否使用虚拟滚动条
@@ -213,6 +222,9 @@ export interface VxeDrawerProps {
    * v-model 绑定值
    */
   modelValue?: VxeDrawerPropTypes.ModelValue
+  /**
+   * 窗口唯一标识
+   */
   id?: VxeDrawerPropTypes.ID
   /**
    * 是否加载中
@@ -350,11 +362,17 @@ export interface VxeDrawerProps {
    * 是否在指定元素 append-to 的范围内显示
    */
   isWithinAppendTo?: VxeDrawerPropTypes.IsWithinAppendTo
+  /**
+   * 显示边距
+   */
   padding?: VxeDrawerPropTypes.Padding
   /**
    * 在抽屉隐藏之前执行，可以返回 Error 阻止关闭，支持异步
    */
   beforeHideMethod?: VxeDrawerPropTypes.BeforeHideMethod
+  /**
+   * 自定义插槽模板
+   */
   slots?: VxeDrawerPropTypes.Slots
   /**
    * 是否使用虚拟滚动条

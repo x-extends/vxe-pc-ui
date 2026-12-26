@@ -110,23 +110,23 @@
         color: var(--vxe-ui-font-primary-darken-color);
       }
     }
-    @for $index from 0 to list.length(themeStatus.$btnThemeList) {
-      $item: list.nth(themeStatus.$btnThemeList, $index + 1);
+    @for $index from 0 to list.length(themeStatus.$themeColorList) {
+      $item: list.nth(themeStatus.$themeColorList, $index + 1);
       &.theme--#{map.get($item, name)} {
-        color: map.get($item, textColor);
+        color: map.get($item, currColor);
         &:not(.is--disabled) {
           &:focus {
-            color: map.get($item, btnDarkenColor);
+            color: map.get($item, darkenColor);
           }
           &:hover {
-            color: map.get($item, btnLightenColor);
+            color: map.get($item, lightenColor);
           }
           &:active {
-            color: map.get($item, btnDarkenColor);
+            color: map.get($item, darkenColor);
           }
         }
         &.is--disabled {
-          color: map.get($item, btnDisabledColor);
+          color: map.get($item, disabledColor);
         }
       }
     }
@@ -181,10 +181,10 @@
         background-color: var(--vxe-ui-layout-background-color);
       }
     }
-    @for $index from 0 to list.length(themeStatus.$btnThemeList) {
-      $item: list.nth(themeStatus.$btnThemeList, $index + 1);
-      $textColor: map.get($item, textColor);
-      $btnColor: map.get($item, btnColor);
+    @for $index from 0 to list.length(themeStatus.$themeColorList) {
+      $item: list.nth(themeStatus.$themeColorList, $index + 1);
+      $textColor: map.get($item, currColor);
+      $btnColor: map.get($item, fontColor);
       &.theme--#{map.get($item, name)} {
         color: $btnColor;
         &:not(.is--disabled) {
@@ -192,18 +192,18 @@
           background-color: $textColor;
           &:hover {
             color: $btnColor;
-            background-color: map.get($item, btnLightenColor);
-            border-color: map.get($item, btnLightenColor);
+            background-color: map.get($item, lightenColor);
+            border-color: map.get($item, lightenColor);
           }
           &:active {
             color: $btnColor;
-            background-color: map.get($item, btnDarkenColor);
-            border-color: map.get($item, btnDarkenColor);
+            background-color: map.get($item, darkenColor);
+            border-color: map.get($item, darkenColor);
           }
         }
         &.is--disabled {
-          border-color: map.get($item, btnDisabledColor);
-          background-color: map.get($item, btnDisabledColor);
+          border-color: map.get($item, disabledColor);
+          background-color: map.get($item, disabledColor);
         }
         &.is--loading {
           border-color: $textColor;
@@ -261,9 +261,9 @@
   outline: 0;
   & > .vxe-button {
     &.type--button {
-      @for $index from 0 to list.length(themeStatus.$btnThemeList) {
-        $item: list.nth(themeStatus.$btnThemeList, $index + 1);
-        $btnColor: map.get($item, btnColor);
+      @for $index from 0 to list.length(themeStatus.$themeColorList) {
+        $item: list.nth(themeStatus.$themeColorList, $index + 1);
+        $btnColor: map.get($item, fontColor);
         &.theme--#{map.get($item, name)} {
           color: $btnColor;
         }
@@ -276,20 +276,20 @@
         color: var(--vxe-ui-font-primary-lighten-color);
       }
       &.type--text {
-        @for $index from 0 to list.length(themeStatus.$btnThemeList) {
-          $item: list.nth(themeStatus.$btnThemeList, $index + 1);
+        @for $index from 0 to list.length(themeStatus.$themeColorList) {
+          $item: list.nth(themeStatus.$themeColorList, $index + 1);
           &.theme--#{map.get($item, name)} {
-            color: map.get($item, btnLightenColor);
+            color: map.get($item, lightenColor);
           }
         }
       }
       &.type--button {
-        @for $index from 0 to list.length(themeStatus.$btnThemeList) {
-          $item: list.nth(themeStatus.$btnThemeList, $index + 1);
+        @for $index from 0 to list.length(themeStatus.$themeColorList) {
+          $item: list.nth(themeStatus.$themeColorList, $index + 1);
           &.theme--#{map.get($item, name)} {
-            color: map.get($item, btnColor);
-            background-color: map.get($item, btnLightenColor);
-            border-color: map.get($item, btnLightenColor);
+            color: map.get($item, fontColor);
+            background-color: map.get($item, lightenColor);
+            border-color: map.get($item, lightenColor);
           }
         }
       }

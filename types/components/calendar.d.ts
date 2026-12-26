@@ -52,13 +52,37 @@ export namespace VxeCalendarPropTypes {
    * 是否多选
    */
   export type Multiple = boolean
+  /**
+   * 设置日期面板的最小可选日期
+   */
   export type MinDate = string | number | Date
+  /**
+   * 设置日期面板的最大可选日期
+   */
   export type MaxDate = string | number | Date
+  /**
+   * 每周从星期几开始
+   */
   export type StartDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 只对 type=week 有效，选中日期后指定为一周的哪一天
+   */
   export type SelectDay = 0 | 1 | 2 | 3 | 4 | 5 | 6
+  /**
+   * 自定义显示的日期格式
+   */
   export type LabelFormat = string
+  /**
+   * 自定义绑定值的返回格式
+   */
   export type ValueFormat = string
+  /**
+   * 节假日渲染，该方法用于返回对应日期显示的节日
+   */
   export type FestivalMethod = (params: VxeCalendarDefines.DateFestivalParams) => VxeCalendarDefines.DateFestivalInfo | null | void
+  /**
+   * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
+   */
   export type DisabledMethod = (params: VxeCalendarDefines.DateDisabledParams) => boolean
   /**
    * 给日历单元格附加样式
@@ -113,13 +137,37 @@ export type VxeCalendarProps = {
    * 是否多选
    */
   multiple?: VxeCalendarPropTypes.Multiple
+  /**
+   * 设置日期面板的最小可选日期
+   */
   minDate?: VxeCalendarPropTypes.MinDate
+  /**
+   * 设置日期面板的最大可选日期
+   */
   maxDate?: VxeCalendarPropTypes.MaxDate
+  /**
+   * 每周从星期几开始
+   */
   startDay?: VxeCalendarPropTypes.StartDay
+  /**
+   * 只对 type=week 有效，选中日期后指定为一周的哪一天
+   */
   selectDay?: VxeCalendarPropTypes.SelectDay
+  /**
+   * 自定义显示的日期格式
+   */
   labelFormat?: VxeCalendarPropTypes.LabelFormat
+  /**
+   * 自定义绑定值的返回格式
+   */
   valueFormat?: VxeCalendarPropTypes.ValueFormat
+  /**
+   * 节假日渲染，该方法用于返回对应日期显示的节日
+   */
   festivalMethod?: VxeCalendarPropTypes.FestivalMethod
+  /**
+   * 禁用指定日期，该方法的返回值用来决定该日期是否允许选中
+   */
   disabledMethod?: VxeCalendarPropTypes.DisabledMethod
   /**
    * 给日历单元格附加样式

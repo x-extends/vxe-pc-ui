@@ -34,22 +34,67 @@ export interface VxeSplitPrivateRef extends SplitPrivateRef {}
  * @deprecated
  */
 export namespace VxeSplitPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
+  /**
+   * 高度
+   */
   export type Height = string | number
+  /**
+   * 宽度
+   */
   export type Width = string | number
+  /**
+   * 显示边距
+   */
   export type Padding = boolean
+  /**
+   * 使用垂直布局
+   */
   export type Vertical = boolean
+  /**
+   * 是否带有边框
+   */
   export type Border = boolean
+  /**
+   * 是否允许拖拽
+   */
   export type Resize = boolean
+  /**
+   * 面板列表
+   */
   export type Items = VxeSplitPaneProps[]
+  /**
+   * 面板的配置项
+   */
   export interface ItemConfig {
+    /**
+     * 最小宽度
+     */
     minWidth?: string | number
+    /**
+     * 最小高度
+     */
     minHeight?: string | number
   }
+  /**
+   * 拖动条配置项
+   */
   export interface BarConfig {
+    /**
+     * 宽度
+     */
     width?: string | number
+    /**
+     * 高度
+     */
     height?: string | number
   }
+  /**
+   * 拖拽配置项
+   */
   export interface ResizeConfig {
     /**
      * 是否实时同步渲染
@@ -60,6 +105,9 @@ export namespace VxeSplitPropTypes {
      */
     showTip?: boolean
   }
+  /**
+   * 折叠按钮配置项
+   */
   export interface ActionConfig {
     /**
      * 是否启用
@@ -98,6 +146,9 @@ export namespace VxeSplitPropTypes {
  * @deprecated
  */
 export type VxeSplitProps = {
+  /**
+   * 尺寸
+   */
   size?: VxeSplitPropTypes.Size
   /**
    * 高度

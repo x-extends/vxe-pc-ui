@@ -43,6 +43,9 @@ export namespace VxeOptionPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 自定义插槽模板
+   */
   export type Slots = {
     default?: string | ((params: { option: any; $select: VxeSelectConstructor }) => VxeComponentSlotType | VxeComponentSlotType[]) | null
   }
@@ -69,6 +72,9 @@ export interface VxeOptionProps {
    * 是否禁用
    */
   disabled?: VxeOptionPropTypes.Disabled
+  /**
+   * 自定义插槽模板
+   */
   slots?: VxeOptionPropTypes.Slots
 }
 

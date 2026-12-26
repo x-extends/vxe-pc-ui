@@ -30,6 +30,9 @@ export namespace VxeToolbarPropTypes {
    * 尺寸
    */
   export type Size = VxeComponentSizeType
+  /**
+   * 唯一 ID 标识
+   */
   export type Id = string
   /**
    * 是否加载中
@@ -39,7 +42,13 @@ export namespace VxeToolbarPropTypes {
   interface ResizableConfig {
     storage?: boolean
   }
+  /**
+   * 列宽拖动配置
+   */
   export type Resizable = boolean | ResizableConfig
+  /**
+   * 列宽拖动配置项
+   */
   export interface ResizableOpts extends ResizableConfig {}
 
   interface RefreshOptions {
@@ -91,6 +100,9 @@ export namespace VxeToolbarPropTypes {
     iconIn?: string
     iconOut?: string
   }
+  /**
+   * 最大化按钮配置项
+   */
   export type Zoom = boolean | ZoomOptions
 
   interface CustomOptions {
@@ -153,6 +165,9 @@ export namespace VxeToolbarPropTypes {
     params?: any
   }
 
+  /**
+   * 按钮渲染器配置项
+   */
   export interface ButtonRender {
     /**
      * 渲染器名称
@@ -171,6 +186,9 @@ export namespace VxeToolbarPropTypes {
      */
     events?: { [key: string]: (...args: any[]) => any }
   }
+  /**
+   * 按钮配置项
+   */
   export interface ButtonConfig extends ButtonAndToolConfig {
     dropdowns?: ButtonConfig[]
     buttonRender?: ButtonRender
@@ -180,6 +198,9 @@ export namespace VxeToolbarPropTypes {
    */
   export type Buttons = ButtonConfig[]
 
+  /**
+   * 工具渲染器配置项
+   */
   export interface ToolRender {
     /**
      * 渲染器名称
@@ -198,6 +219,9 @@ export namespace VxeToolbarPropTypes {
      */
     events?: { [key: string]: (...args: any[]) => any }
   }
+  /**
+   * 工具配置项
+   */
   export interface ToolConfig extends ButtonAndToolConfig {
     dropdowns?: ToolConfig[]
     toolRender?: ToolRender
@@ -207,6 +231,9 @@ export namespace VxeToolbarPropTypes {
    */
   export type Tools = ToolConfig[]
 
+  /**
+   * 配套的样式
+   */
   export type Perfect = boolean
 
   /**

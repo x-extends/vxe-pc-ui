@@ -31,11 +31,17 @@ export namespace VxeFormDesignPropTypes {
    */
   export type Size = VxeComponentSizeType
 
+  /**
+   * 表单设计配置项
+   */
   export type Config = null | VxeFormDesignDefines.FormDesignConfig
   /**
    * 高度
    */
   export type Height = string | number
+  /**
+   * 自定义控件配置项
+   */
   export interface WidgetItem {
     customGroup?: string
     group?: VxeFormDesignDefines.WidgetGroup
@@ -46,7 +52,13 @@ export namespace VxeFormDesignPropTypes {
    */
   export type Widgets = WidgetItem[]
 
+  /**
+   * 表单数据
+   */
   export type FormData = Record<string, any>
+  /**
+   * 是否显示头部
+   */
   export type ShowHeader = boolean
 
   /**
@@ -94,6 +106,9 @@ export interface VxeFormDesignProps {
    * 尺寸
    */
   size?: VxeFormDesignPropTypes.Size
+  /**
+   * 表单设计配置项
+   */
   config?: VxeFormDesignPropTypes.Config
   /**
    * 高度
@@ -103,6 +118,9 @@ export interface VxeFormDesignProps {
    * 自定义控件分组列表
    */
   widgets?: VxeFormDesignPropTypes.Widgets
+  /**
+   * 是否显示头部
+   */
   showHeader?: VxeFormDesignPropTypes.ShowHeader
   /**
    * 显示电脑端设计
@@ -116,6 +134,9 @@ export interface VxeFormDesignProps {
    * 是否显示样式设置面板
    */
   showStyleSetting?: VxeFormDesignPropTypes.ShowStyleSetting
+  /**
+   * 表单数据
+   */
   formData?: VxeFormDesignPropTypes.FormData
   /**
    * 表单渲染

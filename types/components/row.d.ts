@@ -39,6 +39,9 @@ export namespace VxeRowPropTypes {
    * 垂直布局
    */
   export type Vertical = boolean
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
@@ -59,6 +62,9 @@ export type VxeRowProps = {
    * 垂直布局
    */
   vertical?: VxeRowPropTypes.Vertical
+  /**
+   * 尺寸
+   */
   size?: VxeRowPropTypes.Size
 }
 

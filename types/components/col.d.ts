@@ -43,6 +43,9 @@ export namespace VxeColPropTypes {
    * 超出隐藏
    */
   export type Ellipsis = boolean
+  /**
+   * 尺寸
+   */
   export type Size = VxeComponentSizeType
 }
 
@@ -67,6 +70,9 @@ export interface VxeColProps {
    * 超出隐藏
    */
   ellipsis?: VxeColPropTypes.Ellipsis
+  /**
+   * 尺寸
+   */
   size?: VxeColPropTypes.Size
 }
 

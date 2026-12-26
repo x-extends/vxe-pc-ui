@@ -29,6 +29,9 @@ export namespace VxeIconPickerPropTypes {
    * v-model 绑定值
    */
   export type ModelValue = string | null
+  /**
+   * 当值为空时，显示的占位符
+   */
   export type Placeholder = string
   /**
    * 尺寸
@@ -54,6 +57,9 @@ export namespace VxeIconPickerPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 图标选项配置项
+   */
   export type Option = {
     title?: string | number
     icon: string
@@ -169,6 +175,9 @@ export type VxeIconPickerProps = {
    * v-model 绑定值
    */
   modelValue?: VxeIconPickerPropTypes.ModelValue
+  /**
+   * 当值为空时，显示的占位符
+   */
   placeholder?: VxeIconPickerPropTypes.Placeholder
   /**
    * 尺寸

@@ -52,6 +52,9 @@ export namespace VxeContextMenuPropTypes {
    * 定位类型，支持设置 fixed 模式和 absolute 模式
    */
   export type Position = null | '' | 'absolute' | 'fixed'
+  /**
+   * 是否自动调整菜单位置
+   */
   export type AutoLocate = boolean
   /**
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）
@@ -96,6 +99,9 @@ export type VxeContextMenuProps = {
    * 定位类型，支持设置 fixed 模式和 absolute 模式
    */
   position?: VxeContextMenuPropTypes.Position
+  /**
+   * 是否自动调整菜单位置
+   */
   autoLocate?: VxeContextMenuPropTypes.AutoLocate
   /**
    * 自定义堆叠顺序（对于某些特殊场景，比如被遮挡时可能会用到）

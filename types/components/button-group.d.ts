@@ -48,6 +48,9 @@ export namespace VxeButtonGroupPropTypes {
    * 圆角按钮
    */
   export type Circle = boolean
+  /**
+   * 对齐方式
+   */
   export type Align = VxeComponentAlignType
   /**
    * 是否禁用
@@ -92,6 +95,9 @@ export type VxeButtonGroupProps = {
    * 圆角边框
    */
   round?: VxeButtonGroupPropTypes.Round
+  /**
+   * 对齐方式
+   */
   align?: VxeButtonGroupPropTypes.Align
   /**
    * 使用垂直布局

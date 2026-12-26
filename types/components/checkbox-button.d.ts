@@ -24,6 +24,9 @@ export interface CheckboxButtonPrivateRef {
 export interface VxeCheckboxButtonPrivateRef extends CheckboxButtonPrivateRef {}
 
 export namespace VxeCheckboxButtonPropTypes {
+  /**
+   * 尺寸
+   */
   export type Size = VxeCheckboxPropTypes.Size
   /**
    * v-model 绑定值
@@ -33,6 +36,9 @@ export namespace VxeCheckboxButtonPropTypes {
    * 已废弃，请使用 checked-value
    */
   export type Label = VxeCheckboxPropTypes.Label
+  /**
+   * 标题
+   */
   export type Title = VxeCheckboxPropTypes.Title
   /**
    * 选中时的值
@@ -46,6 +52,9 @@ export namespace VxeCheckboxButtonPropTypes {
    * 显示内容
    */
   export type Content = VxeCheckboxPropTypes.Content
+  /**
+   * 图标
+   */
   export type Icon = string
   /**
    * 是否禁用
@@ -54,6 +63,9 @@ export namespace VxeCheckboxButtonPropTypes {
 }
 
 export interface VxeCheckboxButtonProps {
+  /**
+   * 尺寸
+   */
   size?: VxeCheckboxButtonPropTypes.Size
   /**
    * v-model 绑定值
@@ -63,6 +75,9 @@ export interface VxeCheckboxButtonProps {
    * 已废弃，请使用 checked-value
    */
   label?: VxeCheckboxButtonPropTypes.Label
+  /**
+   * 标题
+   */
   title?: VxeCheckboxButtonPropTypes.Title
   /**
    * 选中时的值
@@ -76,6 +91,9 @@ export interface VxeCheckboxButtonProps {
    * 显示内容
    */
   content?: VxeCheckboxButtonPropTypes.Content
+  /**
+   * 图标
+   */
   icon?: VxeCheckboxButtonPropTypes.Icon
   /**
    * 是否禁用

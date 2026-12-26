@@ -46,6 +46,9 @@ export namespace VxeGridPropTypes {
    */
   export type Layouts = VxeGridDefines.LayoutKey[] | VxeGridDefines.LayoutKey[][]
 
+  /**
+   * 列配置项
+   */
   export type Column<D = any> = VxeTableDefines.ColumnOptions<D>
   /**
    * 列配置
@@ -126,6 +129,9 @@ export namespace VxeGridPropTypes {
       total?: string | ((params: VxePagerSlotTypes.TotalSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
+  /**
+   * 分页配置项
+   */
   export interface PagerOpts extends PagerConfig {}
 
   interface ProxyAjaxQueryPageParams {
@@ -457,8 +463,14 @@ export namespace VxeGridPropTypes {
       message?: string
     }
   }
+  /**
+   * 数据代理配置项
+   */
   export interface ProxyOpts<D = any> extends ProxyConfig<D> {}
 
+  /**
+   * 工具栏配置项
+   */
   export interface ToolbarOpts extends ToolbarConfig {}
   /**
    * 工具栏配置
@@ -519,6 +531,9 @@ export namespace VxeGridPropTypes {
     enabled?: boolean
     items?: VxeFormItemProps[]
   }
+  /**
+   * 表单配置项
+   */
   export interface FormOpts extends FormConfig {
     inited?: boolean
   }
@@ -532,6 +547,9 @@ export namespace VxeGridPropTypes {
      */
     escRestore?: boolean
   }
+  /**
+   * 缩放配置项
+   */
   export interface ZoomOpts extends ZoomConfig {}
 }
 

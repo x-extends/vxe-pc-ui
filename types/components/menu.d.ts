@@ -39,6 +39,9 @@ export namespace VxeMenuPropTypes {
    * 加载中
    */
   export type Loading = boolean
+  /**
+   * 显示边框
+   */
   export type Border = boolean | 'first' | 'first-group' | 'group' | 'all'
   /**
    * 手风琴效果，单一展开模式
@@ -69,6 +72,9 @@ export namespace VxeMenuPropTypes {
     routerLink?: string
   }
 
+  /**
+   * 菜单选项配置项
+   */
   export interface MenuOption {
     name?: VxeMenuPropTypes.ModelValue
     title?: string | number
@@ -92,6 +98,9 @@ export namespace VxeMenuPropTypes {
    * 是否折叠
    */
   export type Collapsed = boolean
+  /**
+   * 折叠时是否固定菜单原位置
+   */
   export type CollapseFixed = boolean
   /**
    * 默认展开全部
@@ -158,6 +167,9 @@ export interface VxeMenuProps {
    * 加载中
    */
   loading?: VxeMenuPropTypes.Loading
+  /**
+   * 显示边框
+   */
   border?: VxeMenuPropTypes.Border
   /**
    * 手风琴效果，单一展开模式
@@ -171,6 +183,9 @@ export interface VxeMenuProps {
    * 是否折叠
    */
   collapsed?: VxeMenuPropTypes.Collapsed
+  /**
+   * 折叠时是否固定菜单原位置
+   */
   collapseFixed?: VxeMenuPropTypes.CollapseFixed
   /**
    * 默认展开全部

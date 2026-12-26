@@ -44,6 +44,9 @@ export namespace VxeCardPropTypes {
    * 显示边框
    */
   export type Border = boolean
+  /**
+   * 是否加载中
+   */
   export type Loading = boolean
   /**
    * 显示阴影
@@ -97,6 +100,9 @@ export type VxeCardProps = {
    * 显示边框
    */
   border?: VxeCardPropTypes.Border
+  /**
+   * 是否加载中
+   */
   loading?: VxeCardPropTypes.Loading
   /**
    * 显示阴影

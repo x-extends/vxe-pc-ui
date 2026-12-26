@@ -38,6 +38,9 @@ export namespace VxeListPropTypes {
    * 列表高度
    */
   export type Height = number | string
+  /**
+   * 最大高度
+   */
   export type MaxHeight = number | string
   /**
    * 是否加载中
@@ -56,6 +59,9 @@ export namespace VxeListPropTypes {
    */
   export type SyncResize = boolean | string | number
 
+  /**
+   * 是否显示序号
+   */
   export type ShowSeq = boolean
   /**
    * 是否显示单选框
@@ -337,6 +343,9 @@ export interface VxeListProps<D = any> {
    * 附加 className
    */
   className?: VxeListPropTypes.ClassName
+  /**
+   * 是否显示序号
+   */
   showSeq?: VxeListPropTypes.ShowSeq
   /**
    * 是否显示单选框

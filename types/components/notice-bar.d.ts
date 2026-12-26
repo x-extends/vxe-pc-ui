@@ -35,15 +35,18 @@ export namespace VxeNoticeBarPropTypes {
    * 是否循环滚动
    */
   export type Loop = boolean
+  /**
+   * 通知内容
+   */
   export type Content = string
   /**
    * 滚动速度
    */
   export type Speed = '' | 'default' | 'fast' | 'slow'
   /**
-   * 滚动方向
+   * 滚动方向（水平：left/right，垂直：top/bottom）
    */
-  export type Direction = '' | 'left' | 'right'
+  export type Direction = '' | 'left' | 'right' | 'top' | 'bottom'
   /**
    * 是否垂直滚动
    */
@@ -63,6 +66,9 @@ export type VxeNoticeBarProps = {
    * 是否循环滚动
    */
   loop?: VxeNoticeBarPropTypes.Loop
+  /**
+   * 通知内容
+   */
   content?: VxeNoticeBarPropTypes.Content
   /**
    * 滚动速度
