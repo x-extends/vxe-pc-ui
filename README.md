@@ -174,6 +174,12 @@
 * [x] list-design 列表设计器
   * [x] list-view 列表设计器-视图渲染
 
+## AI Skill
+
+```
+npx skills add https://github.com/x-extends/vxe-skills --skill vxe-ui-v4
+```
+
 ## 安装
 
 ```shell
