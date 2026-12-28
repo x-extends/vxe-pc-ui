@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentBaseOptions, DefineVxeComponentInstance, VxeComponentAlignType, VxeComponentEventParams, VxeComponentPermissionCodeType, VxeComponentStatusType, VxeComponentSizeType, VxeComponentStyleType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentBaseOptions, DefineVxeComponentInstance, VxeComponentAlignType, VxeComponentEventParams, VxeComponentPermissionCodeType, VxeComponentStatusType, VxeComponentSizeType, VxeComponentStyleType, ValueOf } from '@vxe-ui/core'
 import { VxeTooltipDefines } from './tooltip'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
@@ -70,6 +70,10 @@ export namespace VxeButtonPropTypes {
    * 权限码
    */
   export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 内容（支持开启国际化）
    */
@@ -256,6 +260,10 @@ export interface VxeButtonProps {
    * 权限码
    */
   permissionCode?: VxeButtonPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeButtonPropTypes.PermissionMethod
   /**
    * 标题
    */

@@ -25,6 +25,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     readonly: Boolean as PropType<VxePasswordInputPropTypes.Readonly>,
     disabled: Boolean as PropType<VxePasswordInputPropTypes.Disabled>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxePasswordInputPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxePasswordInputPropTypes.PermissionMethod>,
     maxLength: [String, Number] as PropType<VxePasswordInputPropTypes.MaxLength>,
     placeholder: String as PropType<VxePasswordInputPropTypes.Placeholder>,
     floatContent: {
@@ -72,6 +80,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const reactData = reactive<PasswordInputReactData>({
       showPwd: false,
@@ -130,13 +140,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeInputType = computed(() => {
@@ -404,6 +415,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xePasswordInput)
+      }
       const { className, inputClassName, name, readonly, floatContent, autocomplete, autoComplete, maxLength, floatAlign } = props
       const { inputValue, isActivated } = reactData
       const isDisabled = computeIsDisabled.value

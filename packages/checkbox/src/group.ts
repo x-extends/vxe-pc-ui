@@ -21,7 +21,7 @@ import type {
   VxeFormDefines
 } from '../../../types'
 
-const { getConfig, createEvent, useFns } = VxeUI
+const { getConfig, createEvent, useFns, renderEmptyElement } = VxeUI
 
 function createReactData(): CheckboxGroupReactData {
   return {}
@@ -48,6 +48,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeCheckboxGroupPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeCheckboxGroupPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeCheckboxGroupPropTypes.PermissionMethod>,
     vertical: {
       type: Boolean as PropType<VxeCheckboxGroupPropTypes.Vertical>,
       default: () => getConfig().checkboxGroup.vertical
@@ -91,13 +99,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeIsMaximize = computed(() => {
@@ -157,6 +166,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     } as unknown as VxeCheckboxGroupConstructor & VxeCheckboxGroupPrivateMethods
 
     useFns.useSize(props)
+
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const dispatchEvent = (type: ValueOf<VxeCheckboxGroupEmits>, params: Record<string, any>, evnt: Event | null) => {
       emit(type, createEvent(evnt, { $checkboxGroup: $xeCheckboxGroup }, params))
@@ -226,6 +237,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeCheckboxGroup, checkboxGroupMethods, checkboxGroupPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeCheckboxGroup)
+      }
       const { status, options, type, vertical } = props
       const defaultSlot = slots.default
       const optionSlot = slots.option

@@ -6,12 +6,20 @@ import { getDomNode, addClass, removeClass, hasControlKey } from '../../ui/src/d
 
 import type { VxeImagePreviewConstructor, ImagePreviewReactData, ImagePreviewPrivateRef, VxeGlobalIcon, VxeImagePreviewEmits, VxeImagePreviewPrivateMethods, ImagePreviewPrivateMethods, ImagePreviewPrivateComputed, ImagePreviewMethods, VxeImagePreviewPropTypes, ValueOf, VxeImagePreviewDefines } from '../../../types'
 
-const { getConfig, createEvent, getIcon, globalEvents, GLOBAL_EVENT_KEYS, getI18n, renderEmptyElement } = VxeUI
+const { getConfig, createEvent, getIcon, globalEvents, GLOBAL_EVENT_KEYS, getI18n, useFns, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeImagePreview',
   props: {
     modelValue: Number as PropType<VxeImagePreviewPropTypes.ModelValue>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeImagePreviewPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeImagePreviewPropTypes.PermissionMethod>,
     urlList: Array as PropType<VxeImagePreviewPropTypes.UrlList>,
     urlField: {
       type: String as PropType<VxeImagePreviewPropTypes.UrlField>,
@@ -43,6 +51,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const { emit } = context
 
     const xID = XEUtils.uniqueId()
+    const { computePermissionInfo } = useFns.usePermission(props)
     const refElem = ref<HTMLDivElement>()
 
     const refMaps: ImagePreviewPrivateRef = {
@@ -683,6 +692,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeImagePreview)
+      }
+
       const { offsetPct11 } = reactData
       return h(
         'div',

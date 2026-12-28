@@ -446,25 +446,21 @@ export interface VxeFormMethods<D = any> extends FormMethods<D> {}
 export interface FormPrivateMethods {
     /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   callSlot<T = any>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
     /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerItemEvent(evnt: Event | { type: string }, field: string, itemValue?: any): Promise<any>
     /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   toggleCollapseEvent(evnt: Event): void
     /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerTitleTipEvent(
@@ -476,13 +472,11 @@ export interface FormPrivateMethods {
   handleSubmitEvent(evnt: Event): void
     /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTitleTipLeaveEvent(): void
     /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleValidIconEvent(

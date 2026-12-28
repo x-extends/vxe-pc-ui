@@ -39,6 +39,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTextareaPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTextareaPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTextareaPropTypes.PermissionMethod>,
     clearable: {
       type: Boolean as PropType<VxeTextareaPropTypes.Clearable>,
       default: () => getConfig().textarea.clearable
@@ -104,6 +112,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const reactData = reactive<TextareaReactData>({
       inputValue: props.modelValue
     })
@@ -138,13 +148,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeInputReadonly = computed(() => {
@@ -360,6 +371,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeTextarea)
+      }
       const { className, inputClassName, resize, autosize, autoSize, showWordCount, countPosition, rows, cols, clearable } = props
       const { inputValue } = reactData
       const vSize = computeSize.value

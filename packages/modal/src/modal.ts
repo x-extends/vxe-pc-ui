@@ -68,6 +68,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeModal',
   props: {
     modelValue: Boolean as PropType<VxeModalPropTypes.ModelValue>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeModalPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeModalPropTypes.PermissionMethod>,
     id: String as PropType<VxeModalPropTypes.ID>,
     type: {
       type: String as PropType<VxeModalPropTypes.Type>,
@@ -283,6 +291,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const $xeForm = inject<(VxeFormConstructor & VxeFormPrivateMethods) | null>('$xeForm', null)
 
     const { computeSize } = useFns.useSize(props)
+
+    const { computePermissionInfo } = useFns.usePermission(props)
     const { computeIsVScrollbar } = useFns.useVScrollbar(props)
 
     const reactData = reactive(createReactData())
@@ -818,6 +828,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const openModal = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible || permissionInfo.disabled) {
+        return nextTick()
+      }
       const { storageKey, id, remember, showFooter, fullscreen } = props
       const { initialized, visible } = reactData
       const isMsg = computeIsMsg.value
@@ -1655,6 +1669,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeModal)
+      }
       const { border, showTitleBackground, slots: propSlots = {}, className, type, animat, draggable, iconStatus, position, loading, destroyOnClose, status, lockScroll, padding, lockView, mask, resize, appendTo, isWithinAppendTo } = props
       const { initialized, modalTop, contentVisible, visible, zoomStatus } = reactData
       const asideSlot = slots.aside || propSlots.aside

@@ -134,6 +134,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeSelectPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSelectPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSelectPropTypes.PermissionMethod>,
     multiple: Boolean as PropType<VxeSelectPropTypes.Multiple>,
     multiCharOverflow: {
       type: [Number, String] as PropType<VxeSelectPropTypes.MultiCharOverflow>,
@@ -271,6 +279,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const refVirtualBody = ref<HTMLDivElement>()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
     const { computeIsVScrollbar } = useFns.useVScrollbar(props)
 
     const reactData = reactive(createReactData())
@@ -305,13 +314,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeBtnTransfer = computed(() => {
@@ -1887,6 +1897,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSelect)
+      }
       const { className, multiple, loading, filterable, showTotalButton, showCheckedButton, showClearButton, showCloseButton, showBadge } = props
       const { initialized, isActivated, isAniVisible, optList, visiblePanel, bodyHeight, topSpaceHeight, xThumbWidth, yThumbHeight } = reactData
       const vSize = computeSize.value

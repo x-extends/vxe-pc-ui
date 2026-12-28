@@ -69,5 +69,11 @@
       <vxe-tag status="warning" content="警告图标颜色" icon="vxe-icon-info-circle" round></vxe-tag>
       <vxe-tag status="error" content="危险图标颜色" icon="vxe-icon-info-circle" round></vxe-tag>
     </p>
+
+    <p>
+      <vxe-tag content="权限可视" permission-code="HomePage"></vxe-tag>
+      <vxe-tag content="权限禁用" permission-code="AddUserBtn1" closable></vxe-tag>
+      <vxe-tag content="权限隐藏" permission-code="NotExistCode"></vxe-tag>
+    </p>
   </div>
 </template>

@@ -34,6 +34,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeSwitchPropTypes.Readonly>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSwitchPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSwitchPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeSwitchPropTypes.Size>,
       default: () => getConfig().switch.size || getConfig().size
@@ -62,6 +70,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const reactData = reactive(createReactData())
 
@@ -92,13 +102,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeOnShowLabel = computed(() => {
@@ -178,6 +189,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeSwitch, switchMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSwitch)
+      }
       const { openIcon, closeIcon, openActiveIcon, closeActiveIcon } = props
       const { hasAnimat, isActivated } = reactData
       const vSize = computeSize.value

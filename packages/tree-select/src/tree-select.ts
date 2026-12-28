@@ -94,6 +94,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTreeSelectPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTreeSelectPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTreeSelectPropTypes.PermissionMethod>,
     showFullLabel: {
       type: Boolean as PropType<VxeTreeSelectPropTypes.ShowFullLabel>,
       default: () => getConfig().treeSelect.showFullLabel
@@ -201,6 +209,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
     const refInput = ref<VxeInputConstructor>()
@@ -230,13 +239,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeBtnTransfer = computed(() => {
@@ -844,6 +854,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeTreeSelect, treeSelectMethods, treeSelectPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeTreeSelect)
+      }
       const { className, modelValue, multiple, options, loading, menuConfig, filterable, showTotalButton, showCheckedButton, showClearButton, showExpandButton, showCloseButton } = props
       const { initialized, isActivated, isAniVisible, visiblePanel, searchValue } = reactData
       const vSize = computeSize.value

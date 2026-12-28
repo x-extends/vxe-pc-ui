@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, ValueOf, VxeComponentStyleType, VxeComponentSizeType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, ValueOf, VxeComponentStyleType, VxeComponentSizeType } from '@vxe-ui/core'
 import { VxeDatePanelPropTypes, VxeDatePanelDefines } from './date-panel'
 import { VxeButtonGroupPropTypes } from './button-group'
 import { VxeButtonProps } from './button'
@@ -75,6 +75,14 @@ export namespace VxeDatePickerPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 当值为空时，显示的占位符
    */
@@ -304,6 +312,14 @@ export interface VxeDatePickerProps {
    * v-model 绑定值
    */
   modelValue?: VxeDatePickerPropTypes.ModelValue
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeDatePickerPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeDatePickerPropTypes.PermissionMethod
   /**
    * 附加 className
    */

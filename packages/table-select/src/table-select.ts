@@ -89,6 +89,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTableSelectPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTableSelectPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTableSelectPropTypes.PermissionMethod>,
     multiple: Boolean as PropType<VxeTableSelectPropTypes.Multiple>,
     className: [String, Function] as PropType<VxeTableSelectPropTypes.ClassName>,
     prefixIcon: String as PropType<VxeTableSelectPropTypes.PrefixIcon>,
@@ -148,6 +156,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
     const refInput = ref<VxeInputConstructor>()
@@ -177,13 +186,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeBtnTransfer = computed(() => {
@@ -853,6 +863,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeTableSelect, tableSelectMethods, tableSelectPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeTableSelect)
+      }
       const { className, loading, filterable, remote } = props
       const { initialized, isActivated, isAniVisible, visiblePanel, tableColumns, searchValue, tableData, searchLoading } = reactData
       const vSize = computeSize.value

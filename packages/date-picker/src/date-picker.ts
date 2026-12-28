@@ -98,6 +98,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeDatePickerPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeDatePickerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeDatePickerPropTypes.PermissionMethod>,
     placeholder: String as PropType<VxeDatePickerPropTypes.Placeholder>,
     autoComplete: {
       type: String as PropType<VxeDatePickerPropTypes.AutoComplete>,
@@ -207,6 +215,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const reactData = reactive(createReactData())
     const internalData = createInternalData()
@@ -269,13 +278,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeIsTimeType = computed(() => {
@@ -1755,6 +1765,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeDatePicker)
+      }
       const { className, inputClassName, type, name, autoComplete } = props
       const { inputValue, visiblePanel, isActivated, labelFlag } = reactData
       const { inputLabel } = internalData

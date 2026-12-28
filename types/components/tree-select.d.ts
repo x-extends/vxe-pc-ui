@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentSlotType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentSlotType } from '@vxe-ui/core'
 import { VxeTreeProps, VxeTreePropTypes, VxeTreeSlotTypes } from './tree'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
@@ -56,6 +56,14 @@ export namespace VxeTreeSelectPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 输入框中是否显示选中值的完整路径
    */
@@ -338,6 +346,14 @@ export interface VxeTreeSelectProps<D = any> {
    * v-model 绑定值
    */
   modelValue?: VxeTreeSelectPropTypes.ModelValue
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeTreeSelectPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeTreeSelectPropTypes.PermissionMethod
   /**
    * 当有值时，是否在右侧显示清除按钮
    */

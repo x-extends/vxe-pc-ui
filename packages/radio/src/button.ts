@@ -26,6 +26,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRadioButtonPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRadioButtonPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRadioButtonPropTypes.PermissionMethod>,
     strict: {
       type: Boolean as PropType<VxeRadioButtonPropTypes.Strict>,
       default: () => getConfig().radioButton.strict
@@ -58,6 +66,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const $xeRadioButton = {
       xID,
       props,
@@ -72,15 +82,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeRadioGroup) {
           const { computeIsDisabled: computeIsGroupDisabled, computeIsReadonly: computeIsGroupReadonly } = $xeRadioGroup.getComputeMaps()
           const isGroupDisabled = computeIsGroupDisabled.value
           const isGroupReadonly = computeIsGroupReadonly.value
-          return isGroupDisabled || isGroupReadonly
+          return isGroupDisabled || isGroupReadonly || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeName = computed(() => {
@@ -145,6 +156,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRadioButton)
+      }
       const { icon, content } = props
       const vSize = computeSize.value
       const isDisabled = computeIsDisabled.value

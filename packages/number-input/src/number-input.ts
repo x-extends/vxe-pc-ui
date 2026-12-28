@@ -39,6 +39,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeNumberInputPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeNumberInputPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeNumberInputPropTypes.PermissionMethod>,
     placeholder: String as PropType<VxeNumberInputPropTypes.Placeholder>,
     floatContent: {
       type: String as PropType<VxeNumberInputPropTypes.FloatContent>,
@@ -165,6 +173,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const reactData = reactive<NumberInputReactData>({
       isFocus: false,
       isActivated: false,
@@ -195,13 +205,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeDigitsValue = computed(() => {
@@ -1192,6 +1203,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeNumberInput)
+      }
       const { className, controls, type, align, prefixIcon, suffixIcon, floatContent, floatAlign } = props
       const { inputValue, isActivated } = reactData
       const vSize = computeSize.value

@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentSizeType, VxeComponentBaseOptions, VxeComponentEventParams } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentSizeType, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams } from '@vxe-ui/core'
 import { VxeGridProps, VxeGridPropTypes, VxeGridDefines } from './grid'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
@@ -56,6 +56,14 @@ export namespace VxeTableSelectPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 附加 className
    */
@@ -203,6 +211,14 @@ export interface VxeTableSelectProps<D = any> {
    * v-model 绑定值
    */
   modelValue?: VxeTableSelectPropTypes.ModelValue
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeTableSelectPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeTableSelectPropTypes.PermissionMethod
   /**
    * 当有值时，是否在右侧显示清除按钮
    */

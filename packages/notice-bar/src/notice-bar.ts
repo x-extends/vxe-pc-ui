@@ -12,6 +12,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeNoticeBar',
   props: {
     duration: [String, Number] as PropType<VxeNoticeBarPropTypes.Duration>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeNoticeBarPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeNoticeBarPropTypes.PermissionMethod>,
     direction: {
       type: String as PropType<VxeNoticeBarPropTypes.Direction>,
       default: () => getConfig().noticeBar.direction
@@ -39,6 +47,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
     const refContentElem = ref<HTMLDivElement>()
@@ -115,6 +124,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeNoticeBar, noticeBarMethods, noticeBarPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeNoticeBar)
+      }
+
       const { vertical, duration, direction, loop } = props
       const dir = vertical
         ? (direction === 'bottom' ? 'bottom' : 'top')

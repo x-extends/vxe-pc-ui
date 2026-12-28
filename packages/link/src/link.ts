@@ -26,6 +26,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
      * 权限码
      */
     permissionCode: [String, Number] as PropType<VxeLinkPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeLinkPropTypes.PermissionMethod>,
     content: [String, Number] as PropType<VxeLinkPropTypes.Content>,
     size: {
       type: String as PropType<VxeLinkPropTypes.Size>,
@@ -74,7 +78,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const clickEvent = (evnt: MouseEvent) => {
       const { disabled } = props
-      if (!disabled) {
+      const permissionInfo = computePermissionInfo.value
+      if (!disabled && !permissionInfo.disabled) {
         dispatchEvent('click', {}, evnt)
       }
     }
@@ -117,13 +122,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const renderVN = () => {
       const { status, target, href, title, underline, disabled, routerLink } = props
       const permissionInfo = computePermissionInfo.value
+      const isDisabled = disabled || permissionInfo.disabled
       const vSize = computeSize.value
 
       if (!permissionInfo.visible) {
         return renderEmptyElement($xeLink)
       }
 
-      if (routerLink && !disabled) {
+      if (routerLink && !isDisabled) {
         return h(
           resolveComponent('router-link'),
           {
@@ -132,13 +138,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
               {
                 [`size--${vSize}`]: vSize,
                 [`theme--${status}`]: status,
-                'is--disabled': disabled,
+                'is--disabled': isDisabled,
                 'is--underline': underline
               }
             ],
             title,
             target,
-            to: disabled ? null : routerLink,
+            to: isDisabled ? null : routerLink,
             onClick: clickEvent
           },
           {
@@ -157,11 +163,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
             {
               [`size--${vSize}`]: vSize,
               [`theme--${status}`]: status,
-              'is--disabled': disabled,
+              'is--disabled': isDisabled,
               'is--underline': underline
             }
           ],
-          href: disabled ? null : href,
+          href: isDisabled ? null : href,
           target,
           title,
           onClick: clickEvent

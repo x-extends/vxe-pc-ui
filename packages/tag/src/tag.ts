@@ -18,6 +18,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTagPropTypes.Visible>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTagPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTagPropTypes.PermissionMethod>,
     status: String as PropType<VxeTagPropTypes.Status>,
     title: [String, Number] as PropType<VxeTagPropTypes.Title>,
     icon: String as PropType<VxeTagPropTypes.Icon>,
@@ -50,6 +58,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
 
@@ -89,21 +99,24 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const clickEvent = (evnt: MouseEvent) => {
       const { loading } = props
-      if (!loading) {
+      const permissionInfo = computePermissionInfo.value
+      if (!loading && !permissionInfo.disabled) {
         dispatchEvent('click', {}, evnt)
       }
     }
 
     const dblclickEvent = (evnt: MouseEvent) => {
       const { loading } = props
-      if (!loading) {
+      const permissionInfo = computePermissionInfo.value
+      if (!loading && !permissionInfo.disabled) {
         dispatchEvent('dblclick', {}, evnt)
       }
     }
 
     const closeEvent = (evnt: MouseEvent) => {
       const { loading } = props
-      if (!loading) {
+      const permissionInfo = computePermissionInfo.value
+      if (!loading && !permissionInfo.disabled) {
         const visible = !reactData.showTag
         reactData.showTag = visible
         emit('update:visible', visible)
@@ -163,8 +176,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const renderVN = () => {
       const { status, color, title, round, border, loading } = props
       const { showTag } = reactData
+      const permissionInfo = computePermissionInfo.value
       const vSize = computeSize.value
-      if (!showTag) {
+      if (!showTag || !permissionInfo.visible) {
         return renderEmptyElement($xeTag)
       }
       return h(
@@ -179,7 +193,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
               [`color--${color}`]: color && !status,
               'is--round': round,
               'is--border': border,
-              'is--loading': loading
+              'is--loading': loading,
+              'is--disabled': permissionInfo.disabled
             }
           ],
           title,

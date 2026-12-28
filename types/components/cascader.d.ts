@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
 import { VxeListPropTypes } from './list'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
@@ -52,6 +52,14 @@ export namespace VxeCascaderPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 点击全选按钮是否自动关闭下拉面板
    */
@@ -300,6 +308,14 @@ export interface VxeCascaderProps<D = any> {
    */
   modelValue?: VxeCascaderPropTypes.ModelValue
   /**
+   * 权限码
+   */
+  permissionCode?: VxeCascaderPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeCascaderPropTypes.PermissionMethod
+  /**
    * 当有值时，是否在右侧显示清除按钮
    */
   clearable?: VxeCascaderPropTypes.Clearable
@@ -461,13 +477,11 @@ export interface VxeCascaderMethods extends CascaderMethods {}
 export interface CascaderPrivateMethods {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   loadChildrenNode(node: any, childRecords: any[]): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   isCheckedByCheckboxNodeId(nodeKey: string | number | null): boolean

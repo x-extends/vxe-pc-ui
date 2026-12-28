@@ -7,7 +7,7 @@ import VxeRadioButtonComponent from '../../radio-button'
 
 import type { VxeRadioGroupPropTypes, RadioGroupInternalData, VxeRadioGroupConstructor, RadioGroupReactData, VxeRadioGroupEmits, VxeRadioGroupPrivateMethods, RadioGroupPrivateMethods, RadioGroupPrivateComputed, RadioGroupMethods, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines, ValueOf } from '../../../types'
 
-const { getConfig, createEvent, useFns } = VxeUI
+const { getConfig, createEvent, useFns, renderEmptyElement } = VxeUI
 
 function createReactData(): RadioGroupReactData {
   return {}
@@ -27,6 +27,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRadioGroupPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRadioGroupPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRadioGroupPropTypes.PermissionMethod>,
     readonly: {
       type: Boolean as PropType<VxeRadioGroupPropTypes.Readonly>,
       default: null
@@ -63,6 +71,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const reactData = reactive(createReactData())
 
     const internalData = createInternalData()
@@ -80,13 +90,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeDefaultOpts = computed(() => {
@@ -193,6 +204,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeRadioGroup, radioGroupMethods, radioGroupPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRadioGroup)
+      }
       const { options, type, status, vertical } = props
       const vSize = computeSize.value
       const defaultSlot = slots.default

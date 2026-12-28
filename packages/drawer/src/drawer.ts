@@ -36,6 +36,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeDrawer',
   props: {
     modelValue: Boolean as PropType<VxeDrawerPropTypes.ModelValue>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeDrawerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeDrawerPropTypes.PermissionMethod>,
     id: String as PropType<VxeDrawerPropTypes.ID>,
     title: String as PropType<VxeDrawerPropTypes.Title>,
     loading: {
@@ -183,6 +191,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const $xeForm = inject<(VxeFormConstructor & VxeFormPrivateMethods) | null>('$xeForm', null)
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
     const { computeIsVScrollbar } = useFns.useVScrollbar(props)
 
     const refElem = ref<HTMLDivElement>()
@@ -356,6 +365,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const openDrawer = () => {
       const { showFooter } = props
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible || permissionInfo.disabled) {
+        return nextTick()
+      }
       const { initialized, visible } = reactData
       if (!initialized) {
         reactData.initialized = true
@@ -763,6 +776,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeDrawer)
+      }
+
       const { border, showTitleBackground, slots: propSlots = {}, className, position, loading, lockScroll, padding, lockView, mask, resize, appendTo, destroyOnClose, isWithinAppendTo } = props
       const { initialized, contentVisible, visible } = reactData
       const asideSlot = slots.aside || propSlots.aside

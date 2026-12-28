@@ -25,6 +25,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRadioPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRadioPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRadioPropTypes.PermissionMethod>,
     name: String as PropType<VxeRadioPropTypes.Name>,
     strict: {
       type: Boolean as PropType<VxeRadioPropTypes.Strict>,
@@ -65,6 +73,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const computeCheckValue = computed(() => {
       const { checkedValue, label } = props
       return XEUtils.isUndefined(checkedValue) ? label : checkedValue
@@ -72,15 +82,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeRadioGroup) {
           const { computeIsDisabled: computeIsGroupDisabled, computeIsReadonly: computeIsGroupReadonly } = $xeRadioGroup.getComputeMaps()
           const isGroupDisabled = computeIsGroupDisabled.value
           const isGroupReadonly = computeIsGroupReadonly.value
-          return isGroupDisabled || isGroupReadonly
+          return isGroupDisabled || isGroupReadonly || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeName = computed(() => {
@@ -145,6 +156,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeRadio, radioMethods, radioPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRadio)
+      }
       const { content } = props
       const vSize = computeSize.value
       const isDisabled = computeIsDisabled.value

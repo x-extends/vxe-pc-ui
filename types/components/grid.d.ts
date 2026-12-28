@@ -781,55 +781,46 @@ export interface VxeGridMethods<D = any> extends GridMethods<D>, Omit<TableMetho
 export interface GridPrivateMethods<D = any> {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   callSlot<T = any>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   extendTableMethods<T>(methodKeys: T[]): any
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerToolbarCommitEvent(params: VxeToolbarPropTypes.ButtonConfig | VxeToolbarPropTypes.ToolConfig, evnt: Event): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerToolbarBtnEvent(button: VxeToolbarPropTypes.ButtonConfig, evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerToolbarTolEvent(button: VxeToolbarPropTypes.ToolConfig, evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerZoomEvent(evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getParentElem(): HTMLElement | null
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getParentHeight(): number
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getExcludeHeight(): number
@@ -1810,7 +1801,6 @@ export namespace VxeGridSlotTypes {
 
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     visibleData: D[]

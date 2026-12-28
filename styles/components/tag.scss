@@ -94,6 +94,17 @@
   &.is--round {
     border-radius: 1em;
   }
+  &.is--disabled {
+    color: var(--vxe-ui-font-disabled-color);
+    cursor: no-drop;
+    & > .vxe-tag--close {
+      cursor: no-drop;
+      &:hover {
+        color: inherit;
+        background-color: transparent;
+      }
+    }
+  }
   & + .vxe-tag {
     margin-left: 8px;
   }

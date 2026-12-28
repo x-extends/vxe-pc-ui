@@ -5,7 +5,7 @@ import { VxeUI } from '@vxe-ui/core'
 
 import type { RateReactData, VxeRateEmits, RateMethods, VxeRatePropTypes, RatePrivateMethods, VxeFormDefines, ValueOf, VxeFormConstructor, VxeFormPrivateMethods, RatePrivateRef, VxeRatePrivateComputed, VxeRateConstructor, VxeRatePrivateMethods } from '../../../types'
 
-const { getConfig, getIcon, createEvent, useFns } = VxeUI
+const { getConfig, getIcon, createEvent, useFns, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeRate',
@@ -19,6 +19,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRatePropTypes.Readonly>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRatePropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRatePropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeRatePropTypes.Size>,
       default: () => getConfig().rate.size || getConfig().size
@@ -36,6 +44,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const refElem = ref<HTMLDivElement>()
 
     const reactData = reactive<RateReactData>({
@@ -48,13 +58,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.readonly || $xeForm.props.disabled
+          return $xeForm.props.readonly || $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeIsReadonly = computed(() => {
@@ -139,6 +150,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeRate, rateMethods, ratePrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRate)
+      }
       const { status } = props
       const isDisabled = computeIsDisabled.value
       const isReadonly = computeIsReadonly.value

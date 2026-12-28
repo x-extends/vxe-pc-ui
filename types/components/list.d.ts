@@ -679,31 +679,26 @@ export interface VxeListMethods<D = any> extends ListMethods<D> {}
 export interface ListPrivateMethods<D = any> {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossListRowDragInsertEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossListRowDragCancelEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossListRowDragFinishEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossListRowDragoverEmptyEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   hideCrossListRowDropClearStatus(): void

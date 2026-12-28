@@ -38,6 +38,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeCheckboxPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeCheckboxPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeCheckboxPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeCheckboxPropTypes.Size>,
       default: () => getConfig().checkbox.size || getConfig().size
@@ -66,6 +74,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const { computeSize } = useFns.useSize(props)
 
+    const { computePermissionInfo } = useFns.usePermission(props)
+
     const computeCheckValue = computed(() => {
       const { checkedValue, label } = props
       return label === null ? checkedValue : label
@@ -82,16 +92,17 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const computeIsDisabled = computed(() => {
       const { disabled } = props
       const isChecked = computeIsChecked.value
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeCheckboxGroup) {
           const { computeIsDisabled: computeIsGroupDisabled, computeIsReadonly: computeIsGroupReadonly, computeIsMaximize: computeIsGroupMaximize } = $xeCheckboxGroup.getComputeMaps()
           const isGroupDisabled = computeIsGroupDisabled.value
           const isGroupReadonly = computeIsGroupReadonly.value
           const isGroupMaximize = computeIsGroupMaximize.value
-          return isGroupDisabled || isGroupReadonly || (isGroupMaximize && !isChecked)
+          return isGroupDisabled || isGroupReadonly || (isGroupMaximize && !isChecked) || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const changeEvent = (evnt: Event & { target: { checked: boolean } }) => {
@@ -128,6 +139,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeCheckbox, checkboxMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeCheckbox)
+      }
       const { content } = props
       const vSize = computeSize.value
       const isDisabled = computeIsDisabled.value

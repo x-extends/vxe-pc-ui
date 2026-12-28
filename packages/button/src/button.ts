@@ -64,6 +64,10 @@ const VxeButtonComponent = defineVxeComponent({
      */
     permissionCode: [String, Number] as PropType<VxeButtonPropTypes.PermissionCode>,
     /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeButtonPropTypes.PermissionMethod>,
+    /**
      * 按钮内容
      */
     content: String as PropType<VxeButtonPropTypes.Content>,

@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref, ComputedRef } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, ValueOf, VxeComponentSizeType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, ValueOf, VxeComponentSizeType } from '@vxe-ui/core'
 import { VxeImagePropTypes } from './image'
 import { VxeImagePreviewProps } from './image-preview'
 
@@ -70,6 +70,14 @@ export namespace VxeUploadPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 是否自动上传，关闭后可以配合 submit 方法实现手动上传
    */
@@ -309,6 +317,14 @@ export interface VxeUploadProps {
    * v-model 绑定值
    */
   modelValue?: VxeUploadPropTypes.ModelValue
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeUploadPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeUploadPropTypes.PermissionMethod
   /**
    * 尺寸
    */
@@ -647,7 +663,6 @@ export interface VxeUploadMethods extends UploadMethods {}
 export interface UploadPrivateMethods {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   removeFileEvent(evnt: Event | null, item: VxeUploadDefines.FileObjItem, index: number): Promise<any>

@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentStatusType, VxeComponentSizeType, VxeComponentBaseOptions, VxeComponentEventParams } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentStatusType, VxeComponentSizeType, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams } from '@vxe-ui/core'
 import { VxeTooltipProps } from './tooltip'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
@@ -74,6 +74,14 @@ export namespace VxeSliderPropTypes {
    */
   export type Disabled = boolean
   /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
+  /**
    * 是否实时更新
    */
   export type Immediate = boolean
@@ -101,6 +109,14 @@ export interface VxeSliderProps {
    * v-model 绑定值
    */
   modelValue?: VxeSliderPropTypes.ModelValue
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeSliderPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeSliderPropTypes.PermissionMethod
   /**
    * 双向绑定起始值
    */

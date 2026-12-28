@@ -71,6 +71,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeUploadPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeUploadPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeUploadPropTypes.PermissionMethod>,
     autoSubmit: {
       type: Boolean as PropType<VxeUploadPropTypes.AutoSubmit>,
       default: () => getConfig().upload.autoSubmit
@@ -249,6 +257,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
     const refPopupElem = ref<HTMLDivElement>()
@@ -276,13 +285,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeKeyField = computed(() => {
@@ -2202,6 +2212,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeUpload)
+      }
       const { showErrorStatus, dragToUpload, pasteToUpload, dragSort, dragPlaceholder } = props
       const { isDragUploadStatus, showMorePopup, isActivated, dragIndex } = reactData
       const vSize = computeSize.value

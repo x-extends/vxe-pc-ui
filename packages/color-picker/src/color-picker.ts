@@ -84,6 +84,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeColorPickerPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeColorPickerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeColorPickerPropTypes.PermissionMethod>,
     clickToCopy: {
       type: Boolean as PropType<VxeColorPickerPropTypes.ClickToCopy>,
       default: () => getConfig().colorPicker.clickToCopy
@@ -123,6 +131,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
     const refInputTarget = ref<HTMLInputElement>()
@@ -175,13 +184,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const computeIsDisabled = computed(() => {
       const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.props.disabled
+          return $xeForm.props.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     })
 
     const computeBtnTransfer = computed(() => {
@@ -1121,6 +1131,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeColorPicker)
+      }
       const { className, popupClassName, clearable, modelValue } = props
       const { initialized, isActivated, isAniVisible, visiblePanel } = reactData
       const vSize = computeSize.value

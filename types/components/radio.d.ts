@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -56,6 +56,14 @@ export namespace VxeRadioPropTypes {
    */
   export type Disabled = boolean
   /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
+  /**
    * 原生 name 属性
    */
   export type Name = string
@@ -90,6 +98,14 @@ export interface VxeRadioProps {
    * 是否禁用
    */
   disabled?: VxeRadioPropTypes.Disabled
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeRadioPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeRadioPropTypes.PermissionMethod
   /**
    * 原生 name 属性
    */

@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref, ComputedRef } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -23,6 +23,14 @@ export interface ImagePreviewPrivateRef {
 export interface VxeImagePreviewPrivateRef extends ImagePreviewPrivateRef {}
 
 export namespace VxeImagePreviewPropTypes {
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * v-model 绑定值
    */
@@ -128,6 +136,14 @@ export type VxeImagePreviewProps = {
    * v-model 绑定值
    */
   modelValue?: VxeImagePreviewPropTypes.ModelValue
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeImagePreviewPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeImagePreviewPropTypes.PermissionMethod
   /**
    * 链接列表
    */

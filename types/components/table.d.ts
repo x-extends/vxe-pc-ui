@@ -44,13 +44,11 @@ export interface VxeTableConstructor<D = any> extends VxeComponentBaseOptions, V
   context: SetupContext<VxeTableEmits>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   reactData: TableReactData
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   internalData: TableInternalData
@@ -3218,7 +3216,6 @@ export namespace VxeTablePropTypes {
     enabled?: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     _typeMaps?: Record<string, number>
@@ -3653,25 +3650,21 @@ export namespace VxeTablePropTypes {
     colgroups: VxeTableDefines.ColumnInfo[][]
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     _isCustomColumn?: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     _isCustomData?: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     _columnConfs?: VxeTableDefines.ColumnInfo[] | ExportOrPrintColumnOption[]
      /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     print?: boolean
@@ -4348,7 +4341,7 @@ export interface TableReactData<D = any> extends VxeUseInitVScrollbarReactData {
   // 复选框属性，有选中且非全选状态
   isIndeterminate: boolean
   // 单选框属性，选中行
-  selectRadioRowId: string | number | null
+  selectRadioRowId: string | null
   // 表尾合计数据
   footerTableData: any[][]
   // 行分组列信息
@@ -4520,7 +4513,7 @@ export interface TableReactData<D = any> extends VxeUseInitVScrollbarReactData {
   ctPopupFlag: number
 
   isCrossDragRow: Boolean
-  dragRowId: string | number | null
+  dragRowId: string | null
   isCrossDragCol: boolean
   dragColId: string | null
   dragTipText: string
@@ -4576,7 +4569,7 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   hoverCol: VxeTableDefines.ColumnInfo[] | null
   // 当前行
   currentRowObj: D | null
-  currentRowId: string | number | null
+  currentRowId: string | null
   currentCol: VxeTableDefines.ColumnInfo | null
 
   resizeObserver?: ResizeObserver
@@ -4584,20 +4577,20 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 单选框属性，已选中保留的行
   radioReserveRow: any
   // 复选框属性，已选中保留的行
-  checkboxReserveRowMap: Map<string | number, D>
+  checkboxReserveRowMap: Map<string, D>
   // 行数据，已展开保留的行集合
-  rowExpandedReserveRowMap: Map<string | number, D>
+  rowExpandedReserveRowMap: Map<string, D>
   // 树结构数据，已展开保留的行集合
-  treeExpandedReserveRowMap: Map<string | number, D>
+  treeExpandedReserveRowMap: Map<string, D>
   // 树结构数据，不确定状态的集合
-  treeIndeterminateRowMaps: Map<string | number, D>
+  treeIndeterminateRowMaps: Map<string, D>
   // 列表完整数据、条件处理后
   tableFullData: D[]
   afterFullData: D[]
   afterTreeFullData: D[]
   afterGroupFullData: D[]
   // 列表条件处理后数据集合
-  afterFullRowMaps: Map<string | number, D>
+  afterFullRowMaps: Map<string, D>
   tableSynchData: D[]
   tableSourceData: D[]
   // 树的全量数据、条件处理后
@@ -4612,21 +4605,21 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   visibleColumn: VxeTableDefines.ColumnInfo[]
 
   // 全量数据集（包括当前和已删除）
-  fullAllDataRowIdData: Map<string | number, VxeTableDefines.RowCacheItem<D>>
+  fullAllDataRowIdData: Map<string, VxeTableDefines.RowCacheItem<D>>
   // 数据集（仅当前）
-  fullDataRowIdData: Map<string | number, VxeTableDefines.RowCacheItem<D>>
+  fullDataRowIdData: Map<string, VxeTableDefines.RowCacheItem<D>>
   // 数据集（仅可视）
-  visibleDataRowIdData: Map<string | number, D>
+  visibleDataRowIdData: Map<string, D>
 
   headerFullDataColData: Map<string, VxeTableDefines.HeaderColCacheItem>
   footerFullDataRowData: Map<number, VxeTableDefines.FooterRowCacheItem>
 
   keepUpdateFieldMaps: Set<string>
 
-  sourceDataRowIdData: Map<string | number, D>
+  sourceDataRowIdData: Map<string, D>
   fullColumnIdData: Map<string, VxeTableDefines.ColumnCacheItem<D>>
   fullColumnFieldData: Map<string, VxeTableDefines.ColumnCacheItem<D>>
-  fullCellHeightMaps: Map<string | number, Record<string, number>>
+  fullCellHeightMaps: Map<string, Record<string, number>>
 
   fullCellStoreMaps: Map<
     string | number,
@@ -4666,22 +4659,22 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 懒加载中的展开行
   rowExpandLazyLoadedMaps: Set<string | number>
   // 已展开的分组行
-  rowGroupExpandedMaps: Map<string | number, D | null>
+  rowGroupExpandedMaps: Map<string, D | null>
   // 已展开树节点
-  treeExpandedMaps: Map<string | number, D | null>
+  treeExpandedMaps: Map<string, D | null>
   // 懒加载中的树节点的集合
   treeExpandLazyLoadedMaps: Set<string | number>
   // 复选框属性，已选中的行集合
-  selectCheckboxMaps: Map<string | number, D>
+  selectCheckboxMaps: Map<string, D>
   // 已标记的对象集
-  pendingRowMaps: Map<string | number, D | null>
+  pendingRowMaps: Map<string, D | null>
   // 已新增的临时行
-  insertRowMaps: Map<string | number, D | null>
+  insertRowMaps: Map<string, D | null>
   // 已删除行
-  removeRowMaps: Map<string | number, D | null>
+  removeRowMaps: Map<string, D | null>
 
   // 单元格值缓存
-  cvCacheMaps: Map<string | number, any>
+  cvCacheMaps: Map<string, any>
 
   // 上一个拖动的行
   prevDragRow?: any
@@ -4768,7 +4761,7 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   lastSTime: number
 
   // 内部属性
-  _hasOjMp: boolean
+  _hasOjMp?: boolean
   _sToTime?: any
   _lastResizeTime?: any
   _keyCtx?: any
@@ -5869,294 +5862,247 @@ export interface VxeTableMethods<D = any> extends TableMethods<D>, VxeUseInitVSc
 export interface TablePrivateMethods<D = any> {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getInternalData(): TableInternalData<D>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getReactData(): TableReactData<D>
   /**
    * 内部方法
-   * @deprecated
+   * @private
    */
   getSetupOptions(): Required<VxeGlobalConfig>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateAfterDataIndex(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   callSlot<T>(slotFunc: ((params: T) => VxeComponentSlotType | VxeComponentSlotType[]) | string | null, params: T): VxeComponentSlotType[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getParentElem(): HTMLElement | null
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getParentHeight(): number
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getExcludeHeight(): number
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   getCustomSimpleMode(): 'inside' | 'outside' | ''
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   defineField(records: any[]): any[]
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTableData(force?: boolean): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   cacheRowMap(isReset: boolean, isReLoaded: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   cacheSourceMap(fullData: any[]): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   saveCustomStore(type: VxeTableDefines.CustomEventType): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   analyColumnWidth(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateCheckboxStatus(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateAllCheckboxStatus(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   checkSelectionStatus(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleBatchSelectRows(rows: any[], value: any, isForce?: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleColResizeMousedownEvent(evnt: MouseEvent, fixedType: 'left' | 'right' | '', params: VxeTableDefines.CellRenderHeaderParams | VxeTableDefines.CellRenderBodyParams | VxeTableDefines.CellRenderFooterParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleColResizeDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams | VxeTableDefines.CellRenderBodyParams | VxeTableDefines.CellRenderFooterParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRowResizeMousedownEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRowResizeDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpdateBodyMerge(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpdateHeaderMerge(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpdateFooterMerge(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleAggregateSummaryData(): void
   /**
    * 内部方法
    * use handleBatchSelectRows
-   * @deprecated
+   * @private
    */
   handleSelectRow(params: any, value: any, isForce?: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCustom(): Promise<void>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpdateDataQueue(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRefreshColumnQueue(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleFilterOptions(column: VxeTableDefines.ColumnInfo): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   preventEvent(evnt: any, type: any, args?: any, next?: any, end?: any): any
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHeaderTitleEvent(evnt: MouseEvent, iconParams: VxeColumnPropTypes.TitlePrefix | VxeColumnPropTypes.TitleSuffix, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHeaderTooltipEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerBodyTooltipEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerFooterTooltipEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderFooterParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTargetLeaveEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHeaderCellClickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHeaderCellDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderHeaderParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCellClickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCellDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerFooterCellClickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderFooterParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerFooterCellDblclickEvent(evnt: MouseEvent, params: VxeTableDefines.CellRenderFooterParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleToggleCheckRowEvent(evnt: Event | null, params: { row: any }): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCheckRowEvent(evnt: Event, params: { row: any }, value: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCheckAllEvent(evnt: MouseEvent | null, value: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerRadioRowEvent(evnt: Event, params: { row: any }): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCurrentColumnEvent(
@@ -6167,7 +6113,6 @@ export interface TablePrivateMethods<D = any> {
   ): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCurrentRowEvent(
@@ -6181,109 +6126,91 @@ export interface TablePrivateMethods<D = any> {
   ): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerRowExpandEvent(evnt: Event, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerRowGroupExpandEvent(evnt: Event, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerTreeExpandEvent(evnt: Event, params: VxeTableDefines.CellRenderBodyParams<any>): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleColumnSortEvent(evnt: Event, column: VxeTableDefines.ColumnInfo): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerSortEvent(evnt: Event, column: VxeTableDefines.ColumnInfo, order: VxeTablePropTypes.SortOrder): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHeaderCellMousedownEvent(evnt: any, params: any): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCellMousedownEvent(evnt: MouseEvent, params: any): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerCellMouseupEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRowDragSwapEvent(evnt: DragEvent | null, isSyncRow: boolean | undefined, dragRow: any, prevDragRow: any, prevDragPos: '' | 'top' | 'bottom' | 'left' | 'right' | undefined, prevDragToChild: boolean | undefined): Promise<{ status: boolean }>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRowDragDragstartEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRowDragDragendEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRowDragDragoverEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTableRowDragInsertEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTableRowDragCancelEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTableRowDragFinishEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTableRowDragoverEmptyEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   hideCrossTableRowDropClearStatus(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCellDragMousedownEvent(
@@ -6295,25 +6222,21 @@ export interface TablePrivateMethods<D = any> {
   ): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCellDragMouseupEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleHeaderCellDragDragstartEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleColDragSwapColumn(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleColDragSwapEvent(
@@ -6326,19 +6249,16 @@ export interface TablePrivateMethods<D = any> {
   ): Promise<{ status: boolean }>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleHeaderCellDragDragendEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleHeaderCellDragDragoverEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleHeaderCellDragMousedownEvent(
@@ -6349,13 +6269,11 @@ export interface TablePrivateMethods<D = any> {
   ): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleHeaderCellDragMouseupEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleScrollEvent(
@@ -6371,7 +6289,6 @@ export interface TablePrivateMethods<D = any> {
   ): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCellRuleUpdateStatus(
@@ -6384,192 +6301,162 @@ export interface TablePrivateMethods<D = any> {
   ): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateScrollbar(): Promise<void>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateThumbOffset(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handlePushStack(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUndoStackEvent(evnt: KeyboardEvent | null): Promise<{ status: boolean }>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleRedoStackEvent(evnt: KeyboardEvent | null): Promise<{ status: boolean }>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleClearStack(): Promise<void>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerScrollXEvent(evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerScrollYEvent(evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHeaderScrollEvent(evnt: Event, fixedType: 'right' | 'left' | ''): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerBodyScrollEvent(evnt: Event, fixedType: 'right' | 'left' | ''): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerFooterScrollEvent(evnt: Event, fixedType: 'right' | 'left' | ''): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerBodyWheelEvent(evnt: WheelEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerVirtualScrollXEvent(evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerVirtualScrollYEvent(evnt: Event): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   scrollToTreeRow(row: any): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateScrollYStatus(fullData?: any[]): boolean
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateScrollXSpace(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateScrollYSpace(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateScrollXData(): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateScrollYData(): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleSyncScrollTop(params: { scrollTop: number }): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   checkScrolling(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateZindex(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleUpdateAggData(): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCheckedCheckboxRow(rows: any, value: boolean, isForce?: boolean): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerHoverEvent(evnt: any, params: any): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   setHoverRow(row: any): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   clearHoverRow(): void
   /**
    * 已废弃，被 getCellElement 替换
    * @deprecated
+   * @private
    */
   getCell(row: any, column: VxeTableDefines.ColumnInfo): HTMLTableCellElement | HTMLElement | null
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   findRowIndexOf(list: any[], row: any): number
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   eqRow(row1: any, row2: any): boolean
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleConnectGanttView($ganttView: VxeGanttViewConstructor | VxeGanttViewInstance): Promise<void>
@@ -7051,108 +6938,90 @@ export namespace VxeTableDefines {
      */
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     id: string
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     parentId: string | null
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     level: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     rowSpan: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     colSpan: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultParentId: string | null
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     halfVisible: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultVisible: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultFixed: VxeColumnPropTypes.Fixed | undefined
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultAlign: VxeColumnPropTypes.Align | undefined
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultHeaderAlign: VxeColumnPropTypes.HeaderAlign | undefined
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultFooterAlign: VxeColumnPropTypes.FooterAlign | undefined
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultAggGroup: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     defaultAggFunc: VxeColumnPropTypes.AggFunc | undefined
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     checked: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     halfChecked: boolean
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     disabled: boolean
@@ -7160,13 +7029,11 @@ export namespace VxeTableDefines {
     // 数据排序
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     order: VxeTablePropTypes.SortOrder
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     sortTime: number
@@ -7175,95 +7042,80 @@ export namespace VxeTableDefines {
     sortNumber: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderSortNumber: number
 
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderFixed: VxeColumnPropTypes.Fixed
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderVisible: VxeColumnPropTypes.Visible
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderAlign: VxeColumnPropTypes.Align
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderHeaderAlign: VxeColumnPropTypes.HeaderAlign
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderFooterAlign: VxeColumnPropTypes.FooterAlign
 
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderWidth: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderHeight: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderAutoWidth: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderResizeWidth: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     resizeWidth: number
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderAggFn: VxeColumnPropTypes.AggFunc
 
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderAggDigits: number | null
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderAggFormat: 'round' | 'ceil' | 'floor' | '' | null | ((params: { $table: VxeTableConstructor<D>; groupField: VxeColumnPropTypes.Field; groupColumn: VxeTableDefines.ColumnInfo; column: VxeTableDefines.ColumnInfo; groupValue: any; childCount: number; children: D[]; aggValue: number }) => number)
 
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     model: {
@@ -7275,25 +7127,21 @@ export namespace VxeTableDefines {
 
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderHeader(params: CellRenderHeaderParams<D>): VNode[]
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderCell(params: CellRenderCellParams<D>): VNode[]
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderData(params: CellRenderDataParams<D>): VNode[]
     /**
      * 内部属性，不能被使用
-     * @deprecated
      * @private
      */
     renderFooter(params: CellRenderFooterParams<D>): VNode[]

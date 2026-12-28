@@ -25,6 +25,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     modelValue: [String, Number] as PropType<VxeSegmentedPropTypes.ModelValue>,
     name: [String, Number] as PropType<VxeSegmentedPropTypes.Name>,
     disabled: Boolean as PropType<VxeSegmentedPropTypes.Disabled>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSegmentedPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSegmentedPropTypes.PermissionMethod>,
     options: Array as PropType<VxeSegmentedPropTypes.Options>,
     type: {
       type: String as PropType<VxeSegmentedPropTypes.Type>,
@@ -46,6 +54,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
     const refWrapperElem = ref<HTMLDivElement>()
@@ -120,6 +129,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const changeEvent = (evnt: Event, item: VxeSegmentedPropTypes.Option) => {
+      const { disabled } = props
+      const permissionInfo = computePermissionInfo.value
+      if (disabled || permissionInfo.disabled) {
+        return
+      }
       const value = item.value
       emitModel(value)
       dispatchEvent('change', { value }, evnt)
@@ -230,6 +244,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSegmented)
+      }
+
       const { status } = props
       const { selectStyle } = reactData
       const itemType = computeItemType.value
@@ -244,7 +263,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
             `type--${itemType}`,
             {
               [`size--${vSize}`]: vSize,
-              [`theme--${status}`]: status
+              [`theme--${status}`]: status,
+              'is--disabled': props.disabled || permissionInfo.disabled
             }
           ]
         },

@@ -23,6 +23,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     showIcon: Boolean as PropType<VxeAlertPropTypes.ShowIcon>,
     showClose: Boolean as PropType<VxeAlertPropTypes.ShowClose>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeAlertPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeAlertPropTypes.PermissionMethod>,
     icon: {
       type: String as PropType<VxeAlertPropTypes.Icon>,
       default: () => getConfig().alert.icon
@@ -35,6 +43,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const refElem = ref<HTMLDivElement>()
 
@@ -63,7 +72,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const closeEvent = (evnt: MouseEvent) => {
-      alertMethods.dispatchEvent('close', {}, evnt)
+      if (!computePermissionInfo.value.disabled) {
+        alertMethods.dispatchEvent('close', {}, evnt)
+      }
     }
 
     const alertPrivateMethods: AlertPrivateMethods = {}
@@ -71,6 +82,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeAlert, alertMethods, alertPrivateMethods)
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeAlert)
+      }
+
       const { status, content, icon, title, showIcon, showClose } = props
       const vSize = computeSize.value
       const defaultSlot = slots.default

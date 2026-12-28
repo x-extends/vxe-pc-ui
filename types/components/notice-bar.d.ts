@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentBaseOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentBaseOptions, VxeComponentPermissionCodeType, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -23,6 +23,14 @@ export interface NoticeBarPrivateRef {
 export interface VxeNoticeBarPrivateRef extends NoticeBarPrivateRef {}
 
 export namespace VxeNoticeBarPropTypes {
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 尺寸大小
    */
@@ -54,6 +62,14 @@ export namespace VxeNoticeBarPropTypes {
 }
 
 export type VxeNoticeBarProps = {
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeNoticeBarPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeNoticeBarPropTypes.PermissionMethod
   /**
    * 尺寸大小
    */

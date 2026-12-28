@@ -31,6 +31,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   props: {
     modelValue: Boolean as PropType<VxePulldownPropTypes.ModelValue>,
     disabled: Boolean as PropType<VxePulldownPropTypes.Disabled>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxePulldownPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxePulldownPropTypes.PermissionMethod>,
     placement: String as PropType<VxePulldownPropTypes.Placement>,
     /**
      * 已废弃，请使用 popup-config.trigger
@@ -82,6 +90,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const xID = XEUtils.uniqueId()
 
     const { computeSize } = useFns.useSize(props)
+    const { computePermissionInfo } = useFns.usePermission(props)
 
     const reactData = reactive<PulldownReactData>({
       initialized: false,
@@ -187,7 +196,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         reactData.initialized = true
       }
       return new Promise<void>((resolve) => {
-        if (!props.disabled) {
+        if (!props.disabled && !computePermissionInfo.value.disabled) {
           if (internalData.hpTimeout) {
             clearTimeout(internalData.hpTimeout)
           }
@@ -277,7 +286,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const currTrigger = trigger || popupOpts.trigger
       const el = refElem.value
       const panelElem = refPulldownPanel.value
-      if (!disabled) {
+      if (!disabled && !computePermissionInfo.value.disabled) {
         reactData.isActivated = getEventTargetNode(evnt, el).flag || getEventTargetNode(evnt, panelElem).flag
         if (visiblePanel && !reactData.isActivated) {
           if (currTrigger !== 'manual') {
@@ -357,6 +366,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     }
 
     const renderVN = () => {
+      const permissionInfo = computePermissionInfo.value
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xePulldown)
+      }
+
       const { className, options, showPopupShadow, destroyOnClose, disabled } = props
       const { initialized, isActivated, isAniVisible, visiblePanel, panelStyle, panelPlacement } = reactData
       const btnTransfer = computeBtnTransfer.value
@@ -378,7 +392,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             {
               [`size--${vSize}`]: vSize,
               'is--visible': visiblePanel,
-              'is--disabled': disabled,
+              'is--disabled': disabled || permissionInfo.disabled,
               'is--active': isActivated
             }
           ]
