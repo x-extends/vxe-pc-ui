@@ -7,7 +7,7 @@ import { toCssUnit } from '../../ui/src/dom'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeScrollbarComponent from '../../scrollbar'
 
-import type { VxeTooltipPropTypes, VxeTooltipEmits, TooltipReactData, TooltipInternalData, VxeComponentSizeType, VxeComponentIsVScrollbar, ValueOf, VxeScrollbarInstance, VxeComponentStyleType } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeTooltipPropTypes, VxeTooltipEmits, TooltipReactData, TooltipInternalData, VxeComponentSizeType, VxeComponentIsVScrollbar, ValueOf, VxeScrollbarInstance, VxeComponentStyleType } from '../../../types'
 
 const { baseUtils, globalMixins, getConfig, popperUtils, createEvent, globalEvents } = VxeUI
 const { getDefVal } = baseUtils
@@ -39,9 +39,17 @@ function createInternalData(): TooltipInternalData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeTooltip',
-  mixins: [globalMixins.sizeMixin, globalMixins.vScrollbarMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin, globalMixins.vScrollbarMixin],
   props: {
     value: Boolean,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTooltipPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTooltipPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeTooltipPropTypes.Size>,
       default: () => getConfig().tooltip.size || getConfig().size
@@ -141,6 +149,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       computeIsVScrollbar(): VxeComponentIsVScrollbar
     }),
@@ -393,6 +402,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     showTip() {
       const $xeTooltip = this
+      const permissionInfo = $xeTooltip.computePermissionInfo
+      if (!permissionInfo.visible || permissionInfo.disabled) {
+        return Promise.resolve()
+      }
       const props = $xeTooltip
       const reactData = $xeTooltip.reactData
 

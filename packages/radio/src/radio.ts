@@ -27,6 +27,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRadioPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRadioPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRadioPropTypes.PermissionMethod>,
     name: String as PropType<VxeRadioPropTypes.Name>,
     strict: {
       type: Boolean as PropType<VxeRadioPropTypes.Strict>,
@@ -84,14 +92,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeRadio = this
       const $xeRadioGroup = $xeRadio.$xeRadioGroup
       const { disabled } = $xeRadio
+      const permissionInfo = $xeRadio.computePermissionInfo
       if (disabled === null) {
         if ($xeRadioGroup) {
           const isGroupDisabled = $xeRadioGroup.computeIsDisabled
           const isGroupReadonly = $xeRadioGroup.computeIsReadonly
-          return isGroupDisabled || isGroupReadonly
+          return isGroupDisabled || isGroupReadonly || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeName() {
       const $xeRadio = this
@@ -180,6 +189,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeRadio = this
+      const permissionInfo = $xeRadio.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRadio)
+      }
       const props = $xeRadio
       const $xeRadioGroup = $xeRadio.$xeRadioGroup
 

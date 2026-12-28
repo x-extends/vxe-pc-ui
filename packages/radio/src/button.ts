@@ -28,6 +28,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRadioButtonPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRadioButtonPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRadioButtonPropTypes.PermissionMethod>,
     strict: {
       type: Boolean as PropType<VxeRadioButtonPropTypes.Strict>,
       default: () => getConfig().radioButton.strict
@@ -84,14 +92,15 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeRadioButton = this
       const $xeRadioGroup = $xeRadioButton.$xeRadioGroup
       const { disabled } = $xeRadioButton
+      const permissionInfo = $xeRadioButton.computePermissionInfo
       if (disabled === null) {
         if ($xeRadioGroup) {
           const isGroupDisabled = $xeRadioGroup.computeIsDisabled
           const isGroupReadonly = $xeRadioGroup.computeIsReadonly
-          return isGroupDisabled || isGroupReadonly
+          return isGroupDisabled || isGroupReadonly || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeName() {
       const $xeRadioButton = this
@@ -178,6 +187,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeRadioButton = this
+      const permissionInfo = $xeRadioButton.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRadioButton)
+      }
       const props = $xeRadioButton
       const slots = $xeRadioButton.$scopedSlots
       const $xeRadioGroup = $xeRadioButton.$xeRadioGroup

@@ -6,7 +6,7 @@ import { getFuncText } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
-import type { VxeTextareaPropTypes, TextareaReactData, VxeComponentSizeType, VxeTextareaEmits, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines, ValueOf } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeTextareaPropTypes, TextareaReactData, VxeComponentSizeType, VxeTextareaEmits, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines, ValueOf } from '../../../types'
 
 const { getConfig, getIcon, getI18n, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
@@ -20,7 +20,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     prop: 'value',
     event: 'modelValue'
   },
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     value: [String, Number] as PropType<VxeTextareaPropTypes.ModelValue>,
     className: String as PropType<VxeTextareaPropTypes.ClassName>,
@@ -45,6 +45,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTextareaPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTextareaPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTextareaPropTypes.PermissionMethod>,
     clearable: {
       type: Boolean as PropType<VxeTextareaPropTypes.Clearable>,
       default: () => getConfig().textarea.clearable
@@ -122,6 +130,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeForm(): (VxeFormConstructor & VxeFormPrivateMethods) | null
       formItemInfo(): VxeFormDefines.ProvideItemInfo | null
@@ -146,13 +155,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeTextarea.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeTextarea.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeInputReadonly() {
       const $xeTextarea = this
@@ -407,6 +417,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeTextarea = this
+      const permissionInfo = $xeTextarea.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeTextarea)
+      }
       const props = $xeTextarea
       const reactData = $xeTextarea.reactData
 

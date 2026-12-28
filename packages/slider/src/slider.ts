@@ -5,9 +5,9 @@ import { VxeUI } from '@vxe-ui/core'
 import { getText } from '../../ui/src/utils'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
-import type { SliderReactData, SliderInternalData, VxeSliderEmits, ValueOf, VxeSliderPropTypes, VxeFormDefines, VxeComponentSizeType, VxeFormConstructor, VxeFormPrivateMethods } from '../../../types'
+import type { VxeComponentPermissionInfo, SliderReactData, SliderInternalData, VxeSliderEmits, ValueOf, VxeSliderPropTypes, VxeFormDefines, VxeComponentSizeType, VxeFormConstructor, VxeFormPrivateMethods } from '../../../types'
 
-const { getConfig, createEvent, renderEmptyElement } = VxeUI
+const { getConfig, createEvent, renderEmptyElement, globalMixins } = VxeUI
 
 function createInternalData(): SliderInternalData {
   return {
@@ -26,6 +26,7 @@ function createReactData(): SliderReactData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeSlider',
+  mixins: [globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -63,6 +64,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeSliderPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSliderPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSliderPropTypes.PermissionMethod>,
     status: {
       type: String as PropType<VxeSliderPropTypes.Status>,
       default: () => getConfig().slider.status
@@ -99,6 +108,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeForm(): (VxeFormConstructor & VxeFormPrivateMethods) | null
       formItemInfo(): VxeFormDefines.ProvideItemInfo | null
@@ -123,13 +133,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeSlider.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeSlider.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeMaxNum() {
       const $xeSlider = this
@@ -482,6 +493,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement): VNode {
       const $xeSlider = this
       const props = $xeSlider
+      const permissionInfo = $xeSlider.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSlider)
+      }
 
       const { status, vertical, range } = props
       const vSize = $xeSlider.computeSize

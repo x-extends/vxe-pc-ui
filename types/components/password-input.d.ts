@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf, VxeComponentSizeType, VxeComponentAlignType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf, VxeComponentSizeType, VxeComponentAlignType } from '@vxe-ui/core'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
 
@@ -60,6 +60,14 @@ export namespace VxePasswordInputPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 最大长度
    */
@@ -144,6 +152,14 @@ export interface VxePasswordInputProps {
    * 是否禁用
    */
   disabled?: VxePasswordInputPropTypes.Disabled
+  /**
+   * 权限码
+   */
+  permissionCode?: VxePasswordInputPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxePasswordInputPropTypes.PermissionMethod
   /**
    * 最大长度
    */

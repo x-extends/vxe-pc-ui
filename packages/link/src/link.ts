@@ -27,6 +27,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
      * 权限码
      */
     permissionCode: [String, Number] as PropType<VxeLinkPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeLinkPropTypes.PermissionMethod>,
     content: [String, Number] as PropType<VxeLinkPropTypes.Content>,
     size: {
       type: String as PropType<VxeLinkPropTypes.Size>,
@@ -59,7 +63,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeLink
 
       const { disabled } = props
-      if (!disabled) {
+      const permissionInfo = $xeLink.computePermissionInfo
+      if (!disabled && !permissionInfo.disabled) {
         $xeLink.dispatchEvent('click', {}, evnt)
       }
     },
@@ -109,13 +114,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { status, target, href, title, underline, disabled, routerLink } = props
       const permissionInfo = $xeLink.computePermissionInfo
+      const isDisabled = disabled || permissionInfo.disabled
       const vSize = $xeLink.computeSize
 
       if (!permissionInfo.visible) {
         return renderEmptyElement($xeLink)
       }
 
-      if (routerLink && !disabled) {
+      if (routerLink && !isDisabled) {
         return h(
           'router-link',
           {
@@ -124,7 +130,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               {
                 [`size--${vSize}`]: vSize,
                 [`theme--${status}`]: status,
-                'is--disabled': disabled,
+                'is--disabled': isDisabled,
                 'is--underline': underline
               }
             ],
@@ -132,7 +138,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               title,
               target,
               custom: true,
-              to: disabled ? null : routerLink
+              to: isDisabled ? null : routerLink
             },
             nativeOn: {
               click: $xeLink.clickEvent
@@ -150,12 +156,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
             {
               [`size--${vSize}`]: vSize,
               [`theme--${status}`]: status,
-              'is--disabled': disabled,
+              'is--disabled': isDisabled,
               'is--underline': underline
             }
           ],
           attrs: {
-            href: disabled ? null : href,
+            href: isDisabled ? null : href,
             target,
             title
           },

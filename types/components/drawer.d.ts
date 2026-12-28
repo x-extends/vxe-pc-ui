@@ -1,5 +1,5 @@
 import { CreateElement } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, VxeComponentSlotType, ValueOf, VxeComponentIsVScrollbar } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, VxeComponentSlotType, ValueOf, VxeComponentIsVScrollbar } from '@vxe-ui/core'
 import { VxeScrollbarProps } from './scrollbar'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -32,6 +32,14 @@ export type DrawerPosition = 'top' | 'bottom' | 'left' | 'right'
 export type DrawerEventTypes = 'model' | 'mask' | 'close' | 'confirm' | 'cancel' | 'exit' | 'exist'
 
 export namespace VxeDrawerPropTypes {
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 尺寸
    */
@@ -212,6 +220,14 @@ export namespace VxeDrawerPropTypes {
 }
 
 export interface VxeDrawerProps {
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeDrawerPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeDrawerPropTypes.PermissionMethod
   /**
    * 尺寸
    */

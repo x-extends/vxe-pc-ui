@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
 
@@ -20,6 +20,14 @@ export interface ImagePreviewPrivateRef {}
 export interface VxeImagePreviewPrivateRef extends ImagePreviewPrivateRef {}
 
 export namespace VxeImagePreviewPropTypes {
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * v-model 绑定值
    */
@@ -121,6 +129,14 @@ export namespace VxeImagePreviewPropTypes {
 }
 
 export interface VxeImagePreviewProps {
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeImagePreviewPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeImagePreviewPropTypes.PermissionMethod
   /**
    * v-model 绑定值
    */

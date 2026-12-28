@@ -8,7 +8,7 @@ import { initTpImg, getTpImg, getEventTargetNode, toCssUnit } from '../../ui/src
 import { readLocalFile, readEntryFiles } from './util'
 import VxeButtonComponent from '../../button'
 
-import type { VxeUploadDefines, VxeUploadConstructor, VxeUploadPropTypes, UploadReactData, UploadInternalData, VxeUploadEmits, VxeComponentSizeType, VxeFormDefines, VxeFormConstructor, VxeFormPrivateMethods, ValueOf, VxeComponentEventParams } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeUploadDefines, VxeUploadConstructor, VxeUploadPropTypes, UploadReactData, UploadInternalData, VxeUploadEmits, VxeComponentSizeType, VxeFormDefines, VxeFormConstructor, VxeFormPrivateMethods, ValueOf, VxeComponentEventParams } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
 const { getConfig, getI18n, getIcon, globalMixins, createEvent, globalEvents, renderEmptyElement } = VxeUI
@@ -143,7 +143,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     prop: 'value',
     event: 'modelValue'
   },
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     value: [Array, String, Object] as PropType<VxeUploadPropTypes.ModelValue>,
     showList: {
@@ -159,6 +159,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeUploadPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeUploadPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeUploadPropTypes.PermissionMethod>,
     autoSubmit: {
       type: Boolean as PropType<VxeUploadPropTypes.AutoSubmit>,
       default: () => getConfig().upload.autoSubmit
@@ -351,6 +359,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeForm(): (VxeFormConstructor & VxeFormPrivateMethods) | null
       formItemInfo(): VxeFormDefines.ProvideItemInfo | null
@@ -376,13 +385,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeUpload.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeUpload.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeKeyField() {
       const $xeUpload = this
@@ -2409,6 +2419,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement): VNode {
       const $xeUpload = this
       const props = $xeUpload
+      const permissionInfo = $xeUpload.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeUpload)
+      }
       const reactData = $xeUpload.reactData
 
       const { showErrorStatus, dragToUpload, pasteToUpload, dragSort, dragPlaceholder } = props

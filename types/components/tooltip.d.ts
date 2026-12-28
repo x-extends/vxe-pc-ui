@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, VxeComponentStyleType, ValueOf, VxeComponentIsVScrollbar } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, VxeComponentStyleType, ValueOf, VxeComponentIsVScrollbar } from '@vxe-ui/core'
 import { VxeIconPropTypes } from './icon'
 import { VxeScrollbarProps } from './scrollbar'
 
@@ -22,6 +22,14 @@ export interface TooltipPrivateRef {}
 export interface VxeTooltipPrivateRef extends TooltipPrivateRef {}
 
 export namespace VxeTooltipPropTypes {
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 尺寸
    */
@@ -144,6 +152,14 @@ export namespace VxeTooltipPropTypes {
 }
 
 export interface VxeTooltipProps {
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeTooltipPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeTooltipPropTypes.PermissionMethod
   /**
    * 尺寸
    */

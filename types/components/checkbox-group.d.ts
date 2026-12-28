@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentStatusType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentStatusType } from '@vxe-ui/core'
 import { VxeCheckboxPropTypes } from './checkbox'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -76,6 +76,14 @@ export namespace VxeCheckboxGroupPropTypes {
    */
   export type Disabled = boolean
   /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
+  /**
    * 是否只读
    */
   export type Readonly = boolean
@@ -127,6 +135,14 @@ export interface VxeCheckboxGroupProps {
    * 是否禁用
    */
   disabled?: VxeCheckboxGroupPropTypes.Disabled
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeCheckboxGroupPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeCheckboxGroupPropTypes.PermissionMethod
   /**
    * 是否只读
    */

@@ -8,6 +8,7 @@ import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeInputComponent from '../../input'
 
 import type {
+  VxeComponentPermissionInfo,
   VxeIconPickerPropTypes,
   IconPickerInternalData,
   ValueOf,
@@ -54,7 +55,7 @@ function createInternalData(): IconPickerInternalData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeIconPicker',
-  mixins: [globalMixins.sizeMixin, globalMixins.vScrollbarMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin, globalMixins.vScrollbarMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -86,6 +87,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeIconPickerPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeIconPickerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeIconPickerPropTypes.PermissionMethod>,
     filterable: {
       type: Boolean as PropType<VxeIconPickerPropTypes.Filterable>,
       default: () => getConfig().iconPicker.filterable
@@ -140,6 +149,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -167,13 +177,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeIconPicker.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeIconPicker.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeBtnTransfer() {
       const $xeIconPicker = this
@@ -812,6 +823,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement): VNode {
       const $xeIconPicker = this
       const props = $xeIconPicker
+      const permissionInfo = $xeIconPicker.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeIconPicker)
+      }
       const reactData = $xeIconPicker.reactData
 
       const { className, clearable, filterable } = props

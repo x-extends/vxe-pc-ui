@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentStatusType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentPermissionCodeType, VxeComponentSizeType, ValueOf, VxeComponentStatusType } from '@vxe-ui/core'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
 
@@ -32,6 +32,14 @@ export namespace VxeTagPropTypes {
    * 是否可视，支持双向绑定
    */
   export type Visible = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 标题
    */
@@ -83,6 +91,14 @@ export type VxeTagProps = {
    * 是否可视，支持双向绑定
    */
   visible?: VxeTagPropTypes.Visible
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeTagPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeTagPropTypes.PermissionMethod
   /**
    * 标题
    */

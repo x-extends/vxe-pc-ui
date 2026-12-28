@@ -6,7 +6,7 @@ import { getEventTargetNode } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex } from '../../ui/src/utils'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
-import type { PulldownInternalData, VxePulldownPropTypes, VxePulldownEmits, VxeComponentSizeType, PulldownReactData, VxeFormConstructor, VxeFormPrivateMethods, VxeModalConstructor, VxeDrawerConstructor, VxeDrawerMethods, VxeModalMethods, ValueOf } from '../../../types'
+import type { VxeComponentPermissionInfo, PulldownInternalData, VxePulldownPropTypes, VxePulldownEmits, VxeComponentSizeType, PulldownReactData, VxeFormConstructor, VxeFormPrivateMethods, VxeModalConstructor, VxeDrawerConstructor, VxeDrawerMethods, VxeModalMethods, ValueOf } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
 const { getConfig, globalEvents, popperUtils, createEvent, globalMixins, renderEmptyElement } = VxeUI
@@ -21,6 +21,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   props: {
     value: Boolean as PropType<VxePulldownPropTypes.ModelValue>,
     disabled: Boolean as PropType<VxePulldownPropTypes.Disabled>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxePulldownPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxePulldownPropTypes.PermissionMethod>,
     placement: String as PropType<VxePulldownPropTypes.Placement>,
     /**
      * 已废弃，请使用 popup-config.trigger
@@ -96,6 +104,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -215,7 +224,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
       return new Promise<void>((resolve) => {
-        if (!props.disabled) {
+        if (!props.disabled && !$xePulldown.computePermissionInfo.disabled) {
           if (internalData.hpTimeout) {
             clearTimeout(internalData.hpTimeout)
           }
@@ -323,7 +332,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const currTrigger = trigger || popupOpts.trigger
       const el = $xePulldown.$refs.refElem as HTMLElement
       const panelElem = $xePulldown.$refs.refPulldownPanel as HTMLElement
-      if (!disabled) {
+      if (!disabled && !$xePulldown.computePermissionInfo.disabled) {
         reactData.isActivated = getEventTargetNode(evnt, el).flag || getEventTargetNode(evnt, panelElem).flag
         if (visiblePanel && !reactData.isActivated) {
           if (currTrigger !== 'manual') {
@@ -404,6 +413,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xePulldown = this
+      const permissionInfo = $xePulldown.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xePulldown)
+      }
       const props = $xePulldown
       const slots = $xePulldown.$scopedSlots
       const reactData = $xePulldown.reactData
@@ -429,7 +442,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             {
               [`size--${vSize}`]: vSize,
               'is--visible': visiblePanel,
-              'is--disabled': disabled,
+              'is--disabled': disabled || permissionInfo.disabled,
               'is--active': isActivated
             }
           ]

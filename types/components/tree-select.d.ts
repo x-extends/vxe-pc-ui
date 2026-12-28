@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentSlotType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf, VxeComponentSlotType } from '@vxe-ui/core'
 import { VxeTreeProps, VxeTreePropTypes, VxeTreeSlotTypes } from './tree'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -53,6 +53,14 @@ export namespace VxeTreeSelectPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 输入框中是否显示选中值的完整路径
    */
@@ -328,6 +336,14 @@ export namespace VxeTreeSelectPropTypes {
 }
 
 export interface VxeTreeSelectProps<D = any> {
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeTreeSelectPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeTreeSelectPropTypes.PermissionMethod
   /**
    * 尺寸
    */

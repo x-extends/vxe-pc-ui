@@ -6,7 +6,7 @@ import { VxeUI } from '@vxe-ui/core'
 import { createComponentLog } from '../../ui/src/log'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
-import type { VxeCheckboxGroupConstructor, VxeCheckboxEmits, ValueOf, CheckboxReactData, VxeComponentSizeType, VxeCheckboxGroupPrivateMethods, VxeCheckboxPropTypes, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeCheckboxGroupConstructor, VxeCheckboxEmits, ValueOf, CheckboxReactData, VxeComponentSizeType, VxeCheckboxGroupPrivateMethods, VxeCheckboxPropTypes, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines } from '../../../types'
 
 const { getConfig, createEvent, globalMixins, getIcon, renderEmptyElement } = VxeUI
 
@@ -14,7 +14,7 @@ const { warnLog } = createComponentLog('checkbox')
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeCheckbox',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     value: [String, Number, Boolean] as PropType<VxeCheckboxPropTypes.ModelValue>,
     /**
@@ -40,6 +40,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeCheckboxPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeCheckboxPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeCheckboxPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeCheckboxPropTypes.Size>,
       default: () => getConfig().checkbox.size || getConfig().size
@@ -66,6 +74,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeForm(): (VxeFormConstructor & VxeFormPrivateMethods) | null
       formItemInfo(): VxeFormDefines.ProvideItemInfo | null
@@ -96,15 +105,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { disabled } = props
       const isChecked = $xeCheckbox.computeIsChecked
+      const permissionInfo = $xeCheckbox.computePermissionInfo
       if (disabled === null) {
         if ($xeCheckboxGroup) {
           const isGroupDisabled = $xeCheckboxGroup.computeIsDisabled
           const isGroupReadonly = $xeCheckboxGroup.computeIsReadonly
           const isGroupMaximize = $xeCheckboxGroup.computeIsMaximize
-          return isGroupDisabled || isGroupReadonly || (isGroupMaximize && !isChecked)
+          return isGroupDisabled || isGroupReadonly || (isGroupMaximize && !isChecked) || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     }
   },
   methods: {
@@ -155,6 +165,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeCheckbox = this
+      const permissionInfo = $xeCheckbox.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeCheckbox)
+      }
       const props = $xeCheckbox
       const slots = $xeCheckbox.$scopedSlots
       const $xeCheckboxGroup = $xeCheckbox.$xeCheckboxGroup

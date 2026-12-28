@@ -11,6 +11,7 @@ import VxeInputComponent from '../../input'
 import VxeNumberInputComponent from '../../number-input'
 
 import type {
+  VxeComponentPermissionInfo,
   ColorPickerReactData,
   VxeColorPickerPropTypes,
   VxeColorPickerEmits,
@@ -41,7 +42,7 @@ const typeList = [
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeColorPicker',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -92,6 +93,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeColorPickerPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeColorPickerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeColorPickerPropTypes.PermissionMethod>,
     clickToCopy: {
       type: Boolean as PropType<VxeColorPickerPropTypes.ClickToCopy>,
       default: () => getConfig().colorPicker.clickToCopy
@@ -170,6 +179,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -198,13 +208,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeColorPicker.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeColorPicker.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeBtnTransfer() {
       const $xeColorPicker = this
@@ -1283,6 +1294,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement): VNode {
       const $xeColorPicker = this
       const props = $xeColorPicker
+      const permissionInfo = $xeColorPicker.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeColorPicker)
+      }
       const reactData = $xeColorPicker.reactData
 
       const { className, popupClassName, clearable, value: modelValue } = props

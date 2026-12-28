@@ -10,6 +10,7 @@ import VxeInputComponent from '../../input'
 import VxeButtonComponent from '../../button'
 
 import type {
+  VxeComponentPermissionInfo,
   VxeSelectPropTypes,
   SelectInternalData,
   ValueOf,
@@ -114,7 +115,7 @@ function createInternalData(): SelectInternalData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeSelect',
-  mixins: [globalMixins.sizeMixin, globalMixins.vScrollbarMixin, globalMixins.initVScrollbarMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin, globalMixins.vScrollbarMixin, globalMixins.initVScrollbarMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -140,6 +141,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeSelectPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSelectPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSelectPropTypes.PermissionMethod>,
     multiple: Boolean as PropType<VxeSelectPropTypes.Multiple>,
     multiCharOverflow: {
       type: [Number, String] as PropType<VxeSelectPropTypes.MultiCharOverflow>,
@@ -298,6 +307,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     ...({} as VxeUseSizeComputed &
       VxeUseVScrollbarComputed &
       VxeUseInitVScrollbarComputed & {
+      computePermissionInfo(): VxeComponentPermissionInfo
         $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
         $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
         $xeTable(): (VxeTableConstructor & VxeTablePrivateMethods) | null
@@ -326,13 +336,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeSelect.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeSelect.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeBtnTransfer() {
       const $xeSelect = this
@@ -2214,6 +2225,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement): VNode {
       const $xeSelect = this
       const props = $xeSelect
+      const permissionInfo = $xeSelect.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSelect)
+      }
       const slots = $xeSelect.$scopedSlots
       const reactData = $xeSelect.reactData
 

@@ -89,7 +89,6 @@ export interface VxeGanttExtendChartPrivateMethods<D = any> {
   handleTaskCreateLinkEndMousedownEvent(evnt: MouseEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCreateLinkPointMouseoverEvent(evnt: MouseEvent): void

@@ -4,15 +4,23 @@ import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { toCssUnit } from '../../ui/src/dom'
 
-import type { NoticeBarReactData, VxeNoticeBarEmits, ValueOf, VxeNoticeBarPropTypes, VxeComponentSizeType, VxeTabsConstructor, VxeTabsPrivateMethods } from '../../../types'
+import type { VxeComponentPermissionInfo, NoticeBarReactData, VxeNoticeBarEmits, ValueOf, VxeNoticeBarPropTypes, VxeComponentSizeType, VxeTabsConstructor, VxeTabsPrivateMethods } from '../../../types'
 
 const { getConfig, createEvent, globalEvents, renderEmptyElement, globalMixins } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeNoticeBar',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     duration: [String, Number] as PropType<VxeNoticeBarPropTypes.Duration>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeNoticeBarPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeNoticeBarPropTypes.PermissionMethod>,
     direction: {
       type: String as PropType<VxeNoticeBarPropTypes.Direction>,
       default: () => getConfig().noticeBar.direction
@@ -50,6 +58,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeTabs(): (VxeTabsConstructor & VxeTabsPrivateMethods) | null
     }),
@@ -116,6 +125,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeNoticeBar = this
+      const permissionInfo = $xeNoticeBar.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeNoticeBar)
+      }
       const props = $xeNoticeBar
       const slots = $xeNoticeBar.$scopedSlots
       const reactData = $xeNoticeBar.reactData

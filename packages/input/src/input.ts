@@ -21,6 +21,7 @@ import type {
   VxeFormPrivateMethods,
   VxeFormDefines,
   VxeComponentSizeType,
+  VxeComponentPermissionInfo,
   VxeDrawerConstructor,
   VxeDrawerMethods,
   VxeModalConstructor,
@@ -39,7 +40,7 @@ const { warnLog } = createComponentLog('input')
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeInput',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -75,6 +76,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeInputPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeInputPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeInputPropTypes.PermissionMethod>,
     placeholder: {
       type: String as PropType<VxeInputPropTypes.Placeholder>,
       default: null
@@ -259,6 +268,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeSelect(): (VxeSelectConstructor & VxeSelectMethods) | null
       $xeTreeSelect(): (VxeTreeSelectConstructor & VxeTreeSelectMethods) | null
@@ -326,13 +336,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeInput.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeInput.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeInpMaxLength() {
       const $xeInput = this
@@ -3369,6 +3380,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeInput = this
+      const permissionInfo = $xeInput.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeInput)
+      }
       const props = $xeInput
       const slots = $xeInput.$scopedSlots
       const reactData = $xeInput.reactData

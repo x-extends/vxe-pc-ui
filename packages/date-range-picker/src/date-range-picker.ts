@@ -12,6 +12,7 @@ import VxeButtonComponent from '../../button'
 import VxeButtonGroupComponent from '../../button-group'
 
 import type {
+  VxeComponentPermissionInfo,
   VxeDateRangePickerConstructor,
   VxeDateRangePickerEmits,
   DateRangePickerReactData,
@@ -64,7 +65,7 @@ function createInternalData(): DateRangePickerInternalData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeDateRangePicker',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -99,6 +100,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeDateRangePickerPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeDateRangePickerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeDateRangePickerPropTypes.PermissionMethod>,
     placeholder: String as PropType<VxeDateRangePickerPropTypes.Placeholder>,
     autoComplete: {
       type: String as PropType<VxeDateRangePickerPropTypes.AutoComplete>,
@@ -228,6 +237,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -281,13 +291,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeDateRangePicker.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeDateRangePicker.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeDefaultDates() {
       const $xeDateRangePicker = this
@@ -1813,6 +1824,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement) {
       const $xeDateRangePicker = this
       const props = $xeDateRangePicker
+      const permissionInfo = $xeDateRangePicker.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeDateRangePicker)
+      }
       const reactData = $xeDateRangePicker.reactData
 
       const { className, inputClassName, type, name, autoComplete } = props

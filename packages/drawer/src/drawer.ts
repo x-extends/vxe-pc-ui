@@ -10,7 +10,7 @@ import VxeButtonComponent from '../../button'
 import VxeLoadingComponent from '../../loading'
 import VxeScrollbarComponent from '../../scrollbar'
 
-import type { VxeDrawerPropTypes, DrawerReactData, VxeDrawerEmits, VxeDrawerMethods, ValueOf, VxeDrawerConstructor, VxeButtonConstructor, DrawerEventTypes, VxeModalConstructor, VxeModalMethods, VxeFormConstructor, VxeFormPrivateMethods, VxeComponentSizeType, VxeComponentIsVScrollbar } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeDrawerPropTypes, DrawerReactData, VxeDrawerEmits, VxeDrawerMethods, ValueOf, VxeDrawerConstructor, VxeButtonConstructor, DrawerEventTypes, VxeModalConstructor, VxeModalMethods, VxeFormConstructor, VxeFormPrivateMethods, VxeComponentSizeType, VxeComponentIsVScrollbar } from '../../../types'
 import type { VxeTableConstructor, VxeTablePrivateMethods } from '../../../types/components/table'
 
 const { getIcon, getConfig, getI18n, popperUtils, globalMixins, globalEvents, GLOBAL_EVENT_KEYS, createEvent, renderEmptyElement } = VxeUI
@@ -20,6 +20,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   mixins: [globalMixins.sizeMixin, globalMixins.vScrollbarMixin, globalMixins.permissionMixin],
   props: {
     value: Boolean as PropType<VxeDrawerPropTypes.ModelValue>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeDrawerPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeDrawerPropTypes.PermissionMethod>,
     id: String as PropType<VxeDrawerPropTypes.ID>,
     title: String as PropType<VxeDrawerPropTypes.Title>,
     loading: {
@@ -196,6 +204,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       computeIsVScrollbar(): VxeComponentIsVScrollbar
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
@@ -411,6 +420,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeDrawer = this
       const props = $xeDrawer
       const reactData = $xeDrawer.reactData
+      const permissionInfo = $xeDrawer.computePermissionInfo
+      if (!permissionInfo.visible || permissionInfo.disabled) {
+        return $xeDrawer.$nextTick()
+      }
 
       const { showFooter, appendTo } = props
       const { initialized, visible } = reactData
@@ -848,6 +861,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeDrawer = this
+      const permissionInfo = $xeDrawer.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeDrawer)
+      }
       const props = $xeDrawer
       const slots = $xeDrawer.$scopedSlots
       const reactData = $xeDrawer.reactData

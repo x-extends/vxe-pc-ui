@@ -28,6 +28,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
      * 权限码
      */
     permissionCode: [String, Number] as PropType<VxeTextEllipsisPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTextEllipsisPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeTextEllipsisPropTypes.Size>,
       default: () => getConfig().textEllipsis.size || getConfig().size
@@ -156,7 +160,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     clickEvent() {
       const $xeTextEllipsis = this
 
-      $xeTextEllipsis.$emit('click', {})
+      if (!$xeTextEllipsis.computePermissionInfo.disabled) {
+        $xeTextEllipsis.$emit('click', {})
+      }
     },
     initObserver() {
       const $xeTextEllipsis = this

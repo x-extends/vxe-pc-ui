@@ -1131,73 +1131,61 @@ export interface VxeTreeMethods<D = any> extends TreeMethods<D> {}
 export interface TreePrivateMethods {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleData(force?: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   cacheNodeMap(isReset: boolean, isReLoaded: boolean): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateAfterDataIndex(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateCheckboxStatus(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   updateYSpace(): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   findNodeIndexOf(list: any[], node: any): number
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   eqNode(node1: any, node2: any): boolean
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragInsertEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragCancelEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragFinishEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleCrossTreeNodeDragoverEmptyEvent(evnt: DragEvent): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   hideCrossTreeNodeDropClearStatus(): void

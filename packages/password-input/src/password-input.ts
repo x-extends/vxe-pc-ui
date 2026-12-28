@@ -6,13 +6,13 @@ import { getFuncText, getText } from '../../ui/src/utils'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { toCssUnit } from '../../ui/src/dom'
 
-import type { VxePasswordInputEmits, VxeComponentSizeType, PasswordInputReactData, ValueOf, VxePasswordInputPropTypes, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines, VxeComponentStyleType } from '../../../types'
+import type { VxeComponentPermissionInfo, VxePasswordInputEmits, VxeComponentSizeType, PasswordInputReactData, ValueOf, VxePasswordInputPropTypes, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines, VxeComponentStyleType } from '../../../types'
 
 const { getConfig, getIcon, getI18n, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxePasswordInput',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -30,6 +30,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     readonly: Boolean as PropType<VxePasswordInputPropTypes.Readonly>,
     disabled: Boolean as PropType<VxePasswordInputPropTypes.Disabled>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxePasswordInputPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxePasswordInputPropTypes.PermissionMethod>,
     maxLength: [String, Number] as PropType<VxePasswordInputPropTypes.MaxLength>,
     placeholder: String as PropType<VxePasswordInputPropTypes.Placeholder>,
     floatContent: {
@@ -91,6 +99,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeForm(): (VxeFormConstructor & VxeFormPrivateMethods) | null
       formItemInfo(): VxeFormDefines.ProvideItemInfo | null
@@ -141,13 +150,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xePasswordInput.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xePasswordInput.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeInputType() {
       const $xePasswordInput = this
@@ -472,6 +482,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xePasswordInput = this
+      const permissionInfo = $xePasswordInput.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xePasswordInput)
+      }
       const props = $xePasswordInput
       const reactData = $xePasswordInput.reactData
       const slots = $xePasswordInput.$scopedSlots

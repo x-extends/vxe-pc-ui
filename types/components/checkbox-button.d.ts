@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
 import { VxeCheckboxPropTypes } from './checkbox'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -57,6 +57,14 @@ export namespace VxeCheckboxButtonPropTypes {
    * 是否禁用
    */
   export type Disabled = VxeCheckboxPropTypes.Disabled
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
 }
 
 export interface VxeCheckboxButtonProps {
@@ -96,6 +104,14 @@ export interface VxeCheckboxButtonProps {
    * 是否禁用
    */
   disabled?: VxeCheckboxButtonPropTypes.Disabled
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeCheckboxButtonPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeCheckboxButtonPropTypes.PermissionMethod
 }
 
 export interface CheckboxButtonPrivateComputed {}

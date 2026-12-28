@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
 import { VxeListPropTypes } from './list'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -50,6 +50,14 @@ export namespace VxeCascaderPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
   /**
    * 点击全选按钮是否自动关闭下拉面板
    */
@@ -290,6 +298,14 @@ export namespace VxeCascaderPropTypes {
 
 export interface VxeCascaderProps<D = any> {
   /**
+   * 权限码
+   */
+  permissionCode?: VxeCascaderPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeCascaderPropTypes.PermissionMethod
+  /**
    * 尺寸
    */
   size?: VxeCascaderPropTypes.Size
@@ -459,13 +475,11 @@ export interface VxeCascaderMethods extends CascaderMethods {}
 export interface CascaderPrivateMethods {
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   loadChildrenNode(node: any, childRecords: any[]): Promise<any>
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   isCheckedByCheckboxNodeId(nodeKey: string | number | null): boolean

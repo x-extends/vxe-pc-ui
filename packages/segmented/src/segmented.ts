@@ -5,7 +5,7 @@ import { VxeUI } from '@vxe-ui/core'
 import { toCssUnit } from '../../ui/src/dom'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
-import type { VxeSegmentedPropTypes, SegmentedReactData, VxeSegmentedEmits, VxeComponentSizeType, ValueOf, VxeComponentStyleType } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeSegmentedPropTypes, SegmentedReactData, VxeSegmentedEmits, VxeComponentSizeType, ValueOf, VxeComponentStyleType } from '../../../types'
 
 const { getConfig, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
@@ -22,7 +22,7 @@ function createReactData(): SegmentedReactData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeSegmented',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -31,6 +31,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     value: [String, Number] as PropType<VxeSegmentedPropTypes.ModelValue>,
     name: [String, Number] as PropType<VxeSegmentedPropTypes.Name>,
     disabled: Boolean as PropType<VxeSegmentedPropTypes.Disabled>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSegmentedPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSegmentedPropTypes.PermissionMethod>,
     options: Array as PropType<VxeSegmentedPropTypes.Options>,
     type: {
       type: String as PropType<VxeSegmentedPropTypes.Type>,
@@ -55,6 +63,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
     }),
     computeItemType() {
@@ -131,6 +140,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     changeEvent(evnt: Event, item: VxeSegmentedPropTypes.Option) {
       const $xeSegmented = this
+      const { disabled } = $xeSegmented
+      const permissionInfo = $xeSegmented.computePermissionInfo
+      if (disabled || permissionInfo.disabled) {
+        return
+      }
 
       const value = item.value
       $xeSegmented.emitModel(value)
@@ -248,6 +262,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeSegmented = this
+      const permissionInfo = $xeSegmented.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSegmented)
+      }
       const props = $xeSegmented
       const reactData = $xeSegmented.reactData
 
@@ -265,7 +283,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
             `type--${itemType}`,
             {
               [`size--${vSize}`]: vSize,
-              [`theme--${status}`]: status
+              [`theme--${status}`]: status,
+              'is--disabled': $xeSegmented.disabled || permissionInfo.disabled
             }
           ]
         },

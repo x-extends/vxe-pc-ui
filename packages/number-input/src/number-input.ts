@@ -8,7 +8,7 @@ import { hasClass, getEventTargetNode, hasControlKey, toCssUnit } from '../../ui
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import { handleNumber, toFloatValueFixed } from './util'
 
-import type { NumberInputInternalData, VxeNumberInputEmits, NumberInputReactData, VxeNumberInputPropTypes, VxeComponentSizeType, VxeFormConstructor, ValueOf, VxeFormPrivateMethods, VxeFormDefines, VxeComponentStyleType } from '../../../types'
+import type { VxeComponentPermissionInfo, NumberInputInternalData, VxeNumberInputEmits, NumberInputReactData, VxeNumberInputPropTypes, VxeComponentSizeType, VxeFormConstructor, ValueOf, VxeFormPrivateMethods, VxeFormDefines, VxeComponentStyleType } from '../../../types'
 
 const { getConfig, getIcon, getI18n, globalEvents, GLOBAL_EVENT_KEYS, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
@@ -23,7 +23,7 @@ const handleNumberString = (val: any) => {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeNumberInput',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -51,6 +51,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeNumberInputPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeNumberInputPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeNumberInputPropTypes.PermissionMethod>,
     placeholder: String as PropType<VxeNumberInputPropTypes.Placeholder>,
     floatContent: {
       type: String as PropType<VxeNumberInputPropTypes.FloatContent>,
@@ -176,6 +184,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeForm(): (VxeFormConstructor & VxeFormPrivateMethods) | null
       formItemInfo(): VxeFormDefines.ProvideItemInfo | null
@@ -200,13 +209,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeNumberInput.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeNumberInput.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeDigitsValue() {
       const $xeNumberInput = this
@@ -1349,6 +1359,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeNumberInput = this
+      const permissionInfo = $xeNumberInput.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeNumberInput)
+      }
       const props = $xeNumberInput
       const reactData = $xeNumberInput.reactData
       const slots = $xeNumberInput.$scopedSlots

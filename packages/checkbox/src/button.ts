@@ -53,6 +53,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeCheckboxButtonPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeCheckboxButtonPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeCheckboxButtonPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeCheckboxButtonPropTypes.Size>,
       default: () => getConfig().checkboxButton.size || getConfig().size
@@ -110,15 +118,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { disabled } = props
       const isChecked = $xeCheckboxButton.computeIsChecked
+      const permissionInfo = $xeCheckboxButton.computePermissionInfo
       if (disabled === null) {
         if ($xeCheckboxGroup) {
           const isGroupDisabled = $xeCheckboxGroup.computeIsDisabled
           const isGroupReadonly = $xeCheckboxGroup.computeIsReadonly
           const isGroupMaximize = $xeCheckboxGroup.computeIsMaximize
-          return isGroupDisabled || isGroupReadonly || (isGroupMaximize && !isChecked)
+          return isGroupDisabled || isGroupReadonly || (isGroupMaximize && !isChecked) || permissionInfo.disabled
         }
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     }
   },
   methods: {
@@ -169,6 +178,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeCheckboxButton = this
+      const permissionInfo = $xeCheckboxButton.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeCheckboxButton)
+      }
       const props = $xeCheckboxButton
       const slots = $xeCheckboxButton.$scopedSlots
       const $xeCheckboxGroup = $xeCheckboxButton.$xeCheckboxGroup

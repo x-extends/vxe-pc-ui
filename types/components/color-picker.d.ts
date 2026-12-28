@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentStyleType, VxeComponentSizeType } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentStyleType, VxeComponentSizeType } from '@vxe-ui/core'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
 
@@ -81,6 +81,14 @@ export namespace VxeColorPickerPropTypes {
    */
   export type Disabled = boolean
   /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
+  /**
    * 当值为空时，显示的占位符
    */
   export type Placeholder = string
@@ -149,6 +157,14 @@ export namespace VxeColorPickerPropTypes {
 }
 
 export interface VxeColorPickerProps {
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeColorPickerPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeColorPickerPropTypes.PermissionMethod
   /**
    * v-model 绑定值
    */

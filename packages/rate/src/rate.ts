@@ -6,7 +6,7 @@ import { handleEmitModelVal } from '../../ui/src/vn'
 
 import type { RateReactData, VxeRateEmits, VxeRatePropTypes, ValueOf, VxeFormDefines, VxeFormConstructor, VxeFormPrivateMethods, VxeComponentSizeType, VxeComponentPermissionInfo } from '../../../types'
 
-const { getConfig, getIcon, createEvent, globalMixins } = VxeUI
+const { getConfig, getIcon, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeRate',
@@ -17,6 +17,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRatePropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRatePropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRatePropTypes.PermissionMethod>,
     readonly: {
       type: Boolean as PropType<VxeRatePropTypes.Readonly>,
       default: null
@@ -50,13 +58,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeRate.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeRate.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.readonly || $xeForm.disabled
+          return $xeForm.readonly || $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeIsReadonly() {
       const $xeRate = this
@@ -144,6 +153,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeRate = this
+      const permissionInfo = $xeRate.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRate)
+      }
       const props = $xeRate
 
       const { status } = props

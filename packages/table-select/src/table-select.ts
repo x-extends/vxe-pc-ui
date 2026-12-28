@@ -9,6 +9,7 @@ import { createComponentLog } from '../../ui/src/log'
 import VxeInputComponent from '../../input'
 
 import type {
+  VxeComponentPermissionInfo,
   TableSelectReactData,
   VxeTableSelectPropTypes,
   TableSelectInternalData,
@@ -65,7 +66,7 @@ function createInternalData(): TableSelectInternalData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeTableSelect',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -89,6 +90,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTableSelectPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTableSelectPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTableSelectPropTypes.PermissionMethod>,
     multiple: Boolean as PropType<VxeTableSelectPropTypes.Multiple>,
     className: [String, Function] as PropType<VxeTableSelectPropTypes.ClassName>,
     prefixIcon: String as PropType<VxeTableSelectPropTypes.PrefixIcon>,
@@ -156,6 +165,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -183,13 +193,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeTableSelect.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeTableSelect.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeBtnTransfer() {
       const $xeTableSelect = this
@@ -954,6 +965,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const $xeTableSelect = this
       const props = $xeTableSelect
+      const permissionInfo = $xeTableSelect.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeTableSelect)
+      }
       const slots = $xeTableSelect.$scopedSlots
       const reactData = $xeTableSelect.reactData
 

@@ -19,6 +19,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTagPropTypes.Visible>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTagPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTagPropTypes.PermissionMethod>,
     status: String as PropType<VxeTagPropTypes.Status>,
     title: [String, Number] as PropType<VxeTagPropTypes.Title>,
     icon: String as PropType<VxeTagPropTypes.Icon>,
@@ -81,7 +89,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeTag
 
       const { loading } = props
-      if (!loading) {
+      const permissionInfo = $xeTag.computePermissionInfo
+      if (!loading && !permissionInfo.disabled) {
         $xeTag.dispatchEvent('click', {}, evnt)
       }
     },
@@ -90,7 +99,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeTag
 
       const { loading } = props
-      if (!loading) {
+      const permissionInfo = $xeTag.computePermissionInfo
+      if (!loading && !permissionInfo.disabled) {
         $xeTag.dispatchEvent('dblclick', {}, evnt)
       }
     },
@@ -100,7 +110,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const reactData = $xeTag.reactData
 
       const { loading } = props
-      if (!loading) {
+      const permissionInfo = $xeTag.computePermissionInfo
+      if (!loading && !permissionInfo.disabled) {
         const visible = !reactData.showTag
         reactData.showTag = visible
         $xeTag.$emit('update:visible', visible)
@@ -170,8 +181,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
       const { status, color, title, round, border, loading } = props
       const { showTag } = reactData
+      const permissionInfo = $xeTag.computePermissionInfo
       const vSize = $xeTag.computeSize
-      if (!showTag) {
+      if (!showTag || !permissionInfo.visible) {
         return renderEmptyElement($xeTag)
       }
       return h(
@@ -187,7 +199,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
               'is--color': color,
               'is--round': round,
               'is--border': border,
-              'is--loading': loading
+              'is--loading': loading,
+              'is--disabled': permissionInfo.disabled
             }
           ],
           attrs: {

@@ -8,7 +8,7 @@ import VxeRadioButtonComponent from '../../radio-button'
 
 import type { VxeRadioGroupPropTypes, RadioGroupInternalData, VxeRadioGroupEmits, VxeFormDefines, VxeFormConstructor, VxeFormPrivateMethods, VxeComponentPermissionInfo, VxeComponentSizeType, RadioGroupReactData, ValueOf } from '../../../types'
 
-const { getConfig, createEvent, globalMixins } = VxeUI
+const { getConfig, createEvent, globalMixins, renderEmptyElement } = VxeUI
 
 function createReactData(): RadioGroupReactData {
   return {}
@@ -29,6 +29,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeRadioGroupPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeRadioGroupPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeRadioGroupPropTypes.PermissionMethod>,
     readonly: {
       type: Boolean as PropType<VxeRadioGroupPropTypes.Readonly>,
       default: null
@@ -107,13 +115,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeRadioGroup.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeRadioGroup.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computePropsOpts() {
       const $xeRadioGroup = this
@@ -231,6 +240,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeRadioGroup = this
+      const permissionInfo = $xeRadioGroup.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeRadioGroup)
+      }
       const props = $xeRadioGroup
       const slots = $xeRadioGroup.$scopedSlots
 

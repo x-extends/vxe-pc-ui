@@ -11,6 +11,7 @@ import VxeButtonComponent from '../../button'
 import VxeTreeComponent from '../../tree'
 
 import type {
+  VxeComponentPermissionInfo,
   TreeSelectReactData,
   VxeTreeSelectEmits,
   TreeSelectInternalData,
@@ -70,7 +71,7 @@ function createInternalData(): TreeSelectInternalData {
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeTreeSelect',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   model: {
     prop: 'value',
     event: 'modelValue'
@@ -94,6 +95,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeTreeSelectPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeTreeSelectPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTreeSelectPropTypes.PermissionMethod>,
     showFullLabel: {
       type: Boolean as PropType<VxeTreeSelectPropTypes.ShowFullLabel>,
       default: () => getConfig().treeSelect.showFullLabel
@@ -225,6 +234,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -252,13 +262,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeTreeSelect.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeTreeSelect.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeBtnTransfer() {
       const $xeTreeSelect = this
@@ -978,6 +989,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     renderVN(h: CreateElement): VNode {
       const $xeTreeSelect = this
       const props = $xeTreeSelect
+      const permissionInfo = $xeTreeSelect.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeTreeSelect)
+      }
       const slots = $xeTreeSelect.$scopedSlots
       const reactData = $xeTreeSelect.reactData
 

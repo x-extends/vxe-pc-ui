@@ -4,13 +4,13 @@ import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getSlotVNs } from '../../ui/src/vn'
 
-import type { VxeAlertPropTypes, AlertReactData, VxeAlertEmits, ValueOf, VxeComponentSizeType } from '../../../types'
+import type { VxeComponentPermissionInfo, VxeAlertPropTypes, AlertReactData, VxeAlertEmits, ValueOf, VxeComponentSizeType } from '../../../types'
 
 const { getConfig, getIcon, globalMixins, createEvent, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeAlert',
-  mixins: [globalMixins.sizeMixin],
+  mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     title: {
       type: [String, Number] as PropType<VxeAlertPropTypes.Title>,
@@ -24,6 +24,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     showIcon: Boolean as PropType<VxeAlertPropTypes.ShowIcon>,
     showClose: Boolean as PropType<VxeAlertPropTypes.ShowClose>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeAlertPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeAlertPropTypes.PermissionMethod>,
     icon: {
       type: String as PropType<VxeAlertPropTypes.Icon>,
       default: () => getConfig().alert.icon
@@ -39,6 +47,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
     })
   },
@@ -52,7 +61,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     closeEvent(evnt: MouseEvent) {
       const $xeAlert = this
-      $xeAlert.dispatchEvent('close', {}, evnt)
+      if (!$xeAlert.computePermissionInfo.disabled) {
+        $xeAlert.dispatchEvent('close', {}, evnt)
+      }
     },
 
     //
@@ -60,6 +71,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeAlert = this
+      const permissionInfo = $xeAlert.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeAlert)
+      }
       const props = $xeAlert
       const slots = $xeAlert.$scopedSlots
 

@@ -32,6 +32,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeSwitchPropTypes.Disabled>,
       default: null
     },
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeSwitchPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeSwitchPropTypes.PermissionMethod>,
     readonly: {
       type: Boolean as PropType<VxeSwitchPropTypes.Readonly>,
       default: null
@@ -103,13 +111,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const $xeForm = $xeSwitch.$xeForm
 
       const { disabled } = props
+      const permissionInfo = $xeSwitch.computePermissionInfo
       if (disabled === null) {
         if ($xeForm) {
-          return $xeForm.disabled
+          return $xeForm.disabled || permissionInfo.disabled
         }
-        return false
+        return permissionInfo.disabled
       }
-      return disabled
+      return disabled || permissionInfo.disabled
     },
     computeOnShowLabel() {
       const $xeSwitch = this
@@ -218,6 +227,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderVN(h: CreateElement): VNode {
       const $xeSwitch = this
+      const permissionInfo = $xeSwitch.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeSwitch)
+      }
       const props = $xeSwitch
       const reactData = $xeSwitch.reactData
 

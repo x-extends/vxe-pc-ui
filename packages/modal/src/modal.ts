@@ -70,6 +70,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   mixins: [globalMixins.sizeMixin, globalMixins.vScrollbarMixin, globalMixins.permissionMixin],
   props: {
     value: Boolean as PropType<VxeModalPropTypes.ModelValue>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeModalPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeModalPropTypes.PermissionMethod>,
     id: String as PropType<VxeModalPropTypes.ID>,
     type: {
       type: String as PropType<VxeModalPropTypes.Type>,
@@ -1029,6 +1037,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     openModal() {
       const $xeModal = this
+      const permissionInfo = $xeModal.computePermissionInfo
+      if (!permissionInfo.visible || permissionInfo.disabled) {
+        return
+      }
       const props = $xeModal
       const reactData = $xeModal.reactData
       const internalData = $xeModal.internalData
@@ -1850,6 +1862,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeModal = this
+      const permissionInfo = $xeModal.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeModal)
+      }
       const props = $xeModal
       const slots = $xeModal.$scopedSlots
       const reactData = $xeModal.reactData

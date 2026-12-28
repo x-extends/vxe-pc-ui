@@ -34,6 +34,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
      * 权限码
      */
     permissionCode: [String, Number] as PropType<VxeTipPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeTipPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeTipPropTypes.Size>,
       default: () => getConfig().tip.size || getConfig().size
@@ -62,7 +66,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     closeEvent(evnt: MouseEvent) {
       const $xeTip = this
-      $xeTip.dispatchEvent('close', {}, evnt)
+      if (!$xeTip.computePermissionInfo.disabled) {
+        $xeTip.dispatchEvent('close', {}, evnt)
+      }
     },
     //
     // Render

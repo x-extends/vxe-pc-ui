@@ -1,4 +1,4 @@
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf } from '@vxe-ui/core'
 import { VxeRadioPropTypes } from './radio'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -53,6 +53,14 @@ export namespace VxeRadioButtonPropTypes {
    * 是否禁用
    */
   export type Disabled = boolean
+  /**
+   * 权限码
+   */
+  export type PermissionCode = VxeComponentPermissionCodeType
+  /**
+   * 自定义权限判断方法
+   */
+  export type PermissionMethod = VxeComponentPermissionMethod
 
   /**
    * 已废弃，被 checked-value 替换
@@ -93,6 +101,14 @@ export interface VxeRadioButtonProps {
    * 是否禁用
    */
   disabled?: VxeRadioButtonPropTypes.Disabled
+  /**
+   * 权限码
+   */
+  permissionCode?: VxeRadioButtonPropTypes.PermissionCode
+  /**
+   * 自定义权限判断方法
+   */
+  permissionMethod?: VxeRadioButtonPropTypes.PermissionMethod
 
   /**
    * 已废弃，被 checked-value 替换

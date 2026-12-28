@@ -764,9 +764,9 @@ export interface GanttReactData<D = any> extends GridReactData<D> {
 }
 
 export interface GanttInternalData extends GridInternalData {
-  linkFromConfMaps: Record<string, VxeGanttDefines.LinkConfObj[]>
-  linkToConfMaps: Record<string, VxeGanttDefines.LinkConfObj[]>
-  linkUniqueMaps: Record<string, VxeGanttDefines.LinkConfObj>
+  linkFromConfMaps: Map<string, VxeGanttDefines.LinkConfObj[]>
+  linkToConfMaps: Map<string, VxeGanttDefines.LinkConfObj[]>
+  linkUniqueMaps: Map<string, VxeGanttDefines.LinkConfObj>
   resizeTableWidth: number
   barTipTimeout?: any
 
@@ -782,6 +782,7 @@ export interface GanttInternalData extends GridInternalData {
   criticalRowMaps: Map<string, any>
   criticalLinkKeyMaps: Map<string, VxeGanttPropTypes.Link>
 
+  _hasOjMp?: boolean
   _taTime?: any
   _msTout?: any
 }
@@ -845,61 +846,51 @@ export interface GanttPrivateMethods<D = any> extends GridPrivateMethods<D> {
 
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCellClickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskCellClickParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskCellDblclickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskCellClickParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskHeaderContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskHeaderContextmenuParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBodyContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskBodyContextmenuParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskFooterContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskFooterContextmenuParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBarContextmenuEvent(evnt: Event, params: VxeGanttDefines.TaskBarContextmenuParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBarClickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarClickParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBarDblclickEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarClickParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   triggerTaskBarTooltipEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarMouseoverParams): void
   /**
    * 内部属性，不能被使用
-   * @deprecated
    * @private
    */
   handleTaskBarTooltipLeaveEvent(evnt: MouseEvent, params: VxeGanttDefines.TaskBarMouseoverParams): void
@@ -922,8 +913,6 @@ export type VxeGanttEmits = [
   'task-bar-mouseleave',
   'task-bar-click',
   'task-bar-dblclick',
-  'task-view-cell-click',
-  'task-view-cell-dblclick',
   'task-move-start',
   'task-move-drag',
   'task-move-end',

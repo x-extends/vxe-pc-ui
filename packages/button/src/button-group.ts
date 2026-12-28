@@ -20,6 +20,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     className: [String, Function] as PropType<VxeButtonGroupPropTypes.ClassName>,
     disabled: Boolean as PropType<VxeButtonGroupPropTypes.Disabled>,
     permissionCode: [String, Number] as PropType<VxeButtonGroupPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeButtonGroupPropTypes.PermissionMethod>,
     size: {
       type: String as PropType<VxeButtonGroupPropTypes.Size>,
       default: () => getConfig().buttonGroup.size || getConfig().size
@@ -59,6 +63,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeButtonGroup
 
       const { options } = props
+      const permissionInfo = $xeButtonGroup.computePermissionInfo
+      if (props.disabled || permissionInfo.disabled) {
+        return
+      }
       const { name } = params
       const option = options ? options.find((item) => item.name === name) : null
       $xeButtonGroup.dispatchEvent('click', { ...params, option }, evnt)
@@ -104,7 +112,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
             ? options.map((item, index) => {
               return h(VxeButtonComponent, {
                 key: index,
-                props: item
+                props: {
+                  ...item,
+                  disabled: props.disabled || permissionInfo.disabled || item.disabled
+                }
               })
             })
             : []

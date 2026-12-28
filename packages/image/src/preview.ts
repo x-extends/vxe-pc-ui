@@ -5,14 +5,23 @@ import { VxeUI } from '@vxe-ui/core'
 import { getDomNode, addClass, removeClass, hasControlKey } from '../../ui/src/dom'
 import { handleEmitModelVal } from '../../ui/src/vn'
 
-import type { ImagePreviewReactData, VxeGlobalIcon, VxeImagePreviewEmits, VxeComponentSizeType, VxeImagePreviewPropTypes, ValueOf, VxeImagePreviewDefines } from '../../../types'
+import type { VxeComponentPermissionInfo, ImagePreviewReactData, VxeGlobalIcon, VxeImagePreviewEmits, VxeComponentSizeType, VxeImagePreviewPropTypes, ValueOf, VxeImagePreviewDefines } from '../../../types'
 
-const { getConfig, createEvent, getIcon, globalEvents, GLOBAL_EVENT_KEYS, getI18n, renderEmptyElement } = VxeUI
+const { getConfig, createEvent, getIcon, globalEvents, GLOBAL_EVENT_KEYS, getI18n, renderEmptyElement, globalMixins } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeImagePreview',
+  mixins: [globalMixins.permissionMixin],
   props: {
     value: Number as PropType<VxeImagePreviewPropTypes.ModelValue>,
+    /**
+     * 权限码
+     */
+    permissionCode: [String, Number] as PropType<VxeImagePreviewPropTypes.PermissionCode>,
+    /**
+     * 自定义权限判断方法
+     */
+    permissionMethod: Function as PropType<VxeImagePreviewPropTypes.PermissionMethod>,
     urlList: Array as PropType<VxeImagePreviewPropTypes.UrlList>,
     urlField: {
       type: String as PropType<VxeImagePreviewPropTypes.UrlField>,
@@ -62,6 +71,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   },
   computed: {
     ...({} as {
+      computePermissionInfo(): VxeComponentPermissionInfo
       computeSize(): VxeComponentSizeType
     }),
     computeUrlProp() {
@@ -743,6 +753,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     renderVN(h: CreateElement): VNode {
       const $xeImagePreview = this
+      const permissionInfo = $xeImagePreview.computePermissionInfo
+      if (!permissionInfo.visible) {
+        return renderEmptyElement($xeImagePreview)
+      }
       const reactData = $xeImagePreview.reactData
 
       const { offsetPct11 } = reactData
