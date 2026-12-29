@@ -1640,6 +1640,10 @@ export namespace VxeTablePropTypes {
      */
     checkStrictly?: boolean
     /**
+     * 只对 checkStrictly=true 有效，开启后，勾选或取消勾选父节点时，会自动同步勾选或取消其所有子孙节点；但勾选或取消子节点时，不会影响父节点及祖先节点的选中状态
+     */
+    cascadeChild?: boolean
+    /**
      * 严格模式，当数据为空或全部禁用时，列头的复选框为禁用状态
      */
     strict?: boolean
