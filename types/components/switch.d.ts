@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentEventParams, VxeComponentSizeType, VxeComponentStatusType, ValueOf } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -80,6 +80,22 @@ export namespace VxeSwitchPropTypes {
    * 自定义关闭时动作图标
    */
   export type CloseActiveIcon = string
+  /**
+   * 是否加载中
+   */
+  export type Loading = boolean
+  /**
+   * 状态颜色
+   */
+  export type Status = VxeComponentStatusType
+  /**
+   * 切换前回调方法，返回 false 或 Promise.resolve(false) 时阻止切换
+   */
+  export type BeforeChangeMethod = (params: {
+    $switch: VxeSwitchConstructor
+    value: VxeSwitchPropTypes.ModelValue
+    oldValue: VxeSwitchPropTypes.ModelValue | undefined
+  }) => boolean | Promise<boolean>
 }
 
 export interface VxeSwitchProps {
@@ -139,6 +155,18 @@ export interface VxeSwitchProps {
    * 自定义关闭时动作图标
    */
   closeActiveIcon?: VxeSwitchPropTypes.CloseActiveIcon
+  /**
+   * 是否加载中
+   */
+  loading?: VxeSwitchPropTypes.Loading
+  /**
+   * 状态颜色
+   */
+  status?: VxeSwitchPropTypes.Status
+  /**
+   * 切换前回调方法，返回 false 或 Promise.resolve(false) 时阻止切换
+   */
+  beforeChangeMethod?: VxeSwitchPropTypes.BeforeChangeMethod
 }
 
 export interface SwitchPrivateComputed {}

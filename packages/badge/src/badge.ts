@@ -18,6 +18,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: [String, Number] as PropType<VxeBadgePropTypes.Content>,
       default: () => getConfig().badge.max
     },
+    icon: String as PropType<VxeBadgePropTypes.Icon>,
+    showZero: Boolean as PropType<VxeBadgePropTypes.ShowZero>,
+    status: String as PropType<VxeBadgePropTypes.Status>,
+    placement: {
+      type: String as PropType<VxeBadgePropTypes.Placement>,
+      default: () => getConfig().badge.placement
+    },
+    offset: [Array, Object] as PropType<VxeBadgePropTypes.Offset>,
     size: {
       type: String as PropType<VxeBadgePropTypes.Size>,
       default: () => getConfig().badge.size || getConfig().size
@@ -45,16 +53,42 @@ export default /* define-vxe-component start */ defineVxeComponent({
     })
 
     const computeLabel = computed(() => {
-      const { text, max } = props
+      const { text, max, showZero, count } = props
       if (text) {
         return `${text}`
       }
       const countNum = computeCountNum.value
-      if (countNum) {
+      const hasCount = count !== undefined && count !== null && count !== ''
+      if (hasCount && (countNum || showZero)) {
         const maxNum = max ? XEUtils.toNumber(max) : 99
         return countNum > maxNum ? `${maxNum}+` : `${countNum}`
       }
       return ''
+    })
+
+    const toOffsetUnit = (val: any) => {
+      if (XEUtils.eqNull(val) || val === '') {
+        return '0px'
+      }
+      return XEUtils.isNumber(val) ? `${val}px` : `${val}`
+    }
+
+    const computeOffsetStyle = computed(() => {
+      const { offset } = props
+      if (offset) {
+        const offsetConf = XEUtils.isArray(offset)
+          ? { x: offset[0], y: offset[1] }
+          : XEUtils.isObject(offset)
+            ? offset
+            : null
+        if (offsetConf) {
+          return {
+            '--vxe-ui-badge-offset-x': toOffsetUnit(offsetConf.x),
+            '--vxe-ui-badge-offset-y': toOffsetUnit(offsetConf.y)
+          }
+        }
+      }
+      return undefined
     })
 
     const computeMaps: VxeBadgePrivateComputed = {}
@@ -82,10 +116,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeBadge, badgeMethods, badgePrivateMethods)
 
     const renderVN = () => {
-      const { dot, content } = props
+      const { dot, content, icon, status, placement } = props
       const vSize = computeSize.value
       const label = computeLabel.value
+      const offsetStyle = computeOffsetStyle.value
       const defaultSlot = slots.default
+      const showLabel = !!(label || icon)
       return h(
         'div',
         {
@@ -94,9 +130,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
             'vxe-badge',
             {
               [`size--${vSize}`]: vSize,
+              [`theme--${status}`]: status,
+              [`placement--${placement || 'top-right'}`]: true,
               'is--dot': dot
             }
-          ]
+          ],
+          style: offsetStyle
         },
         [
           defaultSlot || content
@@ -108,13 +147,19 @@ export default /* define-vxe-component start */ defineVxeComponent({
               defaultSlot ? defaultSlot({}) : `${content || ''}`
             )
             : [],
-          label
+          showLabel
             ? h(
               'span',
               {
                 class: 'vxe-badge--label'
               },
-              label
+              [
+                icon
+                  ? h('i', {
+                    class: ['vxe-badge--icon', icon]
+                  })
+                  : label
+              ]
             )
             : renderEmptyElement($xeBadge)
         ]

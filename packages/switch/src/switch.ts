@@ -6,7 +6,7 @@ import { getFuncText } from '../../ui/src/utils'
 
 import type { VxeSwitchPropTypes, VxeSwitchConstructor, VxeSwitchEmits, SwitchInternalData, ValueOf, SwitchReactData, SwitchMethods, VxeFormConstructor, VxeFormPrivateMethods, VxeFormDefines } from '../../../types'
 
-const { getConfig, getI18n, createEvent, useFns, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, getI18n, createEvent, useFns, renderEmptyElement } = VxeUI
 
 function createReactData(): SwitchReactData {
   return {
@@ -59,7 +59,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     openIcon: String as PropType<VxeSwitchPropTypes.OpenIcon>,
     closeIcon: String as PropType<VxeSwitchPropTypes.CloseIcon>,
     openActiveIcon: String as PropType<VxeSwitchPropTypes.OpenActiveIcon>,
-    closeActiveIcon: String as PropType<VxeSwitchPropTypes.CloseActiveIcon>
+    closeActiveIcon: String as PropType<VxeSwitchPropTypes.CloseActiveIcon>,
+    loading: Boolean as PropType<VxeSwitchPropTypes.Loading>,
+    status: String as PropType<VxeSwitchPropTypes.Status>,
+    beforeChangeMethod: Function as PropType<VxeSwitchPropTypes.BeforeChangeMethod>
   },
   emits: ['update:modelValue', 'change', 'focus', 'blur'] as VxeSwitchEmits,
   setup(props, context) {
@@ -128,27 +131,41 @@ export default /* define-vxe-component start */ defineVxeComponent({
       emit('update:modelValue', value)
     }
 
+    const changeValueEvent = (evnt: Event, value: any) => {
+      const { atTimeout } = internalData
+      if (atTimeout) {
+        clearTimeout(atTimeout)
+      }
+      reactData.hasAnimat = true
+      emitModel(value)
+      switchMethods.dispatchEvent('change', { value }, evnt)
+      // 自动更新校验状态
+      if ($xeForm && formItemInfo) {
+        $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
+      }
+      internalData.atTimeout = setTimeout(() => {
+        reactData.hasAnimat = false
+        internalData.atTimeout = undefined
+      }, 400)
+    }
+
     const clickEvent = (evnt: Event) => {
+      const { loading, beforeChangeMethod } = props
       const isDisabled = computeIsDisabled.value
       const isReadonly = computeIsReadonly.value
-      if (!(isDisabled || isReadonly)) {
+      if (!(isDisabled || isReadonly || loading)) {
         const isChecked = computeIsChecked.value
-        const { atTimeout } = internalData
-        if (atTimeout) {
-          clearTimeout(atTimeout)
-        }
+        const oldValue = props.modelValue
         const value = isChecked ? props.closeValue : props.openValue
-        reactData.hasAnimat = true
-        emitModel(value)
-        switchMethods.dispatchEvent('change', { value }, evnt)
-        // 自动更新校验状态
-        if ($xeForm && formItemInfo) {
-          $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
+        if (beforeChangeMethod) {
+          Promise.resolve(beforeChangeMethod({ $switch: $xeSwitch, value, oldValue })).then((status) => {
+            if (status) {
+              changeValueEvent(evnt, value)
+            }
+          }).catch(() => {})
+        } else {
+          changeValueEvent(evnt, value)
         }
-        internalData.atTimeout = setTimeout(() => {
-          reactData.hasAnimat = false
-          internalData.atTimeout = undefined
-        }, 400)
       }
     }
 
@@ -193,7 +210,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (!permissionInfo.visible) {
         return renderEmptyElement($xeSwitch)
       }
-      const { openIcon, closeIcon, openActiveIcon, closeActiveIcon } = props
+      const { openIcon, closeIcon, openActiveIcon, closeActiveIcon, loading, status } = props
       const { hasAnimat, isActivated } = reactData
       const vSize = computeSize.value
       const isChecked = computeIsChecked.value
@@ -226,9 +243,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
             isChecked ? 'is--on' : 'is--off',
             {
               [`size--${vSize}`]: vSize,
+              [`theme--${status}`]: status,
               'is--active': isActivated,
               'is--disabled': isDisabled,
               'is--readonly': isReadonly,
+              'is--loading': loading,
               'is--animat': hasAnimat
             }
           ]
@@ -240,7 +259,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
               ref: refButton,
               class: 'vxe-switch--button',
               type: 'button',
-              disabled: isDisabled || isReadonly,
+              disabled: isDisabled || isReadonly || loading,
               onClick: clickEvent,
               onFocus: focusEvent,
               onBlur: blurEvent
@@ -279,13 +298,19 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 {
                   class: ['vxe-switch--icon']
                 },
-                openActiveIcon || closeActiveIcon
+                loading
                   ? [
                       h('i', {
-                        class: isChecked ? openActiveIcon : closeActiveIcon
+                        class: ['vxe-switch--loading-icon', getIcon().SWITCH_LOADING]
                       })
                     ]
-                  : []
+                  : openActiveIcon || closeActiveIcon
+                    ? [
+                        h('i', {
+                          class: isChecked ? openActiveIcon : closeActiveIcon
+                        })
+                      ]
+                    : []
               )
             ]
           )

@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentSizeType, VxeComponentBaseOptions, VxeComponentEventParams } from '@vxe-ui/core'
+import { DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentSizeType, VxeComponentStatusType, VxeComponentBaseOptions, VxeComponentEventParams } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -47,6 +47,26 @@ export namespace VxeBadgePropTypes {
    * 尺寸大小
    */
   export type Size = VxeComponentSizeType
+  /**
+   * 状态颜色
+   */
+  export type Status = VxeComponentStatusType
+  /**
+   * 徽标图标
+   */
+  export type Icon = string
+  /**
+   * 数量为 0 时是否显示徽标
+   */
+  export type ShowZero = boolean
+  /**
+   * 徽标位置
+   */
+  export type Placement = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
+  /**
+   * 徽标偏移量，[x, y] 或 { x, y }
+   */
+  export type Offset = [number | string, number | string] | { x?: number | string; y?: number | string }
 }
 
 export interface VxeBadgeProps {
@@ -74,6 +94,26 @@ export interface VxeBadgeProps {
    * 尺寸大小
    */
   size?: VxeBadgePropTypes.Size
+  /**
+   * 状态颜色
+   */
+  status?: VxeBadgePropTypes.Status
+  /**
+   * 徽标图标
+   */
+  icon?: VxeBadgePropTypes.Icon
+  /**
+   * 数量为 0 时是否显示徽标，默认 false
+   */
+  showZero?: VxeBadgePropTypes.ShowZero
+  /**
+   * 徽标位置，默认 top-right
+   */
+  placement?: VxeBadgePropTypes.Placement
+  /**
+   * 徽标偏移量，[x, y] 或 { x, y }
+   */
+  offset?: VxeBadgePropTypes.Offset
 }
 
 export interface BadgePrivateComputed {}

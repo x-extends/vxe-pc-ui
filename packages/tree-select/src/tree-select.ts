@@ -2,7 +2,7 @@ import { ref, computed, h, PropType, nextTick, inject, provide, reactive, Telepo
 import { defineVxeComponent } from '../../ui/src/comp'
 import { VxeUI } from '@vxe-ui/core'
 import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
-import { getLastZIndex, nextZIndex, eqEmptyValue } from '../../ui/src/utils'
+import { getLastZIndex, nextZIndex, eqEmptyValue, deModelValue } from '../../ui/src/utils'
 import { createComponentLog } from '../../ui/src/log'
 import { getSlotVNs } from '../../ui/src/vn'
 import XEUtils from 'xe-utils'
@@ -194,7 +194,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
      * 已废弃，被 remote-config.queryMethod 替换
      * @deprecated
      */
-    remoteMethod: Function as PropType<VxeTreeSelectPropTypes.RemoteMethod>
+    remoteMethod: Function as PropType<VxeTreeSelectPropTypes.RemoteMethod>,
+    emptyText: String as PropType<VxeTreeSelectPropTypes.EmptyText>,
+    max: {
+      type: [String, Number] as PropType<VxeTreeSelectPropTypes.Max>,
+      default: null
+    }
   },
   emits: ['update:modelValue', 'change', 'all-change', 'clear', 'blur', 'focus', 'click', 'node-click', 'visible-change'] as VxeTreeSelectEmits,
   setup(props, context) {
@@ -618,6 +623,41 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     }
 
+    const showMaxMessage = () => {
+      const { max } = props
+      if (VxeUI.modal) {
+        VxeUI.modal.message({
+          content: getI18n('vxe.select.overSizeErr', [max]),
+          status: 'warning'
+        })
+      }
+    }
+
+    const getLockCheckboxNodes = ($tree: VxeTreeConstructor, nodes: any[], maxNum: number) => {
+      const checkboxOpts = computeTreeCheckboxOpts.value
+      const { checkStrictly } = checkboxOpts
+      if (checkStrictly) {
+        return nodes.slice(0, maxNum)
+      }
+      const valueField = computeValueField.value
+      const treeOpts = computeTreeOpts.value
+      const childrenField = treeOpts.childrenField || computeChildrenField.value
+      const leafVals = new Set<any>()
+      XEUtils.eachTree($tree.getFullData(), (node) => {
+        const childList = node[childrenField]
+        if (!childList || !childList.length) {
+          leafVals.add(node[valueField])
+        }
+      }, { children: childrenField })
+      const lockNodes: any[] = []
+      nodes.forEach((node) => {
+        if (lockNodes.length < maxNum && leafVals.has(node[valueField])) {
+          lockNodes.push(node)
+        }
+      })
+      return lockNodes.length ? lockNodes : nodes.slice(0, maxNum)
+    }
+
     const clearValueEvent = (evnt: Event, selectValue: any) => {
       changeEvent(evnt, selectValue, null)
       dispatchEvent('clear', { value: selectValue }, evnt)
@@ -631,13 +671,28 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const allCheckedPanelEvent: VxeButtonEvents.Click = (params) => {
       const { $event } = params
-      const { multiple, autoClose, checkedClosable } = props
+      const { multiple, autoClose, checkedClosable, max } = props
       const $tree = refTree.value
       if (multiple) {
         if ($tree) {
           $tree.setAllCheckboxNode(true).then(({ checkNodeKeys, checkNodes }) => {
-            changeEvent($event, checkNodeKeys, checkNodes[0])
-            dispatchEvent('all-change', { value: checkNodeKeys }, $event)
+            const maxNum = max ? XEUtils.toNumber(max) : 0
+            if (maxNum > 0 && checkNodeKeys.length > maxNum) {
+              showMaxMessage()
+              const lockNodes = getLockCheckboxNodes($tree, checkNodes, maxNum)
+              const lockNodeSet = new Set(lockNodes)
+              const lockKeys = checkNodeKeys.filter((_, index) => lockNodeSet.has(checkNodes[index])).map((key) => deModelValue(key))
+              $tree.clearCheckboxNode().then(() => $tree.setCheckboxNode(lockNodes, true))
+              changeEvent($event, lockKeys, lockNodes[0])
+              dispatchEvent('all-change', { value: lockKeys }, $event)
+              if (XEUtils.isBoolean(checkedClosable) ? checkedClosable : autoClose) {
+                hideOptionPanel($event)
+              }
+              return
+            }
+            const value = checkNodeKeys.map((key) => deModelValue(key))
+            changeEvent($event, value, checkNodes[0])
+            dispatchEvent('all-change', { value }, $event)
             if (XEUtils.isBoolean(checkedClosable) ? checkedClosable : autoClose) {
               hideOptionPanel($event)
             }
@@ -842,6 +897,28 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const checkboxChangeEvent: VxeTreeEvents.CheckboxChange = (params) => {
       const { value, $event, node } = params
+      const { multiple, max, modelValue } = props
+      const maxNum = max ? XEUtils.toNumber(max) : 0
+      if (multiple && maxNum > 0 && value.length > maxNum) {
+        showMaxMessage()
+        const $tree = refTree.value
+        if ($tree) {
+          const checkNodes = $tree.getCheckboxNodes()
+          if (checkNodes.length === value.length) {
+            const lockNodes = getLockCheckboxNodes($tree, checkNodes, maxNum)
+            const lockNodeSet = new Set(lockNodes)
+            const lockValue = value.filter((_, index) => lockNodeSet.has(checkNodes[index]))
+            $tree.clearCheckboxNode().then(() => $tree.setCheckboxNode(lockNodes, true))
+            if (!XEUtils.isEqual(modelValue, lockValue)) {
+              changeEvent($event, lockValue, lockNodes[0] || node)
+            }
+            return
+          }
+          const prevVals = XEUtils.eqNull(modelValue) ? [] : XEUtils.isArray(modelValue) ? modelValue : [modelValue]
+          $tree.clearCheckboxNode().then(() => $tree.setCheckboxByNodeId(prevVals, true))
+        }
+        return
+      }
       changeEvent($event, value, node)
     }
 
@@ -910,9 +987,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
         icon?: (params: any) => VNode[]
         title?: (params: any) => VNode[]
         extra?: (params: any) => VNode[]
+        empty?: (params: any) => VNode[]
       } = {}
       if (treeSlots) {
-        const { icon: treeIconSlot, title: treeTitleSlot, extra: treeExtraSlot } = treeSlots
+        const treeIconSlot = treeSlots.icon
+        const treeTitleSlot = treeSlots.title
+        const treeExtraSlot = treeSlots.extra
+        const treeEmptySlot = treeSlots.empty
         if (treeIconSlot) {
           treeScopedSlots.icon = (slotParams) => callSlot(treeIconSlot, slotParams) as VNode[]
         }
@@ -922,6 +1003,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if (treeExtraSlot) {
           treeScopedSlots.extra = (slotParams) => callSlot(treeExtraSlot, slotParams) as VNode[]
         }
+        if (treeEmptySlot) {
+          treeScopedSlots.empty = (slotParams) => callSlot(treeEmptySlot, slotParams) as VNode[]
+        }
+      }
+      const emptySlot = slots.empty
+      if (emptySlot) {
+        treeScopedSlots.empty = (slotParams) => emptySlot(slotParams)
       }
       return h(
         'div',
@@ -1103,6 +1191,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                                       ref: refTree,
                                       class: 'vxe-tree-select--tree',
                                       data: options,
+                                      emptyText: props.emptyText || getI18n('vxe.treeSelect.emptyText'),
                                       loading: treeOpts.loading,
                                       height: popupOpts.height ? '100%' : treeOpts.height,
                                       minHeight: treeOpts.minHeight,

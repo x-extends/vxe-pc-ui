@@ -200,6 +200,14 @@ export namespace VxeTableSelectPropTypes {
    * 表格配置项
    */
   export type GridConfig<D = any> = Omit<VxeGridProps<D>, 'data' | 'height' | 'maxHeight' | 'minHeight' | 'size'>
+  /**
+   * 当没有选项时，显示的文字
+   */
+  export type EmptyText = string
+  /**
+   * 限制最大可选数量，默认无限制
+   */
+  export type Max = number | string
 }
 
 export interface VxeTableSelectProps<D = any> {
@@ -304,6 +312,14 @@ export interface VxeTableSelectProps<D = any> {
    * 不建议使用，请使用 popup-config.placement
    */
   zIndex?: VxeTableSelectPropTypes.ZIndex
+  /**
+   * 当没有选项时，显示的文字
+   */
+  emptyText?: VxeTableSelectPropTypes.EmptyText
+  /**
+   * 限制最大可选数量，默认无限制
+   */
+  max?: VxeTableSelectPropTypes.Max
 }
 
 export interface TableSelectPrivateComputed {}
@@ -450,10 +466,15 @@ export namespace VxeTableSelectEvents {
 
 export namespace VxeTableSelectSlotTypes {
   export interface DefaultSlotParams {}
+  export interface EmptySlotParams {}
 }
 
 export interface VxeTableSelectSlots {
   default?: (params: VxeTableSelectSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义空数据模板
+   */
+  empty?: (params: VxeTableSelectSlotTypes.EmptySlotParams) => any
 }
 
 export const TableSelect: typeof VxeTableSelect

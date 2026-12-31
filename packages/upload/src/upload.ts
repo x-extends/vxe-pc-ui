@@ -58,6 +58,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeUpload',
   props: {
     modelValue: [Array, String, Object] as PropType<VxeUploadPropTypes.ModelValue>,
+    className: [String, Function] as PropType<VxeUploadPropTypes.ClassName>,
     showList: {
       type: Boolean as PropType<VxeUploadPropTypes.ShowList>,
       default: () => getConfig().upload.showList
@@ -2216,7 +2217,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (!permissionInfo.visible) {
         return renderEmptyElement($xeUpload)
       }
-      const { showErrorStatus, dragToUpload, pasteToUpload, dragSort, dragPlaceholder } = props
+      const { className, showErrorStatus, dragToUpload, pasteToUpload, dragSort, dragPlaceholder } = props
       const { isDragUploadStatus, showMorePopup, isActivated, dragIndex } = reactData
       const vSize = computeSize.value
       const isDisabled = computeIsDisabled.value
@@ -2238,6 +2239,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           ref: refElem,
           class: [
             'vxe-upload',
+            className ? (XEUtils.isFunction(className) ? className({ $upload: $xeUpload }) : className) : '',
             {
               [`size--${vSize}`]: vSize,
               'is--active': isActivated,

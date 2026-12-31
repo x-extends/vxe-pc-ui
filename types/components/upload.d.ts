@@ -30,6 +30,10 @@ export namespace VxeUploadPropTypes {
    */
   export type ModelValue = VxeUploadDefines.FileObjItem | VxeUploadDefines.FileObjItem[] | string | string[]
   /**
+   * 附加 className
+   */
+  export type ClassName = string | ((params: { $upload: VxeUploadConstructor }) => string)
+  /**
    * 尺寸
    */
   export type Size = VxeComponentSizeType
@@ -317,6 +321,10 @@ export interface VxeUploadProps {
    * v-model 绑定值
    */
   modelValue?: VxeUploadPropTypes.ModelValue
+  /**
+   * 附加 className
+   */
+  className?: VxeUploadPropTypes.ClassName
   /**
    * 权限码
    */

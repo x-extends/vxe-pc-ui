@@ -6,7 +6,7 @@ import { getText } from '../../ui/src/utils'
 
 import type { TimelineReactData, TimelineInternalData, VxeTimelineEmits, VxeTimelinePropTypes, TimelineMethods, TimelinePrivateMethods, TimelinePrivateRef, TimelinePrivateComputed, VxeTimelineConstructor, VxeTimelinePrivateMethods, ValueOf } from '../../../types'
 
-const { getConfig, useFns, createEvent } = VxeUI
+const { getConfig, useFns, createEvent, renderEmptyElement } = VxeUI
 
 function createInternalData(): TimelineInternalData {
   return {
@@ -40,7 +40,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     optionProps: Object as PropType<VxeTimelinePropTypes.OptionProps>
   },
-  emits: [] as VxeTimelineEmits,
+  emits: ['click'] as VxeTimelineEmits,
   setup(props, context) {
     const { slots, emit } = context
 
@@ -83,6 +83,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return propsOpts.content || 'content'
     })
 
+    const computeStatusField = computed(() => {
+      const propsOpts = computePropsOpts.value
+      return propsOpts.status || 'status'
+    })
+
+    const computeIconField = computed(() => {
+      const propsOpts = computePropsOpts.value
+      return propsOpts.icon || 'icon'
+    })
+
+    const computeTimeField = computed(() => {
+      const propsOpts = computePropsOpts.value
+      return propsOpts.time || 'time'
+    })
+
     const dispatchEvent = (type: ValueOf<VxeTimelineEmits>, params: Record<string, any>, evnt: Event | null) => {
       emit(type, createEvent(evnt, { $timeline: $xeTimeline }, params))
     }
@@ -111,10 +126,17 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { itemList, isOptConf } = reactData
       const titleField = computeTitleField.value
       const contentField = computeContentField.value
+      const statusField = computeStatusField.value
+      const iconField = computeIconField.value
+      const timeField = computeTimeField.value
       const titleVal = getText(isOptConf ? item[titleField] : item.title)
       const contentVal = getText(isOptConf ? item[contentField] : item.content)
+      const statusVal = getText(isOptConf ? item[statusField] : item.status)
+      const iconVal = getText(isOptConf ? item[iconField] : item.icon)
+      const timeVal = getText(isOptConf ? item[timeField] : item.time)
       const titleSlot = slots.title
       const contentSlot = slots.content
+      const timeSlot = slots.time
       return h(
         'div',
         {
@@ -122,23 +144,51 @@ export default /* define-vxe-component start */ defineVxeComponent({
           class: [
             'vxe-timeline--item',
             {
+              [`theme--${statusVal}`]: statusVal,
               'is--last': index === itemList.length - 1
             }
-          ]
+          ],
+          onClick(evnt: MouseEvent) {
+            dispatchEvent('click', { item, option: item, index }, evnt)
+          }
         },
         [
           h('div', {
             class: 'vxe-timeline--item-line'
           }),
-          h('div', {
-            class: 'vxe-timeline--item-node'
-          }),
+          h(
+            'div',
+            {
+              class: [
+                'vxe-timeline--item-node',
+                {
+                  'has--icon': !!iconVal
+                }
+              ]
+            },
+            iconVal
+              ? [
+                  h('i', {
+                    class: iconVal
+                  })
+                ]
+              : []
+          ),
           h(
             'div',
             {
               class: 'vxe-timeline--item-wrapper'
             },
             [
+              timeVal || timeSlot
+                ? h(
+                  'div',
+                  {
+                    class: 'vxe-timeline--item-time'
+                  },
+                  timeSlot ? timeSlot({ item }) : timeVal
+                )
+                : renderEmptyElement($xeTimeline),
               h(
                 'div',
                 {

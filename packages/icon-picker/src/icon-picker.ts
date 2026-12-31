@@ -109,11 +109,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeIconPickerPropTypes.UseScrollbar>,
       default: () => getDefVal(getConfig().iconPicker.useScrollbar, getConfig().useScrollbar)
     },
-    scrollbarConfig: Object as PropType<VxeIconPickerPropTypes.ScrollbarConfig>
+    scrollbarConfig: Object as PropType<VxeIconPickerPropTypes.ScrollbarConfig>,
+    emptyText: String as PropType<VxeIconPickerPropTypes.EmptyText>
   },
   emits: ['update:modelValue', 'change', 'clear', 'click'] as VxeIconPickerEmits,
   setup(props, context) {
-    const { emit } = context
+    const { emit, slots } = context
 
     const $xeModal = inject<(VxeModalConstructor & VxeModalMethods) | null>('$xeModal', null)
     const $xeDrawer = inject<(VxeDrawerConstructor & VxeDrawerMethods) | null>('$xeDrawer', null)
@@ -587,10 +588,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     Object.assign($xeIconPicker, iconPickerMethods)
 
     const renderIconWrapper = () => {
-      const { showIconTitle } = props
+      const { showIconTitle, emptyText } = props
       const { selectIcon, iconList } = reactData
       const isVScrollbar = computeIsVScrollbar.value
       const scrollbarProps = computeScrollbarProps.value
+      const emptySlot = slots.empty
 
       if (!iconList.length) {
         return h(
@@ -598,7 +600,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
           {
             class: 'vxe-ico-picker--empty-placeholder'
           },
-          getI18n('vxe.iconPicker.emptyText')
+          emptySlot ? emptySlot({}) : (emptyText || getI18n('vxe.iconPicker.emptyText'))
         )
       }
       const iconVNs = iconList.map((item) => {

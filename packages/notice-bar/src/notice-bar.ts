@@ -6,7 +6,7 @@ import { toCssUnit } from '../../ui/src/dom'
 
 import type { VxeNoticeBarPropTypes, NoticeBarReactData, NoticeBarPrivateRef, NoticeBarMethods, NoticeBarPrivateMethods, VxeNoticeBarEmits, VxeNoticeBarPrivateComputed, VxeNoticeBarConstructor, VxeNoticeBarPrivateMethods, ValueOf, VxeTabsConstructor, VxeTabsPrivateMethods } from '../../../types'
 
-const { getConfig, useFns, createEvent, globalEvents, renderEmptyElement } = VxeUI
+const { getConfig, getIcon, useFns, createEvent, globalEvents, renderEmptyElement } = VxeUI
 
 export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeNoticeBar',
@@ -30,6 +30,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     content: String as PropType<VxeNoticeBarPropTypes.Content>,
     vertical: Boolean as PropType<VxeNoticeBarPropTypes.Vertical>,
+    status: String as PropType<VxeNoticeBarPropTypes.Status>,
+    showClose: Boolean as PropType<VxeNoticeBarPropTypes.ShowClose>,
+    /**
+     * 已废弃，请使用 show-close
+     * @deprecated
+     */
+    closable: Boolean as PropType<VxeNoticeBarPropTypes.Closable>,
     loop: {
       type: Boolean as PropType<VxeNoticeBarPropTypes.Loop>
     },
@@ -38,7 +45,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       default: () => getConfig().noticeBar.size || getConfig().size
     }
   },
-  emits: ['start', 'end'] as VxeNoticeBarEmits,
+  emits: ['start', 'end', 'close'] as VxeNoticeBarEmits,
   setup(props, context) {
     const { slots, emit } = context
 
@@ -55,7 +62,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
 
     const reactData = reactive<NoticeBarReactData>({
       animationStatus: false,
-      animationDuration: 0
+      animationDuration: 0,
+      closed: false
     })
 
     const refMaps: NoticeBarPrivateRef = {
@@ -121,15 +129,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
       dispatchEvent('end', { status: false }, evnt)
     }
 
+    const closeEvent = (evnt: MouseEvent) => {
+      reactData.closed = true
+      dispatchEvent('close', {}, evnt)
+    }
+
     Object.assign($xeNoticeBar, noticeBarMethods, noticeBarPrivateMethods)
 
     const renderVN = () => {
       const permissionInfo = computePermissionInfo.value
-      if (!permissionInfo.visible) {
+      if (!permissionInfo.visible || reactData.closed) {
         return renderEmptyElement($xeNoticeBar)
       }
 
-      const { vertical, duration, direction, loop } = props
+      const { vertical, duration, direction, loop, status, showClose, closable } = props
       const dir = vertical
         ? (direction === 'bottom' ? 'bottom' : 'top')
         : (direction === 'right' ? 'right' : 'left')
@@ -150,6 +163,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             `dir--${dir}`,
             {
               [`size--${vSize}`]: vSize,
+              [`theme--${status}`]: status,
               'is--loop': loop
             }
           ]
@@ -201,6 +215,20 @@ export default /* define-vxe-component start */ defineVxeComponent({
                 class: 'vxe-notice-bar--suffix'
               },
               suffixSlot({})
+            )
+            : renderEmptyElement($xeNoticeBar),
+          showClose || closable
+            ? h(
+              'div',
+              {
+                class: 'vxe-notice-bar--close-btn',
+                onClick: closeEvent
+              },
+              [
+                h('i', {
+                  class: getIcon().NOTICE_BAR_CLOSE
+                })
+              ]
             )
             : renderEmptyElement($xeNoticeBar)
         ]

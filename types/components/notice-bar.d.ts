@@ -1,5 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
-import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentBaseOptions, VxeComponentPermissionCodeType, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, ValueOf } from '@vxe-ui/core'
+import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, VxeComponentBaseOptions, VxeComponentPermissionCodeType, DefineVxeComponentInstance, VxeComponentEventParams, VxeComponentSizeType, VxeComponentStatusType, ValueOf } from '@vxe-ui/core'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
 
@@ -59,6 +59,19 @@ export namespace VxeNoticeBarPropTypes {
    * 是否垂直滚动
    */
   export type Vertical = boolean
+  /**
+   * 状态颜色
+   */
+  export type Status = VxeComponentStatusType
+  /**
+   * 是否显示关闭按钮
+   */
+  export type ShowClose = boolean
+  /**
+   * 已废弃，请使用 show-close
+   * @deprecated
+   */
+  export type Closable = boolean
 }
 
 export type VxeNoticeBarProps = {
@@ -98,6 +111,19 @@ export type VxeNoticeBarProps = {
    * 是否垂直滚动
    */
   vertical?: VxeNoticeBarPropTypes.Vertical
+  /**
+   * 状态颜色
+   */
+  status?: VxeNoticeBarPropTypes.Status
+  /**
+   * 是否显示关闭按钮
+   */
+  showClose?: VxeNoticeBarPropTypes.ShowClose
+  /**
+   * 已废弃，请使用 show-close
+   * @deprecated
+   */
+  closable?: VxeNoticeBarPropTypes.Closable
 }
 
 export interface NoticeBarPrivateComputed {}
@@ -106,6 +132,7 @@ export interface VxeNoticeBarPrivateComputed extends NoticeBarPrivateComputed {}
 export interface NoticeBarReactData {
   animationStatus: boolean
   animationDuration: number
+  closed: boolean
 }
 
 export interface NoticeBarMethods {
@@ -116,7 +143,7 @@ export interface VxeNoticeBarMethods extends NoticeBarMethods {}
 export interface NoticeBarPrivateMethods {}
 export interface VxeNoticeBarPrivateMethods extends NoticeBarPrivateMethods {}
 
-export type VxeNoticeBarEmits = ['start', 'end']
+export type VxeNoticeBarEmits = ['start', 'end', 'close']
 
 export namespace VxeNoticeBarDefines {
   export interface NoticeBarEventParams extends VxeComponentEventParams {
@@ -127,11 +154,13 @@ export namespace VxeNoticeBarDefines {
     status: boolean
   }
   export interface EndEventParams extends StartEventParams {}
+  export interface CloseEventParams extends NoticeBarEventParams {}
 }
 
 export type VxeNoticeBarEventProps = {
   onStart?: VxeNoticeBarEvents.Start
   onEnd?: VxeNoticeBarEvents.End
+  onClose?: VxeNoticeBarEvents.Close
 }
 
 export interface VxeNoticeBarListeners {
@@ -143,11 +172,16 @@ export interface VxeNoticeBarListeners {
    * 在动画滚动结束时会触发该事件
    */
   end?: VxeNoticeBarEvents.End
+  /**
+   * 在关闭时会触发该事件
+   */
+  close?: VxeNoticeBarEvents.Close
 }
 
 export namespace VxeNoticeBarEvents {
   export type Start = (params: VxeNoticeBarDefines.StartEventParams) => void
   export type End = (params: VxeNoticeBarDefines.EndEventParams) => void
+  export type Close = (params: VxeNoticeBarDefines.CloseEventParams) => void
 }
 
 export namespace VxeNoticeBarSlotTypes {

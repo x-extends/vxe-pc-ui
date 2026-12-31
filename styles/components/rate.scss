@@ -25,6 +25,7 @@
 .vxe-rate {
   display: inline-flex;
   flex-direction: row;
+  align-items: center;
   color: var(--vxe-ui-font-color);
   &[class^="size--"],
   &[class*=" size--"] {
@@ -34,6 +35,9 @@
     $item: list.nth(themeStatus.$themeColorList, $index + 1);
     &.theme--#{map.get($item, name)} {
       .vxe-rte--item {
+        color: map.get($item, currColor);
+      }
+      .vxe-rate--half-wrapper {
         color: map.get($item, currColor);
       }
     }
@@ -50,6 +54,9 @@
   }
 }
 .vxe-rte--item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   margin-right: 0.25em;
   font-size: 1.2em;
   cursor: pointer;
@@ -59,4 +66,20 @@
   &.is--checked {
     color: var(--vxe-ui-rate-item-color);
   }
+}
+.vxe-rate--half-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--vxe-ui-rate-item-color);
+  pointer-events: none;
+}
+.vxe-rate--text {
+  margin-left: 0.5em;
+  color: var(--vxe-ui-font-color);
 }

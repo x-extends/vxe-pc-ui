@@ -210,6 +210,7 @@ declare module '@vxe-ui/core' {
 
     // alert
     ALERT_CLOSE?: string
+    NOTICE_BAR_CLOSE?: string
     ALERT_INFO?: string
     ALERT_SUCCESS?: string
     ALERT_WARNING?: string
@@ -250,6 +251,9 @@ declare module '@vxe-ui/core' {
     // tag
     TAG_CLOSE?: string
     TAG_LOADING?: string
+
+    // switch
+    SWITCH_LOADING?: string
 
     // carousel
     CAROUSEL_HORIZONTAL_PREVIOUS?: string

@@ -11,6 +11,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   name: 'VxeRate',
   props: {
     modelValue: [Number, String] as PropType<VxeRatePropTypes.ModelValue>,
+    max: {
+      type: [Number, String] as PropType<VxeRatePropTypes.Max>,
+      default: 5
+    },
+    allowHalf: Boolean as PropType<VxeRatePropTypes.AllowHalf>,
+    clearable: Boolean as PropType<VxeRatePropTypes.Clearable>,
+    showText: Boolean as PropType<VxeRatePropTypes.ShowText>,
+    formatMethod: Function as PropType<VxeRatePropTypes.FormatMethod>,
     disabled: {
       type: Boolean as PropType<VxeRatePropTypes.Disabled>,
       default: null
@@ -86,13 +94,31 @@ export default /* define-vxe-component start */ defineVxeComponent({
     })
 
     const computeItemList = computed(() => {
-      return [1, 2, 3, 4, 5].map((num) => {
-        return {
-          value: num,
-          label: num
-        }
-      })
+      const { max } = props
+      const maxVal = XEUtils.toNumber(max)
+      const maxNum = maxVal > 0 ? Math.floor(maxVal) : 5
+      const itemList = []
+      for (let i = 1; i <= maxNum; i++) {
+        itemList.push({
+          value: i,
+          label: i
+        })
+      }
+      return itemList
     })
+
+    const getItemEventValue = (evnt: MouseEvent, item: any) => {
+      const { allowHalf } = props
+      if (allowHalf) {
+        const target = evnt.currentTarget as HTMLElement
+        if (target) {
+          const rect = target.getBoundingClientRect()
+          const isLeft = evnt.clientX - rect.left <= rect.width / 2
+          return isLeft ? item.value - 0.5 : item.value
+        }
+      }
+      return item.value
+    }
 
     const computeMaps: VxeRatePrivateComputed = {}
 
@@ -120,11 +146,24 @@ export default /* define-vxe-component start */ defineVxeComponent({
       emit('update:modelValue', value)
     }
 
+    const computeText = computed(() => {
+      const { showText, formatMethod } = props
+      if (!showText) {
+        return ''
+      }
+      const value = computeNumVal.value
+      if (formatMethod) {
+        const text = formatMethod({ $rate: $xeRate, value })
+        return XEUtils.eqNull(text) ? '' : `${text}`
+      }
+      return `${value}`
+    })
+
     const mouseenterEvent = (evnt: MouseEvent, item: any) => {
       const isDisabled = computeIsDisabled.value
       const isReadonly = computeIsReadonly.value
       if (!(isDisabled || isReadonly)) {
-        const value = item.value
+        const value = getItemEventValue(evnt, item)
         reactData.activeValue = value
       }
     }
@@ -136,13 +175,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
     const clickEvent = (evnt: MouseEvent, item: any) => {
       const isDisabled = computeIsDisabled.value
       const isReadonly = computeIsReadonly.value
+      const { clearable } = props
       if (!(isDisabled || isReadonly)) {
-        const value = item.value
-        emitModel(value)
-        dispatchEvent('change', { value }, evnt)
+        const value = getItemEventValue(evnt, item)
+        const oldValue = XEUtils.toNumber(props.modelValue)
+        const emitValue = clearable && oldValue === value ? null : value
+        emitModel(emitValue)
+        dispatchEvent('change', { value: emitValue }, evnt)
         // 自动更新校验状态
         if ($xeForm && formItemInfo) {
-          $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
+          $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, emitValue)
         }
       }
     }
@@ -154,12 +196,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (!permissionInfo.visible) {
         return renderEmptyElement($xeRate)
       }
-      const { status } = props
+      const { status, allowHalf } = props
       const isDisabled = computeIsDisabled.value
       const isReadonly = computeIsReadonly.value
       const itemList = computeItemList.value
       const vSize = computeSize.value
       const numVal = computeNumVal.value
+      const text = computeText.value
 
       return h(
         'div',
@@ -175,36 +218,71 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
           ]
         },
-        itemList.map((item) => {
-          const isChecked = numVal >= item.value
-          return h(
-            'div',
-            {
-              class: [
-                'vxe-rte--item',
-                {
-                  'is--checked': isChecked
-                }
-              ],
-              onMouseenter(evnt) {
-                if (!(isDisabled || isReadonly)) {
-                  mouseenterEvent(evnt, item)
+        [
+          ...itemList.map((item) => {
+            const isChecked = numVal >= item.value
+            const isHalf = allowHalf && !isChecked && numVal >= item.value - 0.5
+            return h(
+              'div',
+              {
+                class: [
+                  'vxe-rte--item',
+                  {
+                    'is--checked': isChecked,
+                    'is--half': isHalf
+                  }
+                ],
+                onMouseenter(evnt) {
+                  if (!(isDisabled || isReadonly)) {
+                    mouseenterEvent(evnt, item)
+                  }
+                },
+                onMousemove(evnt) {
+                  if (allowHalf && !(isDisabled || isReadonly)) {
+                    mouseenterEvent(evnt, item)
+                  }
+                },
+                onMouseleave: mouseleaveEvent,
+                onClick(evnt) {
+                  if (!(isDisabled || isReadonly)) {
+                    clickEvent(evnt, item)
+                  }
                 }
               },
-              onMouseleave: mouseleaveEvent,
-              onClick(evnt) {
-                if (!(isDisabled || isReadonly)) {
-                  clickEvent(evnt, item)
-                }
-              }
-            },
-            [
-              h('i', {
-                class: isChecked ? getIcon().RATE_CHECKED : getIcon().RATE_UNCHECKED
-              })
-            ]
-          )
-        })
+              isHalf
+                ? [
+                    h('i', {
+                      class: getIcon().RATE_UNCHECKED
+                    }),
+                    h(
+                      'span',
+                      {
+                        class: 'vxe-rate--half-wrapper'
+                      },
+                      [
+                        h('i', {
+                          class: getIcon().RATE_CHECKED
+                        })
+                      ]
+                    )
+                  ]
+                : [
+                    h('i', {
+                      class: isChecked ? getIcon().RATE_CHECKED : getIcon().RATE_UNCHECKED
+                    })
+                  ]
+            )
+          }),
+          text
+            ? h(
+              'span',
+              {
+                class: 'vxe-rate--text'
+              },
+              text
+            )
+            : renderEmptyElement($xeRate)
+        ]
       )
     }
 

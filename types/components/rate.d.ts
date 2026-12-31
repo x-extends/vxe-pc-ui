@@ -51,6 +51,26 @@ export namespace VxeRatePropTypes {
    * 状态颜色
    */
   export type Status = VxeComponentStatusType
+  /**
+   * 星星总数
+   */
+  export type Max = number | string
+  /**
+   * 是否允许半选
+   */
+  export type AllowHalf = boolean
+  /**
+   * 是否可清空
+   */
+  export type Clearable = boolean
+  /**
+   * 是否显示当前分数文本
+   */
+  export type ShowText = boolean
+  /**
+   * 自定义分数文本内容
+   */
+  export type FormatMethod = (params: { $rate: VxeRateConstructor; value: number }) => string | number
 }
 
 export interface VxeRateProps {
@@ -82,6 +102,26 @@ export interface VxeRateProps {
    * 状态颜色
    */
   status?: VxeRatePropTypes.Status
+  /**
+   * 星星总数，默认 5
+   */
+  max?: VxeRatePropTypes.Max
+  /**
+   * 是否允许半选，默认 false
+   */
+  allowHalf?: VxeRatePropTypes.AllowHalf
+  /**
+   * 是否可清空，默认 false
+   */
+  clearable?: VxeRatePropTypes.Clearable
+  /**
+   * 是否显示当前分数文本，默认 false
+   */
+  showText?: VxeRatePropTypes.ShowText
+  /**
+   * 自定义分数文本内容
+   */
+  formatMethod?: VxeRatePropTypes.FormatMethod
 }
 
 export interface RatePrivateComputed {}

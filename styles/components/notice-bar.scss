@@ -1,3 +1,7 @@
+@use "sass:map";
+@use "sass:list";
+@use '../helpers/themeStatus.scss';
+
 // 局部变量
 .vxe-notice-bar {
   --vxe-ui-notice-bar-current-font-size: var(--vxe-ui-font-size-default);
@@ -18,10 +22,25 @@
   font-size: var(--vxe-ui-notice-bar-current-font-size);
   color: var(--vxe-ui-font-color);
   font-family: var(--vxe-ui-font-family);
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
+    &.theme--#{map.get($item, name)} {
+      color: map.get($item, currColor);
+      .vxe-notice-bar--close-btn {
+        color: map.get($item, currColor);
+      }
+    }
+  }
 }
 .vxe-notice-bar--prefix,
 .vxe-notice-bar--suffix {
   flex-shrink: 0;
+}
+.vxe-notice-bar--close-btn {
+  flex-shrink: 0;
+  padding-left: 0.4em;
+  line-height: 1.6em;
+  cursor: pointer;
 }
 .vxe-notice-bar--content {
   flex-grow: 1;

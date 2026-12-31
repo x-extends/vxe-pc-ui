@@ -240,3 +240,13 @@
     @include baseMixin.createAnimationTransition(transform, .2s);
   }
 }
+
+.vxe-cascader--empty-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.6em;
+  min-height: 4em;
+  text-align: center;
+  color: var(--vxe-ui-select-empty-color);
+}
