@@ -654,13 +654,13 @@ export default {
         w6: 'Sam'
       },
       days: {
-        w0: 'Dimanche',
-        w1: 'Lundi',
-        w2: 'Mardi',
-        w3: 'Mercredi',
-        w4: 'Jeudi',
-        w5: 'Vendredi',
-        w6: 'Samedi'
+        w0: 'Dim',
+        w1: 'Lun',
+        w2: 'Mar',
+        w3: 'Mer',
+        w4: 'Jeu',
+        w5: 'Ven',
+        w6: 'Sam'
       }
     },
     plugins: {
