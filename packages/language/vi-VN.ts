@@ -357,18 +357,18 @@ export default {
           w6: 'T7'
         },
         months: {
-          m0: 'Tháng Một',
-          m1: 'Tháng Hai',
-          m2: 'Tháng Ba',
-          m3: 'Tháng Tư',
-          m4: 'Tháng Năm',
-          m5: 'Tháng Sáu',
-          m6: 'Tháng Bảy',
-          m7: 'Tháng Tám',
-          m8: 'Tháng Chín',
-          m9: 'Tháng Mười',
-          m10: 'Tháng Mười một',
-          m11: 'Tháng Mười hai'
+          m0: 'Tháng 1',
+          m1: 'Tháng 2',
+          m2: 'Tháng 3',
+          m3: 'Tháng 4',
+          m4: 'Tháng 5',
+          m5: 'Tháng 6',
+          m6: 'Tháng 7',
+          m7: 'Tháng 8',
+          m8: 'Tháng 9',
+          m9: 'Tháng 10',
+          m10: 'Tháng 11',
+          m11: 'Tháng 12'
         },
         quarters: {
           q1: 'Quý 1',
@@ -654,13 +654,13 @@ export default {
         w6: 'T7'
       },
       days: {
-        w0: 'Chủ nhật',
-        w1: 'Thứ hai',
-        w2: 'Thứ ba',
-        w3: 'Thứ tư',
-        w4: 'Thứ năm',
-        w5: 'Thứ sáu',
-        w6: 'Thứ bảy'
+        w0: 'CN',
+        w1: 'T2',
+        w2: 'T3',
+        w3: 'T4',
+        w4: 'T5',
+        w5: 'T6',
+        w6: 'T7'
       }
     },
     plugins: {

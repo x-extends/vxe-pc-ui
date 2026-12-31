@@ -205,7 +205,9 @@ export namespace VxeSwitchDefines {
     $switch: VxeSwitchConstructor
   }
 
-  export interface ChangeEventParams extends SwitchEventParams {}
+  export interface ChangeEventParams extends SwitchEventParams {
+    value: VxeSwitchPropTypes.ModelValue
+  }
   export interface FocusEventParams extends SwitchEventParams {}
   export interface BlurEventParams extends SwitchEventParams {}
 }

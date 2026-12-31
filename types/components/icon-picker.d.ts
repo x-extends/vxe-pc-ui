@@ -1,6 +1,5 @@
 import { RenderFunction, SetupContext, Ref } from 'vue'
 import { VxeComponentPermissionMethod, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentBaseOptions, VxeComponentPermissionCodeType, VxeComponentIsVScrollbar, VxeComponentEventParams, ValueOf, VxeComponentStyleType, VxeComponentSizeType } from '@vxe-ui/core'
-import { VxeIconPropTypes } from './icon'
 import { VxeScrollbarProps } from './scrollbar'
 
 /* eslint-disable no-use-before-define,@typescript-eslint/ban-types */
@@ -76,7 +75,7 @@ export namespace VxeIconPickerPropTypes {
   /**
    * 自定义图标列表
    */
-  export type Icons = VxeIconPropTypes.Name[] | Option[]
+  export type Icons = string[] | Option[]
   /**
    * 当有值时，是否在右侧显示清除按钮
    */

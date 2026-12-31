@@ -189,9 +189,9 @@ export default {
         fixedLeft: 'Left',
         fixedUnset: 'None',
         fixedRight: 'Right',
-        alignLeft: '居左',
-        alignCenter: '居中',
-        alignRight: '居右',
+        alignLeft: 'سول',
+        alignCenter: 'ئوتتۇرا',
+        alignRight: 'ئوڭ',
         moveUp: 'ئۈستىگە',
         moveDn: 'ئاستىغا',
         putTop: 'ئەڭ ئۈستىگە',
@@ -616,10 +616,10 @@ export default {
         quarter: '{yyyy} يىل {q}-چارەك',
         month: '{MM}/{yyyy}',
         week: '{yyyy} يىل {W}-ھەپتە',
-        day: '{yyyy}年{MM}月 {E}',
+        day: '{eLabel}, {dd}.{MM}.{yyyy}',
         date: '{dd}.{MM}.{yyyy}',
-        hour: '{HH}:{mm}',
-        minute: '{HH}:{mm}',
+        hour: '{dd}.{MM}.{yyyy} {HH}:00',
+        minute: '{dd}.{MM}.{yyyy} {HH}:{mm}',
         second: '{dd}.{MM}.{yyyy} {HH}:{mm}:{ss}'
       },
       tSimpleFormat: {
@@ -627,7 +627,7 @@ export default {
         quarter: '{q}-چارەك',
         month: '{M}',
         week: '{W}-ھەپتە',
-        day: '{d}',
+        day: '{eLabel}',
         date: '{d}',
         hour: '{HH}',
         minute: '{mm}',
@@ -638,7 +638,7 @@ export default {
         quarter: '{start.q}~{end.q}-چارەك',
         month: '{start.M}~{end.M}',
         week: '{start.W}~{end.W}-ھەپتە',
-        day: '{sE}~{eE}',
+        day: '{eStartLabel}~{eEndLabel}',
         date: '{start.d}~{end.d}',
         hour: '{start.HH}~{end.HH}',
         minute: '{start.mm}~{end.mm}',
@@ -752,7 +752,7 @@ export default {
       },
       filterCombination: {
         menus: {
-          sort: '排序',
+          sort: 'تەرتىپلەش',
           clearSort: 'تەرتىپنى تازىلاش',
           sortAsc: 'ئېشىش',
           sortDesc: 'كېمىيىش',
@@ -885,7 +885,7 @@ export default {
       },
       combination: {
         menus: {
-          sort: '排序',
+          sort: 'تەرتىپلەش',
           clearSort: 'تەرتىپنى تازىلاش',
           sortAsc: 'ئېشىش',
           sortDesc: 'كېمىيىش',

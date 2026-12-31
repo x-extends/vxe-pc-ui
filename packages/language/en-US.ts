@@ -638,7 +638,7 @@ export default {
         quarter: 'Q{start.q}~Q{end.q}',
         month: '{start.M}~{end.M}',
         week: 'W{start.W}~W{end.W}',
-        day: '{sE}~{eE}',
+        day: '{eStartLabel}~{eEndLabel}',
         date: '{start.d}~{end.d}',
         hour: '{start.HH}~{end.HH}',
         minute: '{start.mm}~{end.mm}',
