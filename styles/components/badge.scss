@@ -1,3 +1,7 @@
+@use "sass:map";
+@use "sass:list";
+@use '../helpers/themeStatus.scss';
+
 // 局部变量
 .vxe-badge {
   --vxe-ui-badge-current-font-size: var(--vxe-ui-font-size-default);
@@ -38,6 +42,50 @@
       border-radius: 50%;
       background-color: var(--vxe-ui-badge-label-background-color);
       z-index: 1;
+      transform: translate(var(--vxe-ui-badge-offset-x, 0px), var(--vxe-ui-badge-offset-y, 0px));
+    }
+  }
+  &.placement--top-left {
+    .vxe-badge--label {
+      left: -0.8em;
+      right: auto;
+    }
+    &.is--dot::before {
+      left: -0.25em;
+      right: auto;
+    }
+  }
+  &.placement--bottom-right {
+    .vxe-badge--label {
+      top: auto;
+      bottom: -0.8em;
+    }
+    &.is--dot::before {
+      top: auto;
+      bottom: -0.25em;
+    }
+  }
+  &.placement--bottom-left {
+    .vxe-badge--label {
+      top: auto;
+      bottom: -0.8em;
+      left: -0.8em;
+      right: auto;
+    }
+    &.is--dot::before {
+      top: auto;
+      bottom: -0.25em;
+      left: -0.25em;
+      right: auto;
+    }
+  }
+  @for $index from 0 to list.length(themeStatus.$themeColorList) {
+    $item: list.nth(themeStatus.$themeColorList, $index + 1);
+    &.theme--#{map.get($item, name)} {
+      .vxe-badge--label,
+      &.is--dot::before {
+        background-color: map.get($item, currColor);
+      }
     }
   }
 }
@@ -55,4 +103,9 @@
   background-color: var(--vxe-ui-badge-label-background-color);
   color: var(--vxe-ui-badge-label-font-color);
   z-index: 1;
+  transform: translate(var(--vxe-ui-badge-offset-x, 0px), var(--vxe-ui-badge-offset-y, 0px));
+}
+.vxe-badge--icon {
+  display: inline-block;
+  line-height: 1;
 }

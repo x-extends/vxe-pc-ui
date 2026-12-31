@@ -4,6 +4,7 @@ import XEUtils from 'xe-utils'
 import { VxeUI } from '@vxe-ui/core'
 import { getText } from '../../ui/src/utils'
 import { handleEmitModelVal } from '../../ui/src/vn'
+import VxeInputComponent from '../../input'
 
 import type { VxeComponentPermissionInfo, SliderReactData, SliderInternalData, VxeSliderEmits, ValueOf, VxeSliderPropTypes, VxeFormDefines, VxeComponentSizeType, VxeFormConstructor, VxeFormPrivateMethods } from '../../../types'
 
@@ -21,7 +22,9 @@ function createInternalData(): SliderInternalData {
 }
 
 function createReactData(): SliderReactData {
-  return {}
+  return {
+    inputValues: []
+  }
 }
 
 export default /* define-vxe-component start */ defineVxeComponent({
@@ -84,7 +87,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeSliderPropTypes.ShowTooltip>,
       default: () => getConfig().slider.showTooltip
     },
-    tooltipConfig: Object as PropType<VxeSliderPropTypes.TooltipConfig>
+    tooltipConfig: Object as PropType<VxeSliderPropTypes.TooltipConfig>,
+    showInput: Boolean as PropType<VxeSliderPropTypes.ShowInput>,
+    inputConfig: Object as PropType<VxeSliderPropTypes.InputConfig>,
+    formatTooltip: Function as PropType<VxeSliderPropTypes.FormatTooltip>,
+    marks: Object as PropType<VxeSliderPropTypes.Marks>
   },
   inject: {
     $xeForm: {
@@ -166,6 +173,38 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const props = $xeSlider
 
       return Object.assign({}, getConfig().slider.tooltipConfig, props.tooltipConfig)
+    },
+    computeInputOpts() {
+      const $xeSlider = this
+      const props = $xeSlider
+
+      return Object.assign({}, props.inputConfig)
+    },
+    computeMarkList() {
+      const $xeSlider = this
+      const props = $xeSlider
+      const { marks } = props
+      if (!marks) {
+        return []
+      }
+      const maxNum = $xeSlider.computeMaxNum
+      const minNum = $xeSlider.computeMinNum
+      if (maxNum === minNum) {
+        return []
+      }
+      const list: { value: number; label: any; style: any; percent: number }[] = []
+      Object.keys(marks).forEach((key) => {
+        const value = XEUtils.toNumber(key)
+        const item: any = (marks as any)[key]
+        const isObj = XEUtils.isObject(item)
+        list.push({
+          value,
+          label: isObj ? (item as any).label : item,
+          style: isObj ? (item as any).style : null,
+          percent: $xeSlider.getBarPercent(value)
+        })
+      })
+      return list.sort((a, b) => a.value - b.value)
     }
   },
   methods: {
@@ -284,6 +323,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
         }
       }
     },
+    updateInputValues() {
+      const $xeSlider = this
+      const props = $xeSlider
+      const reactData = $xeSlider.reactData
+      const internalData = $xeSlider.internalData
+
+      const { range } = props
+      const { currValue, startValue, endValue } = internalData
+      reactData.inputValues = range ? XEUtils.orderBy([startValue, endValue]) : [currValue]
+    },
     updateTrackStyle() {
       const $xeSlider = this
       const props = $xeSlider
@@ -292,6 +341,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const { range } = props
       const { currValue, startValue, endValue } = internalData
       const trackElem = $xeSlider.$refs.refTrackElem as HTMLDivElement
+      $xeSlider.updateInputValues()
       if (trackElem) {
         if (range) {
           const [sVal, eVal] = XEUtils.orderBy([startValue, endValue])
@@ -347,15 +397,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (showTooltip) {
         if (VxeUI.tooltip) {
           const { currValue } = internalData
+          const { formatTooltip } = props
           const tooltipOpts = $xeSlider.computeTooltipOpts
           const { contentMethod } = tooltipOpts
           const content = getText(
-            contentMethod
-              ? contentMethod({
+            formatTooltip
+              ? formatTooltip({
                 $slider: $xeSlider,
                 value: currValue
               })
-              : '' + currValue
+              : contentMethod
+                ? contentMethod({
+                  $slider: $xeSlider,
+                  value: currValue
+                })
+                : '' + currValue
           )
           if (content) {
             VxeUI.tooltip.open(
@@ -487,6 +543,84 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
     },
 
+    handleInputChangeEvent(evnt: Event, val: any, isStart?: boolean) {
+      const $xeSlider = this
+      const props = $xeSlider
+      const internalData = $xeSlider.internalData
+
+      const { range } = props
+      const maxNum = $xeSlider.computeMaxNum
+      const minNum = $xeSlider.computeMinNum
+      let num = XEUtils.toNumber(val)
+      if (isNaN(num)) {
+        num = minNum
+      }
+      num = Math.max(minNum, Math.min(maxNum, num))
+      if (range) {
+        if (isStart) {
+          internalData.startValue = num
+        } else {
+          internalData.endValue = num
+        }
+        const [sVal, eVal] = XEUtils.orderBy([internalData.startValue, internalData.endValue])
+        internalData.startValue = sVal
+        internalData.endValue = eVal
+        internalData.currValue = sVal
+      } else {
+        internalData.currValue = num
+        internalData.startValue = 0
+        internalData.endValue = num
+      }
+      $xeSlider.updateBarStyle()
+      $xeSlider.updateTrackStyle()
+      $xeSlider.changeEvent(evnt as MouseEvent)
+    },
+    renderInput(h: CreateElement) {
+      const $xeSlider = this
+      const props = $xeSlider
+      const { range, showInput } = props
+      if (!showInput) {
+        return renderEmptyElement($xeSlider)
+      }
+      const vSize = $xeSlider.computeSize
+      const formReadonly = $xeSlider.computeFormReadonly
+      const isDisabled = $xeSlider.computeIsDisabled
+      const inputOpts = $xeSlider.computeInputOpts
+      const { inputValues } = $xeSlider.reactData
+      const renderInputItem = (val: any, isStart?: boolean) => {
+        return h(VxeInputComponent, {
+          class: 'vxe-slider--input',
+          props: {
+            ...inputOpts,
+            type: 'number',
+            size: vSize,
+            disabled: isDisabled,
+            readonly: formReadonly,
+            value: XEUtils.eqNull(val) ? '' : val
+          },
+          on: {
+            change: (params: any) => {
+              $xeSlider.handleInputChangeEvent(params.$event, params.value, isStart)
+            }
+          }
+        })
+      }
+      return h(
+        'div',
+        {
+          class: 'vxe-slider--input-wrapper'
+        },
+        range
+          ? [
+              renderInputItem(inputValues[0], true),
+              renderInputItem(inputValues[1], false)
+            ]
+          : [
+              renderInputItem(inputValues[0])
+            ]
+      )
+    },
+
     //
     // Render
     //
@@ -498,10 +632,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
         return renderEmptyElement($xeSlider)
       }
 
-      const { status, vertical, range } = props
+      const { status, vertical, range, showInput } = props
       const vSize = $xeSlider.computeSize
       const formReadonly = $xeSlider.computeFormReadonly
       const isDisabled = $xeSlider.computeIsDisabled
+      const markList = $xeSlider.computeMarkList
+      const internalData = $xeSlider.internalData
+      const { startValue, endValue, currValue } = internalData
+      const [selStart, selEnd] = XEUtils.orderBy([startValue, endValue])
       return h(
         'div',
         {
@@ -513,7 +651,9 @@ export default /* define-vxe-component start */ defineVxeComponent({
               [`theme--${status}`]: status,
               'is--vertical': vertical,
               'is--readonly': formReadonly,
-              'is--disabled': isDisabled
+              'is--disabled': isDisabled,
+              'has--marks': markList.length > 0,
+              'has--input': showInput
             }
           ]
         },
@@ -521,7 +661,12 @@ export default /* define-vxe-component start */ defineVxeComponent({
           h(
             'div',
             {
-              class: 'vxe-slider--inner'
+              class: [
+                'vxe-slider--inner',
+                {
+                  'has--marks': markList.length > 0
+                }
+              ]
             },
             [
               h('div', {
@@ -559,9 +704,47 @@ export default /* define-vxe-component start */ defineVxeComponent({
                     mouseleave: $xeSlider.handleBtnMouseleaveEvent,
                     mousedown: $xeSlider.handleBtnMousedownEvent
                   }
-                })
+                }),
+              markList.length
+                ? h(
+                  'div',
+                  {
+                    class: 'vxe-slider--marks'
+                  },
+                  markList.map((item: any) => {
+                    const isActive = range
+                      ? item.value >= selStart && item.value <= selEnd
+                      : item.value <= currValue
+                    return h(
+                      'div',
+                      {
+                        class: [
+                          'vxe-slider--mark-item',
+                          {
+                            'is--active': isActive
+                          }
+                        ],
+                        style: Object.assign(
+                          vertical ? { bottom: `${item.percent}%` } : { left: `${item.percent}%` },
+                          item.style || {}
+                        )
+                      },
+                      [
+                        h(
+                          'span',
+                          {
+                            class: 'vxe-slider--mark-label'
+                          },
+                          item.label
+                        )
+                      ]
+                    )
+                  })
+                )
+                : renderEmptyElement($xeSlider)
             ]
-          )
+          ),
+          $xeSlider.renderInput(h)
         ]
       )
     }

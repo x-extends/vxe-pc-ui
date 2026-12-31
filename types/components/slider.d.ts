@@ -95,6 +95,60 @@ export namespace VxeSliderPropTypes {
      */
     contentMethod?: (params: { $slider: VxeSliderConstructor; value: number }) => string | number | null | undefined
   }
+  /**
+   * 是否在滑块右侧显示输入框
+   */
+  export type ShowInput = boolean
+  /**
+   * 输入框配置项
+   */
+  export interface InputConfig {
+    /**
+     * 输入框宽度
+     */
+    width?: number | string
+    /**
+     * 输入框尺寸
+     */
+    size?: VxeComponentSizeType
+    /**
+     * 占位符
+     */
+    placeholder?: string
+    /**
+     * 最小值
+     */
+    min?: number | string
+    /**
+     * 最大值
+     */
+    max?: number | string
+    /**
+     * 步长
+     */
+    step?: number | string
+  }
+  /**
+   * 自定义提示内容
+   */
+  export type FormatTooltip = (params: { $slider: VxeSliderConstructor; value: number }) => string | number
+  /**
+   * 刻度标记配置项
+   */
+  export interface MarkItem {
+    /**
+     * 标记文字
+     */
+    label?: string | number
+    /**
+     * 标记样式
+     */
+    style?: Record<string, any>
+  }
+  /**
+   * 刻度标记
+   */
+  export type Marks = Record<string | number, string | number | MarkItem>
 }
 
 export interface VxeSliderProps {
@@ -166,12 +220,30 @@ export interface VxeSliderProps {
    * tooltip 配置项
    */
   tooltipConfig?: VxeSliderPropTypes.TooltipConfig
+  /**
+   * 是否在滑块右侧显示输入框
+   */
+  showInput?: VxeSliderPropTypes.ShowInput
+  /**
+   * 输入框配置项
+   */
+  inputConfig?: VxeSliderPropTypes.InputConfig
+  /**
+   * 自定义提示内容
+   */
+  formatTooltip?: VxeSliderPropTypes.FormatTooltip
+  /**
+   * 刻度标记
+   */
+  marks?: VxeSliderPropTypes.Marks
 }
 
 export interface SliderPrivateComputed {}
 export interface VxeSliderPrivateComputed extends SliderPrivateComputed {}
 
-export interface SliderReactData {}
+export interface SliderReactData {
+  inputValues: number[]
+}
 export interface SliderInternalData {
   _isUp?: boolean
   isDragStatus: boolean

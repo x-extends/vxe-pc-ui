@@ -1,3 +1,7 @@
+@use "sass:map";
+@use "sass:list";
+@use '../helpers/themeStatus.scss';
+
 // 局部变量
 .vxe-timeline {
   --vxe-ui-timeline-current-font-size: var(--vxe-ui-font-size-default);
@@ -46,6 +50,20 @@
         display: none;
       }
     }
+    &:not(.is--last) .vxe-timeline--item-line {
+      background-color: var(--vxe-ui-base-border-color);
+    }
+    @for $index from 0 to list.length(themeStatus.$themeColorList) {
+      $item: list.nth(themeStatus.$themeColorList, $index + 1);
+      &.theme--#{map.get($item, name)} {
+        .vxe-timeline--item-node {
+          border-color: map.get($item, currColor);
+          &.has--icon {
+            color: map.get($item, currColor);
+          }
+        }
+      }
+    }
   }
 
   // 竖线
@@ -63,6 +81,9 @@
     position: relative;
     z-index: 1;
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 1em;
     height: 1em;
     margin-top: 0.25em;
@@ -71,11 +92,26 @@
     border-radius: 50%;
     background-color: var(--vxe-ui-layout-background-color);
     box-sizing: border-box;
+    &.has--icon {
+      border-color: transparent;
+      background-color: transparent;
+      i {
+        display: inline-block;
+        font-size: 1em;
+        line-height: 1;
+      }
+    }
   }
   .vxe-timeline--item-wrapper {
     flex: 1;
     min-width: 0;
     padding-top: 0.0625em;
+  }
+  .vxe-timeline--item-time {
+    margin-bottom: 0.125em;
+    font-size: 0.9em;
+    line-height: 1.4;
+    color: var(--vxe-ui-font-lighten-color);
   }
   .vxe-timeline--item-title {
     font-weight: 600;

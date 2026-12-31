@@ -309,6 +309,10 @@ export namespace VxeTreeSelectPropTypes {
        * 自定义树节点右侧模板
        */
       extra?: string | ((params: VxeTreeSlotTypes.ExtraSlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
+      /**
+       * 自定义空数据模板
+       */
+      empty?: string | ((params: VxeTreeSlotTypes.EmptySlotParams) => VxeComponentSlotType | VxeComponentSlotType[])
     }
   }
   /**
@@ -333,6 +337,14 @@ export namespace VxeTreeSelectPropTypes {
      */
     enabled?: boolean
   }
+  /**
+   * 当没有选项时，显示的文字
+   */
+  export type EmptyText = string
+  /**
+   * 限制最大可选数量，默认无限制
+   */
+  export type Max = number | string
 }
 
 export interface VxeTreeSelectProps<D = any> {
@@ -506,6 +518,14 @@ export interface VxeTreeSelectProps<D = any> {
    * 不建议使用，请使用 popup-config.className
    */
   popupClassName?: VxeTreeSelectPropTypes.PopupClassName
+  /**
+   * 当没有选项时，显示的文字
+   */
+  emptyText?: VxeTreeSelectPropTypes.EmptyText
+  /**
+   * 限制最大可选数量，默认无限制
+   */
+  max?: VxeTreeSelectPropTypes.Max
 }
 
 export interface TreeSelectPrivateComputed {}
@@ -614,6 +634,7 @@ export namespace VxeTreeSelectSlotTypes {
     isExpand: boolean
   }
 
+  export interface EmptySlotParams {}
   export interface PrefixSlotParams {}
   export interface HeaderSlotParams {}
   export interface FooterSlotParams {}
@@ -631,6 +652,10 @@ export interface VxeTreeSelectSlots {
    * 自定义尾部模板
    */
   footer?: (params: VxeTreeSelectSlotTypes.FooterSlotParams) => any
+  /**
+   * 自定义空数据模板
+   */
+  empty?: (params: VxeTreeSelectSlotTypes.EmptySlotParams) => any
 }
 
 export const TreeSelect: typeof VxeTreeSelect

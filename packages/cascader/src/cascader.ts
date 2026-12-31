@@ -187,6 +187,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     showClearButton: {
       type: Boolean as PropType<VxeCascaderPropTypes.ShowClearButton>,
       default: () => getConfig().cascader.showClearButton
+    },
+    emptyText: String as PropType<VxeCascaderPropTypes.EmptyText>,
+    max: {
+      type: [String, Number] as PropType<VxeCascaderPropTypes.Max>,
+      default: null
     }
   },
   inject: {
@@ -1037,16 +1042,45 @@ export default /* define-vxe-component start */ defineVxeComponent({
       selectCheckboxMaps.clear()
       indeterminateRowMaps.clear()
       if (checked) {
-        XEUtils.eachTree(
-          internalData.afterTreeList,
-          (node) => {
-            const nodeid = $xeCascader.getNodeId(node)
+        const { max } = $xeCascader
+        const maxNum = max ? XEUtils.toNumber(max) : 0
+        let isOver = false
+        if (maxNum > 0) {
+          const lockKeys: string[] = []
+          const lockNodes: any[] = []
+          XEUtils.eachTree(
+            internalData.afterTreeList,
+            (node) => {
+              const nodeid = $xeCascader.getNodeId(node)
+              if (lockKeys.length >= maxNum) {
+                isOver = true
+                return false
+              }
+              lockKeys.push(nodeid)
+              lockNodes.push(node)
+            },
+            { children: transform ? mapChildrenField : childrenField }
+          )
+          lockKeys.forEach((nodeid, index) => {
             checkKeys.push(nodeid)
-            checkNodes.push(node)
+            checkNodes.push(lockNodes[index])
             selectCheckboxMaps.set(nodeid, true)
-          },
-          { children: transform ? mapChildrenField : childrenField }
-        )
+          })
+          if (isOver) {
+            $xeCascader.showMaxMessage()
+          }
+        } else {
+          XEUtils.eachTree(
+            internalData.afterTreeList,
+            (node) => {
+              const nodeid = $xeCascader.getNodeId(node)
+              checkKeys.push(nodeid)
+              checkNodes.push(node)
+              selectCheckboxMaps.set(nodeid, true)
+            },
+            { children: transform ? mapChildrenField : childrenField }
+          )
+        }
       }
       reactData.updateCheckboxFlag++
       $xeCascader.updateCheckboxStatus()
@@ -1085,6 +1119,18 @@ export default /* define-vxe-component start */ defineVxeComponent({
         if ($xeForm && formItemInfo) {
           $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
         }
+      }
+    },
+    showMaxMessage() {
+      const $xeCascader = this
+      const props = $xeCascader
+
+      const { max } = props
+      if (VxeUI.modal) {
+        VxeUI.modal.message({
+          content: getI18n('vxe.select.overSizeErr', [max]),
+          status: 'warning'
+        })
       }
     },
     clearValueEvent(evnt: Event, selectValue: any) {
@@ -1547,9 +1593,16 @@ export default /* define-vxe-component start */ defineVxeComponent({
       if (isDisabled) {
         return
       }
-      const isChecked = !selectCheckboxMaps.delete(nodeid)
+      const { max } = $xeCascader
+      const isChecked = !selectCheckboxMaps.has(nodeid)
       if (isChecked) {
+        if (max && selectCheckboxMaps.size >= XEUtils.toNumber(max)) {
+          $xeCascader.showMaxMessage()
+          return
+        }
         selectCheckboxMaps.set(nodeid, node)
+      } else {
+        selectCheckboxMaps.delete(nodeid)
       }
       if (!checkStrictly) {
         XEUtils.eachTree(
@@ -1973,6 +2026,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const headerSlot = slots.header
       const footerSlot = slots.footer
       const prefixSlot = slots.prefix
+      const emptySlot = slots.empty
       const popupOpts = $xeCascader.computePopupOpts
       const popupClassName = popupOpts.className
 
@@ -2149,41 +2203,51 @@ export default /* define-vxe-component start */ defineVxeComponent({
                           class: 'vxe-cascader--panel-body'
                         },
                         [
-                          h(
-                            'div',
-                            {
-                              ref: 'refChunkWrapper',
-                              class: 'vxe-cascader-chunk--wrapper'
-                            },
-                            [
-                              currentCunkList.map((chunks, chunkIndex) => {
-                                return h(
-                                  'div',
-                                  {
-                                    key: chunkIndex,
-                                    class: 'vxe-cascader-chunk--item-wrapper'
-                                  },
-                                  [
-                                    h(VxeListComponent, {
-                                      props: {
-                                        data: chunks,
-                                        virtualYConfig: listVirtualYOpts
-                                      },
-                                      scopedSlots: {
-                                        default(slotParams: VxeListSlotTypes.DefaultSlotParams) {
-                                          const { items } = slotParams
-                                          return items.map((node, nodeIndex) => {
-                                            const nodeid = $xeCascader.getNodeId(node)
-                                            return $xeCascader.renderNode(h, node, nodeid, nodeIndex, chunks, chunkIndex)
-                                          })
+                          currentCunkList.some((chunks) => chunks && chunks.length)
+                            ? h(
+                              'div',
+                              {
+                                ref: 'refChunkWrapper',
+                                class: 'vxe-cascader-chunk--wrapper'
+                              },
+                              [
+                                currentCunkList.map((chunks, chunkIndex) => {
+                                  return h(
+                                    'div',
+                                    {
+                                      key: chunkIndex,
+                                      class: 'vxe-cascader-chunk--item-wrapper'
+                                    },
+                                    [
+                                      h(VxeListComponent, {
+                                        props: {
+                                          data: chunks,
+                                          virtualYConfig: listVirtualYOpts
+                                        },
+                                        scopedSlots: {
+                                          default(slotParams: VxeListSlotTypes.DefaultSlotParams) {
+                                            const { items } = slotParams
+                                            return items.map((node, nodeIndex) => {
+                                              const nodeid = $xeCascader.getNodeId(node)
+                                              return $xeCascader.renderNode(h, node, nodeid, nodeIndex, chunks, chunkIndex)
+                                            })
+                                          }
                                         }
-                                      }
-                                    })
-                                  ]
-                                )
-                              })
-                            ]
-                          )
+                                      })
+                                    ]
+                                  )
+                                })
+                              ]
+                            )
+                            : h(
+                              'div',
+                              {
+                                class: 'vxe-cascader--empty-placeholder'
+                              },
+                              emptySlot
+                                ? emptySlot({})
+                                : (props.emptyText || getI18n('vxe.select.emptyText'))
+                            )
                         ]
                       ),
                       footerSlot || showTotalButton || showCloseButton

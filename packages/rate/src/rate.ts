@@ -13,6 +13,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
   mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     value: [Number, String] as PropType<VxeRatePropTypes.ModelValue>,
+    max: {
+      type: [Number, String] as PropType<VxeRatePropTypes.Max>,
+      default: 5
+    },
+    allowHalf: Boolean as PropType<VxeRatePropTypes.AllowHalf>,
+    clearable: Boolean as PropType<VxeRatePropTypes.Clearable>,
+    showText: Boolean as PropType<VxeRatePropTypes.ShowText>,
+    formatMethod: Function as PropType<VxeRatePropTypes.FormatMethod>,
     disabled: {
       type: Boolean as PropType<VxeRatePropTypes.Disabled>,
       default: null
@@ -91,12 +99,35 @@ export default /* define-vxe-component start */ defineVxeComponent({
       return XEUtils.toNumber(activeValue === null ? value : activeValue)
     },
     computeItemList() {
-      return [1, 2, 3, 4, 5].map((num) => {
-        return {
-          value: num,
-          label: num
-        }
-      })
+      const $xeRate = this
+      const props = $xeRate
+
+      const { max } = props
+      const maxVal = XEUtils.toNumber(max)
+      const maxNum = maxVal > 0 ? Math.floor(maxVal) : 5
+      const itemList = []
+      for (let i = 1; i <= maxNum; i++) {
+        itemList.push({
+          value: i,
+          label: i
+        })
+      }
+      return itemList
+    },
+    computeText() {
+      const $xeRate = this
+      const props = $xeRate
+
+      const { showText, formatMethod } = props
+      if (!showText) {
+        return ''
+      }
+      const value = $xeRate.computeNumVal as number
+      if (formatMethod) {
+        const text = formatMethod({ $rate: $xeRate, value })
+        return XEUtils.eqNull(text) ? '' : `${text}`
+      }
+      return `${value}`
     }
   },
   methods: {
@@ -113,6 +144,21 @@ export default /* define-vxe-component start */ defineVxeComponent({
       $xeRate.$emit('input', value)
       handleEmitModelVal($xeRate, value)
     },
+    getItemEventValue(evnt: MouseEvent, item: any) {
+      const $xeRate = this
+      const props = $xeRate
+
+      const { allowHalf } = props
+      if (allowHalf) {
+        const target = evnt.currentTarget as HTMLElement
+        if (target) {
+          const rect = target.getBoundingClientRect()
+          const isLeft = evnt.clientX - rect.left <= rect.width / 2
+          return isLeft ? item.value - 0.5 : item.value
+        }
+      }
+      return item.value
+    },
     mouseenterEvent(evnt: MouseEvent, item: any) {
       const $xeRate = this
       const reactData = $xeRate.reactData
@@ -120,7 +166,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
       const isDisabled = $xeRate.computeIsDisabled
       const isReadonly = $xeRate.computeIsReadonly
       if (!(isDisabled || isReadonly)) {
-        const value = item.value
+        const value = $xeRate.getItemEventValue(evnt, item)
         reactData.activeValue = value
       }
     },
@@ -132,18 +178,22 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     clickEvent(evnt: Event, item: any) {
       const $xeRate = this
+      const props = $xeRate
       const $xeForm = $xeRate.$xeForm
       const formItemInfo = $xeRate.formItemInfo
 
       const isDisabled = $xeRate.computeIsDisabled
       const isReadonly = $xeRate.computeIsReadonly
+      const { clearable } = props
       if (!(isDisabled || isReadonly)) {
-        const value = item.value
-        $xeRate.emitModel(value)
-        $xeRate.dispatchEvent('change', { value }, evnt)
+        const value = $xeRate.getItemEventValue(evnt as MouseEvent, item)
+        const oldValue = XEUtils.toNumber(props.value)
+        const emitValue = clearable && oldValue === value ? null : value
+        $xeRate.emitModel(emitValue)
+        $xeRate.dispatchEvent('change', { value: emitValue }, evnt)
         // 自动更新校验状态
         if ($xeForm && formItemInfo) {
-          $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, value)
+          $xeForm.triggerItemEvent(evnt, formItemInfo.itemConfig.field, emitValue)
         }
       }
     },
@@ -159,12 +209,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
       }
       const props = $xeRate
 
-      const { status } = props
+      const { status, allowHalf } = props
       const isDisabled = $xeRate.computeIsDisabled
       const isReadonly = $xeRate.computeIsReadonly
       const itemList = $xeRate.computeItemList
       const vSize = $xeRate.computeSize
       const numVal = $xeRate.computeNumVal
+      const text = $xeRate.computeText
 
       return h(
         'div',
@@ -180,38 +231,73 @@ export default /* define-vxe-component start */ defineVxeComponent({
             }
           ]
         },
-        itemList.map((item) => {
-          const isChecked = numVal >= item.value
-          return h(
-            'div',
-            {
-              class: [
-                'vxe-rte--item',
-                {
-                  'is--checked': isChecked
-                }
-              ],
-              on: {
-                mouseenter(evnt: MouseEvent) {
-                  if (!(isDisabled || isReadonly)) {
-                    $xeRate.mouseenterEvent(evnt, item)
+        [
+          ...itemList.map((item) => {
+            const isChecked = numVal >= item.value
+            const isHalf = allowHalf && !isChecked && numVal >= item.value - 0.5
+            return h(
+              'div',
+              {
+                class: [
+                  'vxe-rte--item',
+                  {
+                    'is--checked': isChecked,
+                    'is--half': isHalf
                   }
-                },
-                mouseleave: $xeRate.mouseleaveEvent,
-                click(evnt: MouseEvent) {
-                  if (!(isDisabled || isReadonly)) {
-                    $xeRate.clickEvent(evnt, item)
+                ],
+                on: {
+                  mouseenter(evnt: MouseEvent) {
+                    if (!(isDisabled || isReadonly)) {
+                      $xeRate.mouseenterEvent(evnt, item)
+                    }
+                  },
+                  mousemove(evnt: MouseEvent) {
+                    if (allowHalf && !(isDisabled || isReadonly)) {
+                      $xeRate.mouseenterEvent(evnt, item)
+                    }
+                  },
+                  mouseleave: $xeRate.mouseleaveEvent,
+                  click(evnt: MouseEvent) {
+                    if (!(isDisabled || isReadonly)) {
+                      $xeRate.clickEvent(evnt, item)
+                    }
                   }
                 }
-              }
-            },
-            [
-              h('i', {
-                class: isChecked ? getIcon().RATE_CHECKED : getIcon().RATE_UNCHECKED
-              })
-            ]
-          )
-        })
+              },
+              isHalf
+                ? [
+                    h('i', {
+                      class: getIcon().RATE_UNCHECKED
+                    }),
+                    h(
+                      'span',
+                      {
+                        class: 'vxe-rate--half-wrapper'
+                      },
+                      [
+                        h('i', {
+                          class: getIcon().RATE_CHECKED
+                        })
+                      ]
+                    )
+                  ]
+                : [
+                    h('i', {
+                      class: isChecked ? getIcon().RATE_CHECKED : getIcon().RATE_UNCHECKED
+                    })
+                  ]
+            )
+          }),
+          text
+            ? h(
+              'span',
+              {
+                class: 'vxe-rate--text'
+              },
+              text
+            )
+            : renderEmptyElement($xeRate)
+        ]
       )
     }
   },

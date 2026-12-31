@@ -146,6 +146,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   mixins: [globalMixins.sizeMixin, globalMixins.permissionMixin],
   props: {
     value: [Array, String, Object] as PropType<VxeUploadPropTypes.ModelValue>,
+    className: [String, Function] as PropType<VxeUploadPropTypes.ClassName>,
     showList: {
       type: Boolean as PropType<VxeUploadPropTypes.ShowList>,
       default: () => getConfig().upload.showList
@@ -2439,12 +2440,14 @@ export default /* define-vxe-component start */ defineVxeComponent({
         ons.drop = $xeUpload.handleUploadDropEvent
       }
 
+      const { className } = props
       return h(
         'div',
         {
           ref: 'refElem',
           class: [
             'vxe-upload',
+            className ? (XEUtils.isFunction(className) ? className({ $upload: $xeUpload }) : className) : '',
             {
               [`size--${vSize}`]: vSize,
               'is--active': isActivated,

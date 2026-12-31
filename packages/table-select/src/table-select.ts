@@ -123,6 +123,11 @@ export default /* define-vxe-component start */ defineVxeComponent({
     transfer: {
       type: Boolean as PropType<VxeTableSelectPropTypes.Transfer>,
       default: null
+    },
+    emptyText: String as PropType<VxeTableSelectPropTypes.EmptyText>,
+    max: {
+      type: [String, Number] as PropType<VxeTableSelectPropTypes.Max>,
+      default: null
     }
   },
   inject: {
@@ -749,6 +754,17 @@ export default /* define-vxe-component start */ defineVxeComponent({
       350,
       { trailing: true }
     ),
+    showMaxMessage() {
+      const $xeTableSelect = this
+
+      const { max } = $xeTableSelect
+      if (VxeUI.modal) {
+        VxeUI.modal.message({
+          content: getI18n('vxe.select.overSizeErr', [max]),
+          status: 'warning'
+        })
+      }
+    },
     changeEvent(evnt: Event, selectValue: any, row: any) {
       const $xeTableSelect = this
       const props = $xeTableSelect
@@ -936,8 +952,10 @@ export default /* define-vxe-component start */ defineVxeComponent({
     },
     checkboxChangeEvent(params: VxeGridDefines.CheckboxChangeEventParams) {
       const $xeTableSelect = this
+      const props = $xeTableSelect
 
       const { $grid, $event, row } = params
+      const { multiple, max, value: modelValue } = props
       const checkboxOpts = $xeTableSelect.computeCheckboxOpts
       const valueField = $xeTableSelect.computeValueField
       if ($grid) {
@@ -948,13 +966,44 @@ export default /* define-vxe-component start */ defineVxeComponent({
         const value = checkboxRecords.map((row) => {
           return row[valueField]
         })
+        if (multiple && max && value.length > XEUtils.toNumber(max)) {
+          $xeTableSelect.showMaxMessage()
+          const maxNum = XEUtils.toNumber(max)
+          const lockRecords = checkboxRecords.filter((rec) => rec !== row).slice(0, maxNum)
+          $grid.setCheckboxRow(row, false)
+          const lockValue = lockRecords.map((rec) => rec[valueField])
+          if (!XEUtils.isEqual(modelValue, lockValue)) {
+            $xeTableSelect.changeEvent($event, lockValue, lockRecords[lockRecords.length - 1] || null)
+          }
+          return
+        }
         $xeTableSelect.changeEvent($event, value, row)
       }
     },
     checkboxAllEvent(params: VxeGridDefines.CheckboxAllEventParams) {
       const $xeTableSelect = this
+      const props = $xeTableSelect
 
-      $xeTableSelect.checkboxChangeEvent(params)
+      const { $grid, $event } = params
+      const { multiple, max, value: modelValue } = props
+      const maxNum = max ? XEUtils.toNumber(max) : 0
+      if ($grid && multiple && maxNum > 0) {
+        const checkboxRecords = $grid.getCheckboxRecords()
+        if (checkboxRecords.length > maxNum) {
+          $xeTableSelect.showMaxMessage()
+          const valueField = $xeTableSelect.computeValueField
+          const checkedRecords = checkboxRecords.concat($grid.getCheckboxReserveRecords())
+          const lockRecords = checkboxRecords.slice(0, maxNum)
+          $grid.setCheckboxRow(checkedRecords, false)
+          $grid.setCheckboxRow(lockRecords, true)
+          const value = lockRecords.map((row) => row[valueField])
+          if (!XEUtils.isEqual(modelValue, value)) {
+            $xeTableSelect.changeEvent($event, value, lockRecords[lockRecords.length - 1] || null)
+          }
+          return
+        }
+      }
+      $xeTableSelect.checkboxChangeEvent(params as any)
     },
 
     //
@@ -1135,6 +1184,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
                                   props: {
                                     ...selectGridOpts,
                                     rowConfig: rowOpts,
+                                    emptyText: $xeTableSelect.emptyText || getI18n('vxe.select.emptyText'),
                                     // 如果使用自定义 loading，则组件不再控制，完全由自定义决定
                                     loading: getDefaultConfig(selectGridOpts.loading, remote && searchLoading),
                                     data: tableData,

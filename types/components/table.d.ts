@@ -4718,6 +4718,14 @@ export interface TableInternalData<D = any> extends VxeUseInitVScrollbarInternal
   // 已删除行
   removeRowMaps: Map<string, D | null>
 
+  // 列状态数据缓存
+  colCacheMapFlag: number
+  colCacheMapResolve?: (() => void) | undefined
+
+  // 行状态数据缓存
+  rowCacheMapFlag: number
+  rowCacheMapResolve?: (() => void) | undefined
+
   // 单元格值缓存
   cvCacheMaps: Map<string, any>
 
@@ -5960,12 +5968,7 @@ export interface TablePrivateMethods<D = any> {
    * 内部属性，不能被使用
    * @private
    */
-  cacheRowMap(isReset: boolean, isReLoaded: boolean): void
-  /**
-   * 内部属性，不能被使用
-   * @private
-   */
-  cacheSourceMap(fullData: any[]): void
+  handleCacheRowMap(isReset: boolean, isReLoaded: boolean): Promise<any>
   /**
    * 内部属性，不能被使用
    * @private
@@ -6435,12 +6438,12 @@ export interface TablePrivateMethods<D = any> {
    * 内部属性，不能被使用
    * @private
    */
-  updateScrollXSpace(): void
+  updateScrollXSpace(): Promise<any>
   /**
    * 内部属性，不能被使用
    * @private
    */
-  updateScrollYSpace(): void
+  updateScrollYSpace(): Promise<any>
   /**
    * 内部属性，不能被使用
    * @private

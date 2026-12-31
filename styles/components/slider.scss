@@ -5,7 +5,9 @@
 
 .vxe-slider {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   padding: 0.8em;
   @for $index from 0 to list.length(themeStatus.$themeColorList) {
     $item: list.nth(themeStatus.$themeColorList, $index + 1);
@@ -66,6 +68,14 @@
 }
 .vxe-slider--inner {
   position: relative;
+  flex: 1;
+  min-width: 0;
+  &.has--marks {
+    padding-bottom: 1.25em;
+    .vxe-slider--bar-btn {
+      top: calc((100% - 1.25em) / 2);
+    }
+  }
 }
 
 .vxe-slider--bar-wrapper {
@@ -102,4 +112,62 @@
   cursor: pointer;
   z-index: 1;
   @include baseMixin.createAnimationTransition(transform, 0.1s);
+}
+.vxe-slider--marks {
+  position: absolute;
+  top: 0.85em;
+  left: 0;
+  right: 0;
+  height: 0;
+}
+.vxe-slider--mark-item {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.85em;
+  line-height: 1.2;
+  color: var(--vxe-ui-font-lighten-color);
+  cursor: pointer;
+  &.is--active {
+    color: var(--vxe-ui-font-color);
+  }
+}
+.vxe-slider--input-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: 0.6em;
+}
+.vxe-slider--input {
+  width: 5em;
+  & + .vxe-slider--input {
+    margin-left: 0.4em;
+  }
+}
+.vxe-slider.is--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  .vxe-slider--inner {
+    flex: none;
+    width: 100%;
+  }
+  .vxe-slider--marks {
+    top: 0;
+    bottom: 0;
+    left: 1em;
+    right: auto;
+    width: 0;
+    height: auto;
+  }
+  .vxe-slider--mark-item {
+    top: auto;
+    left: 0;
+    transform: translateY(50%);
+  }
+  .vxe-slider--input-wrapper {
+    margin-left: 0;
+    margin-top: 0.6em;
+  }
 }

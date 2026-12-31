@@ -39,6 +39,9 @@ export namespace VxeTimelinePropTypes {
   export interface OptionProps {
     title?: string
     content?: string
+    status?: string
+    icon?: string
+    time?: string
   }
   type Option = Record<string, any>
   /**
@@ -90,7 +93,7 @@ export interface VxeTimelineMethods extends TimelineMethods {}
 export interface TimelinePrivateMethods {}
 export interface VxeTimelinePrivateMethods extends TimelinePrivateMethods {}
 
-export type VxeTimelineEmits = []
+export type VxeTimelineEmits = ['click']
 
 export namespace VxeTimelineDefines {
   export interface ItemInfo {
@@ -103,19 +106,37 @@ export namespace VxeTimelineDefines {
   export interface TimelineEventParams extends VxeComponentEventParams {
     $timeline: VxeTimelineConstructor
   }
+
+  export interface ClickEventParams extends TimelineEventParams {
+    item: any
+    option: any
+    index: number
+  }
 }
 
-export type VxeTimelineEventProps = {}
+export type VxeTimelineEventProps = {
+  onClick?: VxeTimelineEvents.Click
+}
 
-export interface VxeTimelineListeners {}
+export interface VxeTimelineListeners {
+  /**
+   * 在点击节点时会触发该事件
+   */
+  click?: VxeTimelineEvents.Click
+}
 
-export namespace VxeTimelineEvents {}
+export namespace VxeTimelineEvents {
+  export type Click = (params: VxeTimelineDefines.ClickEventParams) => void
+}
 
 export namespace VxeTimelineSlotTypes {
   export interface TitleSlotParams {
     item: any
   }
   export interface ContentSlotParams {
+    item: any
+  }
+  export interface TimeSlotParams {
     item: any
   }
 }
@@ -130,6 +151,10 @@ export interface VxeTimelineSlots {
    * 自定义内容插槽模板
    */
   content?: (params: VxeTimelineSlotTypes.ContentSlotParams) => any
+  /**
+   * 自定义时间插槽模板
+   */
+  time?: (params: VxeTimelineSlotTypes.TimeSlotParams) => any
 }
 
 export const Timeline: typeof VxeTimeline

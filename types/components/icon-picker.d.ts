@@ -173,6 +173,10 @@ export namespace VxeIconPickerPropTypes {
      */
     height?: number | string
   }
+  /**
+   * 当没有图标时，显示的文字
+   */
+  export type EmptyText = string
 }
 
 export interface VxeIconPickerProps {
@@ -256,6 +260,10 @@ export interface VxeIconPickerProps {
    * 滚动条配置项
    */
   scrollbarConfig?: VxeIconPickerPropTypes.ScrollbarConfig
+  /**
+   * 当没有图标时，显示的文字
+   */
+  emptyText?: VxeIconPickerPropTypes.EmptyText
 }
 
 export interface IconPickerPrivateComputed {}
@@ -348,10 +356,15 @@ export namespace VxeIconPickerEvents {}
 
 export namespace VxeIconPickerSlotTypes {
   export interface DefaultSlotParams {}
+  export interface EmptySlotParams {}
 }
 
 export interface VxeIconPickerSlots {
   default: (params: VxeIconPickerSlotTypes.DefaultSlotParams) => any
+  /**
+   * 自定义空数据模板
+   */
+  empty?: (params: VxeIconPickerSlotTypes.EmptySlotParams) => any
 }
 
 export const IconPicker: typeof VxeIconPicker

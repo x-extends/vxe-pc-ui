@@ -83,6 +83,14 @@ export namespace VxeCascaderPropTypes {
    */
   export type ShowClearButton = boolean
   /**
+   * 当没有选项时，显示的文字
+   */
+  export type EmptyText = string
+  /**
+   * 限制最大可选数量，默认无限制
+   */
+  export type Max = number | string
+  /**
    * 附加 className
    */
   export type ClassName = string | ((params: { $cascader: VxeCascaderConstructor }) => string)
@@ -358,6 +366,14 @@ export interface VxeCascaderProps<D = any> {
    */
   showClearButton?: VxeCascaderPropTypes.ShowClearButton
   /**
+   * 当没有选项时，显示的文字
+   */
+  emptyText?: VxeCascaderPropTypes.EmptyText
+  /**
+   * 限制最大可选数量，默认无限制
+   */
+  max?: VxeCascaderPropTypes.Max
+  /**
    * 附加 className
    */
   className?: VxeCascaderPropTypes.ClassName
@@ -561,6 +577,7 @@ export namespace VxeCascaderEvents {
 
 export namespace VxeCascaderSlotTypes {
   export interface DefaultSlotParams {}
+  export interface EmptySlotParams {}
   export interface PrefixSlotParams {}
   export interface HeaderSlotParams {}
   export interface FooterSlotParams {}
@@ -578,6 +595,10 @@ export interface VxeCascaderSlots {
    * 自定义尾部模板
    */
   footer?: (params: VxeCascaderSlotTypes.FooterSlotParams) => any
+  /**
+   * 自定义空数据模板
+   */
+  empty?: (params: VxeCascaderSlotTypes.EmptySlotParams) => any
 }
 
 export const Cascader: typeof VxeCascader

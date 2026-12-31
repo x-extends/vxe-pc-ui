@@ -20,7 +20,9 @@ setConfig({
     shadow: true,
     threshold: 20
   },
-  badge: {},
+  badge: {
+    placement: 'top-right'
+  },
   breadcrumb: {
     separator: '/'
   },
@@ -689,6 +691,7 @@ setIcon({
 
   // alert
   ALERT_CLOSE: iconPrefix + 'close',
+  NOTICE_BAR_CLOSE: iconPrefix + 'close',
   ALERT_INFO: iconPrefix + 'info-circle-fill',
   ALERT_SUCCESS: iconPrefix + 'success-circle-fill',
   ALERT_WARNING: iconPrefix + 'warning-circle-fill',
@@ -729,6 +732,9 @@ setIcon({
   // tag
   TAG_CLOSE: iconPrefix + 'close',
   TAG_LOADING: iconPrefix + 'spinner roll',
+
+  // switch
+  SWITCH_LOADING: iconPrefix + 'spinner roll',
 
   // carousel
   CAROUSEL_HORIZONTAL_PREVIOUS: iconPrefix + 'arrow-left',

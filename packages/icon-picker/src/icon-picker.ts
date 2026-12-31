@@ -6,9 +6,11 @@ import { getEventTargetNode, toCssUnit } from '../../ui/src/dom'
 import { getLastZIndex, nextZIndex, getFuncText } from '../../ui/src/utils'
 import { getSlotVNs, handleEmitModelVal } from '../../ui/src/vn'
 import VxeInputComponent from '../../input'
+import VxeScrollbarComponent from '../../scrollbar'
 
 import type {
   VxeComponentPermissionInfo,
+  VxeComponentIsVScrollbar,
   VxeIconPickerPropTypes,
   IconPickerInternalData,
   ValueOf,
@@ -111,7 +113,8 @@ export default /* define-vxe-component start */ defineVxeComponent({
       type: Boolean as PropType<VxeIconPickerPropTypes.UseScrollbar>,
       default: () => getDefVal(getConfig().iconPicker.useScrollbar, getConfig().useScrollbar)
     },
-    scrollbarConfig: Object as PropType<VxeIconPickerPropTypes.ScrollbarConfig>
+    scrollbarConfig: Object as PropType<VxeIconPickerPropTypes.ScrollbarConfig>,
+    emptyText: String as PropType<VxeIconPickerPropTypes.EmptyText>
   },
   inject: {
     $xeModal: {
@@ -150,6 +153,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
   computed: {
     ...({} as {
       computePermissionInfo(): VxeComponentPermissionInfo
+      computeIsVScrollbar(): VxeComponentIsVScrollbar
       computeSize(): VxeComponentSizeType
       $xeModal(): (VxeModalConstructor & VxeModalMethods) | null
       $xeDrawer(): (VxeDrawerConstructor & VxeDrawerMethods) | null
@@ -306,6 +310,30 @@ export default /* define-vxe-component start */ defineVxeComponent({
         iconRender: VxeIconPickerDefines.OptionIconRender
       }[]
       return selectIcon ? iconList.find((item) => item.icon === selectIcon) : null
+    },
+    computeScrollbarOpts() {
+      const $xeIconPicker = this
+      const props = $xeIconPicker
+
+      return Object.assign({}, getConfig().iconPicker.scrollbarConfig, props.scrollbarConfig)
+    },
+    computeScrollbarProps() {
+      const $xeIconPicker = this
+
+      const scrollbarOpts = $xeIconPicker.computeScrollbarOpts as VxeIconPickerPropTypes.ScrollbarConfig
+      const { viewClassName, viewInnerClassName } = scrollbarOpts
+      return {
+        width: scrollbarOpts.width,
+        height: scrollbarOpts.height,
+        autoHide: scrollbarOpts.autoHide,
+        visible: scrollbarOpts.visible,
+        xConfig: scrollbarOpts.xConfig,
+        yConfig: scrollbarOpts.yConfig,
+        className: scrollbarOpts.className,
+        viewAttrs: scrollbarOpts.viewAttrs,
+        viewClassName: 'vxe-ico-picker--scrollbar-list-wrapper-view' + (viewClassName ? ' ' + viewClassName : ''),
+        viewInnerClassName: 'vxe-ico-picker--scrollbar-list-wrapper-inner' + (viewClassName ? ' ' + viewInnerClassName : '')
+      }
     }
   },
   methods: {
@@ -700,11 +728,13 @@ export default /* define-vxe-component start */ defineVxeComponent({
     //
     renderIconWrapper(h: CreateElement) {
       const $xeIconPicker = this
+      const slots = $xeIconPicker.$scopedSlots
       const props = $xeIconPicker
       const reactData = $xeIconPicker.reactData
 
-      const { showIconTitle } = props
+      const { showIconTitle, emptyText } = props
       const { selectIcon, iconList } = reactData
+      const emptySlot = slots.empty
 
       if (!iconList.length) {
         return h(
@@ -712,7 +742,77 @@ export default /* define-vxe-component start */ defineVxeComponent({
           {
             class: 'vxe-ico-picker--empty-placeholder'
           },
-          getI18n('vxe.iconPicker.emptyText')
+          emptySlot ? emptySlot({}) : (emptyText || getI18n('vxe.iconPicker.emptyText'))
+        )
+      }
+      const isVScrollbar = $xeIconPicker.computeIsVScrollbar
+      const scrollbarProps = $xeIconPicker.computeScrollbarProps
+      const iconVNs = iconList.map((item) => {
+        const { iconRender } = item
+        const compConf = iconRender ? renderer.get(iconRender.name) : null
+        const iconMethod = compConf ? compConf.renderIconPickerOptionIcon : null
+        return h(
+          'div',
+          {
+            class: [
+              'vxe-ico-picker--item',
+              {
+                'is--selected': selectIcon === item.icon
+              }
+            ]
+          },
+          [
+            h(
+              'div',
+              {
+                class: 'vxe-ico-picker--item-inner',
+                on: {
+                  click(evnt: MouseEvent) {
+                    const isDisabled = $xeIconPicker.computeIsDisabled
+                    if (!isDisabled) {
+                      $xeIconPicker.handleClickIconEvent(evnt, item)
+                    }
+                  }
+                }
+              },
+              [
+                h(
+                  'div',
+                  {
+                    class: 'vxe-ico-picker--item-icon'
+                  },
+                  iconMethod && iconRender
+                    ? getSlotVNs(iconMethod(h, iconRender, { $iconPicker: $xeIconPicker, option: item }))
+                    : [
+                        h('i', {
+                          class: item.icon || ''
+                        })
+                      ]
+                ),
+                showIconTitle
+                  ? h(
+                    'div',
+                    {
+                      class: 'vxe-ico-picker--item-title'
+                    },
+                      `${item.title || ''}`
+                  )
+                  : renderEmptyElement($xeIconPicker)
+              ]
+            )
+          ]
+        )
+      })
+      if (isVScrollbar) {
+        return h(
+          VxeScrollbarComponent,
+          {
+            class: 'vxe-ico-picker--scrollbar-list-wrapper',
+            props: scrollbarProps,
+            scopedSlots: {
+              default: () => iconVNs
+            }
+          }
         )
       }
       return h(
@@ -726,62 +826,7 @@ export default /* define-vxe-component start */ defineVxeComponent({
             {
               class: 'vxe-ico-picker--list'
             },
-            iconList.map((item) => {
-              const { iconRender } = item
-              const compConf = iconRender ? renderer.get(iconRender.name) : null
-              const iconMethod = compConf ? compConf.renderIconPickerOptionIcon : null
-              return h(
-                'div',
-                {
-                  class: [
-                    'vxe-ico-picker--item',
-                    {
-                      'is--selected': selectIcon === item.icon
-                    }
-                  ]
-                },
-                [
-                  h(
-                    'div',
-                    {
-                      class: 'vxe-ico-picker--item-inner',
-                      on: {
-                        click(evnt: MouseEvent) {
-                          const isDisabled = $xeIconPicker.computeIsDisabled
-                          if (!isDisabled) {
-                            $xeIconPicker.handleClickIconEvent(evnt, item)
-                          }
-                        }
-                      }
-                    },
-                    [
-                      h(
-                        'div',
-                        {
-                          class: 'vxe-ico-picker--item-icon'
-                        },
-                        iconMethod && iconRender
-                          ? getSlotVNs(iconMethod(h, iconRender, { $iconPicker: $xeIconPicker, option: item }))
-                          : [
-                              h('i', {
-                                class: item.icon || ''
-                              })
-                            ]
-                      ),
-                      showIconTitle
-                        ? h(
-                          'div',
-                          {
-                            class: 'vxe-ico-picker--item-title'
-                          },
-                            `${item.title || ''}`
-                        )
-                        : renderEmptyElement($xeIconPicker)
-                    ]
-                  )
-                ]
-              )
-            })
+            iconVNs
           )
         ]
       )

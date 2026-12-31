@@ -23,6 +23,10 @@ export interface VxeUploadPrivateRef extends UploadPrivateRef {}
 
 export namespace VxeUploadPropTypes {
   /**
+   * 附加 className
+   */
+  export type ClassName = string | ((params: { $upload: VxeUploadConstructor }) => string)
+  /**
    * v-model 绑定值
    */
   export type ModelValue = VxeUploadDefines.FileObjItem | VxeUploadDefines.FileObjItem[] | string | string[]
@@ -310,6 +314,10 @@ export namespace VxeUploadPropTypes {
 }
 
 export interface VxeUploadProps {
+  /**
+   * 附加 className
+   */
+  className?: VxeUploadPropTypes.ClassName
   /**
    * 权限码
    */
