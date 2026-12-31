@@ -1,5 +1,4 @@
 import { VxeComponentPermissionMethod, VxeComponentPermissionCodeType, DefineVxeComponentApp, DefineVxeComponentOptions, DefineVxeComponentInstance, VxeComponentEventParams, ValueOf, VxeComponentIsVScrollbar, VxeComponentStyleType, VxeComponentSizeType } from '@vxe-ui/core'
-import { VxeIconPropTypes } from './icon'
 import { VxeScrollbarProps } from './scrollbar'
 
 /* eslint-disable @typescript-eslint/no-empty-interface,no-use-before-define,@typescript-eslint/ban-types */
@@ -73,7 +72,7 @@ export namespace VxeIconPickerPropTypes {
   /**
    * 自定义图标列表
    */
-  export type Icons = VxeIconPropTypes.Name[] | Option[]
+  export type Icons = string[] | Option[]
   /**
    * 当有值时，是否在右侧显示清除按钮
    */
